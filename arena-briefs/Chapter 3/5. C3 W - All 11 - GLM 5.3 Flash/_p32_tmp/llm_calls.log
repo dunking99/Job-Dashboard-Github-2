@@ -1,0 +1,2 @@
+2026-11-02 17:19:55 | ok=yes | chars_in=160 | chars_out=92 | provider=fake
+2026-11-02 17:19:55 | ok=no | chars_in=85 | chars_out=0 | attempts=3 last_error=pop from empty list

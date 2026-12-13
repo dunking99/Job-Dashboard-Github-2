@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Control – wireframe</title>
+<style>
+@font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2"),url(../../finders/bright/static/fonts/figtree.woff2) format("woff2");font-weight:300 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:15px/1.4 "Figtree",system-ui,sans-serif;color:#2a272f;background:#fff;padding:18px}
+.frame{height:100%;min-height:720px;border:2px solid #d3d0da;border-radius:22px;padding:22px;display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:20px}
+.label{font:700 12px/1 "Figtree",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6d6975}
+.hint{font-size:13px;color:#6d6975}
+header{grid-column:1 / -1;display:flex;align-items:center;gap:18px;border-bottom:2px solid #e6e4ea;padding-bottom:16px}
+h1{font-size:30px;line-height:1;letter-spacing:-.01em}
+.pill{border:2px solid #e0dee5;border-radius:99px;padding:6px 18px;font-size:14px;color:#6c6874;font-weight:500}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
+.box{border:2px dashed #cfccd6;border-radius:14px;background:repeating-linear-gradient(45deg,#f9f8fb 0 14px,#f0eef3 14px 28px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:14px}
+.box b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5f5b68}
+.link{flex:0 0 62px}
+.grow{flex:1;min-height:90px}
+.main{display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.btn{border:2px solid #d3d0da;border-radius:12px;padding:10px;text-align:center;font-weight:700;color:#4b4753}
+.btn small{display:block;font-weight:500;font-size:12.5px;color:#6d6975}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.row{display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;align-items:center;gap:14px;border-bottom:2px solid #e6e4ea;flex:1;min-height:42px}
+.tick{width:18px;height:18px;border:2px solid #cfccd6;border-radius:5px}
+.name{font-weight:700;font-size:14px}
+.mini{border:2px solid #d3d0da;border-radius:9px;padding:4px 14px;font-size:13px;font-weight:700;color:#4b4753}
+.later{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.later .box{min-height:110px}
+@media (max-width:900px){.frame{height:auto;grid-template-columns:1fr}.split{grid-template-columns:1fr}.buttons,.later{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <header>
+    <h1>Mission Control</h1>
+    <span class="pill">Home</span>
+    <span class="hint">wireframe · placeholders only, nothing works yet</span>
+  </header>
+
+  <nav class="col">
+    <div class="label">Links</div>
+    <div class="box link"><b>All Sites</b></div>
+    <div class="box link"><b>Apply Desk</b></div>
+    <div class="box link"><b>All Jobs</b><span class="hint">not built yet</span></div>
+    <div class="box grow"><b>Other dashboards</b><span class="hint">more links</span></div>
+  </nav>
+
+  <main class="main">
+    <div class="buttons">
+      <div class="btn">Update all<small>every site</small></div>
+      <div class="btn">Update selected<small>ticked sites</small></div>
+      <div class="btn">Re-score jobs<small>after updating</small></div>
+      <div class="btn">Mark closed jobs<small>after updating</small></div>
+    </div>
+
+    <div class="split">
+      <section class="col">
+        <div class="label">Site list · one row per site</div>
+        <div class="col" style="flex:1;gap:0">
+          <div class="row"><span class="tick"></span><span class="name">Site name</span><span class="hint">job count · last updated</span><span class="mini">Update</span></div>
+          <div class="row"><span class="tick"></span><span class="name">Site name</span><span class="hint">job count · last updated</span><span class="mini">Update</span></div>
+          <div class="row"><span class="tick"></span><span class="name">Site name</span><span class="hint">job count · last updated</span><span class="mini">Update</span></div>
+          <div class="row"><span class="tick"></span><span class="name">Site name</span><span class="hint">job count · last updated</span><span class="mini">Update</span></div>
+          <div class="row"><span class="tick"></span><span class="name">Site name</span><span class="hint">job count · last updated</span><span class="mini">Update</span></div>
+          <div class="row"><span class="tick"></span><span class="name">Site name</span><span class="hint">job count · last updated</span><span class="mini">Update</span></div>
+          <div class="row"><span class="tick"></span><span class="name">Site name</span><span class="hint">job count · last updated</span><span class="mini">Update</span></div>
+          <div class="row"><span class="tick"></span><span class="name">Site name</span><span class="hint">job count · last updated</span><span class="mini">Update</span></div>
+        </div>
+      </section>
+
+      <section class="col">
+        <div class="label">Needs you</div>
+        <div class="box grow"><b>Needs you</b><span class="hint">e.g. open a Chrome window, paste a script</span></div>
+        <div class="label">Progress</div>
+        <div class="box grow" style="flex:1.6"><b>Progress</b><span class="hint">what is running, finished or failed</span></div>
+        <div class="label">Later</div>
+        <div class="later">
+          <div class="box"><b>New matches</b><span class="hint">strong new jobs</span></div>
+          <div class="box"><b>Deadlines</b><span class="hint">closing soon</span></div>
+          <div class="box"><b>Applications</b><span class="hint">counts by status</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+</div>
+</body>
+</html>

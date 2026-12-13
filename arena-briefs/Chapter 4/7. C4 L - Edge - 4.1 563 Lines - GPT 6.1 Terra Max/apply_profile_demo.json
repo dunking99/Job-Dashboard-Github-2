@@ -1,0 +1,298 @@
+{
+  "answers": [
+    {
+      "key": "first_name",
+      "label": "First name",
+      "value": "Alex",
+      "policy": "auto",
+      "note": ""
+    },
+    {
+      "key": "last_name",
+      "label": "Last name",
+      "value": "Example",
+      "policy": "auto",
+      "note": ""
+    },
+    {
+      "key": "full_name",
+      "label": "Full name",
+      "value": "Alex Example",
+      "policy": "auto",
+      "note": ""
+    },
+    {
+      "key": "preferred_name",
+      "label": "Preferred name",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "value": "alex@example.invalid",
+      "policy": "auto",
+      "note": ""
+    },
+    {
+      "key": "phone",
+      "label": "Phone",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "phone_country_code",
+      "label": "Phone country code",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "town_city",
+      "label": "Town / city",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "postcode",
+      "label": "Postcode",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "country",
+      "label": "Country",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "linkedin_url",
+      "label": "LinkedIn URL",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "personal_website",
+      "label": "Personal website",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "github_url",
+      "label": "GitHub URL",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "university",
+      "label": "University",
+      "value": "Example University",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "degree",
+      "label": "Degree",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "degree_subject",
+      "label": "Degree subject",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "grade_expected",
+      "label": "Expected grade",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "graduation_month_year",
+      "label": "Graduation month and year",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "a_levels_summary",
+      "label": "A-levels summary",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "ucas_points",
+      "label": "UCAS points",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "earliest_start_date",
+      "label": "Earliest start date",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "notice_period",
+      "label": "Notice period",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "willing_to_relocate",
+      "label": "Willing to relocate",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "preferred_locations",
+      "label": "Preferred locations",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "how_did_you_hear",
+      "label": "How did you hear about this job?",
+      "value": "Job board",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "current_employer",
+      "label": "Current employer",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "current_job_title",
+      "label": "Current job title",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "right_to_work_uk",
+      "label": "Right to work in the UK",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "requires_sponsorship",
+      "label": "Requires sponsorship",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "criminal_convictions",
+      "label": "Criminal convictions",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "disability",
+      "label": "Disability",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "gender",
+      "label": "Gender",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "ethnicity",
+      "label": "Ethnicity",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "sexual_orientation",
+      "label": "Sexual orientation",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "religion",
+      "label": "Religion",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "age_or_dob",
+      "label": "Age or date of birth",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "nationality",
+      "label": "Nationality",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "salary_expectation",
+      "label": "Salary expectation",
+      "value": "_unknown_",
+      "policy": "ask",
+      "note": ""
+    },
+    {
+      "key": "privacy_policy_agreement",
+      "label": "Privacy policy agreement",
+      "value": "_unknown_",
+      "policy": "never",
+      "note": ""
+    },
+    {
+      "key": "marketing_consent",
+      "label": "Marketing consent",
+      "value": "_unknown_",
+      "policy": "never",
+      "note": ""
+    },
+    {
+      "key": "terms_and_conditions",
+      "label": "Terms and conditions",
+      "value": "_unknown_",
+      "policy": "never",
+      "note": ""
+    },
+    {
+      "key": "confirm_above_true",
+      "label": "I confirm the above is true",
+      "value": "_unknown_",
+      "policy": "never",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env
+*.env
+venv/
+venv-mac/
+venv*/
+chrome_profile*/
+~$*
+~syncthing~*
+
+# Keep these folders off GitHub
+/site-scraping-scripts-v2/apply-v2/
+/site-scraping-scripts-v2/apply-exp1/
+/site-scraping-scripts/
+/Backups/
+/Transcripts/

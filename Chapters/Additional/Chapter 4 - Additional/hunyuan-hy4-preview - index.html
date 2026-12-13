@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>Chapter 4 - Stand-alone Piece Pack</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --accent:#4f46e5; --soft:#eef2ff; }
+    * { box-sizing:border-box; }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .hero { background: radial-gradient(circle at top left,#312e81 0%,#0f172a 55%,#020617 100%); }
+    .card { background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:0 18px 45px rgba(15,23,42,.07); }
+    .banner { border-left:5px solid var(--accent); background:var(--soft); border-radius:12px; }
+    .pill { display:inline-block; border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; letter-spacing:.02em; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; }
+    pre { white-space:pre-wrap; word-break:break-word; }
+    .codebox { background:#0b1120; color:#dbeafe; border-radius:14px; padding:14px; max-height:420px; overflow:auto; }
+    .section-title { font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); }
+    .meta { background:#f8fafc; border:1px solid var(--line); border-radius:12px; }
+    .btn { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:10px; padding:8px 12px; font-weight:700; cursor:pointer; }
+    .btn:hover { border-color:var(--accent); color:var(--accent); }
+    .btn-dark { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .btn-dark:hover { color:#fff; opacity:.9; }
+    .tearoff { border-top:1px dashed var(--line); color:var(--muted); font-size:13px; }
+    .check-ok { color:#15803d; }
+    .check-bad { color:#b91c1c; }
+    details summary { cursor:pointer; font-weight:800; color:var(--accent); }
+    input[type='search'] { border:1px solid var(--line); border-radius:12px; padding:12px 14px; width:100%; }
+    input[type='search']:focus { outline:3px solid #c7d2fe; border-color:var(--accent); }
+  </style>
+</head>
+<body class='bg-slate-100 text-slate-900'>
+  <header class='hero text-white'>
+    <div class='max-w-7xl mx-auto px-6 py-14'>
+      <div class='pill bg-white/15 text-indigo-100 mb-5'>CHAPTER 4: APPLYING AND TRACKING | DELIVERY SHEET</div>
+      <h1 class='text-4xl md:text-5xl font-extrabold tracking-tight max-w-4xl'>11 labelled pieces. One stand-alone file each.</h1>
+      <p class='mt-5 text-lg text-indigo-100 max-w-3xl'>This page is a labelled pack viewer, not the job finder app. It does not connect the pieces, does not navigate between pages, and does not contain a main application. Each Python file below runs alone on fake demo data with <span class='mono'>--demo</span> and <span class='mono'>--selftest</span>.</p>
+      <div class='mt-8 grid md:grid-cols-3 gap-4 text-sm'>
+        <div class='rounded-2xl bg-white/10 border border-white/15 p-4'><strong>THE ONE RULE</strong><br>Individual pieces. No framework. No shared core. No tying together.</div>
+        <div class='rounded-2xl bg-white/10 border border-white/15 p-4'><strong>Safe by default</strong><br>No submit, no Next, no CAPTCHA evasion, no passwords, no live job sites.</div>
+        <div class='rounded-2xl bg-white/10 border border-white/15 p-4'><strong>Fake data only</strong><br>Alex Example, alex@example.invalid, Example University, local fake forms.</div>
+      </div>
+    </div>
+  </header>
+
+  <main class='max-w-7xl mx-auto px-6 py-10'>
+    <section class='card p-6 mb-8'>
+      <div class='flex flex-col lg:flex-row lg:items-end gap-5'>
+        <div class='flex-1'>
+          <label for='filter' class='block text-sm font-bold mb-2'>Filter pieces by ID, file name or requirement</label>
+          <input id='filter' type='search' placeholder='Try: 4.4, browser, deadlines, Streamlit'>
+        </div>
+        <div class='flex flex-wrap gap-2'>
+          <button id='checkBtn' class='btn btn-dark' type='button'>Run pack check</button>
+          <button id='manifestBtn' class='btn' type='button'>Download manifest</button>
+          <button id='clearBtn' class='btn' type='button'>Clear filter</button>
+        </div>
+      </div>
+      <div class='mt-4 text-sm text-slate-600'><span id='count' class='font-bold'>11 pieces</span> shown. Code viewing uses <span class='mono'>fetch()</span>; if opened directly from disk, serve the folder with <span class='mono'>python -m http.server</span>.</div>
+      <div id='checkOutput' class='mt-4 mono text-sm bg-slate-50 border border-slate-200 rounded-xl p-4'>Pack check not run yet.</div>
+    </section>
+
+    <section id='cards' class='grid xl:grid-cols-2 gap-7'></section>
+
+    <footer class='card p-6 mt-9 text-center'>
+      <p class='font-bold'>This delivery sheet is not one of the 11 pieces and is not the app.</p>
+      <p class='text-sm text-slate-600 mt-2'>Every file is labelled at the top and on screen, runs alone, and uses only its own sample data. The pieces will be connected later by a different tool.</p>
+      <p class='tearoff pt-5 mt-5'>Piece finished. Tell me 'next' for the next piece, or tell me what to change.</p>
+    </footer>
+  </main>
+
+  <div id='toast' class='fixed bottom-5 right-5 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm'></div>
+
+  <script>
+  const pieces = [
+    {
+      id:'4.1', file:'apply_profile.py', req:'My stored answers for forms', short:'My stored answers for forms',
+      streamlit:true, depends:'nothing', reads:'apply_profile.json next to the script; apply_profile_demo.json in --demo',
+      writes:'apply_profile.json or apply_profile_demo.json next to the script only',
+      does:['Stores form-filling answers as key, label, value, policy and note.','Groups identity, education, work, documents, common, sensitive and consent answers.','Requires a per-field confirmation before a sensitive answer can be marked auto.','Offers download/upload and refuses to save an invalid profile.'],
+      notDo:['Does not open a browser, fill a form, ask for a password or submit anything.','Does not allow consent answers to become auto.','Does not store real personal details in the code.'],
+      demo:'python apply_profile.py --demo', selftest:'python apply_profile.py --selftest', page:'streamlit run apply_profile.py',
+      expected:`Demo prints the fake profile file name, entry counts, sensitive default, consent default, validation problems and lookup examples.
+Self-test prints: SELFTEST PASSED (20 checks)`,
+      assumptions:['Unknown text is _unknown_; unknown dates are empty.','Sensitive auto requires the word confirmed in the note.','The file is never written outside the folder next to the script.'],
+      suggestions:['Per-job document picker is not built; documents are chosen per application elsewhere.'],
+      integration:{tables:'apply_profile.json entries keyed by profile key.',functions:'load_apply_profile, validate_apply_profile, save_apply_profile, lookup.',real:'Point the page at Alex runtime profile data; keep consent as never.'}
+    },
+    {
+      id:'4.2', file:'scan_form_html.py', req:"Read an application form's HTML and list its fields", short:'List the fields of an application form',
+      streamlit:false, depends:'nothing', reads:'HTML text passed to scan_form; local fake demo_forms folder',
+      writes:'demo_forms/*.html next to the script in --demo',
+      does:['Parses HTML text with BeautifulSoup and returns field descriptors.','Finds labels by for=, wrapping label, aria-labelledby, aria-label, placeholder or nearby text.','Groups radios and checkboxes, counts hidden/honeypot fields, and reports blockers.','Returns a platform hint that is clearly only a hint.'],
+      notDo:['Does not use a browser, network or live job website.','Does not fill fields, solve CAPTCHAs or touch passwords.','Does not report honeypots or buttons as fillable.'],
+      demo:'python scan_form_html.py --demo', selftest:'python scan_form_html.py --selftest',
+      expected:`Demo writes four local fake forms and prints field, honeypot, ignored, hint and blocker counts for each.
+Self-test prints: SELFTEST PASSED (30 checks)`,
+      assumptions:['Nearest preceding text means the nearest text element inside the same container.','Hidden inputs and buttons are counted in ignored, not returned as fillable.','beautifulsoup4 is allowed; install line is printed if missing.'],
+      suggestions:['No OCR or JavaScript-rendered form support is built.'],
+      integration:{tables:'None. Pure function on HTML text.',functions:'scan_form(html) -> dict with fields, blockers, honeypots, ignored, platform_hint.',real:'Pass real saved HTML text; do not scrape live sites in this piece.'}
+    },
+    {
+      id:'4.3', file:'field_mapper.py', req:'Match form fields to my profile, only when sure', short:'Match form fields to my profile, only when sure',
+      streamlit:false, depends:'nothing', reads:'Field descriptors and a profile dictionary supplied in code',
+      writes:'Nothing; prints the plan in --demo',
+      does:['Builds a fill / ask / skip plan from normalised labels and a synonym table.','Uses autocomplete as a strong signal and blocks known false positives such as Referral name.','Requires exactly one normalised option match for selects, radios and checkboxes.','Leaves sensitive, consent, password, OTP, free-text and unknown fields unfilled.'],
+      notDo:['Does not open a browser, fill a form or submit anything.','Does not pick the nearest option or guess a missing answer.','Does not import pieces 4.1 or 4.2.'],
+      demo:'python field_mapper.py --demo', selftest:'python field_mapper.py --selftest',
+      expected:`Demo prints counts, required fields still unfilled, and one action/reason line per field.
+Self-test prints: SELFTEST PASSED (39 checks)`,
+      assumptions:['map_fields returns a dict with plan + summary rather than a bare list.','A date field with no placeholder and no date type is treated as unsure.','Common equivalents are limited to Yes/No and UK/United Kingdom/Great Britain.'],
+      suggestions:['No learned matching and no external language model are built.'],
+      integration:{tables:'None. Pure function on fields + profile.',functions:'map_fields(fields, profile, min_confidence=0.85), option_matches, score_field.',real:'Feed descriptors from 4.2 and Alex runtime profile from 4.1 when connecting later.'}
+    },
+    {
+      id:'4.4', file:'prefill_runner.py', req:'Open one form in a visible browser, fill it, stop before Submit', short:'Open one form, fill it, stop before Submit',
+      streamlit:false, depends:'nothing', reads:'One URL, optional --profile JSON, do_not_automate.txt, local fake forms',
+      writes:'prefill_reports/<job-id>_<timestamp>.json; demo_forms_prefill/ local fake files',
+      install:'pip install playwright  |  playwright install chromium',
+      browserNote:'If Playwright or Chromium is missing: SKIPPED (browser not installed) and PURE TESTS PASSED, BROWSER TESTS SKIPPED. SELFTEST PASSED is not printed for skipped browser tests.',
+      does:['Prints the terms reminder and refuses hosts listed in do_not_automate.txt.','Launches visible Chromium with default settings and scans main page plus iframes.','Fills only high-confidence auto fields, then highlights green/red/amber and waits for Alex.','Stops on CAPTCHA, login, verification, OTP or access-denied markers; saves a key-only report.'],
+      notDo:['Never clicks Submit, Apply, Send, Finish, Confirm, Complete or Next.','Never solves or evades a CAPTCHA, never touches passwords or OTPs.','Never submits, bulk-applies, imports cookies, takes screenshots or uses stealth flags.'],
+      demo:'python prefill_runner.py --demo', selftest:'python prefill_runner.py --selftest',
+      normal:'python prefill_runner.py --url <application page> --job-id <label> --cv <path> [--cover <path>]',
+      expected:`Demo serves three local fake forms. With a browser installed it opens them one at a time after Enter; without one it prints SKIPPED (browser not installed) and still writes pure local reports.
+Self-test without browser prints: PURE TESTS PASSED, BROWSER TESTS SKIPPED. With browser installed: SELFTEST PASSED (pure + browser tests).`,
+      assumptions:['Demo opens three local fake forms after Enter; this is not bulk applying.','The browser is visible with no stealth or user-agent changes.','Reports save keys and reasons only, never personal values.'],
+      suggestions:['Later CAPTCHA detection after filling is not built; Alex handles anything that appears later.'],
+      integration:{tables:'Reads no job table; writes prefill_reports JSON.',functions:'run_prefill, is_submit_like, host_blocked, write_report, scan_form_copy, map_fields_copy.',real:'Use one real URL per run and a runtime profile file Alex points to; keep the do-not-automate list current.'}
+    },
+    {
+      id:'4.5', file:'readiness_check.py', req:'Check I am ready to apply to a job', short:'Am I ready to apply?',
+      streamlit:false, depends:'nothing', reads:'Plain job, shortlist, documents and answers dictionaries; fake local CV/letter files',
+      writes:'readiness_demo_files/ fake files in --demo',
+      does:['Checks deadline, closed status, approved CV/letter, unanswered questions and full description.','Checks apply link type, duplicate applications, right-to-work answer and files on disk.','Returns ok / warn / block items, an overall ready boolean and a one-line summary.'],
+      notDo:['Does not open a browser, read a database, invent a date or submit anything.','Does not delete or change a job record.','Does not give advice beyond plain factual statuses.'],
+      demo:'python readiness_check.py --demo', selftest:'python readiness_check.py --selftest',
+      expected:`Demo prints one line per check, then ready: False/True and a plain summary such as Not ready: 0 blocking checks and 6 warnings.
+Self-test prints: SELFTEST PASSED (20 checks)`,
+      assumptions:['check_ready returns items, ready and summary in one dict.','Duplicate detection uses merged_id plus supplied merged_sources.','right_to_work_uk is passed inside answers because the signature has no profile argument.'],
+      suggestions:['No database lookup is built; callers supply the rows.'],
+      integration:{tables:'None; reads dictionaries. Later can use jobs_merged, merged_sources, applications.',functions:'check_ready(job, shortlist_row, documents, answers, today).',real:'Connect approved Chapter 3 documents and real application rows when integrating.'}
+    },
+    {
+      id:'4.6', file:'applications_store.py', req:'Log applications and their status history', short:'Log applications and statuses',
+      streamlit:false, depends:'nothing', reads:'applications.sqlite; applications_demo.sqlite in --demo',
+      writes:'applications.sqlite, applications_demo.sqlite, applications_selftest.sqlite (own files only)',
+      does:['Creates applications, status_history and prefill_events tables.','Snapshots job fields so the record survives a merged-list rebuild.','Appends status history and refuses invalid transitions unless force=True.','Requires mark_applied with a Alex-supplied date; prefill events never set applied.'],
+      notDo:['Does not submit, fill forms, send messages or set applied automatically.','Does not read or modify real source job databases.','Does not delete suspicious rows; stale() only suggests.'],
+      demo:'python applications_store.py --demo', selftest:'python applications_store.py --selftest',
+      expected:`Demo prints created app ids, by_status counts, active rows, stale suggestions, history lines and confirmation that prefill did not mark an app applied.
+Self-test prints: SELFTEST PASSED (25 checks)`,
+      assumptions:['applications.sqlite is owned by this piece.','stale() suggests and never changes a row.','applied is only set by mark_applied with an ISO date.'],
+      suggestions:['No UI is built; pieces 4.7, 4.8 and 4.11 are separate pages.'],
+      integration:{tables:'applications, status_history, prefill_events.',functions:'create_from_job, set_status, mark_applied, set_next_step, by_status, list_active, stale, already_applied, log_prefill.',real:'Use the real applications.sqlite; keep mark_applied human-only.'}
+    },
+    {
+      id:'4.7', file:'page_pipeline.py', req:'Page showing my applications by stage', short:'See my applications by stage',
+      streamlit:true, depends:'nothing', reads:'applications.sqlite; applications_demo_pipeline.sqlite when no real DB exists',
+      writes:'applications.sqlite status/notes/history; its own demo DB',
+      does:['Shows five stage columns with company, title, dates, days-left and stale badges.','Has a text filter and a toggle to hide closed applications.','Saves status changes with a note and appends history.','Mark applied needs an editable date and a confirm checkbox.'],
+      notDo:['Does not navigate, fill forms, send messages or submit applications.','Does not set applied automatically.','Does not import piece 4.6; small schema helpers are duplicated.'],
+      demo:'python page_pipeline.py --demo', selftest:'python page_pipeline.py --selftest', page:'streamlit run page_pipeline.py',
+      expected:`Demo prints fake DB name, row counts per column, days_left, stale result and history for app 3.
+Self-test prints: SELFTEST PASSED (21 checks)`,
+      assumptions:['Unknown status appears in Preparing rather than an invented sixth column.','The page creates its own fake DB when applications.sqlite is missing.','Full transition validation belongs to piece 4.6.'],
+      suggestions:['Drag-and-drop between columns is not built.'],
+      integration:{tables:'applications, status_history.',functions:'group_for, days_left, is_stale, save_status, mark_applied_human.',real:'Point at the real applications.sqlite; keep the Mark applied confirmation.'}
+    },
+    {
+      id:'4.8', file:'page_deadlines.py', req:'Page showing deadlines and next steps', short:'Never miss a deadline or next step',
+      streamlit:true, depends:'nothing', reads:'shortlist.sqlite and applications.sqlite; fake demo copies when absent',
+      writes:'Its own shortlist_demo_deadlines.sqlite and applications_demo_deadlines.sqlite',
+      does:['Shows one date-sorted list split into Overdue, Today, This week, This month, Later and No date.','Shows type, company, title, date, days left, Apply by and what to do next.','Warns when something is due within 48 hours and filters by type.','Shows rolling deadlines in No date with a may-close-early note when first seen over 14 days ago.'],
+      notDo:['Does not apply, send reminders, navigate or invent missing dates.','Does not import other pieces or share a base schema.','Does not predict or advise.'],
+      demo:'python page_deadlines.py --demo', selftest:'python page_deadlines.py --selftest', page:'streamlit run page_deadlines.py',
+      expected:`Demo prints sorted rows with bucket, days left, apply-by date and notes, plus the 48-hour count.
+Self-test prints: SELFTEST PASSED (19 checks)`,
+      assumptions:['This month means within 30 days or the same calendar month.','A rolling deadline with empty closing_date goes to No date.','48 hours means 0, 1 or 2 whole days left.'],
+      suggestions:['Calendar export is piece 4.9, not built here.'],
+      integration:{tables:'shortlist, applications.',functions:'bucket, apply_by, days_left, collect_rows, due_within_48_hours.',real:'Use real shortlist.sqlite and applications.sqlite; keep closing_date empty when unknown.'}
+    },
+    {
+      id:'4.9', file:'make_ics.py', req:'Make a calendar file from deadlines and next steps', short:'Put deadlines in my calendar',
+      streamlit:false, depends:'nothing', reads:'applications.sqlite and shortlist.sqlite read-only; fake demo events if no dated rows',
+      writes:'deadlines.ics, deadlines_demo.ics, deadlines_selftest.ics (own files only)',
+      does:['Builds RFC 5545 text with VERSION, PRODID, CALSCALE, DTSTAMP and stable UIDs.','Escapes commas, semicolons, backslashes and newlines; folds lines at 75 octets.','Uses all-day dates for deadlines and floating local time when a time is given.','Adds VALARM 2 days before deadlines and 1 hour before timed events.'],
+      notDo:['Does not overwrite deadlines.ics without --overwrite.','Does not invent a date for a rolling deadline.','Does not send, sync or upload the calendar.'],
+      demo:'python make_ics.py --demo', selftest:'python make_ics.py --selftest', normal:'python make_ics.py [--overwrite]',
+      expected:`Demo writes deadlines_demo.ics and prints the first calendar lines plus a 75-octet check.
+Self-test prints: SELFTEST PASSED (27 checks)`,
+      assumptions:['Events with no date are skipped.','Timed events are one hour long and use floating local time.','Real databases are opened with a read-only SQLite URI.'],
+      suggestions:['Two-way calendar sync is not built.'],
+      integration:{tables:'shortlist, applications read-only.',functions:'build_ics(events), esc, fold, read_events_from_db, write_ics.',real:'Map real next_step_date, deadline and apply_url columns to event fields.'}
+    },
+    {
+      id:'4.10', file:'follow_up_drafts.py', req:'Draft chase and thank-you messages (never sent)', short:'Draft chase and thank-you messages',
+      streamlit:false, depends:'nothing', reads:'Application and personal dictionaries supplied in code',
+      writes:'Nothing; prints drafts in --demo',
+      does:['Builds eight short British draft kinds from templates in the file.','Uses square-bracket placeholders for unknown names and facts.','Offers a chase only after 10 working days and a thank-you within 2 days of interview.','Labels every output DRAFT: never sent automatically.'],
+      notDo:['Contains no SMTP, HTTP client, messaging API or clipboard automation.','Never invents recruiter or interviewer names.','Never sends a message and never states health information in the adjustment draft.'],
+      demo:'python follow_up_drafts.py --demo', selftest:'python follow_up_drafts.py --selftest',
+      expected:`Demo prints eligible status, subject and placeholders for all eight kinds, then one thank-you body.
+Self-test prints: SELFTEST PASSED (26 checks)`,
+      assumptions:['UK bank holidays are an illustrative fixed list at the top of the file.','generate is an optional reword-only callable; new names, facts or placeholders are rejected.','No recipient address is stored.'],
+      suggestions:['Contact lookup and sending are deliberately not built.'],
+      integration:{tables:'None; reads application + personal dictionaries.',functions:'draft_message(kind, application, personal, today, generate=None), working_days_between.',real:'Feed a real application row and Alex runtime personal details; keep generate off unless reviewed.'}
+    },
+    {
+      id:'4.11', file:'page_stats.py', req:'Page showing how my applications are going', short:'See how it is going',
+      streamlit:true, depends:'nothing', reads:'applications.sqlite; applications_demo_stats.sqlite when no real DB exists',
+      writes:'Its own applications_demo_stats.sqlite',
+      does:['Shows funnel counts and percentages, response rate by month and average days to first response.','Shows applications by source and sector, applications per week, and no-response 21+ days.','Shows a plain summary box with only computed facts.','Notes that percentages are not meaningful with fewer than 5 applications.'],
+      notDo:['Does not predict, advise, invent numbers or send messages.','Does not navigate or import other pieces.','Does not require source/sector columns; missing values show unknown.'],
+      demo:'python page_stats.py --demo', selftest:'python page_stats.py --selftest', page:'streamlit run page_stats.py',
+      expected:`Demo prints the plain summary, funnel counts/percentages, response rates, average, source/sector counts, per-week counts and no-response list.
+Self-test prints: SELFTEST PASSED (25 checks)`,
+      assumptions:['A response is a status beyond applied or a stored first_response_on date.','Source and sector are unknown when the real table lacks those columns.','Without first_response_on the average is reported as could not tell.'],
+      suggestions:['Charts and exports are not built; plain tables are used.'],
+      integration:{tables:'applications with optional source, sector, first_response_on.',functions:'funnel, response_rate_by_month, avg_days_to_first_response, group_counts, per_week, no_response, summary_text.',real:'Point at real applications.sqlite; add optional columns if those facts are stored.'}
+    }
+  ];
+
+  const cards = document.getElementById('cards');
+  const filterInput = document.getElementById('filter');
+  const countLabel = document.getElementById('count');
+  const checkOutput = document.getElementById('checkOutput');
+  const toast = document.getElementById('toast');
+  const codeCache = {};
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function bulletList(items) {
+    const ul = el('ul', 'list-disc pl-5 space-y-1 text-sm text-slate-700');
+    items.forEach(item => ul.appendChild(el('li', '', item)));
+    return ul;
+  }
+
+  function block(title, node) {
+    const wrap = el('div', 'mt-5');
+    wrap.appendChild(el('h3', 'section-title mb-2', title));
+    wrap.appendChild(node);
+    return wrap;
+  }
+
+  function preBlock(text, dark) {
+    const pre = el('pre', 'mono ' + (dark ? 'codebox' : 'bg-slate-50 border border-slate-200 rounded-xl p-4'), text);
+    return pre;
+  }
+
+  function metaLine(label, value) {
+    const div = el('div', 'meta p-3');
+    div.appendChild(el('div', 'text-[11px] uppercase tracking-wider text-slate-500 font-bold', label));
+    div.appendChild(el('div', 'text-sm mt-1', value));
+    return div;
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.remove('hidden');
+    setTimeout(() => toast.classList.add('hidden'), 2600);
+  }
+
+  function getCode(file) {
+    if (codeCache[file]) return Promise.resolve(codeCache[file]);
+    return fetch(file).then(response => {
+      if (!response.ok) throw new Error('Could not load ' + file);
+      return response.text();
+    }).then(text => {
+      codeCache[file] = text;
+      return text;
+    });
+  }
+
+  function downloadBlob(filename, text, type) {
+    const blob = new Blob([text], {type: type || 'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    const area = document.createElement('textarea');
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+    return Promise.resolve();
+  }
+
+  function renderCard(p) {
+    const article = el('article', 'card p-6');
+    article.dataset.search = [p.id, p.file, p.req, p.short, p.does.join(' '), p.notDo.join(' ')].join(' ').toLowerCase();
+
+    const heading = el('h2', 'text-xl font-extrabold mt-2', '## PIECE ' + p.id + '  |  CHAPTER 4: Applying and Tracking  |  ' + p.short);
+    article.appendChild(heading);
+
+    const banner = el('div', 'banner mt-4 p-4');
+    banner.appendChild(el('div', 'font-bold text-indigo-900', 'PIECE ' + p.id + ' | CHAPTER 4 | ' + p.req));
+    banner.appendChild(el('div', 'text-sm text-indigo-800 mt-1', 'Stand-alone piece. It is not the app. It does only this one requirement.'));
+    article.appendChild(banner);
+
+    const meta = el('div', 'grid md:grid-cols-3 gap-3 mt-4');
+    meta.appendChild(metaLine('Depends on', p.depends));
+    meta.appendChild(metaLine('Reads', p.reads));
+    meta.appendChild(metaLine('Writes', p.writes));
+    article.appendChild(meta);
+
+    if (p.install) article.appendChild(block('Install lines (only this piece)', preBlock(p.install)));
+    if (p.browserNote) article.appendChild(block('Browser test note', el('p', 'text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3', p.browserNote)));
+
+    article.appendChild(block('What this piece does (plain English, 3-5 lines)', bulletList(p.does)));
+    article.appendChild(block('What it deliberately does NOT do', bulletList(p.notDo)));
+
+    let run = 'Demo:      ' + p.demo + '\nSelf-test: ' + p.selftest;
+    if (p.page) run += '\nPage:      ' + p.page;
+    if (p.normal) run += '\nNormal:    ' + p.normal;
+    article.appendChild(block('How to run', preBlock(run)));
+
+    article.appendChild(block('What I should see (so Alex can check it worked)', preBlock(p.expected)));
+    article.appendChild(block('Assumptions', bulletList(p.assumptions)));
+    article.appendChild(block('Suggestions (not built)', bulletList(p.suggestions)));
+
+    const integrationList = [
+      'Tables/columns/files this piece uses: ' + p.integration.tables,
+      'Functions another piece could call: ' + p.integration.functions,
+      'Anything that needs changing with real data: ' + p.integration.real
+    ];
+    article.appendChild(block('Integration notes (for the tool that connects pieces later)', bulletList(integrationList)));
+
+    const actions = el('div', 'flex flex-wrap gap-2 mt-5');
+    const copyBtn = el('button', 'btn', 'Copy ' + p.file);
+    const downloadBtn = el('button', 'btn', 'Download ' + p.file);
+    actions.appendChild(copyBtn);
+    actions.appendChild(downloadBtn);
+    article.appendChild(actions);
+
+    const details = el('details', 'mt-4');
+    details.appendChild(el('summary', '', 'View complete ' + p.file));
+    const code = el('pre', 'mono codebox mt-3', 'Loading ' + p.file + ' ...');
+    details.appendChild(code);
+    article.appendChild(details);
+
+    details.addEventListener('toggle', () => {
+      if (!details.open) return;
+      getCode(p.file).then(text => { code.textContent = text; }).catch(err => {
+        code.textContent = String(err.message) + '\nServe this folder with: python -m http.server\nOr use the download button on a static server.';
+      });
+    });
+    copyBtn.addEventListener('click', () => {
+      getCode(p.file).then(text => copyText(text).then(() => showToast('Copied ' + p.file))).catch(() => showToast('Could not load ' + p.file));
+    });
+    downloadBtn.addEventListener('click', () => {
+      getCode(p.file).then(text => { downloadBlob(p.file, text, 'text/x-python;charset=utf-8'); showToast('Downloaded ' + p.file); }).catch(() => showToast('Could not load ' + p.file));
+    });
+
+    article.appendChild(el('div', 'tearoff pt-4 mt-5', "Piece finished. Tell me 'next' for the next piece, or tell me what to change."));
+    cards.appendChild(article);
+  }
+
+  function filterCards() {
+    const q = filterInput.value.trim().toLowerCase();
+    let shown = 0;
+    Array.from(cards.children).forEach(card => {
+      const visible = !q || card.dataset.search.includes(q);
+      card.style.display = visible ? '' : 'none';
+      if (visible) shown += 1;
+    });
+    countLabel.textContent = shown + (shown === 1 ? ' piece' : ' pieces');
+  }
+
+  function addCheck(list, label, ok, detail) {
+    list.push({label:label, ok:ok, detail:detail || ''});
+  }
+
+  async function runPackCheck() {
+    const checks = [];
+    addCheck(checks, 'Exactly 11 pieces listed', pieces.length === 11, String(pieces.length));
+    addCheck(checks, 'IDs are unique and ordered 4.1 to 4.11', pieces.map(p => p.id).join(',') === '4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,4.10,4.11', pieces.map(p => p.id).join(','));
+    addCheck(checks, 'Every piece names a .py file', pieces.every(p => p.file.endsWith('.py')));
+    addCheck(checks, 'Every piece has --demo and --selftest commands', pieces.every(p => p.demo.includes('--demo') && p.selftest.includes('--selftest')));
+    addCheck(checks, 'Streamlit pieces have a streamlit run command', pieces.filter(p => p.streamlit).every(p => p.page && p.page.startsWith('streamlit run ')));
+    addCheck(checks, 'No navigation element on this delivery sheet', document.querySelectorAll('nav').length === 0);
+    let fetched = 0;
+    for (const p of pieces) {
+      try {
+        const text = await getCode(p.file);
+        fetched += 1;
+        addCheck(checks, p.file + ': labelled header', text.includes('PIECE ' + p.id + '  -  CHAPTER 4: Applying and Tracking'));
+        addCheck(checks, p.file + ': demo + selftest flags', text.includes('--demo') && text.includes('--selftest'));
+        const badImport = pieces.some(q => q.file !== p.file && text.includes('import ' + q.file.replace('.py','')));
+        addCheck(checks, p.file + ': no imports of other pieces', !badImport);
+        addCheck(checks, p.file + ': no deprecated use_container_width', !text.includes('use_container_width'));
+        addCheck(checks, p.file + ': no st.components.v1.html', !text.includes('st.components.v1.html'));
+        if (p.streamlit) addCheck(checks, p.file + ': Streamlit banner sentence', text.includes('Stand-alone piece. It is not the app. It does only this one requirement.'));
+        if (p.id === '4.4') {
+          addCheck(checks, '4.4: no click calls', !text.includes('.click('));
+          addCheck(checks, '4.4: visible browser only', text.includes('headless=False'));
+          addCheck(checks, '4.4: skipped browser tests are clear', text.includes('SKIPPED (browser not installed)') && text.includes('PURE TESTS PASSED, BROWSER TESTS SKIPPED'));
+          addCheck(checks, '4.4: report says NOT SUBMITTED', text.includes('NOT SUBMITTED'));
+        }
+        if (p.id === '4.9') addCheck(checks, '4.9: real DBs opened read-only', text.includes('mode=ro'));
+      } catch (err) {
+        addCheck(checks, p.file + ': file check', false, 'Could not fetch. Serve folder with python -m http.server.');
+      }
+    }
+    checkOutput.textContent = '';
+    const summary = el('div', 'font-bold mb-2', fetched + ' of 11 files fetched. ' + checks.filter(c => c.ok).length + ' checks passed, ' + checks.filter(c => !c.ok).length + ' needs attention.');
+    checkOutput.appendChild(summary);
+    checks.forEach(c => {
+      const line = el('div', c.ok ? 'check-ok' : 'check-bad', (c.ok ? 'PASS  ' : 'CHECK ') + c.label + (c.detail ? '  |  ' + c.detail : ''));
+      checkOutput.appendChild(line);
+    });
+  }
+
+  pieces.forEach(renderCard);
+  filterInput.addEventListener('input', filterCards);
+  document.getElementById('clearBtn').addEventListener('click', () => { filterInput.value = ''; filterCards(); });
+  document.getElementById('checkBtn').addEventListener('click', runPackCheck);
+  document.getElementById('manifestBtn').addEventListener('click', () => {
+    downloadBlob('chapter4_manifest.json', JSON.stringify(pieces, null, 2), 'application/json;charset=utf-8');
+    showToast('Downloaded chapter4_manifest.json');
+  });
+  filterCards();
+  </script>
+</body>
+</html>

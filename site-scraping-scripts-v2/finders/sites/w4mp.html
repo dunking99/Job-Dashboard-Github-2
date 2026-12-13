@@ -1,0 +1,33 @@
+<!--slot title-->
+<title>Job Finder - W4MP</title>
+<!--slot brand-->
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <div class="brand-name">Job Finder</div>
+        <div class="brand-sub" id="siteLine">W4MP</div>
+      </div>
+      <button class="icon-btn rail-close" id="railClose" aria-label="Close filters"><svg><use href="#i-x"/></svg></button>
+    </div>
+<!--slot types_heading-->
+      <h2>Type of job</h2>
+<!--slot sectors_heading-->
+      <h2>Sector <button class="linkish" id="clearSectors" hidden>clear</button></h2>
+<!--slot update_title-->
+      <h2 id="scrapeTitle">Update W4MP jobs</h2>
+<!--slot update_choices-->
+      <fieldset>
+        <legend>What to read</legend>
+        <p class="hint">Reads W4MP's whole job list and saves the jobs not stored yet. It saves the title, employer, place, pay and dates, <b>not the full advert text</b>: open the job on W4MP to read it.</p>
+        <div class="checks" id="scrapeTypes"></div>
+<!--slot update_row-->
+
+<!--slot update_delay-->
+
+<!--slot update_note-->
+        <p class="hint">The W4MP update always reads the whole list, so the number box here does nothing.</p>
+<!--slot update_footer-->
+      <p class="hint">W4MP needs no login: the update runs in the background on this computer.</p>
+<!--slot filter_labels-->
+  { key: "types", label: "Type of job", set: () => state.types, limit: 60, noun: "types" },
+  { key: "sectors", label: "Sector", set: () => state.sectors, limit: 60, noun: "sectors" },

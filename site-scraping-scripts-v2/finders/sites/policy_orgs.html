@@ -1,0 +1,34 @@
+<!--slot title-->
+<title>Job Finder - Policy organisations</title>
+<!--slot brand-->
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <div class="brand-name">Job Finder</div>
+        <div class="brand-sub" id="siteLine">Policy organisations</div>
+      </div>
+      <button class="icon-btn rail-close" id="railClose" aria-label="Close filters"><svg><use href="#i-x"/></svg></button>
+    </div>
+<!--slot types_heading-->
+      <h2>Organisation</h2>
+<!--slot sectors_heading-->
+      <h2>Sector <button class="linkish" id="clearSectors" hidden>clear</button></h2>
+<!--slot update_title-->
+      <h2 id="scrapeTitle">Update Policy organisation jobs</h2>
+<!--slot update_choices-->
+      <fieldset>
+        <legend>What to read</legend>
+        <p class="hint">Reads the job list of each think tank and policy institute, one at a time. The full run on 25 November took about 3 minutes. Some sites usually fail; the rest still save.</p>
+        <p class="hint">14 sites that need a real Chrome are left out.</p>
+        <div class="checks" id="scrapeTypes"></div>
+<!--slot update_row-->
+
+<!--slot update_delay-->
+          <label>Pause between requests <input type="number" data-opt="delay" value="1" min="1" max="10" step="0.5"> s</label>
+<!--slot update_note-->
+        <p class="hint">With no limit this is a <b>full update</b>: jobs no longer listed are hidden, not deleted.</p>
+<!--slot update_footer-->
+      <p class="hint">No login and no browser window: the update runs in the background on this computer.</p>
+<!--slot filter_labels-->
+  { key: "types", label: "Organisation", set: () => state.types, limit: 60, noun: "organisations" },
+  { key: "sectors", label: "Sector", set: () => state.sectors, limit: 60, noun: "sectors" },

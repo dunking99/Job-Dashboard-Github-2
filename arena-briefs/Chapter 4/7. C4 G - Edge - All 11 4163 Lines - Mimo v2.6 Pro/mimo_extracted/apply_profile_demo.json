@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "entries": {
+    "first_name": {
+      "key": "first_name",
+      "label": "First name",
+      "value": "Alex",
+      "policy": "auto",
+      "note": ""
+    },
+    "last_name": {
+      "key": "last_name",
+      "label": "Last name",
+      "value": "Example",
+      "policy": "auto",
+      "note": ""
+    },
+    "full_name": {
+      "key": "full_name",
+      "label": "Full name",
+      "value": "Alex Example",
+      "policy": "auto",
+      "note": ""
+    },
+    "preferred_name": {
+      "key": "preferred_name",
+      "label": "Preferred name",
+      "value": "Alex",
+      "policy": "auto",
+      "note": ""
+    },
+    "email": {
+      "key": "email",
+      "label": "Email",
+      "value": "alex@example.invalid",
+      "policy": "auto",
+      "note": ""
+    },
+    "phone": {
+      "key": "phone",
+      "label": "Phone",
+      "value": "07700 900123",
+      "policy": "auto",
+      "note": ""
+    },
+    "phone_country_code": {
+      "key": "phone_country_code",
+      "label": "Phone country code",
+      "value": "+44",
+      "policy": "auto",
+      "note": ""
+    },
+    "town_city": {
+      "key": "town_city",
+      "label": "Town / city",
+      "value": "Exampleton",
+      "policy": "auto",
+      "note": ""
+    },
+    "postcode": {
+      "key": "postcode",
+      "label": "Postcode",
+      "value": "EX1 2AB",
+      "policy": "auto",
+      "note": ""
+    },
+    "country": {
+      "key": "country",
+      "label": "Country",
+      "value": "United Kingdom",
+      "policy": "auto",
+      "note": ""
+    },
+    "linkedin_url": {
+      "key": "linkedin_url",
+      "label": "LinkedIn URL",
+      "value": "https://www.linkedin.com/in/alex-example",
+      "policy": "auto",
+      "note": ""
+    },
+    "personal_website": {
+      "key": "personal_website",
+      "label": "Personal website",
+      "value": "https://alex-example.example.invalid",
+      "policy": "auto",
+      "note": ""
+    },
+    "github_url": {
+      "key": "github_url",
+      "label": "GitHub URL",
+      "value": "https://github.com/alex-example",
+      "policy": "auto",
+      "note": ""
+    },
+    "university": {
+      "key": "university",
+      "label": "University",
+      "value": "Example University",
+      "policy": "auto",
+      "note": ""
+    },
+    "degree": {
+      "key": "degree",
+      "label": "Degree",
+      "value": "BA (Hons)",
+      "policy": "auto",
+      "note": ""
+    },
+    "degree_subject": {
+      "key": "degree_subject",
+      "label": "Degree subject",
+      "value": "Politics and Economics",
+      "policy": "auto",
+      "note": ""
+    },
+    "grade_expected": {
+      "key": "grade_expected",
+      "label": "Grade expected",
+      "value": "2:1 expected",
+      "policy": "auto",
+      "note": ""
+    },
+    "graduation_month_year": {
+      "key": "graduation_month_year",
+      "label": "Graduation month/year",
+      "value": "2026-06",
+      "policy": "auto",
+      "note": ""
+    },
+    "a_levels_summary": {
+      "key": "a_levels_summary",
+      "label": "A-levels summary (free text)",
+      "value": "A-levels: Politics A, Economics A, History B (Example College, 2023)",
+      "policy": "ask",
+      "note": ""
+    },
+    "ucas_points": {
+      "key": "ucas_points",
+      "label": "UCAS points",
+      "value": "128",
+      "policy": "ask",
+      "note": ""
+    },
+    "earliest_start_date": {
+      "key": "earliest_start_date",
+      "label": "Earliest start date",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "notice_period": {
+      "key": "notice_period",
+      "label": "Notice period",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "willing_to_relocate": {
+      "key": "willing_to_relocate",
+      "label": "Willing to relocate",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "preferred_locations": {
+      "key": "preferred_locations",
+      "label": "Preferred locations",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "cv_path": {
+      "key": "cv_path",
+      "label": "CV file path (chosen per job)",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "cover_letter_path": {
+      "key": "cover_letter_path",
+      "label": "Cover letter file path (chosen per job)",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "how_did_you_hear": {
+      "key": "how_did_you_hear",
+      "label": "How did you hear about us",
+      "value": "Job board",
+      "policy": "ask",
+      "note": ""
+    },
+    "current_employer": {
+      "key": "current_employer",
+      "label": "Current employer",
+      "value": "Example Council",
+      "policy": "ask",
+      "note": ""
+    },
+    "current_job_title": {
+      "key": "current_job_title",
+      "label": "Current job title",
+      "value": "Policy intern (part-time)",
+      "policy": "ask",
+      "note": ""
+    },
+    "right_to_work_uk": {
+      "key": "right_to_work_uk",
+      "label": "Right to work in the UK",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "requires_sponsorship": {
+      "key": "requires_sponsorship",
+      "label": "Do you require sponsorship?",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "criminal_convictions": {
+      "key": "criminal_convictions",
+      "label": "Criminal convictions",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "disability": {
+      "key": "disability",
+      "label": "Disability / health",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "gender": {
+      "key": "gender",
+      "label": "Gender",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "ethnicity": {
+      "key": "ethnicity",
+      "label": "Ethnicity",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "sexual_orientation": {
+      "key": "sexual_orientation",
+      "label": "Sexual orientation",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "religion": {
+      "key": "religion",
+      "label": "Religion / belief",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "age_or_dob": {
+      "key": "age_or_dob",
+      "label": "Age or date of birth",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "nationality": {
+      "key": "nationality",
+      "label": "Nationality",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "salary_expectation": {
+      "key": "salary_expectation",
+      "label": "Salary expectation",
+      "value": "",
+      "policy": "ask",
+      "note": ""
+    },
+    "privacy_policy_agreement": {
+      "key": "privacy_policy_agreement",
+      "label": "I agree to the privacy policy",
+      "value": "",
+      "policy": "never",
+      "note": ""
+    },
+    "marketing_consent": {
+      "key": "marketing_consent",
+      "label": "Send me marketing",
+      "value": "",
+      "policy": "never",
+      "note": ""
+    },
+    "terms_and_conditions": {
+      "key": "terms_and_conditions",
+      "label": "I accept the terms and conditions",
+      "value": "",
+      "policy": "never",
+      "note": ""
+    },
+    "declaration_true": {
+      "key": "declaration_true",
+      "label": "I confirm the above is true",
+      "value": "",
+      "policy": "never",
+      "note": ""
+    }
+  }
+}

@@ -1,0 +1,168 @@
+OFFLINE SELFTEST RESULTS
+Python 3.11.2 in the sandbox; no job-site requests were made.
+The supplied common.py was absent, so these results used a temporary test double.
+Integration with your real common.py still requires rerunning the selftests.
+
+===== workable =====
+PASS list fixture expected fields
+PASS messy five locations and date
+PASS detail fixture paragraphs and list breaks
+PASS empty field, duplicate place, remote and invalid date
+PASS missing location becomes unknown
+PASS 12-key contract for all fixtures
+PASS token paging 10 + 10 + 5
+PASS mismatched total warns
+PASS upsert and description preservation
+PASS CSV columns and row count
+PASS complete-feed closure status
+PASS limited feed closes no jobs
+PASS 403 exits 2, no retry, CSV retained
+PASS honest User-Agent, timeout and no retry
+PASS verification page exits 2 without retry
+PASS unknown employer 404 is an empty feed
+PASS 403, 429 and 503 never retry
+PASS redirects and environment proxies are disabled
+PASS below-minimum delay is an error with exit 1
+SELFTEST PASSED (19 checks)
+
+===== smartrecruiters =====
+PASS list and detail fixture expected fields
+PASS detail HTML paragraphs and list record retained
+PASS empty location parts removed
+PASS missing location and fields
+PASS missing compensation and URLs
+PASS yearly compensation fixture
+PASS remote is a separate place
+PASS unknown compensation period fails loudly
+PASS 12-key contract for all fixtures
+PASS offset paging 100 + 100 + 50
+PASS mismatched total warns
+PASS upsert and description preservation
+PASS CSV columns and row count
+PASS complete-feed closure status
+PASS limited feed closes no jobs
+PASS 403 exits 2, no retry, CSV retained
+PASS honest User-Agent, timeout and no retry
+PASS verification page exits 2 without retry
+PASS 403, 429 and 503 never retry
+PASS redirects and environment proxies are disabled
+PASS below-minimum delay is an error with exit 1
+SELFTEST PASSED (21 checks)
+
+===== myjobscotland =====
+PASS card and detail fixture expected fields
+PASS card date title uses UK day/month/year
+PASS apply URL and description fixture
+PASS card without salary is unknown
+PASS equal and missing salary
+PASS invalid and yearless dates are unknown
+PASS empty location and title become unknown
+PASS 12-key contract for all fixtures
+PASS zero-based paging stops at empty page
+PASS mismatched total warns
+PASS upsert and description preservation
+PASS CSV columns and row count
+PASS complete-feed closure status
+PASS limited feed closes no jobs
+PASS 403 exits 2, no retry, CSV retained
+PASS honest User-Agent, timeout and no retry
+PASS verification page exits 2 without retry
+PASS 403, 429 and 503 never retry
+PASS redirects and environment proxies are disabled
+PASS below-minimum delay is an error with exit 1
+SELFTEST PASSED (20 checks)
+
+===== jobsac =====
+PASS card and detail fixture expected fields
+PASS yearless card dates not guessed
+PASS card advert id retained in raw JSON
+PASS card salary and entity decoding
+PASS detail description HTML stripped
+PASS several locations deduplicated with semicolons
+PASS empty salary and invalid dates
+PASS 12-key contract for all fixtures
+PASS 1-based paging and cross-page deduplication
+PASS deduplication across keyword searches
+PASS 100-page cap and partial-page warnings
+PASS upsert and description preservation
+PASS CSV columns and row count
+PASS closed only after known closing date
+PASS 403 exits 2, no retry, CSV retained
+PASS honest User-Agent, timeout and no retry
+PASS verification page exits 2 without retry
+PASS 403, 429 and 503 never retry
+PASS redirects and environment proxies are disabled
+PASS below-minimum delay is an error with exit 1
+SELFTEST PASSED (20 checks)
+
+===== charityjob =====
+PASS card and detail fixture expected fields
+PASS duplicate locations removed in order
+PASS salary range and equal minimum maximum
+PASS empty jobLocation becomes unknown
+PASS HTML entities and paragraphs stripped
+PASS missing salary and dates remain unknown
+PASS 12-key contract for all fixtures
+PASS paging visits all pages and stops at empty
+PASS early empty page warns about mismatch
+PASS upsert and description preservation
+PASS CSV columns and row count
+PASS closed only after known closing date
+PASS 403 exits 2, no retry, CSV retained
+PASS honest User-Agent, timeout and no retry
+PASS verification page exits 2 without retry
+PASS 403, 429 and 503 never retry
+PASS redirects and environment proxies are disabled
+PASS below-minimum delay is an error with exit 1
+SELFTEST PASSED (18 checks)
+
+===== jobsgopublic =====
+Jobs Go Public: observed 9,252 jobs, about 926 list pages; at 10 seconds/request the list alone takes about 2.6 hours and job details about 25 hours.
+PASS list card fixture expected fields
+PASS detail fixture expected fields
+PASS HTML-escaped HTML decoded and stripped
+PASS missing and nonannual salary
+PASS only stable teaser classes used
+PASS 12-key contract for both fixtures
+PASS paging visits all pages through empty
+PASS mismatched total warns
+PASS upsert preserves description and detail dates
+PASS CSV columns and row count
+PASS closed only after known closing date
+PASS resume checkpoint and cumulative count
+PASS IDs file uses numeric saved-list IDs
+PASS bounded details use the previously saved URL
+PASS details require previously collected URLs
+PASS 403 exits 2, no retry, CSV retained
+PASS honest User-Agent, timeout and no retry
+PASS disallowed API rejected
+PASS verification page exits 2 without retry
+PASS 403, 429 and 503 never retry
+PASS redirects and environment proxies are disabled
+PASS below-minimum delay is an error with exit 1
+SELFTEST PASSED (22 checks)
+
+===== w4mp =====
+PASS card and detail fixture expected fields
+PASS advert after second heading
+PASS length of contract retained in raw record
+PASS dates require a year and valid English month
+PASS empty salary and location become unknown
+PASS missing next link stops paging
+PASS HTML-unescaped hidden fields and target
+PASS 12-key contract for all fixtures
+PASS postback paging 20 + 20 + 5
+PASS mismatched total warns
+PASS upsert preserves description and contract length
+PASS CSV columns and row count
+PASS complete-feed closure status
+PASS limited feed closes no jobs
+PASS 403 exits 2, no retry, CSV retained
+PASS honest User-Agent, form content type and no retry
+PASS verification page exits 2 without retry
+PASS irrelevant reCAPTCHA word is not treated as a block
+PASS 403, 429 and 503 never retry
+PASS redirects and environment proxies are disabled
+PASS below-minimum delay is an error with exit 1
+SELFTEST PASSED (21 checks)
+

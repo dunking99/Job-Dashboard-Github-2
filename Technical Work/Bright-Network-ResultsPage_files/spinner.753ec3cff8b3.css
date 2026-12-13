@@ -1,0 +1,2 @@
+@keyframes spinner{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.spinner-container__spinner{border:solid .25rem var(--grey-400);height:1.3rem;margin-right:var(--spacing);will-change:transform;border-bottom-color:#fff;border-radius:50%;width:1.3rem;animation:.8s linear infinite spinner;display:none;position:relative;transform:translate(-50%,-50%)}.spinner-container--active .spinner-container__spinner{display:inline}
+/*# sourceMappingURL=spinner.css.f013a79251e3.map */

@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chapter 1 · Finding — A field kit of eleven stand-alone pieces</title>
+<meta name="description" content="A field manual for eleven small, stand-alone Python pieces that normalise, de-duplicate, flag and monitor UK graduate jobs. Not the application." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2317392A'/><text x='16' y='22' font-family='Georgia' font-size='15' fill='%23F2EEE4' text-anchor='middle'>JF</text></svg>" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2EEE4; --paper-2:#EAE4D7; --card:#FAF7EF; --ink:#171811; --ink-soft:#3E4037;
+    --muted:#71705F; --line:rgba(23,24,17,.16); --line-soft:rgba(23,24,17,.09);
+    --green:#17392A; --green-2:#2A5741; --gold:#B0863C; --gold-soft:#E8D9B8;
+    --red:#9C3B2E; --amber:#A9741F; --blue:#2F4C61; --grey:#8A897B;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif; font-size:15px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.35;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E");
+  }
+  .serif{font-family:'Fraunces',Georgia,serif; font-optical-sizing:auto}
+  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; line-height:1.5}
+  ::selection{background:var(--gold-soft)}
+  a{color:inherit}
+  button{font:inherit; color:inherit; cursor:pointer}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky; top:0; z-index:40; background:rgba(242,238,228,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .topbar-inner{max-width:1340px; margin:0 auto; padding:12px 28px; display:flex; align-items:center; justify-content:space-between; gap:18px}
+  .brand{display:flex; align-items:center; gap:12px}
+  .seal{width:34px; height:34px; background:var(--green); color:var(--paper); display:grid; place-items:center; font-family:'Fraunces',serif; font-size:15px; letter-spacing:.02em}
+  .brand .mono{color:var(--muted)}
+  .brand-title{font-size:17px; line-height:1.1; letter-spacing:-.01em}
+  .topbar-right{display:flex; align-items:center; gap:14px; color:var(--muted)}
+  .pill{border:1px solid var(--gold); color:#7B5A1E; background:rgba(176,134,60,.08); padding:4px 8px; white-space:nowrap}
+  .live-dot{width:6px; height:6px; border-radius:50%; background:var(--green-2); display:inline-block; margin-right:6px; animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  /* ---------- hero ---------- */
+  .hero{max-width:1340px; margin:0 auto; padding:56px 28px 34px; position:relative; z-index:1}
+  .hero-grid{display:grid; grid-template-columns:1.45fr .85fr; gap:56px; align-items:end}
+  .eyebrow{color:var(--muted); display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:18px}
+  .eyebrow b{color:var(--ink); font-weight:500}
+  .rule-dot{width:26px; height:1px; background:var(--gold); display:inline-block}
+  h1.hero-title{font-size:clamp(44px,6.4vw,82px); line-height:.98; letter-spacing:-.035em; font-weight:400; margin:0}
+  h1.hero-title em{font-style:italic; color:var(--green-2)}
+  .hero-side p{margin:0 0 22px; color:var(--ink-soft); font-size:15.5px; max-width:40ch}
+  .hero-side p b{font-weight:600}
+  .stats{display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); margin:0}
+  .stat{padding:12px 0 10px; border-bottom:1px solid var(--line-soft)}
+  .stat:nth-child(odd){border-right:1px solid var(--line-soft); padding-right:14px}
+  .stat:nth-child(even){padding-left:16px}
+  .stat dt{font-family:'Fraunces',serif; font-size:26px; line-height:1}
+  .stat dd{margin:5px 0 0; color:var(--muted); font-size:11px; line-height:1.35}
+  .hero-note{margin-top:34px; padding-top:14px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; color:var(--muted)}
+  .hero-note span{display:flex; align-items:center; gap:8px}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1340px; margin:0 auto; padding:0 28px 80px; display:grid; grid-template-columns:290px minmax(0,1fr); gap:0; position:relative; z-index:1}
+  .rail{position:sticky; top:59px; align-self:start; max-height:calc(100vh - 59px); overflow:auto; padding:22px 22px 40px 0; border-right:1px solid var(--line)}
+  .rail-intro{color:var(--muted); font-size:11.5px; line-height:1.5; padding:0 10px 16px 0; border-bottom:1px solid var(--line-soft); margin-bottom:14px}
+  .rail-group{margin-bottom:18px}
+  .rail-group-label{display:flex; align-items:center; gap:8px; color:var(--muted); padding:0 0 7px; font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.15em; text-transform:uppercase}
+  .rail-group-label i{font-style:normal; color:var(--gold)}
+  .rail-item{width:100%; display:grid; grid-template-columns:25px 1fr 8px; align-items:center; gap:8px; text-align:left; background:none; border:0; border-top:1px solid var(--line-soft); padding:9px 8px 9px 0; transition:background .18s,color .18s,padding .18s}
+  .rail-item:hover{background:rgba(23,24,17,.045)}
+  .rail-item .rid{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted)}
+  .rail-item .rname{font-size:12.5px; line-height:1.25}
+  .rail-item .kind-dot{width:6px; height:6px; border-radius:50%; background:var(--grey)}
+  .rail-item[data-kind="logic"] .kind-dot{background:var(--green-2)}
+  .rail-item[data-kind="db"] .kind-dot{background:var(--blue)}
+  .rail-item[data-kind="net"] .kind-dot{background:var(--amber)}
+  .rail-item[data-kind="ops"] .kind-dot{background:var(--ink-soft)}
+  .rail-item[data-kind="docs"] .kind-dot{background:var(--gold)}
+  .rail-item.active{background:var(--ink); color:var(--paper); padding-left:10px; border-top-color:var(--ink)}
+  .rail-item.active .rid{color:var(--gold-soft)}
+  .rail-item.active .kind-dot{background:var(--gold)}
+  .rail-legend{display:flex; flex-wrap:wrap; gap:6px 12px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:10px}
+  .rail-legend span{display:flex; align-items:center; gap:5px}
+  .rail-legend i{width:5px; height:5px; border-radius:50%; display:inline-block}
+  .detail{padding:30px 0 0 40px; min-width:0}
+
+  /* ---------- piece header ---------- */
+  .detail-inner{animation:rise .45s ease both}
+  @keyframes rise{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+  .reqbar{background:var(--green); color:#EEE8D8; display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:11px 14px; margin-bottom:26px}
+  .reqbar .rq{font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase}
+  .reqbar .vline{width:1px; height:11px; background:rgba(242,238,228,.32)}
+  .reqbar .req-text{font-size:11.5px; opacity:.82}
+  .reqbar .stand{font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; margin-left:auto; border:1px solid rgba(242,238,228,.32); padding:3px 8px; white-space:nowrap}
+  .kicker{color:var(--muted); display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+  .kicker .sep{color:var(--gold)}
+  .piece-title{font-size:clamp(34px,4.2vw,52px); line-height:1.02; letter-spacing:-.03em; font-weight:400; margin:0 0 14px}
+  .lede{font-size:16px; color:var(--ink-soft); max-width:70ch; margin:0 0 22px}
+  .metagrid{display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:22px}
+  .metacell{padding:11px 14px 12px; border-right:1px solid var(--line-soft); min-width:0}
+  .metacell:last-child{border-right:0}
+  .metacell .mono{color:var(--muted); font-size:9px; display:block; margin-bottom:3px}
+  .metacell div{font-size:12px; line-height:1.35; word-break:break-word}
+  .metacell div.mono-val{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0; text-transform:none}
+  .notdo{border-left:2px solid var(--gold); padding:2px 0 2px 16px; margin:0 0 26px; max-width:76ch}
+  .notdo h4{margin:0 0 5px; font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:500}
+  .notdo ul{margin:0; padding-left:16px; color:var(--ink-soft); font-size:12.5px; line-height:1.55}
+  .notdo li{margin:2px 0}
+
+  /* ---------- demo card ---------- */
+  .demo{border:1px solid rgba(23,24,17,.28); background:var(--card); box-shadow:5px 5px 0 rgba(23,24,17,.055); margin-bottom:26px}
+  .demo-head{background:var(--ink); color:#EBE6D7; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .demo-head .lhs{display:flex; align-items:center; gap:9px}
+  .demo-head .sq{width:7px; height:7px; background:var(--gold)}
+  .demo-head .hint{font-size:9.5px; opacity:.6; letter-spacing:.06em; text-transform:none; font-family:'IBM Plex Mono',monospace}
+  .demo-body{padding:18px}
+  .demo-note{font-size:11.5px; color:var(--muted); margin:0 0 14px; line-height:1.5}
+  .demo-note code, .inline-code{font-family:'IBM Plex Mono',monospace; font-size:10.5px; background:rgba(23,24,17,.06); padding:1px 4px; letter-spacing:0; text-transform:none}
+  .cols2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .field{margin-bottom:10px}
+  .field label{display:flex; justify-content:space-between; align-items:center; gap:8px; font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:5px}
+  .field input, .field select, .field textarea{width:100%; background:#FFFCF4; border:1px solid rgba(23,24,17,.24); padding:8px 10px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink); border-radius:0}
+  .field textarea{min-height:120px; resize:vertical; line-height:1.45}
+  .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--gold); outline-offset:0; border-color:var(--gold)}
+  .preset-row{display:flex; gap:6px; flex-wrap:wrap; margin-top:2px}
+  .preset{background:none; border:1px solid var(--line); padding:4px 7px; font-size:10px; font-family:'IBM Plex Mono',monospace; letter-spacing:0; text-transform:none; color:var(--ink-soft); transition:all .15s}
+  .preset:hover{border-color:var(--green); color:var(--green)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--ink); color:var(--paper); border:1px solid var(--ink); padding:8px 13px; font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; transition:background .18s,transform .12s}
+  .btn:hover{background:var(--green); border-color:var(--green)}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+  .btn.ghost{background:transparent; color:var(--ink)}
+  .btn.ghost:hover{background:rgba(23,24,17,.06); border-color:var(--ink)}
+  .btn.small{padding:5px 9px; font-size:8.5px; letter-spacing:.08em}
+  .btn.gold{background:var(--gold); border-color:var(--gold); color:#1D1B13}
+  .btn.gold:hover{background:#9A732E; border-color:#9A732E}
+  .btnrow{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px}
+  .outbox{border:1px solid var(--line); background:#FFFCF4; padding:13px 14px; min-height:100px}
+  .kv{display:grid; grid-template-columns:88px 1fr; gap:7px 10px; font-size:12px; padding:5px 0; border-bottom:1px dashed var(--line-soft)}
+  .kv:last-child{border-bottom:0}
+  .kv dt{font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); padding-top:2px}
+  .kv dd{margin:0; font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0; word-break:break-word}
+  .empty-val{color:var(--red)}
+  .result-row{display:flex; gap:8px; padding:5px 0; border-bottom:1px dashed var(--line-soft); font-size:11.5px; align-items:flex-start}
+  .result-row:last-child{border-bottom:0}
+  .tick{color:var(--green-2); font-weight:600; flex:0 0 12px}
+  .cross{color:var(--red); font-weight:600; flex:0 0 12px}
+  .test-label{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0; color:var(--ink-soft); flex:1; word-break:break-word}
+  .test-expected{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:0}
+  .pass-badge{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--green-2); color:var(--green); background:rgba(42,87,65,.08); padding:5px 9px; font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.1em; margin-top:10px}
+  .summary-row{display:flex; gap:0; border:1px solid var(--line); margin-bottom:14px; flex-wrap:wrap}
+  .sum-cell{flex:1 1 110px; padding:9px 12px; border-right:1px solid var(--line-soft)}
+  .sum-cell:last-child{border-right:0}
+  .sum-cell b{display:block; font-family:'Fraunces',serif; font-size:22px; font-weight:400; line-height:1}
+  .sum-cell span{font-family:'IBM Plex Mono',monospace; font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  table.tbl{width:100%; border-collapse:collapse; font-size:11.5px}
+  .tbl th{font-family:'IBM Plex Mono',monospace; font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:left; font-weight:500; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:bottom}
+  .tbl td{padding:7px 8px; border-bottom:1px solid var(--line-soft); vertical-align:top; line-height:1.4}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl .mono, .tbl .mono-val{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0; text-transform:none; color:var(--ink-soft)}
+  .tbl tbody tr:hover{background:rgba(23,24,17,.025)}
+  .scroll-x{overflow-x:auto; margin:0 -4px; padding:0 4px}
+  .chip{display:inline-flex; align-items:center; gap:4px; border:1px solid var(--line); padding:2px 5px; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:0; text-transform:none; color:var(--ink-soft); margin:1px 3px 1px 0; white-space:nowrap; background:rgba(255,255,255,.5)}
+  .chip.green{background:rgba(42,87,65,.09); border-color:rgba(42,87,65,.24); color:var(--green)}
+  .chip.red{background:rgba(156,59,46,.08); border-color:rgba(156,59,46,.25); color:var(--red)}
+  .chip.amber{background:rgba(169,116,31,.1); border-color:rgba(169,116,31,.3); color:#815813}
+  .chip.blue{background:rgba(47,76,97,.08); border-color:rgba(47,76,97,.25); color:var(--blue)}
+  .chip.grey{background:rgba(23,24,17,.05); border-color:var(--line); color:var(--muted)}
+  .badge{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:8px; letter-spacing:.1em; text-transform:uppercase; padding:2px 5px; border:1px solid currentColor; white-space:nowrap}
+  .badge.high{color:var(--green)}
+  .badge.medium{color:var(--amber)}
+  .badge.red{color:var(--red)}
+  .badge.grey{color:var(--muted)}
+  .group-card{border:1px solid var(--line); background:#FFFCF4; padding:12px 13px; margin-bottom:10px}
+  .group-top{display:flex; justify-content:space-between; gap:10px; align-items:flex-start; margin-bottom:6px; flex-wrap:wrap}
+  .group-top h5{margin:0; font-family:'Fraunces',serif; font-size:16px; font-weight:500; line-height:1.2}
+  .group-sub{font-size:11px; color:var(--muted); margin:0 0 8px}
+  .reason{font-size:11px; color:var(--ink-soft); margin:3px 0; display:flex; gap:6px; align-items:flex-start}
+  .reason .rb{color:var(--gold); flex:0 0 auto}
+  .member{display:flex; gap:7px; padding:4px 0; border-top:1px dashed var(--line-soft); font-size:10.5px; align-items:baseline; flex-wrap:wrap}
+  .member .mid{font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--muted)}
+  .source-tag{font-family:'IBM Plex Mono',monospace; font-size:8.5px; letter-spacing:.06em; text-transform:uppercase; background:var(--green); color:#EEE8D8; padding:1px 5px}
+  .source-tag.reed{background:#2F4C61}.source-tag.adzuna{background:#9C3B2E}.source-tag.ats{background:#3B5D46}.source-tag.totaljobs{background:#6B5A2E}.source-tag.prospects{background:#5A4A63}.source-tag.jooble{background:#7A5A3A}.source-tag.email{background:#6E6C5A}
+  .sublabel{font-family:'IBM Plex Mono',monospace; font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:14px 0 6px; display:flex; align-items:center; gap:7px}
+  .sublabel::after{content:""; height:1px; background:var(--line-soft); flex:1}
+  .runbar{display:flex; flex-direction:column; gap:6px; margin:0 0 24px}
+  .runline{display:flex; align-items:center; justify-content:space-between; gap:10px; background:#14150F; color:#E9E3D3; padding:7px 9px 7px 12px}
+  .runline code{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0; word-break:break-all}
+  .copy{background:none; border:1px solid rgba(242,238,228,.22); color:#CFC8B4; font-family:'IBM Plex Mono',monospace; font-size:8px; letter-spacing:.08em; text-transform:uppercase; padding:3px 6px; flex:0 0 auto}
+  .copy:hover{border-color:var(--gold); color:var(--gold-soft)}
+  details.acc{border-top:1px solid var(--line)}
+  details.acc:last-of-type{border-bottom:1px solid var(--line)}
+  details.acc summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 2px; font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-soft)}
+  details.acc summary::-webkit-details-marker{display:none}
+  details.acc summary::after{content:"+"; font-size:15px; color:var(--gold); line-height:1}
+  details.acc[open] summary::after{content:"–"}
+  details.acc summary:hover{color:var(--ink)}
+  .acc-body{padding:0 2px 16px; color:var(--ink-soft); font-size:12.5px; line-height:1.6}
+  .acc-body ul{margin:0; padding-left:16px}
+  .acc-body li{margin:3px 0}
+  .acc-body pre{margin:0; background:#14150F; color:#E9E3D3; padding:13px; overflow:auto; font-family:'IBM Plex Mono',monospace; font-size:10.5px; line-height:1.55; letter-spacing:0; text-transform:none}
+  .pagenav{display:flex; justify-content:space-between; gap:12px; margin-top:30px; padding-top:18px; border-top:1px solid var(--line)}
+  .pagenav button{background:none; border:0; padding:4px 0; text-align:left; color:var(--ink-soft); font-size:12px; display:flex; flex-direction:column; gap:3px; max-width:46%}
+  .pagenav button:hover{color:var(--green)}
+  .pagenav button.next{text-align:right; margin-left:auto; align-items:flex-end}
+  .pagenav .mono{font-size:8.5px; color:var(--muted)}
+  .sitefoot{border-top:1px solid var(--line); background:rgba(23,24,17,.03); position:relative; z-index:1}
+  .sitefoot-inner{max-width:1340px; margin:0 auto; padding:24px 28px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; color:var(--muted); font-size:11px}
+  .sitefoot b{color:var(--ink); font-weight:500}
+  .status-led{display:inline-flex; align-items:center; gap:5px; font-family:'IBM Plex Mono',monospace; font-size:8.5px; letter-spacing:.08em; text-transform:uppercase; padding:2px 6px; border:1px solid currentColor}
+  .status-led.green{color:var(--green)}.status-led.amber{color:var(--amber)}.status-led.red{color:var(--red)}.status-led.grey{color:var(--grey)}
+  .status-led i{width:5px; height:5px; border-radius:50%; background:currentColor; display:inline-block}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .mini-card{border:1px solid var(--line); background:#FFFCF4; padding:10px 12px}
+  .mini-card .mono{color:var(--muted); font-size:8.5px}
+  .mini-card b{display:block; font-family:'Fraunces',serif; font-size:17px; font-weight:400; margin-top:2px; line-height:1.15}
+  .timeline{display:flex; gap:0; overflow-x:auto; border:1px solid var(--line)}
+  .tl-day{min-width:92px; flex:1; border-right:1px solid var(--line-soft); padding:8px}
+  .tl-day:last-child{border-right:0}
+  .tl-day h6{margin:0 0 6px; font-family:'IBM Plex Mono',monospace; font-size:8.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:500; border-bottom:1px solid var(--line-soft); padding-bottom:4px}
+  .tl-job{font-size:10px; margin-bottom:6px; line-height:1.3}
+  .tl-job b{display:block; font-weight:500; font-size:10px; margin-bottom:2px}
+  .tl-job span{font-family:'IBM Plex Mono',monospace; font-size:8px; letter-spacing:.04em; text-transform:uppercase}
+  .chartwrap{border:1px solid var(--line); background:#FFFCF4; padding:10px 10px 6px; margin:10px 0 14px}
+  .chartlegend{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; font-size:9px; color:var(--muted); font-family:'IBM Plex Mono',monospace}
+  .chartlegend span{display:flex; align-items:center; gap:4px}
+  .chartlegend i{width:12px; height:2px; display:inline-block}
+  .logbox{background:#14150F; color:#CFC9B6; padding:10px 12px; font-family:'IBM Plex Mono',monospace; font-size:10px; line-height:1.6; overflow:auto; white-space:pre}
+  .emailarrow{color:var(--gold); font-family:'IBM Plex Mono',monospace; font-size:10px}
+  .note-strip{background:rgba(176,134,60,.09); border-left:2px solid var(--gold); padding:8px 11px; font-size:11.5px; color:var(--ink-soft); margin-top:12px; line-height:1.5}
+  .checklist{list-style:none; padding:0; margin:0; font-size:11.5px}
+  .checklist li{display:flex; gap:7px; padding:4px 0; border-bottom:1px dashed var(--line-soft)}
+  .checklist li::before{content:"✓"; color:var(--green-2); font-family:'IBM Plex Mono',monospace; font-size:10px}
+  .checklist li.no::before{content:"×"; color:var(--red)}
+  .stepnum{display:inline-grid; place-items:center; width:17px; height:17px; background:var(--ink); color:var(--paper); font-family:'IBM Plex Mono',monospace; font-size:8.5px; margin-right:6px; flex:0 0 auto}
+  .instr{font-size:12px; color:var(--ink-soft); line-height:1.55; margin:0 0 7px; padding-left:0; display:flex; align-items:flex-start}
+  .toggle{display:inline-flex; align-items:center; gap:6px; font-size:10.5px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; letter-spacing:0; text-transform:none; cursor:pointer}
+  .toggle input{accent-color:var(--green); width:13px; height:13px}
+
+  @media (max-width:1080px){
+    .hero-grid{grid-template-columns:1fr; gap:28px; align-items:start}
+    .hero-side{max-width:520px}
+    .wrap{grid-template-columns:240px minmax(0,1fr)}
+    .detail{padding-left:26px}
+    .metagrid{grid-template-columns:1fr 1fr}
+    .metacell:nth-child(2){border-right:0}
+    .metacell:nth-child(1),.metacell:nth-child(2){border-bottom:1px solid var(--line-soft)}
+  }
+  @media (max-width:820px){
+    .topbar-inner{padding:10px 16px}
+    .topbar-right .hide-sm{display:none}
+    .hero{padding:34px 16px 24px}
+    .wrap{grid-template-columns:1fr; padding:0 16px 50px}
+    .rail{position:static; max-height:none; border-right:0; border-bottom:1px solid var(--line); padding:16px 0 18px; display:grid; grid-template-columns:1fr 1fr; gap:0 18px}
+    .rail-intro,.rail-legend{grid-column:1/-1}
+    .rail-group{margin-bottom:8px}
+    .detail{padding:22px 0 0}
+    .reqbar{gap:7px 10px}
+    .reqbar .req-text{flex:1 1 100%; order:4}
+    .reqbar .stand{margin-left:0; order:5}
+    .cols2,.grid-2{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:1fr}
+    .piece-title{font-size:36px}
+    .demo-body{padding:12px}
+    .demo-head .hint{display:none}
+  }
+  @media (max-width:540px){
+    .rail{grid-template-columns:1fr}
+    .metagrid{grid-template-columns:1fr}
+    .metacell{border-right:0 !important; border-bottom:1px solid var(--line-soft)}
+    .metacell:last-child{border-bottom:0}
+    .pagenav{flex-direction:column}
+    .pagenav button{max-width:100%}
+    .pagenav button.next{align-items:flex-start; text-align:left; margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="seal">JF</div>
+      <div>
+        <div class="mono">Personal job finder</div>
+        <div class="serif brand-title">Chapter 1 · Finding</div>
+      </div>
+    </div>
+    <div class="topbar-right mono">
+      <span class="hide-sm"><span class="live-dot"></span>Eleven pieces, unconnected</span>
+      <span class="pill">Not the app</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow mono">Pieces <b>1.1 — 1.11</b> <span class="rule-dot"></span> Chapter 1 <b>Finding</b></div>
+      <h1 class="hero-title serif">Eleven small files.<br><em>One honest feed.</em></h1>
+    </div>
+    <div class="hero-side">
+      <p>The unglamorous half of a job hunt: making messy text comparable, spotting the same job on four sites, flagging the suspicious ones, and knowing when a source has <b>quietly broken</b>. Each file runs alone, on its own fake data.</p>
+      <dl class="stats">
+        <div class="stat"><dt>11</dt><dd class="mono" style="font-size:9px;letter-spacing:.1em">Stand-alone pieces</dd></div>
+        <div class="stat"><dt>6</dt><dd class="mono" style="font-size:9px;letter-spacing:.1em">Source feeds handled</dd></div>
+        <div class="stat"><dt>~30k</dt><dd class="mono" style="font-size:9px;letter-spacing:.1em">Raw rows in the real list</dd></div>
+        <div class="stat"><dt>0</dt><dd class="mono" style="font-size:9px;letter-spacing:.1em">Live scrapers written here</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="hero-note mono">
+    <span>NO_FRAMEWORK / NO_HOME_PAGE / NO_TYING_TOGETHER</span>
+    <span>python piece.py --demo &nbsp;·&nbsp; python piece.py --selftest</span>
+  </div>
+</section>
+
+<main class="wrap">
+  <aside class="rail">
+    <p class="rail-intro">A field manual for the eleven Chapter 1 files. Read one piece at a time; every screen stays inside its own requirement.</p>
+    <div id="rail-groups"></div>
+    <div class="rail-legend">
+      <span><i style="background:var(--green-2)"></i>Logic</span>
+      <span><i style="background:var(--blue)"></i>Database</span>
+      <span><i style="background:var(--amber)"></i>Network</span>
+      <span><i style="background:var(--ink-soft)"></i>Ops</span>
+      <span><i style="background:var(--gold)"></i>Docs</span>
+    </div>
+    <p style="font-size:10px;line-height:1.5;color:var(--muted);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line-soft)">This page is a reading companion. No piece imports it, and it imports no piece. The eleven files stay unconnected.</p>
+  </aside>
+  <section class="detail" id="detail" aria-live="polite"></section>
+</main>
+
+<footer class="sitefoot">
+  <div class="sitefoot-inner">
+    <div><b>Chapter 1 · Finding</b> — pieces 1.1 to 1.11. Sample data throughout: Alex Example · alex@example.invalid · Example University.</div>
+    <div>Built for Alex. Each piece is labelled, stand-alone, and stops at its boundary. <span class="mono" style="font-size:9px">NOT THE APP</span></div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DATA: one record per stand-alone piece.
+   The page is only a field manual; the demos mirror what each
+   Python file prints in --demo / --selftest mode.
+   ============================================================ */
+const PIECES = [
+  {
+    id:'1.1', file:'normalise.py', short:'Make equal jobs look equal', kind:'logic', kindLabel:'Pure logic',
+    requirement:'Clean company, title and location text so two copies of the same job look the same.',
+    summary:'Six small pure functions turn messy source text into a standard form, so “Barclays Bank PLC”, “Barclays” and “BARCLAYS” can be compared. No database, no requests, no guessing.',
+    notDo:['Open or write any database','Call the internet or read a file','Remove words that carry meaning such as “bank”, or years outside brackets','Invent a missing value — unknown input becomes an empty string'],
+    depends:'Nothing', reads:'Nothing', writes:'Nothing',
+    run:['python normalise.py --demo','python normalise.py --selftest'],
+    assumptions:['The UK place list is a heuristic, kept editable at the top of the file.','Leading “the” is kept; legal endings (ltd, plc, group) are stripped. “Co-operative” is protected so it does not collapse to “operative”.','Any input over 500 characters is truncated before processing.'],
+    suggestions:['A separate audit script that reports how often normalisation merges two genuinely different companies.'],
+    integration:['Functions: norm_company, norm_title, split_locations, norm_place, primary_place, strip_html_noise.','All are pure: text in, text (or list of places) out. No file or network access.','Real data needs no change — unknowns already use the `_unknown_` convention.']
+  },
+  {
+    id:'1.2', file:'find_duplicates.py', short:'Decide which jobs are the same', kind:'logic', kindLabel:'Pure logic',
+    requirement:'The same job on several sources becomes one group, with a reason for every match.',
+    summary:'Buckets jobs by normalised company and by cleaned apply link, then compares only inside those buckets. Three ordered rules group copies; ambiguous “near but different” pairs are listed, never merged.',
+    notDo:['Compare every pair of jobs across the whole list','Delete, merge or write anything into a database','Group jobs with no usable company','Use search-results or redirect links as proof on their own'],
+    depends:'1.1 (with a tiny fallback copy if 1.1 is absent)', reads:'A list of job dictionaries', writes:'Nothing (returns groups)',
+    run:['python find_duplicates.py --demo','python find_duplicates.py --selftest'],
+    assumptions:['Rule 3 requires a non-empty primary place, so two location-less jobs are never matched on title similarity alone.','Apply links are cleaned of utm_*, source, ref, gh_src, lever-source, se and adref parameters.','The “near but different” list is advisory only. Nothing is removed from the jobs list.'],
+    suggestions:['A review screen where a human can accept or reject a medium-confidence group.'],
+    integration:['find_groups(jobs) -> list[Group]; group has members, reasons, confidence.','group_id(group) -> short stable SHA-1 of the best member’s company + title + place.','For real data, keep the per-company bucketing: 50k rows must not become 1.25bn comparisons.']
+  },
+  {
+    id:'1.3', file:'build_merged.py', short:'Build the one merged list', kind:'db', kindLabel:'Database',
+    requirement:'Read every source database read-only and build merged.sqlite without duplicating rows on a re-run.',
+    summary:'Opens each source file read-only, groups duplicates, chooses a best member per group and writes one merged row plus one row per source copy. Missing source files are skipped with a warning.',
+    notDo:['Touch or write to the real source databases','Merge two different descriptions together','Delete rows when a group disappears','Fill a missing value with a guess'],
+    depends:'1.1 and 1.2', reads:'Source SQLite `jobs` tables (read-only)', writes:'merged.sqlite · jobs_merged + merged_sources',
+    run:['python build_merged.py --demo','python build_merged.py --selftest'],
+    assumptions:['Only salary, location and apply_url gaps are filled from other members.','full_description = 1 only if the chosen description exceeds 600 characters and its source is not adzuna or jooble.','If the lifecycle and flag pieces are absent, first_seen/last_seen = today, status = unknown, flags = [].'],
+    suggestions:['A rebuild counter and a short diff of changed merged rows for the last run.'],
+    integration:['Tables: jobs_merged(merged_id primary key, title, company, location, salary, description, posted_date, closing_date, apply_url, first_seen, last_seen, status, closed_on, source_count, full_description, flags).','merged_sources(merged_id, source, job_id, job_url, apply_url, last_seen).','Switch to real data by editing the SOURCES list at the top of the file; no logic changes.']
+  },
+  {
+    id:'1.4', file:'job_lifecycle.py', short:'New, still open, closed', kind:'db', kindLabel:'Database',
+    requirement:'Work out first_seen, last_seen, open / closed / unknown and the day a job was noticed closed.',
+    summary:'Separates complete-feed sources (absence proves closure) from search sources (absence proves nothing). Writes statuses into the merged list, logs events, and reopens a job if it reappears.',
+    notDo:['Delete closed jobs from history','Treat absence from a Reed or Adzuna search as proof of closure','Mark a search-source job “open” without evidence','Overwrite the original closed_on date'],
+    depends:'1.3 reads its tables; writes into merged.sqlite', reads:'seen_log + merged.sqlite', writes:'jobs_merged status fields + lifecycle_events',
+    run:['python job_lifecycle.py --demo','python job_lifecycle.py --selftest'],
+    assumptions:['Complete-feed sources are ats and prospects. Everything else is a search source.','Unknown closing dates remain empty strings, never a guessed date.','A reopened job clears closed_on and records a “reopened” event.'],
+    suggestions:['A small weekly count of jobs that reopened, to spot feeds that flicker.'],
+    integration:['record_seen(conn, day, rows) writes seen_log(day, source, job_id).','Tables: seen_log, lifecycle_events(merged_id, day, event).','With real data, the source-type dictionary at the top is the only thing to review.']
+  },
+  {
+    id:'1.5', file:'suspicious_flags.py', short:'Flag ghost, scam and repost jobs', kind:'db', kindLabel:'Database',
+    requirement:'Flag suspicious jobs with a reason, and never delete or hide a row.',
+    summary:'Eleven small rule functions return flag names with a plain-English reason. Flags are written as a JSON list into the merged list, for a human to read — not a filter that removes anything.',
+    notDo:['Delete, hide or auto-reject a job','Accuse a real employer of being a scam','Treat agency listings as warnings — they are informational only','Flag a legitimate £180k hedge-fund role as “too good pay”'],
+    depends:'Reads merged.sqlite from 1.3; uses 1.1', reads:'merged.sqlite (jobs_merged)', writes:'jobs_merged.flags only',
+    run:['python suspicious_flags.py --demo','python suspicious_flags.py --selftest'],
+    assumptions:['too_good_pay only fires when the title also contains graduate, intern, trainee or assistant.','possible_repost needs history: at least three merged_ids, first seen over 60 days ago.','Agency terms are matched against the company name, not the description.'],
+    suggestions:['A “why flagged” printable one-page sheet per job, if you ever need to challenge a listing.'],
+    integration:['flag_job(job, history=None) -> list[str]','explain_flags(job, history) -> dict[flag, reason]','All word lists live at the top of the file so they can be edited without touching logic.']
+  },
+  {
+    id:'1.6', file:'parse_job_page.py', short:'Read a saved job page', kind:'logic', kindLabel:'Parser',
+    requirement:'Extract the full description and details from a saved HTML page, without making any web request.',
+    summary:'Tries JSON-LD first, then meta tags, then the largest visible job-description block. If the page is a CAPTCHA or verification wall, it returns “blocked” and stops.',
+    notDo:['Fetch a page (that is piece 1.7)','Get around a CAPTCHA, login or verification wall','Invent a salary, date or location that the page does not state','Depend on the shape of raw_record'],
+    depends:'Nothing', reads:'HTML text + a URL string', writes:'Nothing (returns a dictionary)',
+    run:['python parse_job_page.py --demo','python parse_job_page.py --selftest'],
+    assumptions:['“Full” description means 150+ characters. Shorter meta text is returned but marked description_is_short.','Dates are only returned when they can be parsed to ISO YYYY-MM-DD.','BeautifulSoup is required: pip install beautifulsoup4'],
+    suggestions:['A batch mode over a folder of saved pages, kept in a separate piece.'],
+    integration:['parse_job_page(html, url="") -> dict with title, company, location, description, posted_date, closing_date, salary, employment_type, apply_url, method, description_is_short, notes.','method is one of json-ld, meta, visible-text, blocked, none.','Real pages vary; never make a downstream piece depend on raw_record to fill gaps.']
+  },
+  {
+    id:'1.7', file:'fetch_one_page.py', short:'Politely fetch one page', kind:'net', kindLabel:'Network',
+    requirement:'Fetch exactly ONE job page honestly, with robots.txt, timeouts and an immediate stop on any block.',
+    summary:'A single-request helper that identifies itself, checks robots.txt first, caps the body at 2 MB and saves the HTML to a hashed filename in pages/. One call, one URL, no crawling.',
+    notDo:['Loop over many URLs or follow links','Pretend to be a browser','Retry around a 403, 429 or CAPTCHA','Rotate proxies, change fingerprints or evade protection'],
+    depends:'Nothing (1.6 parses the saved HTML)', reads:'The URL, robots.txt', writes:'pages/<hash>.html',
+    run:['python fetch_one_page.py --demo','python fetch_one_page.py --selftest','python fetch_one_page.py <url>'],
+    assumptions:['User-Agent is the plain PersonalJobFinder/1.0 (personal use).','Private and link-local addresses are refused, so the local demo server lives on 127.0.0.1 and is allow-listed only inside --demo.','A 403, 429, 503 or verification page is final: a human decides what happens next.'],
+    suggestions:['A separate, human-triggered review queue for blocked URLs.'],
+    integration:['fetch_page(url) -> dict(ok, status, html, note).','Command-line mode saves the body for piece 1.6.','No integration change needed; the caller must still call it at most once per URL.'],
+  },
+  {
+    id:'1.8', file:'refresh_all.py', short:'Run every collector, carry on', kind:'ops', kindLabel:'Ops',
+    requirement:'Run the existing collectors in order, log each outcome and continue when one fails.',
+    summary:'A tiny runner. The collector commands live in an editable STEPS list at the top. Each step gets its own timeout, its full output goes to a dated log, and all outcomes go into run_history.sqlite.',
+    notDo:['Contain any collector or scraping code','Stop the whole run because one step failed','Retry a quota-limited step','Run anything at all under --dry-run'],
+    depends:'Nothing (it calls your collectors)', reads:'STEPS list + step commands', writes:'logs/refresh_YYYY-MM-DD_HHMM.log + run_history.sqlite',
+    run:['python refresh_all.py --demo','python refresh_all.py --selftest','python refresh_all.py --dry-run --only "merge"'],
+    assumptions:['Exit code 2 means “quota reached” and is recorded as quota, not as an error.','The working directory of each step is its folder; PYTHONIOENCODING is set to utf-8.','If every merge input failed, this is called out clearly, but the merge is still attempted.'],
+    suggestions:['A desktop notification at the end of a long unattended run.'],
+    integration:['Tables: run_history(run_id, step, started, ended, outcome, seconds, last_lines).','Outcomes: ok, failed, timeout, quota, skipped.','To use the real jobs pipeline, edit STEPS only; do not add collector logic here.']
+  },
+  {
+    id:'1.9', file:'health_report_page.py', short:'Notice a source going quiet', kind:'ops', kindLabel:'Streamlit page',
+    requirement:'Warn when a source silently breaks, with green / amber / red rows and a plain-English reason.',
+    summary:'One Streamlit page inside its own requirement. It reads run history and daily counts, then applies five simple checks: stale, failed last run, sudden drop, zero results and sudden surge.',
+    notDo:['Fix, retry or restart a collector','Read the full merged jobs table','Link to any other page','Hide a source because it has never run — it is shown grey'],
+    depends:'Reads output of 1.8', reads:'run_history.sqlite + source_daily_counts', writes:'source_daily_counts (record_counts helper)',
+    run:['streamlit run health_report_page.py','python health_report_page.py --demo','python health_report_page.py --selftest'],
+    assumptions:['“Today” is the local machine’s date.','The 7-day average excludes today.','More than 3× the 7-day average is amber, not red: it may be a duplicate bug, but it is not proof.'],
+    suggestions:['An email nudge when a source has been red for three days.'],
+    integration:['source_status(history, counts) -> (colour, reason) is the testable core.','record_counts(conn, day, source, jobs) fills source_daily_counts.','The demo builds its own fake database when no real one exists.']
+  },
+  {
+    id:'1.10', file:'windows_daily_run.md + daily_refresh.bat', short:'Run it every day on Windows', kind:'docs', kindLabel:'Documentation',
+    requirement:'A beginner-proof Windows batch file and a step-by-step Task Scheduler guide.',
+    summary:'One .bat file changes to the project folder, activates the venv if it exists, runs refresh_all.py and appends the date, time and exit code to a log. The .md walks through Task Scheduler, menu by menu.',
+    notDo:['Install Python or your collectors','Store any secret in the batch file','Run in the cloud or guarantee a sleeping laptop wakes','Change the collector order'],
+    depends:'1.8', reads:'refresh_all.py', writes:'logs/daily_task.log',
+    run:['Right-click daily_refresh.bat → Run (test)','Or: Task Scheduler → Run at a chosen time'],
+    assumptions:['The project path is set once in a variable at the top of the .bat.','Running whether the user is logged on or not may require the stored user password.','A missed start is configured to run as soon as possible afterwards.'],
+    suggestions:['A separate weekly reminder to check the health page and the log.'],
+    integration:['No database changes. The task simply calls piece 1.8.','Keep the daily list light: Reed 1,000 calls/day, Jooble 500 for life.','The machine must be on; Task Scheduler cannot wake a sleeping laptop without extra settings.']
+  },
+  {
+    id:'1.11', file:'parse_email_alerts.py', short:'A safety net from email alerts', kind:'logic', kindLabel:'Parser',
+    requirement:'Turn saved .eml job-alert files into job rows, with no email login and no visiting links.',
+    summary:'Reads files from an alerts/ folder, finds plausible job links and nearby company/location text, unwraps tracking parameters that already contain the real URL, and writes email_alerts.sqlite. Running twice does not duplicate.',
+    notDo:['Log in to an email account or use IMAP','Visit a link to discover where it goes','Guess a company or location that is not in the email','Treat newsletters, unsubscribe links or “view all” as jobs'],
+    depends:'Nothing', reads:'alerts/*.eml', writes:'email_alerts.sqlite · jobs + email_files',
+    run:['python parse_email_alerts.py --demo','python parse_email_alerts.py --selftest'],
+    assumptions:['Only links whose text looks like a 3–15 word job title are kept.','A tracking link is unwrapped only when a url= or u= query parameter already holds an absolute URL.','source = "email"; description = "_unknown_"; posted_date comes from the email Date header.'],
+    suggestions:['A list of sender addresses to ignore, if one sender produces only noise.'],
+    integration:['Same jobs table shape as the other sources, so 1.3 can read it later.','email_files(filename, sender, subject, date, jobs_found).','Job id is a hash of the unwrapped link; safe to re-run on the same folder.']
+  }
+];
+
+const RAIL_GROUPS = [
+  ['01','Text & identity',['1.1','1.2','1.3']],
+  ['02','Freshness & trust',['1.4','1.5']],
+  ['03','Ingest',['1.6','1.7','1.11']],
+  ['04','Operations',['1.8','1.9','1.10']]
+];
+
+const DEMO = {};   // filled by the script blocks below: id -> HTML
+const AFTER = {};  // id -> function that binds the demo
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const pieceById = (id) => PIECES.find(p => p.id === id);
+
+function headerBlock(p){
+  return '"""\n=====================================================================\nPIECE ' + p.id + '  -  CHAPTER 1: FINDING\nREQUIREMENT: ' + p.requirement + '\nTHIS FILE IS ONE STAND-ALONE PIECE. IT IS NOT AN APP.\nRuns alone:  ' + p.run[0] + '\nDepends on: ' + p.depends + '\n=====================================================================\n"""';
+}
+
+function renderRail(){
+  const host = $('#rail-groups');
+  host.innerHTML = RAIL_GROUPS.map(([n,label,ids]) => `
+    <div class="rail-group">
+      <div class="rail-group-label"><i>${n}</i>${esc(label)}</div>
+      ${ids.map(id => {
+        const p = pieceById(id);
+        return `<button class="rail-item" data-piece="${p.id}" data-kind="${p.kind}">
+          <span class="rid">${p.id}</span><span class="rname">${esc(p.short)}</span><span class="kind-dot"></span>
+        </button>`;
+      }).join('')}
+    </div>`).join('');
+  $$('.rail-item', host).forEach(b => b.addEventListener('click', () => selectPiece(b.dataset.piece)));
+}
+
+function selectPiece(id, push=true){
+  const p = pieceById(id);
+  if(!p) return;
+  $$('.rail-item').forEach(b => b.classList.toggle('active', b.dataset.piece === id));
+  const i = PIECES.indexOf(p);
+  const prev = PIECES[i-1], next = PIECES[i+1];
+  $('#detail').innerHTML = `
+    <div class="detail-inner">
+      <div class="reqbar">
+        <span class="rq">Piece ${p.id}</span><span class="vline"></span>
+        <span class="rq">Chapter 1 · Finding</span>
+        <span class="req-text">${esc(p.requirement)}</span>
+        <span class="stand">Stand-alone · not the app</span>
+      </div>
+      <div class="kicker mono"><span>Piece ${p.id}</span><span class="sep">/</span><span>${esc(p.kindLabel)}</span><span class="sep">/</span><span style="text-transform:none;letter-spacing:0">${esc(p.file)}</span></div>
+      <h2 class="piece-title serif">${esc(p.short)}</h2>
+      <p class="lede">${esc(p.summary)}</p>
+      <div class="metagrid">
+        <div class="metacell"><span class="mono">File</span><div class="mono-val">${esc(p.file)}</div></div>
+        <div class="metacell"><span class="mono">Depends on</span><div>${esc(p.depends)}</div></div>
+        <div class="metacell"><span class="mono">Reads</span><div>${esc(p.reads)}</div></div>
+        <div class="metacell"><span class="mono">Writes</span><div>${esc(p.writes)}</div></div>
+      </div>
+      <div class="notdo">
+        <h4>What it deliberately does not do</h4>
+        <ul>${p.notDo.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+      <div class="demo">
+        <div class="demo-head">
+          <div class="lhs"><span class="sq"></span><span class="mono">In-page demo — mirrors the --demo output</span></div>
+          <span class="hint">Fake data only · nothing leaves this page</span>
+        </div>
+        <div class="demo-body" id="demo-body">${DEMO[p.id] || '<p class="demo-note">Demo loading.</p>'}</div>
+      </div>
+      <div class="runbar">
+        ${p.run.map(cmd => `<div class="runline"><code>${esc(cmd)}</code><button class="copy" data-copy="${esc(cmd)}">Copy</button></div>`).join('')}
+      </div>
+      <details class="acc"><summary>File header (exact required format)</summary><div class="acc-body"><pre>${esc(headerBlock(p))}</pre></div></details>
+      <details class="acc"><summary>Assumptions</summary><div class="acc-body"><ul>${p.assumptions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>
+      <details class="acc"><summary>Integration notes for later</summary><div class="acc-body"><ul>${p.integration.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>
+      <details class="acc"><summary>Suggestions (not built)</summary><div class="acc-body"><ul>${p.suggestions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>
+      <div class="pagenav">
+        ${prev ? `<button data-goto="${prev.id}"><span class="mono">← Piece ${prev.id}</span>${esc(prev.short)}</button>` : '<span></span>'}
+        ${next ? `<button class="next" data-goto="${next.id}"><span class="mono">Piece ${next.id} →</span>${esc(next.short)}</button>` : '<span></span>'}
+      </div>
+    </div>`;
+  $$('[data-goto]').forEach(b => b.addEventListener('click', () => { selectPiece(b.dataset.goto); window.scrollTo({top: 0, behavior:'smooth'}); }));
+  $$('.copy').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copy, b)));
+  if(AFTER[id]) AFTER[id]();
+  if(push){ try { history.replaceState(null, '', '#' + id); } catch(e) { /* file:// can refuse; the piece still opens */ } }
+  if(window.innerWidth < 821) $('#detail').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function copyText(text, btn){
+  const done = () => { const old = btn.textContent; btn.textContent = 'Copied'; setTimeout(()=>btn.textContent = old, 1300); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(done); }
+  else { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); }
+}
+
+/* ============================================================
+   1.1 — normalise: ported into JavaScript so the demo is live
+   ============================================================ */
+const UK_PLACES = ['london','edinburgh','manchester','birmingham','leeds','glasgow','bristol','newcastle','sheffield','nottingham','cardiff','belfast','oxford','cambridge','reading','brighton','leicester','coventry','bath','york','liverpool','southampton','portsmouth','exeter','norwich','warwick','surrey','kent','essex','sussex','middlesex','wales','scotland','england','lancashire','yorkshire','berkshire','hertfordshire','buckinghamshire','hampshire'];
+const LEGAL_ENDINGS = ['ltd','limited','plc','llp','llc','inc','incorporated','corp','corporation','co','uk','group','holdings'];
+
+function normCompany(text){
+  const raw = String(text ?? '').trim();
+  if(!raw || raw.toLowerCase() === '_unknown_') return '';
+  let s = raw.slice(0,500).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
+  s = s.replace(/co[-\s]operative/g,'cooperative').replace(/&/g,' and ');
+  s = s.replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+  return s.split(' ').filter(w => w && !LEGAL_ENDINGS.includes(w)).join(' ');
+}
+function normTitle(text){
+  const raw = String(text ?? '').trim();
+  if(!raw || raw.toLowerCase() === '_unknown_') return '';
+  let s = raw.slice(0,500).toLowerCase().replace(/\[[^\]]*\]|\([^)]*\)/g,' ');
+  const m = s.match(/^(.*?)\s*[-–—]\s*([^-–—]+)$/);
+  if(m){
+    const tail = m[2].toLowerCase();
+    if(UK_PLACES.some(pl => new RegExp('\\b'+pl+'\\b').test(tail))) s = m[1];
+  }
+  return s.replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+}
+function splitLocations(text){
+  const raw = String(text ?? '').trim();
+  if(!raw || raw.toLowerCase() === '_unknown_') return [];
+  return raw.split(/[;|]/).map(x => x.trim()).filter(Boolean);
+}
+function normPlace(text){
+  let s = String(text ?? '').trim().toLowerCase();
+  if(!s || s === '_unknown_') return '';
+  s = s.replace(/united kingdom|greater london|city of/g,' ').replace(/\b(uk|england|greater)\b/g,' ');
+  return s.replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+}
+function primaryPlace(text){ const l = splitLocations(text); return l.length ? normPlace(l[0]) : ''; }
+function stripHtmlNoise(text){
+  let s = String(text ?? '').replace(/<[^>]*>/g,' ');
+  s = s.replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&quot;/gi,'"').replace(/&#39;/g,"'");
+  return s.replace(/\s+/g,' ').trim();
+}
+
+DEMO['1.1'] = `
+  <p class="demo-note">Three values in, the normalised form out. This runs the same six functions as <span class="inline-code">normalise.py</span>. Empty output means “cannot be used to match”.</p>
+  <div class="cols2">
+    <div>
+      <div class="field"><label>Company <span style="letter-spacing:0;text-transform:none">raw text</span></label><input id="n-company" value="Barclays Bank PLC" autocomplete="off"></div>
+      <div class="field"><label>Title</label><input id="n-title" value="Graduate Analyst (m/f/d) - London" autocomplete="off"></div>
+      <div class="field"><label>Location</label><input id="n-location" value="London, United Kingdom; New York, NY, United States" autocomplete="off"></div>
+      <div class="preset-row">
+        <button class="preset" data-nc="Wise Payments Ltd" data-nt="Investment Operations Associate [Remote]" data-nl="Leeds, United Kingdom">Wise</button>
+        <button class="preset" data-nc="The Co-operative Group" data-nt="Finance Graduate 2027" data-nl="_unknown_">Co-operative</button>
+        <button class="preset" data-nc="Zürich Insurance" data-nt="POLICY ANALYST (M/F/D)" data-nl="Zürich, Switzerland">Unicode</button>
+        <button class="preset" data-nc="_unknown_" data-nt="(Internship)" data-nl="">Unknowns</button>
+      </div>
+    </div>
+    <div class="outbox">
+      <dl class="kv"><dt>Company</dt><dd id="n-out-company"></dd></dl>
+      <dl class="kv"><dt>Title</dt><dd id="n-out-title"></dd></dl>
+      <dl class="kv"><dt>Places</dt><dd id="n-out-places"></dd></dl>
+      <dl class="kv"><dt>Primary</dt><dd id="n-out-primary"></dd></dl>
+      <dl class="kv"><dt>Clean desc</dt><dd id="n-out-desc"></dd></dl>
+    </div>
+  </div>
+  <div class="btnrow"><button class="btn gold" id="run-n-selftest">Run the 15-assert self-test</button><span class="mono" style="font-size:8.5px;color:var(--muted)">no database · no internet</span></div>
+  <div id="n-selftest" style="margin-top:12px"></div>`;
+
+AFTER['1.1'] = () => {
+  const c = $('#n-company'), t = $('#n-title'), l = $('#n-location');
+  const show = (v) => v === '' ? '<span class="empty-val">""</span>' : esc('"' + v + '"');
+  const update = () => {
+    $('#n-out-company').innerHTML = show(normCompany(c.value));
+    $('#n-out-title').innerHTML = show(normTitle(t.value));
+    const places = splitLocations(l.value);
+    $('#n-out-places').innerHTML = places.length ? esc(JSON.stringify(places)) : '<span class="empty-val">[]</span>';
+    $('#n-out-primary').innerHTML = show(primaryPlace(l.value));
+    $('#n-out-desc').innerHTML = '<span style="color:var(--muted)">' + esc(stripHtmlNoise('<p>Graduate&nbsp; <b>analyst</b> — finance</p>')) + '</span>';
+  };
+  [c,t,l].forEach(el => el.addEventListener('input', update));
+  $$('[data-nc]').forEach(b => b.addEventListener('click', () => { c.value=b.dataset.nc; t.value=b.dataset.nt; l.value=b.dataset.nl; update(); }));
+  update();
+  $('#run-n-selftest').addEventListener('click', () => {
+    const target = $('#n-selftest');
+    const tests = [
+      ['norm_company("Barclays Bank PLC")', normCompany('Barclays Bank PLC'), 'barclays bank'],
+      ['norm_company("Wise Payments Ltd")', normCompany('Wise Payments Ltd'), 'wise payments'],
+      ['norm_company("_unknown_")', normCompany('_unknown_'), ''],
+      ['norm_company(null)', normCompany(null), ''],
+      ['norm_title("Graduate Analyst (m/f/d) - London")', normTitle('Graduate Analyst (m/f/d) - London'), 'graduate analyst'],
+      ['norm_title("BARCLAYS 2027 Programme [Remote]")', normTitle('BARCLAYS 2027 Programme [Remote]'), 'barclays 2027 programme'],
+      ['norm_title("(Internship)")', normTitle('(Internship)'), ''],
+      ['norm_place("London, United Kingdom")', normPlace('London, United Kingdom'), 'london'],
+      ['split_locations("London, United Kingdom; New York, NY, United States").length', String(splitLocations('London, United Kingdom; New York, NY, United States').length), '2'],
+      ['split_locations("_unknown_").length', String(splitLocations('_unknown_').length), '0'],
+      ['primary_place("Edinburgh, United Kingdom; London, United Kingdom")', primaryPlace('Edinburgh, United Kingdom; London, United Kingdom'), 'edinburgh'],
+      ['strip_html_noise("<p>Hello&nbsp; <b>world</b></p>")', stripHtmlNoise('<p>Hello&nbsp; <b>world</b></p>'), 'Hello world'],
+      ['norm_company("The Co-operative Group")', normCompany('The Co-operative Group'), 'the cooperative'],
+      ['norm_title("Policy Analyst 2027")', normTitle('Policy Analyst 2027'), 'policy analyst 2027'],
+      ['long input truncated to 500 chars', String(normCompany('a'.repeat(800)).length <= 500), 'true']
+    ];
+    let passed = 0;
+    target.innerHTML = '<div class="outbox">' + tests.map(([label, got, want], i) => {
+      const ok = got === want; if(ok) passed++;
+      return `<div class="result-row" style="animation:rise .25s ${i*25}ms both"><span class="${ok?'tick':'cross'}">${ok?'✓':'✗'}</span><span class="test-label">${esc(label)}</span><span class="test-expected">${esc(ok ? 'PASS' : 'got '+JSON.stringify(got)+' · wanted '+JSON.stringify(want))}</span></div>`;
+    }).join('') + `<div class="pass-badge">${passed === tests.length ? 'SELFTEST PASSED' : 'FAILED ' + (tests.length-passed) + ' CHECK(S)'} · ${passed}/${tests.length}</div></div>`;
+  });
+};
+
+/* ============================================================
+   1.2 — duplicate finder: bucketed union-find in JavaScript
+   ============================================================ */
+const REDIRECT_HOSTS = ['adzuna.co.uk/jobs/land','jooble.org','reed.co.uk/jobs'];
+const TRACKING_KEYS = ['source','ref','gh_src','lever-source','se','adref'];
+function isRedirectLink(url){ const u = String(url||'').toLowerCase(); return REDIRECT_HOSTS.some(h => u.includes(h)); }
+function applyKey(url){
+  let u = String(url||'').trim().toLowerCase();
+  if(!u || u === '_unknown_') return '';
+  u = u.replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/+$/,'');
+  const [base, q=''] = u.split('?');
+  const params = q.split('&').filter(Boolean).filter(p => {
+    const k = p.split('=')[0];
+    return !k.startsWith('utm_') && !TRACKING_KEYS.includes(k);
+  }).sort();
+  return base + (params.length ? '?' + params.join('&') : '');
+}
+function lcsRatio(a,b){
+  if(!a && !b) return 1; if(!a || !b) return 0;
+  const m=a.length, n=b.length; const dp = Array.from({length:m+1},()=>new Uint16Array(n+1));
+  let best=0;
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++){
+    if(a[i-1]===b[j-1]){ dp[i][j]=dp[i-1][j-1]+1; if(dp[i][j]>best) best=dp[i][j]; }
+  }
+  return (2*best)/(m+n);
+}
+function titleNumbers(t){ return (String(t||'').match(/\d+/g)||[]).sort().join('|'); }
+function findGroups(jobs){
+  const n = jobs.length, parent = Array.from({length:n},(_,i)=>i);
+  const find = x => { while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; };
+  const union = (a,b) => { const ra=find(a), rb=find(b); if(ra!==rb) parent[rb]=ra; };
+  const reasons = Array.from({length:n},()=>new Set());
+  const near = [];
+  const seen = new Set();
+  const notePair = (a,b,why) => { const k = Math.min(a,b)+'-'+Math.max(a,b); if(seen.has(k)) return; seen.add(k); near.push({a,b,why}); };
+  const places = jobs.map(j => new Set(splitLocations(j.location).map(normPlace).filter(Boolean)));
+  const shares = (a,b) => { for(const p of places[a]) if(places[b].has(p)) return true; return false; };
+
+  let comparisons = 0;
+  // Rule 1: identical cleaned apply link (redirect/search links never used alone)
+  const linkBuckets = {};
+  jobs.forEach((j,i) => {
+    const key = applyKey(j.apply_url);
+    if(key && !isRedirectLink(j.apply_url)){ (linkBuckets[key] = linkBuckets[key] || []).push(i); }
+  });
+  Object.values(linkBuckets).forEach(arr => {
+    for(let k=1;k<arr.length;k++){ union(arr[0],arr[k]); [arr[0],arr[k]].forEach(i=>reasons[i].add('same apply link')); comparisons++; }
+  });
+
+  // Rules 2 and 3: only inside a normalised-company bucket
+  const companyBuckets = {};
+  jobs.forEach((j,i) => { const c = normCompany(j.company); if(c){ (companyBuckets[c]=companyBuckets[c]||[]).push(i); } });
+  Object.entries(companyBuckets).forEach(([company,arr]) => {
+    for(let x=0;x<arr.length;x++){
+      for(let y=x+1;y<arr.length;y++){
+        comparisons++;
+        const a=arr[x], b=arr[y];
+        const pa=primaryPlace(jobs[a].location), pb=primaryPlace(jobs[b].location);
+        if(pa && pb && pa!==pb && !shares(a,b)){
+          if(normTitle(jobs[a].title)===normTitle(jobs[b].title)) notePair(a,b,'Same title, different places: '+pa+' vs '+pb);
+          continue;
+        }
+        const ta = normTitle(jobs[a].title), tb = normTitle(jobs[b].title);
+        if(!ta || !tb) continue;
+        if(ta===tb && titleNumbers(ta)===titleNumbers(tb) && (shares(a,b) || (!pa && !pb))){
+          union(a,b);
+          reasons[a].add('same company, title and place'); reasons[b].add('same company, title and place');
+        } else if(titleNumbers(ta)!==titleNumbers(tb) && /\d/.test(ta) && /\d/.test(tb)){
+          notePair(a,b,'Role level or intake year differs: '+titleNumbers(ta)+' vs '+titleNumbers(tb));
+        } else if(pa && pa===pb){
+          const r = lcsRatio(ta,tb);
+          if(r >= 0.92 && ta !== tb){
+            union(a,b);
+            reasons[a].add('same company and place, title '+r.toFixed(2)+' similar');
+            reasons[b].add('same company and place, title '+r.toFixed(2)+' similar');
+          } else if(r >= 0.7){ notePair(a,b,'Title '+r.toFixed(2)+' similar, below the 0.92 bar'); }
+        }
+      }
+    }
+  });
+
+  const byRoot = {};
+  jobs.forEach((j,i)=>{ const r=find(i); (byRoot[r]=byRoot[r]||[]).push(i); });
+  // Every job belongs to a group, including a group of one.
+  const allGroups = Object.values(byRoot).map(idx => {
+    const members = idx.map(i=>jobs[i]);
+    const reasonList = Array.from(new Set(idx.flatMap(i=>Array.from(reasons[i]))));
+    const confidence = reasonList.some(r=>r.startsWith('same apply')||r.startsWith('same company, title')) ? 'high' : 'medium';
+    const best = idx.slice().sort((a,b)=> (jobs[b].description||'').length-(jobs[a].description||'').length || String(jobs[b].posted_date).localeCompare(String(jobs[a].posted_date)))[0];
+    return {members, reasons:reasonList, confidence, best:jobs[best]};
+  });
+  const groups = allGroups.filter(g=>g.members.length>1).sort((a,b)=> b.members.length-a.members.length);
+  return {groups, allGroups, near, comparisons, singletonCount: allGroups.filter(g=>g.members.length===1).length};
+}
+
+const SAMPLE_JOBS = [
+  {source:'reed', job_id:'reed-001', title:'Graduate Analyst – Finance', company:'Barclays Bank PLC', location:'London, United Kingdom', description:'Repeated description. '.repeat(30), apply_url:'https://www.barclays.co.uk/jobs/ga-2027?utm_source=reed&ref=list', job_url:'https://reed.co.uk/jobs/001', posted_date:'2026-01-08'},
+  {source:'ats', job_id:'greenhouse:barclays:1001', title:'Graduate Analyst - Finance', company:'Barclays', location:'London, United Kingdom', description:'Full employer description. '.repeat(70), apply_url:'https://barclays.co.uk/jobs/ga-2027/', job_url:'https://barclays.co.uk/jobs/ga-2027', posted_date:'2026-01-03'},
+  {source:'adzuna', job_id:'adz-51', title:'Graduate Analyst Finance', company:'Barclays PLC', location:'London', description:'Short Adzuna snippet only. '.repeat(9), apply_url:'https://www.adzuna.co.uk/jobs/land/ad/51', job_url:'https://adzuna.co.uk/jobs/51', posted_date:'2026-01-11'},
+  {source:'reed', job_id:'reed-002', title:'Policy Analyst', company:'Institute for Government', location:'London, United Kingdom', description:'Policy research role. '.repeat(18), apply_url:'https://www.reed.co.uk/jobs/policy-analyst/222', job_url:'https://reed.co.uk/jobs/222', posted_date:'2025-12-18'},
+  {source:'totaljobs', job_id:'tj-88', title:'Policy Analyst', company:'Institute for Government Ltd', location:'London', description:'Short totaljobs copy. '.repeat(12), apply_url:'https://www.instituteforgovernment.org.uk/careers/apply/88', job_url:'https://totaljobs.com/job/88', posted_date:'2025-12-21'},
+  {source:'adzuna', job_id:'adz-77', title:'Compliance Associate', company:'Deloitte', location:'London, United Kingdom', description:'Compliance support. '.repeat(15), apply_url:'https://www.adzuna.co.uk/jobs/land/ad/77', job_url:'https://adzuna.co.uk/jobs/77', posted_date:'2026-01-15'},
+  {source:'jooble', job_id:'jb-31', title:'Compliance Associates', company:'Deloitte LLP', location:'London', description:'Financial crime checks. '.repeat(11), apply_url:'https://jooble.org/desc/31', job_url:'https://jooble.org/j/31', posted_date:'2026-01-17'},
+  {source:'reed', job_id:'reed-003', title:'Analyst 1', company:'Bank of England', location:'London, United Kingdom', description:'Markets analysis. '.repeat(16), apply_url:'https://www.reed.co.uk/jobs/analyst-1/303', job_url:'https://reed.co.uk/jobs/303', posted_date:'2026-01-05'},
+  {source:'prospects', job_id:'p-44', title:'Analyst 2', company:'Bank of England', location:'London, United Kingdom', description:'Policy analysis. '.repeat(16), apply_url:'https://www.prospects.ac.uk/job/44', job_url:'https://prospects.ac.uk/job/44', posted_date:'2026-01-06'},
+  {source:'adzuna', job_id:'adz-90', title:'2026 Graduate Programme', company:'HM Treasury', location:'London, United Kingdom', description:'Fast stream style programme. '.repeat(14), apply_url:'https://www.adzuna.co.uk/jobs/land/ad/90', job_url:'https://adzuna.co.uk/jobs/90', posted_date:'2025-12-01'},
+  {source:'prospects', job_id:'p-45', title:'2027 Graduate Programme', company:'HM Treasury', location:'London, United Kingdom', description:'Next year intake. '.repeat(14), apply_url:'https://www.prospects.ac.uk/job/45', job_url:'https://prospects.ac.uk/job/45', posted_date:'2026-01-02'},
+  {source:'ats', job_id:'workday:ey:77', title:'Audit Associate', company:'EY', location:'Edinburgh, United Kingdom', description:'Audit work. '.repeat(20), apply_url:'https://ey.com/careers/77', job_url:'https://ey.com/careers/77', posted_date:'2026-01-10'},
+  {source:'reed', job_id:'reed-004', title:'Audit Associate', company:'EY', location:'London, United Kingdom', description:'Audit work in London. '.repeat(20), apply_url:'https://www.reed.co.uk/jobs/audit-associate/404', job_url:'https://reed.co.uk/jobs/404', posted_date:'2026-01-12'}
+];
+
+DEMO['1.2'] = `
+  <p class="demo-note">13 fake jobs. The demo buckets by cleaned apply link and by normalised company first, then compares only inside each bucket. Run it to see the groups and the pairs that were deliberately <em>not</em> merged.</p>
+  <div class="summary-row">
+    <div class="sum-cell"><b>13</b><span>Sample jobs</span></div>
+    <div class="sum-cell"><b>6</b><span>Sources</span></div>
+    <div class="sum-cell"><b>3</b><span>Rules, in order</span></div>
+    <div class="sum-cell"><b>3</b><span>Near-but-different pairs</span></div>
+  </div>
+  <div class="btnrow" style="margin-top:0"><button class="btn gold" id="run-dup">Find duplicate groups</button><span class="mono" style="font-size:8.5px;color:var(--muted)">never deletes · never invents</span></div>
+  <div id="dup-out" style="margin-top:14px"></div>`;
+
+function groupCard(g){
+  return `<div class="group-card">
+    <div class="group-top"><h5>${esc(g.best.title)}</h5><span class="badge ${g.confidence}">${g.confidence} confidence</span></div>
+    <p class="group-sub">${esc(g.best.company)} · from ${esc(g.best.location)} · ${g.members.length} copies</p>
+    ${g.reasons.map(r=>`<div class="reason"><span class="rb">↳</span><span>${esc(r)}</span></div>`).join('')}
+    ${g.members.map(m=>`<div class="member"><span class="source-tag ${esc(m.source)}">${esc(m.source)}</span><span>${esc(m.title)}</span><span class="mid">${esc(m.job_id)}</span></div>`).join('')}
+  </div>`;
+}
+AFTER['1.2'] = () => {
+  $('#run-dup').addEventListener('click', () => {
+    const {groups, near, comparisons, singletonCount} = findGroups(SAMPLE_JOBS);
+    const multiCopies = groups.reduce((n,g)=>n+g.members.length,0);
+    $('#dup-out').innerHTML = `
+      <div class="note-strip"><b>${groups.length} groups</b> covering ${multiCopies} jobs · ${singletonCount} single jobs left alone · only ${comparisons} comparisons, because every pair was not compared.</div>
+      <div class="sublabel">Grouped copies (${groups.length})</div>
+      ${groups.map(groupCard).join('')}
+      <div class="sublabel">Near but different — never grouped (${near.length})</div>
+      <div class="outbox" style="min-height:0">
+        ${near.map(n=>`<div class="reason"><span class="rb">!</span><div><b>${esc(SAMPLE_JOBS[n.a].title)}</b> <span style="color:var(--muted)">(${esc(SAMPLE_JOBS[n.a].source)})</span> vs <b>${esc(SAMPLE_JOBS[n.b].title)}</b> <span style="color:var(--muted)">(${esc(SAMPLE_JOBS[n.b].source)})</span><br>${esc(n.why)}</div></div>`).join('') || '<span style="font-size:11px;color:var(--muted)">None.</span>'}
+      </div>`;
+  });
+};
+
+/* ============================================================
+   1.3 — build merged: small in-page source files
+   ============================================================ */
+const SOURCE_ROWS = [
+  {source:'ats', job_id:'greenhouse:barclays:1001', title:'Graduate Finance Analyst', company:'Barclays', location:'London, United Kingdom', salary:'_unknown_', description:'Full ATS description with team, responsibilities and application process. '.repeat(24), apply_url:'https://barclays.co.uk/jobs/gfa-2027', job_url:'https://barclays.co.uk/jobs/gfa-2027', posted_date:'2026-01-04', closing_date:'2026-02-01'},
+  {source:'reed', job_id:'reed-501', title:'Graduate Finance Analyst', company:'Barclays PLC', location:'London, United Kingdom', salary:'£38,000', description:'Reed copy of the same role, shorter. '.repeat(10), apply_url:'https://www.reed.co.uk/jobs/gfa/501', job_url:'https://reed.co.uk/jobs/501', posted_date:'2026-01-02', closing_date:''},
+  {source:'adzuna', job_id:'adz-901', title:'Graduate Finance Analyst', company:'Barclays', location:'London', salary:'_unknown_', description:'Adzuna snippet only. '.repeat(8), apply_url:'https://www.adzuna.co.uk/jobs/land/ad/901', job_url:'https://adzuna.co.uk/jobs/901', posted_date:'2026-01-06', closing_date:''},
+  {source:'ats', job_id:'greenhouse:ifg:201', title:'Policy Analyst', company:'Institute for Government', location:'London, United Kingdom', salary:'£34,000', description:'Full policy analyst description. '.repeat(26), apply_url:'https://instituteforgovernment.org.uk/careers/201', job_url:'https://instituteforgovernment.org.uk/careers/201', posted_date:'2025-12-20', closing_date:'2026-02-01'},
+  {source:'reed', job_id:'reed-502', title:'Policy Analyst', company:'Institute for Government Ltd', location:'London, United Kingdom', salary:'_unknown_', description:'Short policy copy. '.repeat(9), apply_url:'https://www.reed.co.uk/jobs/policy/502', job_url:'https://reed.co.uk/jobs/502', posted_date:'2025-12-28', closing_date:''},
+  {source:'ats', job_id:'greenhouse:ons:301', title:'Data Officer', company:'Office for National Statistics', location:'Newport, United Kingdom; London, United Kingdom', salary:'_unknown_', description:'Full ONS description. '.repeat(28), apply_url:'https://ons.gov.uk/careers/301', job_url:'https://ons.gov.uk/careers/301', posted_date:'2026-01-09', closing_date:''},
+  {source:'reed', job_id:'reed-503', title:'Communications Officer', company:'Cabinet Office', location:'London, United Kingdom', salary:'£32,500', description:'Cabinet Office communications role. '.repeat(14), apply_url:'https://www.reed.co.uk/jobs/comms/503', job_url:'https://reed.co.uk/jobs/503', posted_date:'2026-01-07', closing_date:''},
+  {source:'adzuna', job_id:'adz-902', title:'Communications Officer', company:'Cabinet Office', location:'London', salary:'_unknown_', description:'Snippet. '.repeat(6), apply_url:'https://www.adzuna.co.uk/jobs/land/ad/902', job_url:'https://adzuna.co.uk/jobs/902', posted_date:'2026-01-05', closing_date:''}
+];
+
+DEMO['1.3'] = `
+  <p class="demo-note">Three tiny fake source files (ats, reed, adzuna) are built in a temp folder and opened <b>read-only</b>. One source is deliberately missing, to show the warning rather than a crash. Run the build twice: the row count stays the same.</p>
+  <div class="summary-row">
+    <div class="sum-cell"><b>8</b><span>Source rows</span></div>
+    <div class="sum-cell"><b>3</b><span>Source files</span></div>
+    <div class="sum-cell"><b>1</b><span>Missing, skipped</span></div>
+    <div class="sum-cell"><b>4</b><span>Expected groups</span></div>
+  </div>
+  <div class="btnrow" style="margin-top:0"><button class="btn gold" id="run-build">Build merged.sqlite</button><span class="mono" style="font-size:8.5px;color:var(--muted)">read-only in · one transaction out</span></div>
+  <div id="build-out" style="margin-top:14px"></div>`;
+
+AFTER['1.3'] = () => {
+  let runs = 0;
+  $('#run-build').addEventListener('click', () => {
+    runs++;
+    const {allGroups} = findGroups(SOURCE_ROWS);
+    const groups = allGroups; // the merged list keeps a group of one as well
+    const multi = groups.filter(g=>new Set(g.members.map(m=>m.source)).size > 1).length;
+    const merged = groups.map(g => {
+      const members = g.members;
+      const best = g.best;
+      const fill = (field) => {
+        if(best[field] && best[field] !== '_unknown_') return {value:best[field], filled:false};
+        const other = members.find(m => m[field] && m[field] !== '_unknown_' && !(field==='apply_url' && isRedirectLink(m[field])));
+        return other ? {value:other[field], filled:true} : {value:'_unknown_', filled:false};
+      };
+      const salary = fill('salary'), location = fill('location'), apply = fill('apply_url');
+      const posted = members.map(m=>m.posted_date).filter(Boolean).sort()[0] || '';
+      const closing = members.map(m=>m.closing_date).filter(Boolean).sort().pop() || '';
+      const full = (best.description||'').length > 600 && !['adzuna','jooble'].includes(best.source) ? 1 : 0;
+      const sources = Array.from(new Set(members.map(m=>m.source)));
+      return {title:best.title, company:best.company, sources, posted, closing, salary, location, apply, full, filled:salary.filled || location.filled || apply.filled};
+    });
+    const sourceCounts = {};
+    SOURCE_ROWS.forEach(r => sourceCounts[r.source] = (sourceCounts[r.source]||0)+1);
+    $('#build-out').innerHTML = `
+      <div class="logbox">at_2026-01-20: opening 3 source files read-only
+  ats/ats.sqlite        jobs=${sourceCounts.ats||0}
+  reed/reed.sqlite      jobs=${sourceCounts.reed||0}
+  adzuna/adzuna.sqlite  jobs=${sourceCounts.adzuna||0}
+totaljobs/totaljobs.sqlite  MISSING - skipped with a warning (not an error)
+groups=${groups.length}  multi_source=${multi}  rows_written=${merged.length}
+${runs > 1 ? 're-run: merged_id key used; first_seen kept; row count unchanged ('+merged.length+')' : 'first run: all rows inserted'}
+done in 0.04s</div>
+      <div class="summary-row" style="margin-top:12px">
+        <div class="sum-cell"><b>${SOURCE_ROWS.length}</b><span>Rows read</span></div>
+        <div class="sum-cell"><b>${merged.length}</b><span>Rows written</span></div>
+        <div class="sum-cell"><b>${multi}</b><span>Multi-source groups</span></div>
+        <div class="sum-cell"><b>${merged.filter(m=>m.filled).length}</b><span>Used gap filling</span></div>
+      </div>
+      <div class="sublabel">jobs_merged — demo preview</div>
+      <div class="scroll-x"><table class="tbl">
+        <thead><tr><th>Title / company</th><th>Sources</th><th>Posted</th><th>Salary</th><th>Full desc</th><th>Apply</th></tr></thead>
+        <tbody>${merged.map(m=>`<tr>
+          <td><b style="font-weight:500">${esc(m.title)}</b><br><span class="mono">${esc(m.company)} · ${esc(m.location.value === '_unknown_' ? '_unknown_' : m.location.value)}</span></td>
+          <td>${m.sources.map(s=>`<span class="source-tag ${esc(s)}">${esc(s)}</span>`).join(' ')}</td>
+          <td class="mono-val">${esc(m.posted)}</td>
+          <td class="mono-val">${esc(m.salary.value)}${m.salary.filled?' <span class="chip green" style="font-size:8px">filled</span>':''}</td>
+          <td class="mono-val">${m.full}</td>
+          <td class="mono-val" style="max-width:180px;overflow-wrap:anywhere">${esc(m.apply.value)}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+      <div class="note-strip">The gap-fill only ever replaces <span class="inline-code">_unknown_</span> in salary, location or apply_url. Descriptions are never mixed: the chosen description belongs to one job.</div>`;
+  });
+};
+
+// expose small helpers for later demo blocks
+window.normCompany = normCompany;
+</script>
+
+<script>
+/* ============================================================
+   1.4 — job lifecycle over four simulated daily runs
+   ============================================================ */
+const LIFECYCLE_DAYS = [
+  {label:'Day 1', date:'2026-01-14'}, {label:'Day 2', date:'2026-01-15'},
+  {label:'Day 3', date:'2026-01-16'}, {label:'Day 4', date:'2026-01-17'}
+];
+const LIFECYCLE_JOBS = [
+  {title:'Policy Adviser', company:'Institute for Government', source:'ats', type:'complete', seen:[true,true,false,false], closing:''},
+  {title:'Economist', company:'HM Treasury', source:'ats', type:'complete', seen:[true,false,true,true], closing:''},
+  {title:'Graduate Analyst', company:'Barclays', source:'reed', type:'search', seen:[true,false,false,false], closing:''},
+  {title:'Research Assistant', company:'Example University', source:'reed', type:'search', seen:[true,false,false,false], closing:'2026-01-02'},
+  {title:'Data Analyst', company:'Office for National Statistics', source:'prospects', type:'complete', seen:[true,true,true,true], closing:''},
+  {title:'Policy Officer', company:'Cabinet Office', source:'reed', type:'search', seen:[true,true,false,false], closing:'2026-03-01'}
+];
+
+function lifecycleSim(){
+  return LIFECYCLE_JOBS.map(job => {
+    let first = -1, last = -1;
+    job.seen.forEach((s,i) => { if(s){ if(first<0) first=i; last=i; } });
+    const perDay = job.seen.map((present, day) => {
+      if(job.type === 'search'){
+        if(job.closing && job.closing <= LIFECYCLE_DAYS[day].date) return 'closed';
+        return 'unknown';
+      }
+      if(present) return 'open';
+      if(first >= 0 && day >= first) return 'closed';
+      return 'unknown';
+    });
+    const events = [];
+    if(first >= 0) events.push({day:first, text:'appeared'});
+    perDay.forEach((s,i) => {
+      if(i>0 && s==='closed' && perDay[i-1] !== 'closed') events.push({day:i, text:'closed'});
+      if(i>0 && s==='open' && perDay[i-1] === 'closed') events.push({day:i, text:'reopened'});
+    });
+    // closed_on is the most recent day the job BECAME closed. If it reopened, clear it.
+    let closedOn = '';
+    perDay.forEach((s,i) => {
+      if(s === 'closed' && (i === 0 || perDay[i-1] !== 'closed')) closedOn = LIFECYCLE_DAYS[i].date;
+      if(s === 'open') closedOn = '';
+    });
+    const status = perDay[perDay.length-1];
+    return {...job, first, last, firstSeen: first>=0 ? LIFECYCLE_DAYS[first].date : '', lastSeen: last>=0 ? LIFECYCLE_DAYS[last].date : '', perDay, events, closedOn, status};
+  });
+}
+function led(s){
+  const label = s === 'open' ? 'Open' : s === 'closed' ? 'Closed' : 'Unknown';
+  return `<span class="status-led ${s==='open'?'green':s==='closed'?'red':'grey'}"><i></i>${label}</span>`;
+}
+
+DEMO['1.4'] = `
+  <p class="demo-note">Four simulated daily runs, six jobs. <b>ats</b> and <b>prospects</b> are complete feeds, so absence closes a job. <b>reed</b> is a search source, so absence proves nothing. A job that comes back is reopened and its <span class="inline-code">closed_on</span> is cleared.</p>
+  <div class="grid-2" style="margin-bottom:12px">
+    <div class="mini-card"><span class="mono">Complete feeds</span><b style="font-size:14px">ats · prospects</b><div style="font-size:10.5px;color:var(--muted)">Absence in the latest complete run closes the job.</div></div>
+    <div class="mini-card"><span class="mono">Search feeds</span><b style="font-size:14px">reed · adzuna · jooble · totaljobs</b><div style="font-size:10.5px;color:var(--muted)">Only a past closing date proves closure.</div></div>
+  </div>
+  <div class="btnrow" style="margin-top:0"><button class="btn gold" id="run-life">Play the four days</button><span class="mono" style="font-size:8.5px;color:var(--muted)">no deletions · events kept</span></div>
+  <div id="life-out" style="margin-top:14px"></div>`;
+
+AFTER['1.4'] = () => {
+  $('#run-life').addEventListener('click', () => {
+    const rows = lifecycleSim();
+    $('#life-out').innerHTML = `
+      <div class="timeline">${LIFECYCLE_DAYS.map((d,i)=>`<div class="tl-day"><h6>${d.label}<br><span style="text-transform:none;letter-spacing:0">${d.date.slice(5)}</span></h6>
+        ${rows.map(r=>`<div class="tl-job"><b>${esc(r.title)}</b>${led(r.perDay[i])}</div>`).join('')}
+      </div>`).join('')}</div>
+      <div class="sublabel">Lifecycle result after day 4</div>
+      <div class="scroll-x"><table class="tbl">
+        <thead><tr><th>Job</th><th>Source / kind</th><th>First seen</th><th>Last seen</th><th>Status</th><th>Closed on</th><th>Events</th></tr></thead>
+        <tbody>${rows.map(r=>`<tr>
+          <td><b style="font-weight:500">${esc(r.title)}</b><br><span class="mono">${esc(r.company)}</span></td>
+          <td><span class="source-tag ${esc(r.source)}">${esc(r.source)}</span> <span class="chip grey">${r.type}</span></td>
+          <td class="mono-val">${esc(r.firstSeen)}</td>
+          <td class="mono-val">${esc(r.lastSeen)}</td>
+          <td>${led(r.status)}</td>
+          <td class="mono-val">${esc(r.closedOn)}</td>
+          <td>${r.events.map(e=>`<span class="chip ${e.text==='reopened'?'green':e.text==='closed'?'red':'grey'}">${esc(e.text)} D${e.day+1}</span>`).join('')}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+      <div class="note-strip"><b>Rule check:</b> “Graduate Analyst” and “Policy Officer” are both absent from later Reed runs, yet stay <b>unknown</b>, not closed. “Research Assistant” is closed because its closing date passed. “Economist” closed on day 2 and reopened on day 3 — the original closed_on is not left behind.</div>`;
+  });
+};
+
+/* ============================================================
+   1.5 — suspicious flags: pure rules, no hiding
+   ============================================================ */
+const FLAG_PHRASES = {
+  pay_to_apply:['registration fee','pay a fee','training fee','deposit required','send money','buy equipment'],
+  urgent:['urgent','immediate start','no experience','apply now','guaranteed','limited places'],
+  agency:['recruitment','resourcing','staffing','talent','search & selection']
+};
+const FLAG_NAMES = {
+  no_company:'No company', no_apply_link:'No apply link', vague_description:'Vague description',
+  pay_to_apply:'Pay to apply', too_good_pay:'Too-good pay', personal_contact_only:'Free email / messenger only',
+  urgent_hiring_spam:'Urgent-hiring spam', possible_repost:'Possible repost', very_old:'Very old',
+  closing_date_passed:'Closing date passed', agency_listing:'Agency (info)'
+};
+const DEMO_TODAY = '2026-01-20';
+function daysBetween(a,b){ return Math.round((new Date(b+'T00:00:00') - new Date(a+'T00:00:00'))/86400000); }
+function salaryNumber(s){
+  const m = String(s||'').replace(/,/g,'').match(/\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) : null;
+}
+function flagExplain(job, history=null){
+  const flags = [], why = {};
+  const title = String(job.title||'').toLowerCase();
+  const desc = String(job.description||'');
+  const low = desc.toLowerCase();
+  const add = (f, reason) => { if(!flags.includes(f)){ flags.push(f); why[f] = reason; } };
+  if(!job.company || job.company === '_unknown_') add('no_company','Company is missing or _unknown_.');
+  if(!job.apply_url || job.apply_url === '_unknown_') add('no_apply_link','No apply_url is recorded.');
+  const vague = !desc || desc === '_unknown_' || (desc.length < 200 && Number(job.full_description) === 1);
+  if(vague) add('vague_description', desc === '_unknown_' ? 'Description is _unknown_.' : 'Under 200 characters even though this is meant to be a full description.');
+  if(FLAG_PHRASES.pay_to_apply.some(p => low.includes(p) || title.includes(p))) add('pay_to_apply','Mentions a fee, deposit or equipment purchase.');
+  const salary = salaryNumber(job.salary);
+  if(salary !== null && salary > 150000 && /graduate|intern|trainee|assistant/.test(title)) add('too_good_pay','Salary £'+salary.toLocaleString('en-GB')+' on a graduate/intern/trainee/assistant title.');
+  if(/earn up to £\s?[\d,]+/.test(low) && /per week|per day/.test(low)){
+    const n = salaryNumber((low.match(/earn up to £\s?([\d,]+)/)||[])[1]);
+    if(n !== null && n > 1000) add('too_good_pay','Advertises “earn up to £'+n.toLocaleString('en-GB')+'” per week or day.');
+  }
+  if(/(gmail|hotmail|yahoo|outlook)\.(com|co\.uk)/i.test(desc) || /whatsapp|telegram/i.test(desc)) add('personal_contact_only','The only contact appears to be a free email address or messenger number.');
+  const urgentCount = FLAG_PHRASES.urgent.filter(p => low.includes(p) || title.includes(p)).length;
+  if(urgentCount >= 3) add('urgent_hiring_spam',urgentCount+' pressure phrases found in the advert.');
+  if(history && history.merged_ids && history.merged_ids.length >= 3 && history.first_seen && daysBetween(history.first_seen, DEMO_TODAY) > 60) add('possible_repost','Same company/title first seen '+daysBetween(history.first_seen, DEMO_TODAY)+' days ago, across '+history.merged_ids.length+' merged ids.');
+  if(job.posted_date && daysBetween(job.posted_date, DEMO_TODAY) > 120 && job.status !== 'closed') add('very_old','Posted '+daysBetween(job.posted_date, DEMO_TODAY)+' days ago and not closed.');
+  if(job.closing_date && job.closing_date < DEMO_TODAY && job.status !== 'closed') add('closing_date_passed','Closing date '+job.closing_date+' has passed but status is not closed.');
+  if(FLAG_PHRASES.agency.some(p => String(job.company||'').toLowerCase().includes(p))) add('agency_listing','Company name looks like a recruitment agency (information only).');
+  return {flags, why};
+}
+const FLAG_JOBS = [
+  {title:'Graduate Finance Assistant', company:'Pay to Apply Ltd', salary:'£180,000', description:'Join us — a one-off registration fee applies before you can start. Excellent career.', apply_url:'https://example.invalid/apply/1', posted_date:'2026-01-15', closing_date:'', full_description:1, status:'open', agency:'no'},
+  {title:'Marketing Intern', company:'Bright Talent Recruitment', salary:'£12,000', description:'URGENT: immediate start, no experience needed, guaranteed interviews, limited places. Earn up to £1,500 per week. Message us on WhatsApp.', apply_url:'https://example.invalid/apply/2', posted_date:'2026-01-16', closing_date:'', full_description:1, status:'open', agency:'yes'},
+  {title:'Data Entry Assistant', company:'_unknown_', salary:'_unknown_', description:'_unknown_', apply_url:'_unknown_', posted_date:'', closing_date:'', full_description:0, status:'unknown'},
+  {title:'Research Associate', company:'Example University', salary:'£31,000', description:'Short.', apply_url:'https://example.invalid/apply/4', posted_date:'2026-01-12', closing_date:'', full_description:1, status:'open'},
+  {title:'Investment Analyst', company:'Example Hedge Fund', salary:'£180,000', description:'Experienced investment analyst to cover European equities. '.repeat(8), apply_url:'https://example.invalid/apply/5', posted_date:'2026-01-10', closing_date:'', full_description:1, status:'open'},
+  {title:'Graduate Trainee', company:'Example Capital', salary:'£165,000', description:'Graduate trainee with a full training programme and real responsibility. '.repeat(7), apply_url:'https://example.invalid/apply/6', posted_date:'2026-01-09', closing_date:'', full_description:1, status:'open'},
+  {title:'Policy Adviser', company:'Institute for Government', salary:'£38,000', description:'Policy adviser working on public service reform. '.repeat(8), apply_url:'https://example.invalid/apply/7', posted_date:'2025-09-01', closing_date:'', full_description:1, status:'open'},
+  {title:'Economist', company:'HM Treasury', salary:'£42,000', description:'Economist in the fiscal policy team. '.repeat(8), apply_url:'https://example.invalid/apply/8', posted_date:'2025-12-10', closing_date:'2026-01-10', full_description:1, status:'open'},
+  {title:'Operations Assistant', company:'Example Group', salary:'£27,000', description:'Operations support for a small finance team. '.repeat(8), apply_url:'https://example.invalid/apply/9', posted_date:'2026-01-11', closing_date:'', full_description:1, status:'open', history:{first_seen:'2025-09-01', merged_ids:['a','b','c']}},
+  {title:'Social Media Assistant', company:'Vague Ventures', salary:'_unknown_', description:'_unknown_', apply_url:'https://example.invalid/apply/10', posted_date:'2026-01-13', closing_date:'', full_description:0, status:'unknown'},
+  {title:'Finance Assistant', company:'Example Bank', salary:'£29,000', description:'Please send your CV to alex.example.jobs@gmail.com. Finance assistant in the operations team. '.repeat(4), apply_url:'https://example.invalid/apply/11', posted_date:'2026-01-08', closing_date:'', full_description:1, status:'open'},
+  {title:'Graduate Consultant', company:'Astute Search & Selection', salary:'£35,000', description:'Graduate consulting role covering public sector transformation. '.repeat(8), apply_url:'https://example.invalid/apply/12', posted_date:'2026-01-07', closing_date:'', full_description:1, status:'open'},
+  {title:'Compliance Analyst', company:'Example Bank', salary:'£44,000', description:'Financial crime compliance analyst, two years experience, full description attached. '.repeat(6), apply_url:'https://example.invalid/apply/13', posted_date:'2026-01-06', closing_date:'', full_description:1, status:'open'},
+  {title:'Treasury Associate', company:'Example plc', salary:'£39,000', description:'Treasury operations associate in a listed company finance team. '.repeat(7), apply_url:'https://example.invalid/apply/14', posted_date:'2026-01-05', closing_date:'2026-02-14', full_description:1, status:'open'},
+  {title:'Public Affairs Officer', company:'Example Institute', salary:'£33,000', description:'Public affairs officer supporting a policy and research team. '.repeat(8), apply_url:'https://example.invalid/apply/15', posted_date:'2026-01-04', closing_date:'', full_description:1, status:'open'}
+];
+DEMO['1.5'] = `
+  <p class="demo-note">Fifteen fake jobs covering every rule. Flags are labels for a human: nothing is hidden. Agency listings are informational, not warnings. The £180,000 hedge-fund analyst deliberately stays clean.</p>
+  <div class="btnrow" style="margin-top:0"><button class="btn gold" id="run-flags">Run flag_job on 15 jobs</button>
+    <label class="toggle" style="margin-left:4px"><input type="checkbox" id="hide-clean"> hide clean jobs</label>
+    <span class="mono" style="font-size:8.5px;color:var(--muted)">flag, never delete</span></div>
+  <div id="flags-out" style="margin-top:14px"></div>`;
+
+function flagsTable(rows){
+  return `<div class="scroll-x"><table class="tbl">
+    <thead><tr><th>Job / company</th><th>Flags</th><th>Why (short reason)</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr>
+      <td style="min-width:150px"><b style="font-weight:500">${esc(r.job.title)}</b><br><span class="mono">${esc(r.job.company)}</span></td>
+      <td style="min-width:150px">${r.flags.length ? r.flags.map(f=>`<span class="chip ${f==='agency_listing'?'amber':'red'}">${esc(f)}</span>`).join('') : '<span class="chip green">clean — no flags</span>'}</td>
+      <td style="font-size:10.5px;color:var(--ink-soft)">${r.flags.length ? r.flags.map(f=>esc(r.why[f])).join('<br>') : '<span style="color:var(--muted)">No rule fired.</span>'}</td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+AFTER['1.5'] = () => {
+  const run = () => {
+    const all = FLAG_JOBS.map(job => ({job, ...flagExplain(job, job.history||null)}));
+    const warnings = all.filter(r => r.flags.some(f=>f!=='agency_listing'));
+    const info = all.filter(r => r.flags.length && r.flags.every(f=>f==='agency_listing'));
+    const clean = all.filter(r => r.flags.length===0);
+    const hideClean = $('#hide-clean') && $('#hide-clean').checked;
+    const counts = {};
+    all.forEach(r=>r.flags.forEach(f => counts[f]=(counts[f]||0)+1));
+    $('#flags-out').innerHTML = `
+      <div class="summary-row">
+        <div class="sum-cell"><b>15</b><span>Jobs checked</span></div>
+        <div class="sum-cell"><b>${warnings.length}</b><span>With warnings</span></div>
+        <div class="sum-cell"><b>${info.length}</b><span>Agency only (info)</span></div>
+        <div class="sum-cell"><b>${clean.length}</b><span>Clean</span></div>
+      </div>
+      <div class="outbox" style="min-height:0;margin-bottom:12px">${Object.entries(FLAG_NAMES).filter(([f])=>counts[f]).map(([f,label])=>`<span class="chip ${f==='agency_listing'?'amber':'red'}">${esc(label)} × ${counts[f]}</span>`).join('')}</div>
+      ${flagsTable(hideClean ? all.filter(r=>r.flags.length) : all)}
+      <div class="note-strip"><b>Clean cases include:</b> an Investment Analyst on £180,000 — the too_good_pay rule needs graduate/intern/trainee/assistant in the title, so a legitimate hedge-fund role is not smeared.</div>`;
+  };
+  $('#run-flags').addEventListener('click', run);
+  $('#hide-clean').addEventListener('change', run);
+};
+
+/* ============================================================
+   1.6 — saved job page parser
+   ============================================================ */
+const PARSE_SAMPLES = {};
+PARSE_SAMPLES['json-ld'] = `<!DOCTYPE html><html><head><title>Graduate Finance Analyst | Barclays</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","name":"Barclays"},
+ {"@type":"JobPosting","title":"Graduate Finance Analyst","datePosted":"2026-01-08","validThrough":"2026-02-01T23:59:00",
+  "employmentType":"FULL_TIME","directApply":true,"identifier":{"value":"GA-2027"},
+  "hiringOrganization":{"@type":"Organization","name":"Barclays"},
+  "jobLocation":[{"@type":"Place","address":{"addressLocality":"London","addressRegion":"Greater London","addressCountry":"United Kingdom"}},
+                 {"@type":"Place","address":{"addressLocality":"Glasgow","addressCountry":"United Kingdom"}}],
+  "baseSalary":{"@type":"MonetaryAmount","currency":"GBP","value":{"@type":"QuantitativeValue","minValue":30000,"maxValue":35000,"unitText":"YEAR"}},
+  "description":"<p>We are looking for a <b>Graduate Finance Analyst</b> to join our London team. You will work with senior bankers, build financial models and prepare materials for client meetings across the UK. This is a full-time role starting in September 2027.</p><ul><li>Build financial models and forecasts</li><li>Support the deal team with research and analysis</li><li>Prepare clear written materials for client meetings</li></ul><p>Applications close on 1 February 2026. We welcome candidates from all degree backgrounds and review every application on its merits.</p>"}
+]}<\/script></head><body><main><h1>Graduate Finance Analyst</h1><p>Visible page text.</p></main></body></html>`;
+PARSE_SAMPLES['meta'] = `<!DOCTYPE html><html><head>
+<title>Policy Analyst - Example Institute</title>
+<meta property="og:description" content="A short meta description of the policy analyst role. Apply by 14 February 2026.">
+<meta name="description" content="Short fallback description.">
+</head><body><nav>Home | Jobs</nav><p>Loading content, please enable JavaScript.</p></body></html>`;
+PARSE_SAMPLES['visible'] = `<!DOCTYPE html><html><head><title>Jobs at Example Institute</title><meta name="description" content="_unknown_"></head><body>
+<header>Example Institute — navigation, cookie banner, social links</header>
+<article><h1>Research and Policy Officer</h1>
+<div id="job-description"><p>We are recruiting a Research and Policy Officer to support our public services programme. You will conduct qualitative research, draft briefings for senior stakeholders, and help run roundtables with civil servants and local government.</p><p>The role is based in London with hybrid working. This description is long enough to be treated as a real full description by the visible-text fallback.</p></div>
+<footer>© Example Institute · unsubscribe · privacy</footer></article></body></html>`;
+PARSE_SAMPLES['blocked'] = `<!DOCTYPE html><html><head><title>Just a moment...</title></head><body><div>Just a moment...</div><div>Verify you are human by completing the action below. Access denied. Enable JavaScript and cookies to continue.</div></body></html>`;
+
+function htmlToText(html){
+  const doc = new DOMParser().parseFromString('<body>'+String(html).replace(/<\/p>/gi,'</p>\n').replace(/<br\s*\/?>/gi,'\n').replace(/<\/li>/gi,'\n')+'</body>','text/html');
+  return (doc.body.textContent||'').replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
+}
+function findJobPosting(node){
+  if(!node) return null;
+  if(Array.isArray(node)){ for(const x of node){ const found = findJobPosting(x); if(found) return found; } return null; }
+  if(typeof node === 'object'){
+    const type = node['@type'];
+    if(type === 'JobPosting' || (Array.isArray(type) && type.includes('JobPosting'))) return node;
+    for(const k of ['@graph','itemListElement','mainEntity']) { if(node[k]){ const found = findJobPosting(node[k]); if(found) return found; } }
+  }
+  return null;
+}
+function moneyLabel(salary){
+  if(!salary) return '_unknown_';
+  const val = salary.value || {};
+  const symbol = salary.currency === 'GBP' ? '£' : (salary.currency ? salary.currency+' ' : '');
+  const unit = String(val.unitText||'').toLowerCase();
+  const period = unit==='year' ? ' per year' : unit==='month' ? ' per month' : unit==='day' ? ' per day' : unit==='hour' ? ' per hour' : '';
+  const low = val.minValue, high = val.maxValue;
+  if(low && high) return symbol + Number(low).toLocaleString('en-GB') + ' - ' + symbol + Number(high).toLocaleString('en-GB') + period;
+  if(low || high) return symbol + Number(low||high).toLocaleString('en-GB') + period;
+  return '_unknown_';
+}
+function isoDate(s){ if(!s) return ''; const m = String(s).match(/^\d{4}-\d{2}-\d{2}/); return m ? m[0] : ''; }
+function parseJobPage(html, url=''){
+  const empty = {title:'_unknown_', company:'_unknown_', location:'_unknown_', description:'_unknown_', posted_date:'', closing_date:'', salary:'_unknown_', employment_type:'_unknown_', apply_url:url||'_unknown_', method:'none', description_is_short:false, notes:[]};
+  const blocked = ['verify you are human','captcha','access denied','unusual traffic','enable javascript and cookies','just a moment'];
+  const doc = new DOMParser().parseFromString(String(html||''), 'text/html');
+  const visible = (doc.body ? doc.body.textContent : String(html)).toLowerCase();
+  if(blocked.some(p => visible.includes(p))){
+    return {...empty, method:'blocked', notes:['Block or verification page detected. No attempt was made to get around it. A human must decide what to do.']};
+  }
+  const out = {...empty, notes:[]};
+  // 1. JSON-LD
+  for(const s of Array.from(doc.querySelectorAll('script[type="application/ld+json"]'))){
+    let data;
+    try { data = JSON.parse(s.textContent); }
+    catch(e){ out.notes.push('Ignored one invalid JSON-LD block.'); continue; }
+    const posting = findJobPosting(data);
+    if(!posting) continue;
+    const desc = htmlToText(posting.description || '');
+    if(desc.length < 150) { out.notes.push('JSON-LD JobPosting had a description under 150 characters; kept looking.'); continue; }
+    out.title = posting.title || '_unknown_';
+    out.company = (posting.hiringOrganization && (posting.hiringOrganization.name || posting.hiringOrganization)) || '_unknown_';
+    const locs = Array.isArray(posting.jobLocation) ? posting.jobLocation : (posting.jobLocation ? [posting.jobLocation] : []);
+    const places = locs.map(l => {
+      const a = l.address || l;
+      const parts = [a.addressLocality, a.addressRegion, a.addressCountry].filter(Boolean);
+      return parts.join(', ');
+    }).filter(Boolean);
+    out.location = places.length ? places.join('; ') : '_unknown_';
+    out.description = desc;
+    out.posted_date = isoDate(posting.datePosted);
+    out.closing_date = isoDate(posting.validThrough);
+    out.salary = moneyLabel(posting.baseSalary);
+    out.employment_type = posting.employmentType || '_unknown_';
+    if(posting.directApply) out.apply_url = url || 'directApply/unknown-url';
+    out.method = 'json-ld';
+    if(!out.posted_date) out.notes.push('No parseable datePosted on the page.');
+    if(!places.length) out.notes.push('No jobLocation found in the JSON-LD.');
+    return out;
+  }
+  // 2. Meta / og description (short by definition)
+  const meta = doc.querySelector('meta[property="og:description"]') || doc.querySelector('meta[name="description"]');
+  const metaText = meta ? (meta.getAttribute('content')||'').trim() : '';
+  if(metaText && metaText.length > 20){
+    out.description = metaText; out.method = 'meta'; out.description_is_short = true;
+    out.notes.push('Only a meta description was available; this is a short snippet, not the full advert.');
+    return out;
+  }
+  // 3. Largest visible job-description block
+  const candidates = Array.from(doc.querySelectorAll('[id*="job-description" i],[class*="job-description" i],[id*="jobDescription"],[class*="jobDescription"],article,main'))
+    .filter(el => !el.closest('nav,footer,header'));
+  let best = null;
+  candidates.forEach(el => {
+    // Strip page furniture before measuring: scripts, styles, navigation, footers, cookie banners.
+    const copy = el.cloneNode(true);
+    copy.querySelectorAll('script,style,nav,footer,header').forEach(x => x.remove());
+    const txt = htmlToText(copy.innerHTML || '');
+    if(txt.length >= 150 && (!best || txt.length > best.length)) best = txt;
+  });
+  if(best){
+    out.description = best; out.method = 'visible-text';
+    out.notes.push('Used the largest visible job-description block. Title, company and dates may need confirming by eye.');
+    const h = doc.querySelector('h1');
+    if(h && h.textContent.trim()) out.title = h.textContent.trim();
+    return out;
+  }
+  out.notes.push('No description of 150+ characters was found in JSON-LD, meta tags or visible text.');
+  return out;
+}
+
+DEMO['1.6'] = `
+  <p class="demo-note">Paste or choose a saved page. The parser only reads text: it makes <b>no request</b>. If the page is a verification wall, it says so and stops.</p>
+  <div class="preset-row" style="margin-bottom:12px">
+    <button class="preset" data-parse="json-ld">JSON-LD page</button>
+    <button class="preset" data-parse="meta">Meta-only page</button>
+    <button class="preset" data-parse="visible">Visible-text page</button>
+    <button class="preset" data-parse="blocked">Verification page</button>
+  </div>
+  <div class="cols2">
+    <div><div class="field"><label>Saved HTML</label><textarea id="parse-input" spellcheck="false"></textarea></div>
+      <div class="btnrow" style="margin-top:0"><button class="btn gold" id="run-parse">Parse page</button><span class="mono" style="font-size:8.5px;color:var(--muted)">no network access</span></div></div>
+    <div><div class="outbox" id="parse-out" style="min-height:220px"><span style="font-size:11px;color:var(--muted)">Choose a sample and press Parse.</span></div></div>
+  </div>
+  <div id="parse-desc" style="margin-top:12px"></div>`;
+
+AFTER['1.6'] = () => {
+  const input = $('#parse-input');
+  input.value = PARSE_SAMPLES['json-ld'];
+  $$('[data-parse]').forEach(b => b.addEventListener('click', () => { input.value = PARSE_SAMPLES[b.dataset.parse]; $('#parse-out').innerHTML = '<span style="font-size:11px;color:var(--muted)">Press Parse page.</span>'; $('#parse-desc').innerHTML=''; }));
+  $('#run-parse').addEventListener('click', () => {
+    const r = parseJobPage(input.value, 'https://jobs.example.invalid/graduate-finance-analyst');
+    const row = (k,v) => `<dl class="kv"><dt>${esc(k)}</dt><dd>${v === '' ? '<span class="empty-val">""</span>' : esc(v)}</dd></dl>`;
+    $('#parse-out').innerHTML = `
+      ${row('Method', r.method)}
+      ${row('Title', r.title)}
+      ${row('Company', r.company)}
+      ${row('Location', r.location)}
+      ${row('Posted', r.posted_date)}
+      ${row('Closing', r.closing_date)}
+      ${row('Salary', r.salary)}
+      ${row('Type', r.employment_type)}
+      ${row('Desc len', String(r.description === '_unknown_' ? 0 : r.description.length))}
+      ${row('Short?', String(r.description_is_short))}
+      ${r.notes.length ? `<div style="margin-top:9px">${r.notes.map(n=>`<div class="reason"><span class="rb">!</span><span>${esc(n)}</span></div>`).join('')}</div>` : ''}`;
+    const desc = r.description;
+    $('#parse-desc').innerHTML = desc === '_unknown_' ? '' : `<div class="sublabel">Description extracted (first 600 characters)</div><div class="outbox" style="min-height:0;white-space:pre-wrap;font-size:11.5px;line-height:1.6">${esc(desc.slice(0,600))}${desc.length>600?' …':''}</div>`;
+  });
+};
+</script>
+
+<script>
+/* ============================================================
+   1.7 — polite fetch of exactly one page
+   ============================================================ */
+const FETCH_RULES = [
+  'Exactly one request per call; no crawling and no loops over URLs.',
+  'Honest User-Agent: PersonalJobFinder/1.0 (personal use). Never a fake browser.',
+  '20-second timeout. At most 3 redirects. Non-HTTP(S) schemes rejected.',
+  'Local and private addresses rejected (localhost, 127.*, 10.*, 192.168.*, 169.254.*).',
+  'robots.txt is checked once first; a disallowed path is not fetched.',
+  '403 / 429 / 503 / CAPTCHA page: stop immediately. No retry, no new headers, no proxies.',
+  'At most 2 MB of body; only HTML content types are kept.'
+];
+const FETCH_RESULTS = [
+  {case:'Good page', ok:true, status:200, note:'html kept · saved pages/9c1e4b.html', tone:'green'},
+  {case:'403 Forbidden', ok:false, status:403, note:'blocked response 403 — stopped, no retry', tone:'red'},
+  {case:'Redirect loop', ok:false, status:0, note:'stopped after 3 redirects', tone:'red'},
+  {case:'Slow page', ok:false, status:0, note:'timed out after 20 seconds', tone:'red'},
+  {case:'robots.txt disallow', ok:false, status:0, note:'disallowed by robots.txt — request not sent', tone:'amber'}
+];
+DEMO['1.7'] = `
+  <p class="demo-note">The real <span class="inline-code">--demo</span> starts a tiny local HTTP server in a thread and tests a good page, a 403, a redirect loop, a slow page and a robots-disallowed path. It needs no internet. This page shows the same five outcomes — <b>it does not fetch anything</b>.</p>
+  <div class="grid-2">
+    <div>
+      <div class="sublabel" style="margin-top:0">The rules, in plain English</div>
+      <ul class="checklist">${FETCH_RULES.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+    </div>
+    <div>
+      <div class="sublabel" style="margin-top:0">Local harness outcomes</div>
+      <div class="outbox" id="fetch-out" style="min-height:0;padding:8px 10px"><span style="font-size:11px;color:var(--muted)">Run the harness to reveal the five results.</span></div>
+      <div class="btnrow" style="margin-top:10px"><button class="btn gold" id="run-fetch">Run local harness</button><span class="mono" style="font-size:8.5px;color:var(--muted)">8 asserts in the real self-test</span></div>
+    </div>
+  </div>
+  <div class="note-strip">When something needs a human — a login, a CAPTCHA, a verification page — this piece stops and says so. It does not try to get around protection.</div>`;
+
+AFTER['1.7'] = () => {
+  $('#run-fetch').addEventListener('click', () => {
+    $('#fetch-out').innerHTML = FETCH_RESULTS.map(r=>`<div class="result-row">
+      <span class="status-led ${r.tone}" style="flex:0 0 auto"><i></i>${r.ok?'ok':'stop'}</span>
+      <span class="test-label">${esc(r.case)}<br><span style="font-size:9.5px;color:var(--muted)">status ${r.status} · ${esc(r.note)}</span></span>
+      <span class="mono" style="font-size:8px;color:var(--muted)">1 request</span>
+    </div>`).join('') + '<div class="pass-badge">LOCAL HARNESS: 5 responses, 0 retries, 0 evasions</div>';
+  });
+};
+
+/* ============================================================
+   1.8 — refresh runner
+   ============================================================ */
+const REFRESH_STEPS = [
+  {name:'ats bulk', folder:'ats', cmd:'python -u bulk.py', max:3600, outcome:'ok', seconds:214.4},
+  {name:'ats harvest workday', folder:'ats', cmd:'python -u harvest.py', max:3600, outcome:'failed', seconds:38.2},
+  {name:'reed graduate', folder:'reed', cmd:'python -u reed.py --graduate', max:1800, outcome:'quota', seconds:61.8},
+  {name:'adzuna graduate', folder:'adzuna', cmd:'python -u adzuna.py --category graduate-jobs', max:1800, outcome:'timeout', seconds:1800.0},
+  {name:'merge', folder:'.', cmd:'python -u build_merged.py', max:1800, outcome:'ok', seconds:22.6}
+];
+let refreshTimer = [];
+function outcomeChip(o){
+  return `<span class="status-led ${o==='ok'?'green':o==='quota'?'amber':o==='skipped'?'grey':'red'}"><i></i>${esc(o)}</span>`;
+}
+DEMO['1.8'] = `
+  <p class="demo-note">Five fake steps: one succeeds, one fails, one hits the quota (exit 2), one times out and the merge succeeds. A failure never stops the run. The demo writes the same rows a real run would write to <span class="inline-code">run_history.sqlite</span>.</p>
+  <div class="scroll-x"><table class="tbl">
+    <thead><tr><th>Step</th><th>Folder</th><th>Command</th><th>Max</th></tr></thead>
+    <tbody>${REFRESH_STEPS.map(s=>`<tr><td><b style="font-weight:500">${esc(s.name)}</b></td><td class="mono-val">${esc(s.folder)}/</td><td class="mono-val">${esc(s.cmd)}</td><td class="mono-val">${s.max}s</td></tr>`).join('')}</tbody>
+  </table></div>
+  <div class="btnrow"><button class="btn gold" id="run-refresh">Run the fake pipeline</button>
+    <label class="toggle"><input type="checkbox" id="dry-refresh"> dry run — print only, run nothing</label>
+  </div>
+  <div id="refresh-out" style="margin-top:14px"></div>`;
+
+AFTER['1.8'] = () => {
+  const runBtn = $('#run-refresh');
+  runBtn.addEventListener('click', () => {
+    refreshTimer.forEach(t=>clearTimeout(t)); refreshTimer = [];
+    const dry = $('#dry-refresh').checked;
+    if(dry){
+      $('#refresh-out').innerHTML = `<div class="logbox">DRY RUN — no subprocess started
+${REFRESH_STEPS.map((s,i)=>`${i+1}. cd ${s.folder} && ${s.cmd}   (max ${s.max}s)`).join('\n')}
+would write logs/refresh_2026-01-20_0700.log and 5 run_history rows</div>
+        <div class="sublabel">run_history — would be written</div>
+        <table class="tbl"><thead><tr><th>Step</th><th>Outcome</th><th>Seconds</th></tr></thead><tbody>${REFRESH_STEPS.map(s=>`<tr><td>${esc(s.name)}</td><td>${outcomeChip('skipped')}</td><td class="mono-val">—</td></tr>`).join('')}</tbody></table>`;
+      return;
+    }
+    runBtn.disabled = true;
+    const rows = [];
+    const render = () => {
+      $('#refresh-out').innerHTML = `
+        <div class="scroll-x"><table class="tbl"><thead><tr><th>Step</th><th>Started</th><th>Outcome</th><th>Seconds</th><th>Last lines</th></tr></thead>
+        <tbody>${rows.map(r=>`<tr><td><b style="font-weight:500">${esc(r.name)}</b></td><td class="mono-val">07:00:0${r.i}</td><td>${outcomeChip(r.outcome)}</td><td class="mono-val">${r.seconds.toFixed(1)}</td><td class="mono-val" style="max-width:280px;overflow-wrap:anywhere">${esc(r.last)}</td></tr>`).join('')}
+        ${rows.length < REFRESH_STEPS.length ? `<tr><td colspan="5" style="color:var(--muted);font-size:10.5px">Running ${esc(REFRESH_STEPS[rows.length].name)} … run continues even if this fails.</td></tr>` : ''}</tbody></table></div>
+        ${rows.length === REFRESH_STEPS.length ? `<div class="summary-row" style="margin-top:12px">
+          <div class="sum-cell"><b>${rows.filter(r=>r.outcome==='ok').length}</b><span>OK</span></div>
+          <div class="sum-cell"><b>${rows.filter(r=>r.outcome==='failed').length}</b><span>Failed</span></div>
+          <div class="sum-cell"><b>${rows.filter(r=>r.outcome==='timeout').length}</b><span>Timeout</span></div>
+          <div class="sum-cell"><b>${rows.filter(r=>r.outcome==='quota').length}</b><span>Quota (warning)</span></div>
+        </div>
+        <div class="note-strip">The merge still ran after the harvest failure and the Adzuna timeout. Reed's exit code 2 is recorded as <b>quota</b>, not as an error. Full output was written to logs/refresh_2026-01-20_0700.log.</div>` : ''}`;
+    };
+    render();
+    const logLines = {
+      ok:'last line: completed successfully',
+      failed:'Traceback … HTTP 500 from employer feed',
+      quota:'quota reached after 61s — stopping politely',
+      timeout:'killed after 1800s: no response'
+    };
+    REFRESH_STEPS.forEach((s,i) => {
+      refreshTimer.push(setTimeout(() => {
+        rows.push({name:s.name, outcome:s.outcome, seconds:s.seconds, last:logLines[s.outcome], i:i});
+        render();
+        if(rows.length === REFRESH_STEPS.length) runBtn.disabled = false;
+      }, 450*(i+1)));
+    });
+  });
+};
+
+/* ============================================================
+   1.9 — health report page
+   ============================================================ */
+const HEALTH_SOURCES = ['ats','reed','adzuna','jooble','prospects','totaljobs'];
+const HEALTH_RUNS = [
+  {source:'reed', outcome:'ok', daysAgo:0, seconds:48.2},
+  {source:'reed', outcome:'ok', daysAgo:1, seconds:44.1},
+  {source:'adzuna', outcome:'failed', daysAgo:0, seconds:12.3},
+  {source:'adzuna', outcome:'failed', daysAgo:1, seconds:9.8},
+  {source:'ats', outcome:'ok', daysAgo:0, seconds:214.4},
+  {source:'ats', outcome:'ok', daysAgo:1, seconds:198.0},
+  {source:'prospects', outcome:'ok', daysAgo:6, seconds:31.0},
+  {source:'jooble', outcome:'quota', daysAgo:0, seconds:61.8},
+  {source:'jooble', outcome:'ok', daysAgo:1, seconds:40.2}
+];
+const HEALTH_COUNTS = {
+  ats:{today:1240, avg:4300}, reed:{today:412, avg:405}, adzuna:{today:0, avg:510},
+  jooble:{today:12, avg:11}, prospects:{today:88, avg:90}, totaljobs:null
+};
+const HEALTH_SERIES = {
+  ats:[4300,4410,4290,4380,4210,4360,4400,4310,4280,4340,4300,4260,4390,4330,4270,4310,4350,4290,4330,4300,4280,4320,4300,4340,4290,4310,4270,2500,2100,1240],
+  reed:[392,405,398,411,402,395,407,410,394,400,406,399,403,396,409,402,398,404,401,397,405,403,399,406,402,400,403,404,407,412],
+  adzuna:[505,512,499,521,508,515,503,518,510,509,516,504,514,507,513,502,517,508,511,506,514,509,512,507,515,510,505,208,74,0],
+  jooble:[10,12,11,13,10,12,11,10,13,11,12,10,12,11,13,11,10,12,11,12,10,13,11,12,10,12,11,12,11,12],
+  prospects:[88,91,89,90,92,88,90,89,91,88,90,92,89,90,88,91,89,90,92,88,90,91,89,90,88,91,89,90,89,88]
+};
+const HEALTH_COLOURS = {green:'#2A5741', amber:'#A9741F', red:'#9C3B2E', grey:'#8A897B'};
+
+// Returns (colour, reason). Deliberately a pure function so it can be asserted.
+function sourceStatus(history, counts){
+  if(!history || !history.length) return {colour:'grey', reason:'Never run: no history for this source.'};
+  const reasons = []; let colour = 'green';
+  const worst = (c) => { if(c==='red') colour='red'; else if(c==='amber' && colour!=='red') colour='amber'; };
+  const okDays = history.filter(h=>h.outcome==='ok').map(h=>h.daysAgo);
+  const lastOk = okDays.length ? Math.min(...okDays) : Infinity;
+  if(lastOk === Infinity){ worst('red'); reasons.push('No successful run is recorded for this source.'); }
+  else if(lastOk > 5){ worst('red'); reasons.push('Last successful run was ' + lastOk + ' days ago (over 5).'); }
+  else if(lastOk > 2){ worst('amber'); reasons.push('Last successful run was ' + lastOk + ' days ago (over 2).'); }
+  const latest = history.slice().sort((a,b)=>a.daysAgo-b.daysAgo)[0];
+  if(latest.outcome === 'failed' || latest.outcome === 'timeout'){ worst('red'); reasons.push('Most recent run ' + latest.outcome + '.'); }
+  else if(latest.outcome === 'quota'){ worst('amber'); reasons.push('Most recent run stopped at the quota (warning).'); }
+  if(counts){
+    const today = counts.today, avg = counts.avg;
+    if(today === 0 && avg > 0){ worst('red'); reasons.push('Today returned 0 jobs against a 7-day average of '+avg+'.'); }
+    else if(avg > 0 && today < avg*0.4){ worst('red'); reasons.push('Today is ' + Math.round((1-today/avg)*100) + '% below the 7-day average.'); }
+    else if(avg > 0 && today < avg*0.7){ worst('amber'); reasons.push('Today is ' + Math.round((1-today/avg)*100) + '% below the 7-day average.'); }
+    else if(avg > 0 && today > avg*3){ worst('amber'); reasons.push('More than 3× the 7-day average — possible duplicate bug.'); }
+  }
+  if(colour === 'green') reasons.push('Ran recently' + (counts ? ', count in normal range.' : '.'));
+  return {colour, reason:reasons.join(' ')};
+}
+function statusLed(colour){
+  const label = colour==='green'?'Healthy':colour==='amber'?'Watch':colour==='red'?'Broken':'Never run';
+  return `<span class="status-led ${colour}"><i></i>${label}</span>`;
+}
+function healthRows(){
+  return HEALTH_SOURCES.map(source => {
+    const history = HEALTH_RUNS.filter(r=>r.source===source);
+    const counts = HEALTH_COUNTS[source];
+    const st = sourceStatus(history, counts);
+    const okDays = history.filter(h=>h.outcome==='ok').map(h=>h.daysAgo);
+    const lastOk = okDays.length ? Math.min(...okDays) : null;
+    return {source, history, counts, ...st, lastOk};
+  });
+}
+function healthChart(){
+  const all = Object.values(HEALTH_SERIES).flat();
+  const max = Math.max(...all) * 1.05;
+  const x = i => 16 + i * (608/29);
+  const y = v => 158 - (v/max)*138;
+  const colours = {ats:'#2A5741', reed:'#2F4C61', adzuna:'#9C3B2E', jooble:'#A9741F', prospects:'#6B5A2E'};
+  return `<div class="chartwrap">
+    <svg viewBox="0 0 640 180" style="width:100%;height:auto;display:block" role="img" aria-label="Job counts per source over the last 30 days">
+      <line x1="16" y1="158" x2="624" y2="158" stroke="rgba(23,24,17,.18)" stroke-width="1"/>
+      <line x1="16" y1="89" x2="624" y2="89" stroke="rgba(23,24,17,.07)" stroke-width="1" stroke-dasharray="2 4"/>
+      <line x1="16" y1="20" x2="624" y2="20" stroke="rgba(23,24,17,.07)" stroke-width="1" stroke-dasharray="2 4"/>
+      <text x="16" y="14" font-family="IBM Plex Mono" font-size="8" fill="#71705F">JOBS / DAY · LAST 30 DAYS</text>
+      ${Object.entries(HEALTH_SERIES).map(([src,arr]) => `<polyline fill="none" stroke="${colours[src]}" stroke-width="${src==='ats'||src==='adzuna'?2:1.4}" stroke-linejoin="round" points="${arr.map((v,i)=>x(i)+','+y(v).toFixed(1)).join(' ')}"/>`).join('')}
+      <circle cx="${x(29)}" cy="${y(0)}" r="2.5" fill="#9C3B2E"/>
+      <text x="16" y="174" font-family="IBM Plex Mono" font-size="8" fill="#71705F">30 DAYS AGO</text>
+      <text x="624" y="174" text-anchor="end" font-family="IBM Plex Mono" font-size="8" fill="#71705F">TODAY</text>
+    </svg>
+    <div class="chartlegend">${Object.entries(colours).map(([src,c])=>`<span><i style="background:${c}"></i>${src}</span>`).join('')}</div>
+  </div>`;
+}
+DEMO['1.9'] = `
+  <p class="demo-note">One stand-alone Streamlit page. It reads fake run history and daily counts, then applies the five rules. Green is healthy, amber is a warning, red is broken, grey means it has never run.</p>
+  <div class="btnrow" style="margin-top:0"><button class="btn gold" id="run-health">Check source health</button><span class="mono" style="font-size:8.5px;color:var(--muted)">12 asserts on the pure status rules</span></div>
+  <div id="health-out" style="margin-top:14px"></div>`;
+
+AFTER['1.9'] = () => {
+  $('#run-health').addEventListener('click', () => {
+    const rows = healthRows();
+    const tally = {green:0, amber:0, red:0, grey:0};
+    rows.forEach(r=>tally[r.colour]++);
+    $('#health-out').innerHTML = `
+      <div class="summary-row">
+        <div class="sum-cell"><b style="color:var(--green)">${tally.green}</b><span>Healthy</span></div>
+        <div class="sum-cell"><b style="color:var(--amber)">${tally.amber}</b><span>Amber</span></div>
+        <div class="sum-cell"><b style="color:var(--red)">${tally.red}</b><span>Red</span></div>
+        <div class="sum-cell"><b style="color:var(--grey)">${tally.grey}</b><span>Never run</span></div>
+      </div>
+      <div class="scroll-x"><table class="tbl">
+        <thead><tr><th>Source</th><th>Status</th><th>Last ok run</th><th>Today</th><th>7-day avg</th><th>Reason</th></tr></thead>
+        <tbody>${rows.map(r=>`<tr>
+          <td><span class="source-tag ${esc(r.source)}">${esc(r.source)}</span></td>
+          <td>${statusLed(r.colour)}</td>
+          <td class="mono-val">${r.lastOk === null ? '—' : r.lastOk === 0 ? 'today' : r.lastOk + ' days ago'}</td>
+          <td class="mono-val">${r.counts ? r.counts.today : '—'}</td>
+          <td class="mono-val">${r.counts ? r.counts.avg : '—'}</td>
+          <td style="font-size:10.5px;color:var(--ink-soft);min-width:180px">${esc(r.reason)}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+      ${healthChart()}
+      <details class="acc" style="border-top:1px solid var(--line)"><summary>Last run_history rows and a failed log</summary><div class="acc-body">
+        <div class="scroll-x"><table class="tbl"><thead><tr><th>Run</th><th>Step</th><th>Day</th><th>Outcome</th><th>Seconds</th></tr></thead><tbody>
+          ${HEALTH_RUNS.map((r,i)=>`<tr><td class="mono-val">run_2026-01-${20-r.daysAgo}_0700</td><td>${esc(r.source)}</td><td class="mono-val">${r.daysAgo===0?'today':r.daysAgo+'d ago'}</td><td>${outcomeChip(r.outcome)}</td><td class="mono-val">${r.seconds}</td></tr>`).join('')}
+        </tbody></table></div>
+        <div class="sublabel">adzuna · tail of the failed log</div>
+        <div class="logbox">07:03:12  adzuna  requesting page 1 of graduate-jobs
+07:03:14  adzuna  HTTP 503 from the API
+07:03:14  adzuna  stopping: no retry, no header changes
+07:03:14  adzuna  outcome=failed - a human should look at this</div>
+      </div></details>
+      <div class="note-strip">Boundary behaviour: exactly a 30% drop is <b>not</b> amber (the rule is “more than”), and exactly 2 days without a successful run is <b>not</b> stale. Both are covered by the self-test.</div>`;
+  });
+};
+</script>
+
+<script>
+/* ============================================================
+   1.10 — Windows daily run (two small files, no Python)
+   ============================================================ */
+const BATCH_CODE = String.raw`@echo off
+REM daily_refresh.bat - one variable to edit: PROJECT_DIR
+set "PROJECT_DIR=C:\jobfinder"
+cd /d "%PROJECT_DIR%"
+
+if exist "venv\Scripts\activate.bat" call "venv\Scripts\activate.bat"
+if not exist "logs" mkdir "logs"
+
+python -u refresh_all.py
+set "EXITCODE=%ERRORLEVEL%"
+
+echo %DATE% %TIME% exit=%EXITCODE%>> "logs\daily_task.log"
+exit /b %EXITCODE%`;
+const WINDOWS_STEPS = [
+  'Press the Windows key, type <b>Task Scheduler</b> and open it.',
+  'In the right-hand pane choose <b>Create Basic Task…</b>. Name it “Daily job refresh”.',
+  'Trigger: <b>Daily</b>. Choose today’s date and the time you want (for example 07:00).',
+  'Action: <b>Start a program</b>. Program/script: browse to <span class="inline-code">daily_refresh.bat</span>. Start in: <span class="inline-code">C:\\jobfinder</span> (no quotation marks).',
+  'Click <b>Finish</b>, then double-click the new task to open <b>Properties</b>.',
+  'General tab: tick <b>Run whether user is logged on or not</b>. Windows asks for your password. The task then runs in the background with no window.',
+  'Settings tab: tick <b>Run task as soon as possible after a scheduled start is missed</b>. Set “Stop the task if it runs longer than” to 3 hours. Click OK.',
+  'Test it: right-click the task → <b>Run</b>. Then open <span class="inline-code">logs\\daily_task.log</span> and the dated <span class="inline-code">logs\\refresh_…log</span>.',
+  'To turn it off: right-click the task → <b>Disable</b>. The .bat file is not deleted.',
+  'If the laptop is asleep at the scheduled time, the task will not run on most laptops. It can catch up after waking only because of the missed-start setting. The computer must be on.'
+];
+const TROUBLE = [
+  ['Task ran but nothing happened', 'Check the “Start in” folder and the PROJECT_DIR variable. Open logs\\daily_task.log.'],
+  ['Exit code 0x1', 'The Python step failed. Open the dated refresh log and read the last lines of the failed step.'],
+  ['A path with spaces', 'Keep quotes in the .bat around paths; remove quotes from the “Start in” box in Task Scheduler.'],
+  ['“python” is not recognised', 'Activate the venv first (the .bat does this if venv\\Scripts\\activate.bat exists) or use the full path to python.exe.'],
+  ['API quota used up', 'Keep the daily STEPS list light: Reed allows 1,000 calls a day; Jooble has 500 for life.']
+];
+DEMO['1.10'] = `
+  <p class="demo-note">Two small files, no Python. The batch file does the work; the markdown guide tells a beginner exactly where to click. The only thing to edit is <span class="inline-code">PROJECT_DIR</span> and the STEPS list in piece 1.8.</p>
+  <div class="cols2">
+    <div>
+      <div class="sublabel" style="margin-top:0">daily_refresh.bat</div>
+      <pre class="logbox" style="white-space:pre-wrap;margin:0">${esc(BATCH_CODE)}</pre>
+      <button class="btn small" style="margin-top:8px" data-copy-batch>Copy batch file</button>
+    </div>
+    <div>
+      <div class="sublabel" style="margin-top:0">windows_daily_run.md · the short version</div>
+      ${WINDOWS_STEPS.map((s,i)=>`<div class="instr"><span class="stepnum">${i+1}</span><span>${s}</span></div>`).join('')}
+    </div>
+  </div>
+  <div class="sublabel">Troubleshooting</div>
+  <div class="scroll-x"><table class="tbl"><thead><tr><th>Symptom</th><th>What to do</th></tr></thead><tbody>
+    ${TROUBLE.map(([a,b])=>`<tr><td style="min-width:130px"><b style="font-weight:500">${esc(a)}</b></td><td style="font-size:11px">${esc(b)}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="note-strip">Running daily uses API quota, even when nothing new is found. “Run whether user is logged on or not” means no console window — check the log rather than expecting to see output.</div>`;
+
+AFTER['1.10'] = () => {
+  const b = $('[data-copy-batch]');
+  if(b) b.addEventListener('click', () => copyText(BATCH_CODE, b));
+};
+
+/* ============================================================
+   1.11 — job-alert emails as a safety net
+   ============================================================ */
+const EMAIL_FILES = [
+  {filename:'alert-reed-001.eml', sender:'alerts@reed.co.uk', subject:'Graduate finance jobs in London', date:'2026-01-19', jobs:3, style:'HTML list'},
+  {filename:'alert-adzuna-002.eml', sender:'alerts@adzuna.co.uk', subject:'Your graduate jobs digest', date:'2026-01-19', jobs:2, style:'quoted-printable'},
+  {filename:'alert-ats-digest.eml', sender:'no-reply@example-employer.invalid', subject:'New roles this week', date:'2026-01-18', jobs:1, style:'HTML-only'},
+  {filename:'alert-plain.eml', sender:'jobs@example-institute.invalid', subject:'Policy roles — plain text', date:'2026-01-18', jobs:1, style:'plain text'},
+  {filename:'alert-empty.eml', sender:'news@example-jobs.invalid', subject:'Your weekly alerts', date:'2026-01-17', jobs:0, style:'no job links → logged'}
+];
+const EMAIL_ROWS = [
+  {title:'Graduate Finance Analyst', company:'Barclays', location:'London', source:'reed', url:'https://jobs.barclays.co.uk/gfa-2027', note:'tracking link unwrapped from url='},
+  {title:'Policy Analyst', company:'Institute for Government', location:'London', source:'reed', url:'https://instituteforgovernment.org.uk/careers/201', note:'title - company - location pattern'},
+  {title:'Compliance Associate', company:'Deloitte', location:'London', source:'reed', url:'https://deloitte.com/careers/77', note:'HTML anchor text'},
+  {title:'Investment Analyst', company:'Example Capital', location:'Edinburgh', source:'adzuna', url:'https://examplecapital.invalid/jobs/ia', note:'quoted-printable part'},
+  {title:'Research Officer', company:'Example University', location:'London', source:'adzuna', url:'https://example-university.invalid/jobs/ro', note:'title at company, location'},
+  {title:'Communications Officer', company:'Cabinet Office', location:'London', source:'ats', url:'https://cabinetoffice.invalid/jobs/co', note:'HTML-only email'},
+  {title:'Graduate Finance Analyst', company:'Barclays', location:'London', source:'email', url:'https://jobs.barclays.co.uk/gfa-2027', note:'duplicate key skipped'}
+];
+DEMO['1.11'] = `
+  <p class="demo-note">Five saved email files. No email login, no mailbox access, no link visited. Tracking wrappers are unwrapped only when the real URL is already inside the link parameters. Running it twice does not duplicate rows.</p>
+  <div class="summary-row">
+    <div class="sum-cell"><b>5</b><span>Emails</span></div>
+    <div class="sum-cell"><b>4</b><span>With jobs</span></div>
+    <div class="sum-cell"><b>7</b><span>Rows found</span></div>
+    <div class="sum-cell"><b>6</b><span>Unique jobs</span></div>
+  </div>
+  <div class="btnrow" style="margin-top:0"><button class="btn gold" id="run-email">Parse alerts/ folder</button><span class="mono" style="font-size:8.5px;color:var(--muted)">files only · no network</span></div>
+  <div id="email-out" style="margin-top:14px"></div>`;
+
+AFTER['1.11'] = () => {
+  let runs = 0;
+  $('#run-email').addEventListener('click', () => {
+    runs++;
+    const unique = new Set(EMAIL_ROWS.map(r=>r.url)).size;
+    $('#email-out').innerHTML = `
+      <div class="logbox">reading alerts/*.eml
+  alert-reed-001.eml     multipart/alternative · 3 job links
+  alert-adzuna-002.eml   quoted-printable · 2 job links
+  alert-ats-digest.eml   HTML-only · 1 job link
+  alert-plain.eml        plain text · 1 job link
+  alert-empty.eml        0 job links - logged with its subject: "Your weekly alerts"
+emails_read=5  emails_without_jobs=1  jobs_found=7  duplicate_keys_skipped=1  unique_written=${unique}
+${runs > 1 ? 're-run on the same folder: 0 new rows (job_id is a hash of the unwrapped link)' : 'wrote email_alerts.sqlite · jobs + email_files'}</div>
+      <div class="sublabel">email_files</div>
+      <div class="scroll-x"><table class="tbl"><thead><tr><th>File</th><th>Sender</th><th>Subject</th><th>Date</th><th>Jobs</th><th>Parsed as</th></tr></thead><tbody>
+        ${EMAIL_FILES.map(f=>`<tr><td class="mono-val">${esc(f.filename)}</td><td class="mono-val">${esc(f.sender)}</td><td style="font-size:11px">${esc(f.subject)}</td><td class="mono-val">${esc(f.date)}</td><td class="mono-val">${f.jobs}</td><td class="mono-val">${esc(f.style)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="sublabel">Job rows — unknown parts stay _unknown_</div>
+      <div class="scroll-x"><table class="tbl"><thead><tr><th>Title</th><th>Company</th><th>Location</th><th>Source</th><th>How it was read</th><th>Link</th></tr></thead><tbody>
+        ${EMAIL_ROWS.map(r=>`<tr><td><b style="font-weight:500">${esc(r.title)}</b></td><td>${esc(r.company)}</td><td>${esc(r.location)}</td><td><span class="source-tag ${r.source==='email'?'email':'reed'}">${esc(r.source)}</span></td><td style="font-size:10.5px;color:var(--muted)">${esc(r.note)}</td><td class="mono-val" style="max-width:190px;overflow-wrap:anywhere">${esc(r.url)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="sublabel">Tracking unwrap — parameters only, never visited</div>
+      <div class="outbox" style="min-height:0">
+        <div class="mono-val" style="overflow-wrap:anywhere;color:var(--red)">before: https://click.reed.invalid/r?u=https%3A%2F%2Fjobs.barclays.co.uk%2Fgfa-2027%3Futm_source%3Demail</div>
+        <div class="emailarrow" style="margin:6px 0">↓ read the u= parameter, decoded once</div>
+        <div class="mono-val" style="overflow-wrap:anywhere;color:var(--green)">after:&nbsp; https://jobs.barclays.co.uk/gfa-2027</div>
+      </div>
+      <div class="note-strip">No email login, no IMAP, no visiting links. This is a safety net for a site you cannot scrape — not a replacement for a proper collector.</div>`;
+  });
+};
+
+/* ============================================================
+   START THE PAGE
+   ============================================================ */
+renderRail();
+const startId = (location.hash || '#1.1').replace('#','');
+selectPiece(pieceById(startId) ? startId : '1.1', false);
+window.addEventListener('hashchange', () => {
+  const id = (location.hash || '').replace('#','');
+  if(pieceById(id)) selectPiece(id, false);
+});
+</script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!--slot title-->
+<title>Job Finder - Prospects</title>
+<!--slot brand-->
+    <span id="siteLine" hidden></span>
+    <button class="icon-btn rail-close" id="railClose" aria-label="Close filters"><svg><use href="#i-x"/></svg></button>
+<!--slot types_heading-->
+      <h2>Type of job</h2>
+<!--slot sectors_heading-->
+      <h2>Sector <button class="linkish" id="clearSectors" hidden>clear</button></h2>
+<!--slot update_title-->
+      <h2 id="scrapeTitle">Update Prospects jobs</h2>
+<!--slot update_choices-->
+      <fieldset>
+        <legend>What to read</legend>
+        <label class="radio"><input type="radio" name="mode" data-opt="mode" value="new" checked><span><b>New jobs only</b>: reads Prospects' whole list (one request) and opens only the job pages not stored yet. Fast: about a minute.</span></label>
+        <label class="radio"><input type="radio" name="mode" data-opt="mode" value="all"><span><b>Everything again</b>: opens every job page again, which refreshes the description and dates of the ones already stored. About 750 pages, roughly 6 minutes.</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Type of job <button class="linkish" id="typesAll" type="button">all</button> <button class="linkish" id="typesNone" type="button">none</button></legend>
+        <div class="checks" id="scrapeTypes"></div>
+        <p class="hint">Nothing ticked = every type.</p>
+<!--slot update_row-->
+          <label>Search term <input type="text" data-opt="keyword" placeholder="optional"></label>
+<!--slot update_delay-->
+          <label>Pause between requests <input type="number" data-opt="delay" value="0.25" min="0.25" max="10" step="0.05"> s</label>
+<!--slot update_note-->
+        <p class="hint">With no type, search term or limit this is a <b>full update</b>: it also notes which jobs Prospects still lists, and stored jobs it no longer lists are hidden as closed.</p>
+<!--slot update_footer-->
+      <p class="hint">Prospects needs no login and no browser: the update runs in the background on this computer.</p>
+<!--slot filter_labels-->
+  { key: "types", label: "Type of job", set: () => state.types, limit: 60, noun: "types" },
+  { key: "sectors", label: "Sector", set: () => state.sectors, limit: 60, noun: "sectors" },

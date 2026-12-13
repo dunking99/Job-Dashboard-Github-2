@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+PIECE 2.1  -  CHAPTER 2: FILTERING AND SHORTLISTING
+REQUIREMENT: Turn free-text salary into numbers, honestly
+THIS FILE IS ONE STAND-ALONE PIECE. IT IS NOT AN APP.
+Runs alone:  python salary_parser.py --demo     |     python salary_parser.py --selftest
+Browser view: open index.html (demo and self-test buttons).
+Depends on: nothing
+=====================================================================
+This file is index.html because this environment writes one HTML file.
+The Python CLI source is embedded below and can be downloaded as salary_parser.py.
+Only piece 2.1 is built. No other pieces, no app, no navigation, no framework,
+no shared base code, no tying together, no real data, no secrets, no personal data,
+no outside calls, no database, no live scraping, no form submission, no invented facts.
+After the piece, stop and wait for "next".
+=====================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIECE 2.1 | CHAPTER 2 | Turn free-text salary into numbers, honestly</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 18px; line-height: 1.45; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    .banner { background: #e0f2fe; border: 1px solid #0284c7; border-left: 6px solid #0284c7; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+    .overline { font-size: 12px; letter-spacing: 0.03em; color: #075985; }
+    .banner-title { font-size: 20px; font-weight: 700; margin-top: 4px; color: #0c4a6e; }
+    .banner-sub { font-size: 14px; margin-top: 5px; color: #075985; }
+    .box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+    .box h2 { font-size: 17px; margin: 0 0 8px 0; color: #0f172a; }
+    .box p, .box li { font-size: 14px; }
+    summary { cursor: pointer; font-weight: 700; color: #075985; }
+    button { background: #0369a1; color: #ffffff; border: 0; border-radius: 6px; padding: 8px 12px; font-size: 14px; cursor: pointer; margin-right: 8px; }
+    button:hover { background: #075985; }
+    .muted { color: #475569; font-size: 13px; }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table.data-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+    table.data-table th, table.data-table td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; white-space: nowrap; }
+    table.data-table th { background: #f1f5f9; position: sticky; top: 0; }
+    table.data-table tr:nth-child(even) { background: #f8fafc; }
+    .output { font-family: Consolas, "Courier New", monospace; background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 6px; white-space: pre-wrap; }
+    .output.pass { background: #14532d; color: #dcfce7; }
+    .output.fail { background: #7f1d1d; color: #fee2e2; }
+    pre.code { font-family: Consolas, "Courier New", monospace; font-size: 12px; background: #f1f5f9; color: #0f172a; padding: 10px; border-radius: 6px; white-space: pre-wrap; overflow-x: auto; max-height: 420px; }
+    ul { margin: 6px 0 0 20px; padding: 0; }
+    .finish { font-weight: 700; color: #075985; margin-top: 16px; }
+    code.inline { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner" id="requirement-banner">
+      <div class="overline">PIECE 2.1  |  CHAPTER 2: Filtering and shortlisting  |  Understand salary text without guessing</div>
+      <div class="banner-title">PIECE 2.1 | CHAPTER 2 | Turn free-text salary into numbers, honestly</div>
+      <div class="banner-sub">Stand-alone piece. It is not the app. It does only this one requirement.</div>
+    </div>
+
+    <details class="box" id="what-it-does">
+      <summary>What this piece does / does not do</summary>
+      <p><strong>What this piece does (plain English, 3-5 lines):</strong></p>
+      <p>It takes one free-text salary string and returns numbers plus a trust label. It handles ranges, k shorthand, periods, source flags, unknown phrases, non-GBP symbols and the 10,000 annual-size rule. It shows 30 fake salary strings in a demo table and runs 38 plain self-test checks. The Python version is embedded below as a downloadable CLI file.</p>
+      <p><strong>What it deliberately does NOT do:</strong></p>
+      <p>It does not read a database, call a website, score a job, shortlist a job, tailor a CV, pre-fill a form, submit anything, or connect to pieces 2.2 to 2.11. It does not guess a period or currency. It does not contain navigation, a home page, a framework, shared base code, or any other piece.</p>
+    </details>
+
+    <section class="box">
+      <h2>File: index.html</h2>
+      <p><strong>Depends on:</strong> nothing.</p>
+      <p><strong>Reads:</strong> no files or tables in the browser. The downloaded Python demo reads only the temporary sample file it creates next to itself.</p>
+      <p><strong>Writes:</strong> no persistent files or tables. The downloaded Python demo writes one temporary sample file and removes it automatically. The download button saves <code class="inline">salary_parser.py</code> only when you click it.</p>
+    </section>
+
+    <section class="box">
+      <h2>How to run</h2>
+      <p>- Demo: <code class="inline">python salary_parser.py --demo</code></p>
+      <p>- Self-test: <code class="inline">python salary_parser.py --selftest</code></p>
+      <p>- Page: open <code class="inline">index.html</code> in a browser, then use the Run demo and Run self-test buttons.</p>
+      <p>- Download: click <strong>Download salary_parser.py</strong> to save the Python CLI file.</p>
+      <p class="muted">Streamlit is not used here, so <code class="inline">streamlit run</code> and <code class="inline">width="stretch"</code> are not applicable.</p>
+    </section>
+
+    <section class="box">
+      <h2>Demo</h2>
+      <button id="runDemo" type="button">Run demo</button>
+      <span id="demoCount" class="muted"></span>
+      <div id="demoOutput" class="table-wrap"></div>
+    </section>
+
+    <section class="box">
+      <h2>Self-test</h2>
+      <button id="runSelfTest" type="button">Run self-test</button>
+      <pre id="selftestOutput" class="output">Not run yet.</pre>
+    </section>
+
+    <section class="box">
+      <h2>Python CLI source</h2>
+      <p>The complete Python file is embedded in this one HTML file. It has its own copy of the parser, its own demo data and its own self-test. It imports no other piece.</p>
+      <button id="downloadPy" type="button">Download salary_parser.py</button>
+      <details>
+        <summary>Show embedded Python source</summary>
+        <pre id="pySourceView" class="code"></pre>
+      </details>
+    </section>
+
+    <section class="box">
+      <h2>What I should see (so I can check it worked)</h2>
+      <p>After clicking Run demo: a table with 30 rows of fake salary strings, with columns for min, max, currency, period, annual figures, estimate figures, trust and notes. The notes include phrases such as <code class="inline">could not tell period</code>, <code class="inline">could not tell currency</code>, <code class="inline">not GBP</code>, <code class="inline">bonus mentioned</code> and <code class="inline">range endpoints swapped</code>.</p>
+      <p>After clicking Run self-test: <code class="inline">SELFTEST PASSED (38 checks)</code>. If a check fails, it says <code class="inline">SELFTEST FAILED:</code> followed by the check name.</p>
+      <p>After running the downloaded Python file: <code class="inline">python salary_parser.py --demo</code> prints a 30-row plain-text table and says the temporary sample file was removed; <code class="inline">python salary_parser.py --selftest</code> prints <code class="inline">SELFTEST PASSED (38 checks)</code>.</p>
+    </section>
+
+    <section class="box">
+      <h2>Assumptions</h2>
+      <ul>
+        <li>This environment only writes one <code class="inline">index.html</code> file, so the piece is delivered as a single labelled HTML page with the Python CLI source embedded for download. That is the one deliberate deviation from the requested Streamlit or plain Python file format.</li>
+        <li>Only piece 2.1 is built in this reply, because the ONE RULE says one piece per reply. Pieces 2.2 to 2.11 are not built.</li>
+        <li>The requirement 2.1 return schema uses <code class="inline">None</code> and empty strings for unknown values, so <code class="inline">_unknown_</code> is treated only as an input token, not as an output value. Notes say <code class="inline">could not tell</code> when the parser cannot work something out.</li>
+        <li>Only one trailing parenthetical source flag is handled. If several are present, the last one wins; this is listed under Suggestions (not built).</li>
+        <li>A bare number with no pound sign or GBP text gets <code class="inline">currency = ""</code> and a <code class="inline">could not tell currency</code> note, but the numbers are still parsed because <code class="inline">30000-35000</code> is a required format.</li>
+        <li>A single number such as <code class="inline">£45,500</code> is treated as both min and max.</li>
+        <li>The <code class="inline">(unreliable)</code> flag keeps the raw and annual numbers but marks trust as unreliable. The <code class="inline">(period not stated; not an annual figure)</code> flag keeps raw numbers but stores no annual or estimate numbers.</li>
+        <li>Hourly, daily, weekly and monthly conversions go only into the <code class="inline">estimate_annual_*</code> fields, using the fixed constants, and are clearly labelled as estimates.</li>
+        <li>No dates, no real databases, no real personal data, no secrets, no API keys, no outside service calls and no quota counting are needed. No extra dependency and no pip install line are needed.</li>
+        <li>The Python code is Python 3.10 on Windows 11, standard library only, and uses <code class="inline">pathlib</code> for the demo temp folder. Console output is plain text with no emojis.</li>
+      </ul>
+    </section>
+
+    <section class="box">
+      <h2>Suggestions (not built)</h2>
+      <ul>
+        <li>Handle several trailing source flags in one salary string.</li>
+        <li>Handle pro-rata, FTE, or "depending on experience" wording.</li>
+        <li>Handle other currencies with an explicit conversion, but only with a known rate and never by guessing.</li>
+        <li>Add a command line option to parse one string directly; not built because it was not asked for.</li>
+      </ul>
+    </section>
+
+    <section class="box">
+      <h2>Integration notes (for the tool that will connect the pieces later)</h2>
+      <ul>
+        <li><strong>Tables/columns/files this piece uses:</strong> none. It does not open <code class="inline">merged.sqlite</code>, <code class="inline">scores.sqlite</code>, <code class="inline">shortlist.sqlite</code>, <code class="inline">profile.json</code>, <code class="inline">visits.json</code>, <code class="inline">queue.sqlite</code> or any CSV. No read-only SQLite connection is needed. The page does not load tens of thousands of rows because it loads no table at all.</li>
+        <li><strong>Functions another piece could call (name, inputs, outputs):</strong> in Python, <code class="inline">parse_salary(text) -> dict</code>. Input is one salary string. Output always has the keys <code class="inline">min</code>, <code class="inline">max</code>, <code class="inline">currency</code>, <code class="inline">period</code>, <code class="inline">annual_min</code>, <code class="inline">annual_max</code>, <code class="inline">estimate_annual_min</code>, <code class="inline">estimate_annual_max</code>, <code class="inline">trust</code> and <code class="inline">notes</code>. In the browser, the same shape is available as <code class="inline">parseSalary(text)</code>.</li>
+        <li><strong>Anything that needs changing when it uses the real data instead of the demo data:</strong> pass the free-text value from <code class="inline">jobs_merged.salary</code> into <code class="inline">parse_salary</code>. Keep <code class="inline">_unknown_</code> as an input token. Do not pass a DataFrame or a whole table. Do not change <code class="inline">merged.sqlite</code>. If another piece already has a salary reader, this file still keeps its own copy, as the chapter rules require.</li>
+      </ul>
+    </section>
+
+    <p class="finish">Piece finished. Tell me "next" for the next piece, or tell me what to change.</p>
+  </div>
+
+  <script type="text/plain" id="python-source">
+"""
+=====================================================================
+PIECE 2.1  -  CHAPTER 2: FILTERING AND SHORTLISTING
+REQUIREMENT: Turn free-text salary into numbers, honestly
+THIS FILE IS ONE STAND-ALONE PIECE. IT IS NOT AN APP.
+Runs alone:  python salary_parser.py --demo     |     python salary_parser.py --selftest
+Depends on: nothing
+=====================================================================
+"""
+
+# This is the whole piece. It does not import any other piece.
+# Beginner note: the job is only "one salary string in, one honest dictionary out".
+
+from __future__ import annotations
+
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+# Editable constants. Hourly and daily conversions are estimates only.
+DAYS_PER_YEAR = 260
+WEEKS_PER_YEAR = 52
+MONTHS_PER_YEAR = 12
+HOURS_PER_YEAR = 1950
+
+UNKNOWN = "_unknown_"
+
+RETURN_KEYS = (
+    "min", "max", "currency", "period",
+    "annual_min", "annual_max",
+    "estimate_annual_min", "estimate_annual_max",
+    "trust", "notes",
+)
+
+FACTORS = {
+    "month": (MONTHS_PER_YEAR, "months"),
+    "week": (WEEKS_PER_YEAR, "weeks"),
+    "day": (DAYS_PER_YEAR, "days"),
+    "hour": (HOURS_PER_YEAR, "hours"),
+}
+
+# Period words are checked in order. The first match wins.
+PERIOD_PATTERNS = [
+    ("year", [
+        r"\bper\s+annum\b", r"\bp\.a\.(?=\W|$)", r"\bpa(?=\W|$)",
+        r"\ba\s+year\b", r"\bper\s+year\b", r"\bannual(?:ly)?\b", r"\bannum\b",
+    ]),
+    ("month", [
+        r"\bper\s+month\b", r"\bmonthly\b", r"\bpcm\b", r"\ba\s+month\b",
+    ]),
+    ("week", [
+        r"\bper\s+week\b", r"\bweekly\b", r"\bpw\b", r"\ba\s+week\b",
+    ]),
+    ("day", [
+        r"\bper\s+day\b", r"\bdaily\b", r"\bper\s+diem\b", r"\ba\s+day\b",
+    ]),
+    ("hour", [
+        r"\bper\s+hour\b", r"\bhourly\b", r"\bph\b", r"\ba\s+hour\b",
+    ]),
+]
+
+# 30 fake strings. There is no real job data and no personal data here.
+DEMO_SALARIES = [
+    "£30,000 - £35,000",
+    "£30k-£35k",
+    "£30,000 to £35,000",
+    "30000-35000",
+    "£45,500",
+    "£45k",
+    "£180.00 - £220.00 per day",
+    "£12.50 per hour",
+    "£2,500 per month",
+    "£500 per week",
+    "£23,000 per annum",
+    "£23,000 p.a.",
+    "£23,000 a year",
+    "up to £40,000",
+    "from £30,000",
+    "£30,000+",
+    "£30,000 plus bonus",
+    "Competitive",
+    "Negotiable",
+    "DOE",
+    "Attractive package",
+    "_unknown_",
+    "",
+    "£23,000 (estimated)",
+    "£45,000 (unreliable)",
+    "£12 (period not stated; not an annual figure)",
+    "9999",
+    "10000",
+    "€30,000 - €35,000",
+    "$45,000",
+]
+
+
+def _blank():
+    """Return every key, so callers never have to check if a key exists."""
+    return {
+        "min": None,
+        "max": None,
+        "currency": "",
+        "period": "unknown",
+        "annual_min": None,
+        "annual_max": None,
+        "estimate_annual_min": None,
+        "estimate_annual_max": None,
+        "trust": "unknown",
+        "notes": [],
+    }
+
+
+def _add_note(result, note):
+    """Keep short notes in a list, without repeating the same note."""
+    if note not in result["notes"]:
+        result["notes"].append(note)
+
+
+def _period_from_text(text):
+    """Find a stated period. Return an empty string when none is stated."""
+    lowered = text.lower()
+    for period, patterns in PERIOD_PATTERNS:
+        for pattern in patterns:
+            if re.search(pattern, lowered, re.IGNORECASE):
+                return period
+    return ""
+
+
+def _extract_numbers(text):
+    """Find numbers with optional pound sign, commas, decimals and k."""
+    pattern = re.compile(r"£?\s*(\d[\d,]*(?:\.\d+)?)\s*([kK])?")
+    found = []
+    for match in pattern.finditer(text):
+        value = float(match.group(1).replace(",", ""))
+        if match.group(2):
+            value *= 1000
+        found.append({
+            "value": value,
+            "start": match.start(),
+            "end": match.end(),
+            "raw": match.group(0),
+        })
+    return found
+
+
+def parse_salary(text) -> dict:
+    """Pure function: one salary string in, one honest dictionary out."""
+    result = _blank()
+    source = "" if text is None else str(text).strip()
+
+    # Empty text and the literal unknown token mean we could not tell.
+    if source == "" or source == UNKNOWN:
+        _add_note(result, "no salary number found")
+        _add_note(result, "could not tell salary numbers")
+        return result
+
+    # Euro or dollar text is not treated as GBP, and no numbers are guessed.
+    if re.search(r"[€$]|\b(?:EUR|USD|euro|dollar)\b", source, re.IGNORECASE):
+        _add_note(result, "not GBP")
+        _add_note(result, "could not tell salary numbers")
+        return result
+
+    # Source flags live at the end of the string in the sample data.
+    flag_estimated = bool(re.search(r"\(\s*estimated\s*\)\s*$", source, re.IGNORECASE))
+    flag_unreliable = bool(re.search(r"\(\s*unreliable\s*\)\s*$", source, re.IGNORECASE))
+    flag_period_not_stated = bool(
+        re.search(r"\(\s*period not stated[^)]*\)\s*$", source, re.IGNORECASE)
+    )
+    cleaned = re.sub(
+        r"\((?:estimated|unreliable|period not stated[^)]*)\)\s*$",
+        "", source, flags=re.IGNORECASE,
+    ).strip()
+
+    if cleaned == "" or cleaned == UNKNOWN:
+        _add_note(result, "no salary number found")
+        _add_note(result, "could not tell salary numbers")
+        return result
+
+    has_gbp = bool(re.search(r"£|\bGBP\b", cleaned, re.IGNORECASE))
+    if has_gbp:
+        result["currency"] = "GBP"
+
+    numbers = _extract_numbers(cleaned)
+    if not numbers:
+        _add_note(result, "no salary number found")
+        _add_note(result, "could not tell salary numbers")
+        return result
+
+    # A number was stated. Flags below can still lower the trust label.
+    result["trust"] = "stated"
+    if not has_gbp:
+        _add_note(result, "currency not stated; numbers kept")
+        _add_note(result, "could not tell currency")
+
+    lowered = cleaned.lower()
+
+    if len(numbers) >= 2:
+        separator = cleaned[numbers[0]["end"]:numbers[1]["start"]]
+        is_range = bool(re.search(r"[-–—]|\bto\b", separator, re.IGNORECASE)) or (
+            bool(re.search(r"\bto\b", lowered, re.IGNORECASE))
+            and not bool(re.search(r"\bup\s+to\b", lowered, re.IGNORECASE))
+        )
+        if is_range:
+            result["min"] = numbers[0]["value"]
+            result["max"] = numbers[1]["value"]
+            if len(numbers) > 2:
+                _add_note(result, "extra numbers ignored")
+        else:
+            values = [item["value"] for item in numbers]
+            result["min"] = min(values)
+            result["max"] = max(values)
+            _add_note(result, "two numbers without a clear separator; used lowest and highest")
+    else:
+        value = numbers[0]["value"]
+        if re.search(r"\bup\s+to\b", lowered, re.IGNORECASE):
+            result["max"] = value
+            _add_note(result, "maximum only")
+        elif (
+            re.search(r"\bfrom\b", lowered, re.IGNORECASE)
+            or re.search(r"\+\s*$", cleaned)
+            or re.search(r"\bplus\s+bonus\b", lowered, re.IGNORECASE)
+        ):
+            result["min"] = value
+            if re.search(r"\bplus\s+bonus\b", lowered, re.IGNORECASE):
+                _add_note(result, "bonus mentioned")
+            else:
+                _add_note(result, "minimum only")
+        else:
+            result["min"] = value
+            result["max"] = value
+
+    # A reversed range is flagged and swapped, never deleted.
+    if result["min"] is not None and result["max"] is not None and result["min"] > result["max"]:
+        result["min"], result["max"] = result["max"], result["min"]
+        _add_note(result, "range endpoints swapped")
+
+    if flag_estimated:
+        result["trust"] = "estimated_by_source"
+        _add_note(result, "source says estimated")
+    if flag_unreliable:
+        result["trust"] = "unreliable"
+        _add_note(result, "source flagged unreliable")
+    if flag_period_not_stated:
+        result["trust"] = "unreliable"
+        _add_note(result, "period not stated; no annual figure")
+
+    if flag_period_not_stated:
+        result["period"] = "unknown"
+        _add_note(result, "could not tell period")
+    else:
+        stated_period = _period_from_text(cleaned)
+        if stated_period:
+            result["period"] = stated_period
+        else:
+            present = [value for value in (result["min"], result["max"]) if value is not None]
+            low = min(present) if present else None
+            if low is not None and low >= 10000:
+                result["period"] = "year"
+                _add_note(result, "no period stated; treated as annual by the 10,000 rule")
+            else:
+                result["period"] = "unknown"
+                _add_note(result, "number too small to be an annual salary")
+                _add_note(result, "could not tell period")
+
+    # Only a true year goes into annual_*. Other periods go into estimate_annual_*.
+    if result["period"] == "year":
+        result["annual_min"] = result["min"]
+        result["annual_max"] = result["max"]
+        _add_note(result, "annual figure")
+    elif result["period"] in FACTORS:
+        factor, unit = FACTORS[result["period"]]
+        if result["min"] is not None:
+            result["estimate_annual_min"] = result["min"] * factor
+        if result["max"] is not None:
+            result["estimate_annual_max"] = result["max"] * factor
+        _add_note(result, f"annual estimate uses {factor} {unit} per year")
+        _add_note(result, "estimate only; not a stated annual salary")
+    else:
+        _add_note(result, "no annual or estimate numbers")
+
+    return result
+
+
+def _short(value):
+    """Print None and whole-number floats in a boring, readable way."""
+    if value is None:
+        return "None"
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
+
+
+def demo():
+    """Create tiny fake sample data next to this script, then show the table."""
+    print("PIECE 2.1 | CHAPTER 2 | Turn free-text salary into numbers, honestly")
+    print("Demo mode: 30 fake salary strings. No real data.")
+    script_folder = Path(__file__).resolve().parent
+    with tempfile.TemporaryDirectory(prefix="salary_parser_demo_", dir=str(script_folder)) as folder:
+        sample_path = Path(folder) / "salary_samples.txt"
+        sample_path.write_text("\n".join(DEMO_SALARIES) + "\n", encoding="utf-8")
+        samples = sample_path.read_text(encoding="utf-8").splitlines()
+        print(f"Temporary sample file: {sample_path}")
+        print(f"Sample rows read: {len(samples)}")
+        header = (
+            f"{'#':>2} | {'sample':<44} | {'min':>10} | {'max':>10} | {'cur':>3} | "
+            f"{'period':>7} | {'annual_min':>11} | {'annual_max':>11} | "
+            f"{'est_min':>10} | {'est_max':>10} | {'trust':<20} | notes"
+        )
+        print(header)
+        print("-" * len(header))
+        for index, text in enumerate(samples, 1):
+            item = parse_salary(text)
+            row = (
+                f"{index:>2} | {text!r:<44} | {_short(item['min']):>10} | "
+                f"{_short(item['max']):>10} | {item['currency']:>3} | "
+                f"{item['period']:>7} | {_short(item['annual_min']):>11} | "
+                f"{_short(item['annual_max']):>11} | "
+                f"{_short(item['estimate_annual_min']):>10} | "
+                f"{_short(item['estimate_annual_max']):>10} | "
+                f"{item['trust']:<20} | {'; '.join(item['notes'])}"
+            )
+            print(row)
+        print("Temporary folder and sample file removed automatically.")
+
+
+def run_selftest():
+    """Run plain assert checks. Return how many checks ran."""
+    checks = 0
+
+    def check(name, condition):
+        nonlocal checks
+        checks += 1
+        assert condition, name
+
+    def near(first, second):
+        if first is None or second is None:
+            return first is second
+        return abs(float(first) - float(second)) < 1e-6
+
+    item = parse_salary("£30,000 - £35,000")
+    check("all keys present", all(key in item for key in RETURN_KEYS))
+    check(
+        "£30,000 - £35,000",
+        near(item["min"], 30000) and near(item["max"], 35000)
+        and item["currency"] == "GBP" and item["period"] == "year"
+        and near(item["annual_min"], 30000) and near(item["annual_max"], 35000)
+        and item["trust"] == "stated",
+    )
+
+    item = parse_salary("£30k-£35k")
+    check("£30k-£35k", near(item["min"], 30000) and near(item["max"], 35000) and item["period"] == "year")
+    item = parse_salary("£30,000 to £35,000")
+    check("£30,000 to £35,000", near(item["min"], 30000) and near(item["max"], 35000) and item["period"] == "year")
+    item = parse_salary("30000-35000")
+    check("30000-35000", near(item["min"], 30000) and near(item["max"], 35000) and item["period"] == "year" and item["currency"] == "")
+    item = parse_salary("£45,500")
+    check("£45,500", near(item["min"], 45500) and near(item["max"], 45500) and near(item["annual_min"], 45500) and near(item["annual_max"], 45500))
+    item = parse_salary("£45k")
+    check("£45k", near(item["min"], 45000) and near(item["max"], 45000) and item["period"] == "year")
+
+    item = parse_salary("£180.00 - £220.00 per day")
+    check("per day range", near(item["min"], 180) and near(item["max"], 220) and item["period"] == "day" and item["annual_min"] is None and near(item["estimate_annual_min"], 46800) and near(item["estimate_annual_max"], 57200))
+    item = parse_salary("£12.50 per hour")
+    check("per hour", item["period"] == "hour" and near(item["estimate_annual_min"], 24375) and near(item["estimate_annual_max"], 24375))
+    item = parse_salary("£2,500 per month")
+    check("per month", item["period"] == "month" and near(item["estimate_annual_min"], 30000) and near(item["estimate_annual_max"], 30000))
+    item = parse_salary("£500 per week")
+    check("per week", item["period"] == "week" and near(item["estimate_annual_min"], 26000) and near(item["estimate_annual_max"], 26000))
+    item = parse_salary("£23,000 per annum")
+    check("per annum", item["period"] == "year" and near(item["annual_min"], 23000) and near(item["annual_max"], 23000))
+    item = parse_salary("£23,000 p.a.")
+    check("p.a.", item["period"] == "year" and near(item["annual_min"], 23000))
+    item = parse_salary("£23,000 a year")
+    check("a year", item["period"] == "year" and near(item["annual_min"], 23000))
+
+    item = parse_salary("up to £40,000")
+    check("up to", item["min"] is None and near(item["max"], 40000) and item["annual_min"] is None and near(item["annual_max"], 40000))
+    item = parse_salary("from £30,000")
+    check("from", near(item["min"], 30000) and item["max"] is None and near(item["annual_min"], 30000) and item["annual_max"] is None)
+    item = parse_salary("£30,000+")
+    check("plus sign", near(item["min"], 30000) and item["max"] is None and item["period"] == "year")
+    item = parse_salary("£30,000 plus bonus")
+    check("plus bonus", near(item["min"], 30000) and item["max"] is None and "bonus mentioned" in item["notes"])
+
+    for phrase in ("Competitive", "Negotiable", "DOE", "Attractive package"):
+        item = parse_salary(phrase)
+        check(phrase, item["min"] is None and item["max"] is None and item["trust"] == "unknown")
+
+    item = parse_salary("_unknown_")
+    check("_unknown_", item["min"] is None and item["max"] is None and item["trust"] == "unknown")
+    item = parse_salary("")
+    check("empty string", item["min"] is None and item["max"] is None and item["trust"] == "unknown")
+
+    item = parse_salary("£23,000 (estimated)")
+    check("estimated flag", item["trust"] == "estimated_by_source" and item["period"] == "year" and near(item["annual_min"], 23000))
+    item = parse_salary("£45,000 (unreliable)")
+    check("unreliable flag", item["trust"] == "unreliable" and item["period"] == "year" and near(item["annual_min"], 45000))
+    item = parse_salary("£12 (period not stated; not an annual figure)")
+    check("period not stated flag", item["period"] == "unknown" and item["trust"] == "unreliable" and item["annual_min"] is None and item["estimate_annual_min"] is None and "no annual or estimate numbers" in item["notes"])
+
+    item = parse_salary("9999")
+    check("9999 boundary", item["period"] == "unknown" and item["annual_min"] is None and "number too small to be an annual salary" in item["notes"])
+    item = parse_salary("10000")
+    check("10000 boundary", item["period"] == "year" and near(item["annual_min"], 10000))
+
+    item = parse_salary("€30,000 - €35,000")
+    check("euro range", item["currency"] == "" and item["min"] is None and item["max"] is None and item["trust"] == "unknown" and "not GBP" in item["notes"])
+    item = parse_salary("$45,000")
+    check("dollar", item["currency"] == "" and item["min"] is None and "not GBP" in item["notes"])
+
+    item = parse_salary("£40,000 - £30,000")
+    check("swapped range", near(item["min"], 30000) and near(item["max"], 40000) and "range endpoints swapped" in item["notes"])
+    item = parse_salary("£12")
+    check("bare 12", item["period"] == "unknown" and item["annual_min"] is None)
+    item = parse_salary("£30,000 - £35,000 per month")
+    check("range per month", item["period"] == "month" and near(item["estimate_annual_min"], 360000) and near(item["estimate_annual_max"], 420000))
+    item = parse_salary("£23,000 pa")
+    check("pa abbreviation", item["period"] == "year" and near(item["annual_min"], 23000))
+    item = parse_salary("£500 pw")
+    check("pw abbreviation", item["period"] == "week" and near(item["estimate_annual_min"], 26000))
+    check("same input same result", parse_salary("£45,500") == parse_salary("£45,500"))
+    item = parse_salary("")
+    check("all keys present on empty string", all(key in item for key in RETURN_KEYS))
+
+    return checks
+
+
+def main():
+    args = sys.argv[1:]
+    if args == ["--demo"]:
+        demo()
+    elif args == ["--selftest"]:
+        try:
+            count = run_selftest()
+        except AssertionError as exc:
+            print(f"SELFTEST FAILED: {exc}")
+            sys.exit(1)
+        except Exception as exc:
+            print(f"SELFTEST FAILED: unexpected error: {exc}")
+            sys.exit(1)
+        print(f"SELFTEST PASSED ({count} checks)")
+    else:
+        print("Usage:")
+        print("  python salary_parser.py --demo")
+        print("  python salary_parser.py --selftest")
+
+
+if __name__ == "__main__":
+    main()
+  </script>
+
+  <script>
+  /* Browser copy of the same boring parser. It does not import any other piece. */
+  const DAYS_PER_YEAR = 260;
+  const WEEKS_PER_YEAR = 52;
+  const MONTHS_PER_YEAR = 12;
+  const HOURS_PER_YEAR = 1950;
+  const UNKNOWN = "_unknown_";
+
+  const RETURN_KEYS = [
+    "min", "max", "currency", "period",
+    "annual_min", "annual_max",
+    "estimate_annual_min", "estimate_annual_max",
+    "trust", "notes"
+  ];
+
+  const FACTORS = {
+    month: { factor: MONTHS_PER_YEAR, unit: "months" },
+    week: { factor: WEEKS_PER_YEAR, unit: "weeks" },
+    day: { factor: DAYS_PER_YEAR, unit: "days" },
+    hour: { factor: HOURS_PER_YEAR, unit: "hours" }
+  };
+
+  const PERIOD_PATTERNS = [
+    ["year", [
+      /\bper\s+annum\b/i, /\bp\.a\.(?=\W|$)/i, /\bpa(?=\W|$)/i,
+      /\ba\s+year\b/i, /\bper\s+year\b/i, /\bannual(?:ly)?\b/i, /\bannum\b/i
+    ]],
+    ["month", [
+      /\bper\s+month\b/i, /\bmonthly\b/i, /\bpcm\b/i, /\ba\s+month\b/i
+    ]],
+    ["week", [
+      /\bper\s+week\b/i, /\bweekly\b/i, /\bpw\b/i, /\ba\s+week\b/i
+    ]],
+    ["day", [
+      /\bper\s+day\b/i, /\bdaily\b/i, /\bper\s+diem\b/i, /\ba\s+day\b/i
+    ]],
+    ["hour", [
+      /\bper\s+hour\b/i, /\bhourly\b/i, /\bph\b/i, /\ba\s+hour\b/i
+    ]]
+  ];
+
+  const DEMO_SALARIES = [
+    "£30,000 - £35,000",
+    "£30k-£35k",
+    "£30,000 to £35,000",
+    "30000-35000",
+    "£45,500",
+    "£45k",
+    "£180.00 - £220.00 per day",
+    "£12.50 per hour",
+    "£2,500 per month",
+    "£500 per week",
+    "£23,000 per annum",
+    "£23,000 p.a.",
+    "£23,000 a year",
+    "up to £40,000",
+    "from £30,000",
+    "£30,000+",
+    "£30,000 plus bonus",
+    "Competitive",
+    "Negotiable",
+    "DOE",
+    "Attractive package",
+    "_unknown_",
+    "",
+    "£23,000 (estimated)",
+    "£45,000 (unreliable)",
+    "£12 (period not stated; not an annual figure)",
+    "9999",
+    "10000",
+    "€30,000 - €35,000",
+    "$45,000"
+  ];
+
+  function blankResult() {
+    return {
+      min: null, max: null, currency: "", period: "unknown",
+      annual_min: null, annual_max: null,
+      estimate_annual_min: null, estimate_annual_max: null,
+      trust: "unknown", notes: []
+    };
+  }
+
+  function addNote(result, note) {
+    if (!result.notes.includes(note)) result.notes.push(note);
+  }
+
+  function periodFromText(text) {
+    const lowered = text.toLowerCase();
+    for (const [period, patterns] of PERIOD_PATTERNS) {
+      for (const pattern of patterns) {
+        if (pattern.test(lowered)) return period;
+      }
+    }
+    return "";
+  }
+
+  function extractNumbers(text) {
+    const pattern = /£?\s*(\d[\d,]*(?:\.\d+)?)\s*([kK])?/g;
+    const found = [];
+    let match;
+    while ((match = pattern.exec(text)) !== null) {
+      let value = Number(match[1].replace(/,/g, ""));
+      if (match[2]) value *= 1000;
+      found.push({
+        value: value,
+        start: match.index,
+        end: match.index + match[0].length,
+        raw: match[0]
+      });
+    }
+    return found;
+  }
+
+  function parseSalary(text) {
+    const result = blankResult();
+    const source = String(text == null ? "" : text).trim();
+
+    if (source === "" || source === UNKNOWN) {
+      addNote(result, "no salary number found");
+      addNote(result, "could not tell salary numbers");
+      return result;
+    }
+
+    if (/[€$]|\b(?:EUR|USD|euro|dollar)\b/i.test(source)) {
+      addNote(result, "not GBP");
+      addNote(result, "could not tell salary numbers");
+      return result;
+    }
+
+    const flagEstimated = /\(\s*estimated\s*\)\s*$/i.test(source);
+    const flagUnreliable = /\(\s*unreliable\s*\)\s*$/i.test(source);
+    const flagPeriodNotStated = /\(\s*period not stated[^)]*\)\s*$/i.test(source);
+    const cleaned = source.replace(/\((?:estimated|unreliable|period not stated[^)]*)\)\s*$/i, "").trim();
+
+    if (cleaned === "" || cleaned === UNKNOWN) {
+      addNote(result, "no salary number found");
+      addNote(result, "could not tell salary numbers");
+      return result;
+    }
+
+    const hasGbp = /£|\bGBP\b/i.test(cleaned);
+    if (hasGbp) result.currency = "GBP";
+
+    const numbers = extractNumbers(cleaned);
+    if (numbers.length === 0) {
+      addNote(result, "no salary number found");
+      addNote(result, "could not tell salary numbers");
+      return result;
+    }
+
+    result.trust = "stated";
+    if (!hasGbp) {
+      addNote(result, "currency not stated; numbers kept");
+      addNote(result, "could not tell currency");
+    }
+
+    const lowered = cleaned.toLowerCase();
+
+    if (numbers.length >= 2) {
+      const separator = cleaned.slice(numbers[0].end, numbers[1].start);
+      const isRange = /[-–—]/.test(separator)
+        || /\bto\b/i.test(separator)
+        || (/\bto\b/i.test(lowered) && !/\bup\s+to\b/i.test(lowered));
+      if (isRange) {
+        result.min = numbers[0].value;
+        result.max = numbers[1].value;
+        if (numbers.length > 2) addNote(result, "extra numbers ignored");
+      } else {
+        const values = numbers.map(item => item.value);
+        result.min = Math.min(...values);
+        result.max = Math.max(...values);
+        addNote(result, "two numbers without a clear separator; used lowest and highest");
+      }
+    } else {
+      const value = numbers[0].value;
+      if (/\bup\s+to\b/i.test(lowered)) {
+        result.max = value;
+        addNote(result, "maximum only");
+      } else if (/\bfrom\b/i.test(lowered) || /\+\s*$/.test(cleaned) || /\bplus\s+bonus\b/i.test(lowered)) {
+        result.min = value;
+        if (/\bplus\s+bonus\b/i.test(lowered)) addNote(result, "bonus mentioned");
+        else addNote(result, "minimum only");
+      } else {
+        result.min = value;
+        result.max = value;
+      }
+    }
+
+    if (result.min !== null && result.max !== null && result.min > result.max) {
+      const oldMin = result.min;
+      result.min = result.max;
+      result.max = oldMin;
+      addNote(result, "range endpoints swapped");
+    }
+
+    if (flagEstimated) {
+      result.trust = "estimated_by_source";
+      addNote(result, "source says estimated");
+    }
+    if (flagUnreliable) {
+      result.trust = "unreliable";
+      addNote(result, "source flagged unreliable");
+    }
+    if (flagPeriodNotStated) {
+      result.trust = "unreliable";
+      addNote(result, "period not stated; no annual figure");
+    }
+
+    if (flagPeriodNotStated) {
+      result.period = "unknown";
+      addNote(result, "could not tell period");
+    } else {
+      const statedPeriod = periodFromText(cleaned);
+      if (statedPeriod) {
+        result.period = statedPeriod;
+      } else {
+        const present = [result.min, result.max].filter(value => value !== null);
+        const low = present.length ? Math.min(...present) : null;
+        if (low !== null && low >= 10000) {
+          result.period = "year";
+          addNote(result, "no period stated; treated as annual by the 10,000 rule");
+        } else {
+          result.period = "unknown";
+          addNote(result, "number too small to be an annual salary");
+          addNote(result, "could not tell period");
+        }
+      }
+    }
+
+    if (result.period === "year") {
+      result.annual_min = result.min;
+      result.annual_max = result.max;
+      addNote(result, "annual figure");
+    } else if (Object.prototype.hasOwnProperty.call(FACTORS, result.period)) {
+      const factor = FACTORS[result.period].factor;
+      const unit = FACTORS[result.period].unit;
+      if (result.min !== null) result.estimate_annual_min = result.min * factor;
+      if (result.max !== null) result.estimate_annual_max = result.max * factor;
+      addNote(result, `annual estimate uses ${factor} ${unit} per year`);
+      addNote(result, "estimate only; not a stated annual salary");
+    } else {
+      addNote(result, "no annual or estimate numbers");
+    }
+
+    return result;
+  }
+
+  function fmt(value) {
+    if (value === null || value === undefined) return "None";
+    return String(value);
+  }
+
+  function renderDemo() {
+    const host = document.getElementById("demoOutput");
+    host.replaceChildren();
+    const table = document.createElement("table");
+    table.className = "data-table";
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    const columns = [
+      "#", "sample", "min", "max", "currency", "period",
+      "annual_min", "annual_max", "estimate_annual_min", "estimate_annual_max",
+      "trust", "notes"
+    ];
+    columns.forEach(name => {
+      const th = document.createElement("th");
+      th.textContent = name;
+      headerRow.appendChild(th);
+    });
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    DEMO_SALARIES.forEach((text, index) => {
+      const item = parseSalary(text);
+      const row = document.createElement("tr");
+      const values = [
+        index + 1,
+        text === "" ? "(empty string)" : text,
+        fmt(item.min), fmt(item.max), item.currency, item.period,
+        fmt(item.annual_min), fmt(item.annual_max),
+        fmt(item.estimate_annual_min), fmt(item.estimate_annual_max),
+        item.trust, item.notes.join("; ")
+      ];
+      values.forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = String(value);
+        row.appendChild(td);
+      });
+      tbody.appendChild(row);
+    });
+    table.appendChild(tbody);
+    host.appendChild(table);
+    document.getElementById("demoCount").textContent = `Showing ${DEMO_SALARIES.length} fake salary strings.`;
+  }
+
+  function runSelfTest() {
+    let checks = 0;
+    function check(name, condition) {
+      checks += 1;
+      if (!condition) throw new Error(name);
+    }
+    function near(first, second) {
+      if (first === null || second === null || first === undefined || second === undefined) return first === second;
+      return Math.abs(Number(first) - Number(second)) < 1e-6;
+    }
+
+    let item = parseSalary("£30,000 - £35,000");
+    check("all keys present", RETURN_KEYS.every(key => Object.prototype.hasOwnProperty.call(item, key)));
+    check("£30,000 - £35,000", near(item.min, 30000) && near(item.max, 35000) && item.currency === "GBP" && item.period === "year" && near(item.annual_min, 30000) && near(item.annual_max, 35000) && item.trust === "stated");
+
+    item = parseSalary("£30k-£35k");
+    check("£30k-£35k", near(item.min, 30000) && near(item.max, 35000) && item.period === "year");
+    item = parseSalary("£30,000 to £35,000");
+    check("£30,000 to £35,000", near(item.min, 30000) && near(item.max, 35000) && item.period === "year");
+    item = parseSalary("30000-35000");
+    check("30000-35000", near(item.min, 30000) && near(item.max, 35000) && item.period === "year" && item.currency === "");
+    item = parseSalary("£45,500");
+    check("£45,500", near(item.min, 45500) && near(item.max, 45500) && near(item.annual_min, 45500) && near(item.annual_max, 45500));
+    item = parseSalary("£45k");
+    check("£45k", near(item.min, 45000) && near(item.max, 45000) && item.period === "year");
+
+    item = parseSalary("£180.00 - £220.00 per day");
+    check("per day range", near(item.min, 180) && near(item.max, 220) && item.period === "day" && item.annual_min === null && near(item.estimate_annual_min, 46800) && near(item.estimate_annual_max, 57200));
+    item = parseSalary("£12.50 per hour");
+    check("per hour", item.period === "hour" && near(item.estimate_annual_min, 24375) && near(item.estimate_annual_max, 24375));
+    item = parseSalary("£2,500 per month");
+    check("per month", item.period === "month" && near(item.estimate_annual_min, 30000) && near(item.estimate_annual_max, 30000));
+    item = parseSalary("£500 per week");
+    check("per week", item.period === "week" && near(item.estimate_annual_min, 26000) && near(item.estimate_annual_max, 26000));
+    item = parseSalary("£23,000 per annum");
+    check("per annum", item.period === "year" && near(item.annual_min, 23000) && near(item.annual_max, 23000));
+    item = parseSalary("£23,000 p.a.");
+    check("p.a.", item.period === "year" && near(item.annual_min, 23000));
+    item = parseSalary("£23,000 a year");
+    check("a year", item.period === "year" && near(item.annual_min, 23000));
+
+    item = parseSalary("up to £40,000");
+    check("up to", item.min === null && near(item.max, 40000) && item.annual_min === null && near(item.annual_max, 40000));
+    item = parseSalary("from £30,000");
+    check("from", near(item.min, 30000) && item.max === null && near(item.annual_min, 30000) && item.annual_max === null);
+    item = parseSalary("£30,000+");
+    check("plus sign", near(item.min, 30000) && item.max === null && item.period === "year");
+    item = parseSalary("£30,000 plus bonus");
+    check("plus bonus", near(item.min, 30000) && item.max === null && item.notes.includes("bonus mentioned"));
+
+    ["Competitive", "Negotiable", "DOE", "Attractive package"].forEach(phrase => {
+      item = parseSalary(phrase);
+      check(phrase, item.min === null && item.max === null && item.trust === "unknown");
+    });
+
+    item = parseSalary("_unknown_");
+    check("_unknown_", item.min === null && item.max === null && item.trust === "unknown");
+    item = parseSalary("");
+    check("empty string", item.min === null && item.max === null && item.trust === "unknown");
+
+    item = parseSalary("£23,000 (estimated)");
+    check("estimated flag", item.trust === "estimated_by_source" && item.period === "year" && near(item.annual_min, 23000));
+    item = parseSalary("£45,000 (unreliable)");
+    check("unreliable flag", item.trust === "unreliable" && item.period === "year" && near(item.annual_min, 45000));
+    item = parseSalary("£12 (period not stated; not an annual figure)");
+    check("period not stated flag", item.period === "unknown" && item.trust === "unreliable" && item.annual_min === null && item.estimate_annual_min === null && item.notes.includes("no annual or estimate numbers"));
+
+    item = parseSalary("9999");
+    check("9999 boundary", item.period === "unknown" && item.annual_min === null && item.notes.includes("number too small to be an annual salary"));
+    item = parseSalary("10000");
+    check("10000 boundary", item.period === "year" && near(item.annual_min, 10000));
+
+    item = parseSalary("€30,000 - €35,000");
+    check("euro range", item.currency === "" && item.min === null && item.max === null && item.trust === "unknown" && item.notes.includes("not GBP"));
+    item = parseSalary("$45,000");
+    check("dollar", item.currency === "" && item.min === null && item.notes.includes("not GBP"));
+
+    item = parseSalary("£40,000 - £30,000");
+    check("swapped range", near(item.min, 30000) && near(item.max, 40000) && item.notes.includes("range endpoints swapped"));
+    item = parseSalary("£12");
+    check("bare 12", item.period === "unknown" && item.annual_min === null);
+    item = parseSalary("£30,000 - £35,000 per month");
+    check("range per month", item.period === "month" && near(item.estimate_annual_min, 360000) && near(item.estimate_annual_max, 420000));
+    item = parseSalary("£23,000 pa");
+    check("pa abbreviation", item.period === "year" && near(item.annual_min, 23000));
+    item = parseSalary("£500 pw");
+    check("pw abbreviation", item.period === "week" && near(item.estimate_annual_min, 26000));
+    check("same input same result", JSON.stringify(parseSalary("£45,500")) === JSON.stringify(parseSalary("£45,500")));
+    item = parseSalary("");
+    check("all keys present on empty string", RETURN_KEYS.every(key => Object.prototype.hasOwnProperty.call(item, key)));
+
+    return checks;
+  }
+
+  document.getElementById("runDemo").addEventListener("click", renderDemo);
+  document.getElementById("runSelfTest").addEventListener("click", () => {
+    const output = document.getElementById("selftestOutput");
+    try {
+      const count = runSelfTest();
+      output.textContent = `SELFTEST PASSED (${count} checks)`;
+      output.className = "output pass";
+    } catch (error) {
+      output.textContent = `SELFTEST FAILED: ${error.message}`;
+      output.className = "output fail";
+    }
+  });
+
+  document.getElementById("downloadPy").addEventListener("click", () => {
+    const source = document.getElementById("python-source").textContent.trim() + "\n";
+    const blob = new Blob([source], { type: "text/x-python;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "salary_parser.py";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  document.getElementById("pySourceView").textContent = document.getElementById("python-source").textContent.trim();
+  renderDemo();
+  </script>
+</body>
+</html>

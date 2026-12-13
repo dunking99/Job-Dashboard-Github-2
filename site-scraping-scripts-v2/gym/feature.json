@@ -1,0 +1,2 @@
+{"key": "gym", "label": "Interview and Test Gym", "port": 8610, "start": "server.py", "order": 20,
+"job_action": {"label": "Practise for this job", "path": "/job"}}

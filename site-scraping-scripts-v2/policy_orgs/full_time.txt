@@ -1,0 +1,1 @@
+../../venv-mac/bin/python -u policy_orgs.py > full_run.log 2>&1  1.12s user 0.26s system 0% cpu 3:13.58 total

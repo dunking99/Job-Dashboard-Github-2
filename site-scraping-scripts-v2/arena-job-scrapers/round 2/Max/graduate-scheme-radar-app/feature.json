@@ -1,0 +1,9 @@
+{
+  "key": "radar",
+  "label": "Graduate Scheme Radar",
+  "port": 8620,
+  "start": "server.py",
+  "order": 30,
+  "job_action": {"label": "Add to radar", "path": "/job"},
+  "company_action": {"label": "Watch this employer", "path": "/company"}
+}

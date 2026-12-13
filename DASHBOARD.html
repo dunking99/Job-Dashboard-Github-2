@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Finder: Chapter 1 progress</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d2433; --muted: #5d6677; --line: #dcdad2;
+    --done: #1f7a4d; --done-bg: #e3f3ea;
+    --doing: #b86e00; --doing-bg: #fdf0d9;
+    --blocked: #b3302f; --blocked-bg: #fbe5e3;
+    --todo: #5d6677; --todo-bg: #ecebe6;
+    --accent: #2a4fa3; --accent-bg: #e4ebf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  header { padding: 28px 24px 8px; max-width: 1180px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  header p { margin: 0; color: var(--muted); }
+  nav { max-width: 1180px; margin: 12px auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a { font-size: 14px; color: var(--accent); background: var(--accent-bg); padding: 4px 12px; border-radius: 999px; text-decoration: none; }
+  main { max-width: 1180px; margin: 0 auto; padding: 8px 24px 64px; }
+  section { margin-top: 32px; }
+  h2 { font-size: 21px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+  /* status chips: always a word plus a colour, never colour alone */
+  .chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .done { color: var(--done); background: var(--done-bg); }
+  .doing { color: var(--doing); background: var(--doing-bg); }
+  .blocked { color: var(--blocked); background: var(--blocked-bg); }
+  .todo { color: var(--todo); background: var(--todo-bg); }
+
+  /* hero */
+  .hero { display: grid; gap: 14px; grid-template-columns: 2fr 1fr; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+  .hero h2 { margin: 0 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .big { font-size: 22px; font-weight: 650; margin: 0 0 6px; }
+  .bar { height: 12px; background: var(--todo-bg); border-radius: 6px; overflow: hidden; display: flex; }
+  .bar > span { display: block; height: 100%; }
+  .b-done { background: var(--done); } .b-doing { background: var(--doing); } .b-blocked { background: var(--blocked); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: baseline; }
+
+  /* journey */
+  .journey { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+  .step { flex: 1 1 150px; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .step.now { border: 2px solid var(--accent); background: var(--accent-bg); }
+  .step.past { background: var(--done-bg); border-color: #b9dcc8; }
+  .step h3 { margin: 0 0 2px; font-size: 15px; }
+  .step p { margin: 0; font-size: 13px; color: var(--muted); }
+  .here { position: absolute; top: -11px; left: 12px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 1px 9px; border-radius: 999px; }
+
+  /* pipeline */
+  .pipe { display: flex; flex-wrap: wrap; gap: 8px 30px; align-items: stretch; }
+  .node { flex: 1 1 170px; position: relative; background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--todo); border-radius: 10px; padding: 10px 12px; }
+  .node:not(:last-child)::after { content: "\2192"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--muted); }
+  .node h3 { margin: 0 0 2px; font-size: 15px; }
+  .node p { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+  .node.s-done { border-top-color: var(--done); } .node.s-doing { border-top-color: var(--doing); } .node.s-blocked { border-top-color: var(--blocked); }
+  .loop { margin-top: 10px; font-size: 14px; color: var(--muted); }
+
+  /* source groups */
+  .grp h3 { margin: 0 0 2px; font-size: 16px; }
+  .grp .kid { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .grp ul { margin: 8px 0 0; padding: 0; list-style: none; }
+  .grp li { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 4px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .grp .value { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  /* overlap chart */
+  .stack { display: flex; height: 34px; border-radius: 8px; overflow: hidden; font-size: 13px; font-weight: 600; color: #fff; }
+  .stack span { display: flex; align-items: center; justify-content: center; }
+  .st-in { background: var(--accent); } .st-out { background: var(--blocked); }
+
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+
+  ul.plain { margin: 6px 0 0; padding-left: 20px; }
+  ul.plain li { margin: 3px 0; }
+  .you { background: var(--blocked-bg); border-color: #e3b5b2; }
+  .next ol { margin: 6px 0 0; padding-left: 22px; }
+  dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+  dt { font-weight: 650; } dd { margin: 0; color: var(--muted); }
+  footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 40px; color: var(--muted); font-size: 13px; }
+
+  .scroll { overflow-x: auto; }
+  code { font-size: 12.5px; background: var(--todo-bg); padding: 1px 5px; border-radius: 4px; }
+  table.map td, table.map th { white-space: normal; }
+  table.map .ar { color: var(--muted); font-size: 18px; text-align: center; }
+  table.map tr.added td { background: var(--accent-bg); border-bottom: 0; }
+  .merge { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .mcol { display: grid; gap: 8px; flex: 1 1 280px; }
+  .mini { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 14px; display: grid; gap: 1px; flex: 1 1 240px; }
+  .mini b { font-size: 14px; } .mini em { color: var(--muted); font-size: 12.5px; font-style: normal; }
+  .mini.win { border: 2px solid var(--done); background: var(--done-bg); }
+  .mini.result { border: 2px solid var(--accent); background: var(--accent-bg); }
+  .marrow { text-align: center; color: var(--muted); font-size: 13px; flex: 0 1 190px; }
+  .life { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+  .ls { flex: 1 1 130px; background: var(--done-bg); border: 1px solid #b9dcc8; border-radius: 10px; padding: 8px 12px; }
+  .ls.warn { background: var(--doing-bg); border-color: #ecd09d; } .ls.shut { background: var(--todo-bg); border-color: var(--line); }
+  .ls h3 { margin: 0; font-size: 15px; } .ls p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .la { align-self: center; color: var(--muted); font-size: 20px; }
+  svg text { font-family: system-ui, "Segoe UI", sans-serif; }
+
+  .gnode { cursor: pointer; } .gnode:hover rect, .gnode:focus rect { stroke: #2a4fa3; stroke-width: 2; } .gnode:focus { outline: none; }
+  .gv { display: flex; gap: 28px; flex-wrap: wrap; }
+  .gv-left { flex: 0 0 250px; } .gv-right { flex: 1 1 520px; min-width: 0; }
+  .gbox { background: #fff; border: 2px solid var(--accent); border-radius: 8px; padding: 10px 12px; font-size: 14px; font-weight: 600; display: grid; gap: 2px; }
+  .gbox small { color: var(--muted); font-weight: 400; font-size: 12px; }
+  .back { margin-top: 10px; font: inherit; font-size: 14px; color: var(--accent); background: var(--accent-bg); border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .gnote { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+  .gkey { font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.9; }
+  .tile-key { display: inline-block; width: 22px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: middle; border: 2px solid; }
+  .k2 { border-color: var(--accent); background: #fff; } .k1 { border-color: var(--doing); background: #fff; } .k0 { border: 2px dashed #8a8f99; }
+  .gv-label { font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+  .gv-sub { font-size: 13px; margin: 14px 0 6px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+  .tile { text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; color: var(--ink); cursor: pointer; display: grid; gap: 3px; align-content: start; }
+  .tile.v2 { border-color: var(--accent); } .tile.v1 { border-color: var(--doing); } .tile.v0 { border-style: dashed; border-color: #b3b1a8; }
+  .tile:hover, .tile:focus-visible { background: var(--accent-bg); }
+  .tn { font-weight: 600; font-size: 14px; line-height: 1.25; } .tt2 { font-size: 12px; color: var(--muted); }
+  .tt { display: inline-block; min-width: 20px; text-align: center; font-size: 11px; font-weight: 700; padding: 0 5px; border-radius: 4px; color: #fff; background: #5d6677; }
+  .t-A, .t-B { background: #1f7a4d; } .t-C { background: #b86e00; } .t-D { background: #2a4fa3; } .t-E { background: #b3302f; } .t-F { background: #5d6677; } .t-G { background: #7a4fa3; } .t-H, .t-Q { background: #6b7280; } .t-X { background: #222; }
+  dialog#srcDlg { border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; max-width: 640px; width: calc(100% - 32px); max-height: 85vh; overflow: auto; color: var(--ink); background: #fff; }
+  dialog#srcDlg::backdrop { background: rgba(29, 36, 51, .45); }
+  .dh { display: flex; justify-content: space-between; gap: 12px; } .dh h2 { font-size: 22px; margin: 0; } .dsub { margin: 0; color: var(--muted); font-size: 13px; }
+  .dx { border: 0; background: var(--todo-bg); border-radius: 8px; width: 34px; height: 34px; font-size: 22px; cursor: pointer; flex: none; }
+  dialog#srcDlg h3 { font-size: 15px; margin: 16px 0 4px; } dialog#srcDlg ul, dialog#srcDlg ol { margin: 4px 0; padding-left: 22px; } dialog#srcDlg li { margin: 3px 0; }
+  .mut { color: var(--muted); } .st2 { color: var(--done); font-weight: 600; } .st1 { color: var(--doing); font-weight: 600; }
+  .dl { word-break: break-all; }
+
+  dialog#srcDlg { max-width: 720px; }
+  .guide { background: var(--accent-bg); border-radius: 10px; padding: 10px 14px 10px 32px !important; margin: 6px 0 !important; }
+  .guide li { margin: 7px 0 !important; }
+  .fb { margin: 14px 0; }
+  .fb label { display: block; font-weight: 600; font-size: 14px; }
+  .fh { margin: 2px 0 5px; font-size: 12.5px; color: var(--muted); }
+  .fb textarea { width: 100%; font: 13px/1.4 ui-monospace, Consolas, monospace; color: var(--ink); border: 1px solid #b3b1a8; border-radius: 8px; padding: 8px 10px; resize: vertical; background: #fff; }
+  .fb textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .fb textarea.filled { border-color: var(--done); background: #f4fbf7; }
+  .copybar { position: sticky; bottom: -21px; background: #fff; padding: 10px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 8px; }
+  .cp { font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+  .clr { font: inherit; color: var(--muted); background: var(--todo-bg); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .cpm { font-size: 13px; color: var(--done); font-weight: 600; }
+  .sb { display: inline-block; justify-self: start; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; color: #fff; background: #5d6677; }
+  .sb-done { background: #1f7a4d; } .sb-needs { background: #b86e00; } .sb-open { background: #8a6d00; } .sb-todo { background: #8a8f99; }
+  .sb-dead { background: #b3302f; } .sb-skip { background: #6b7280; } .sb-paid { background: #7a4fa3; }
+  .tile.s-dead, .tile.s-skip, .tile.s-paid { opacity: .6; } .tile.s-dead .tn { text-decoration: line-through; }
+  .stbox { border-left: 5px solid #5d6677; background: #f6f5f0; border-radius: 6px; padding: 8px 12px; margin: 8px 0; font-size: 14px; }
+  .stbox.st-done { border-color: #1f7a4d; } .stbox.st-needs { border-color: #b86e00; } .stbox.st-dead { border-color: #b3302f; } .stbox.st-paid { border-color: #7a4fa3; }
+  .fb input.fk { width: 100%; font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; box-sizing: border-box; }
+  .fb input.fk.filled { background: #eaf6ee; border-color: #1f7a4d; }
+  .keyopt { font-size: 13px; margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Job Finder: Chapter 1 "Finding"</h1>
+  <p id="updated"></p>
+</header>
+<nav>
+  <a href="#now">Where we are</a><a href="#vision">Long-term vision</a><a href="#workflow">How a job travels</a>
+  <a href="#flow">How sources lead in</a><a href="#onejob">One job</a><a href="#dedupe">Repeats</a><a href="#lifecycle">Life of a job</a><a href="#sources">Sources map</a><a href="#coverage">Coverage</a><a href="#tasks">Done / to do</a>
+  <a href="#you">Waiting on you</a><a href="#glossary">Plain-English glossary</a>
+</nav>
+
+<main>
+
+<section id="now">
+  <div class="hero">
+    <div class="card">
+      <h2>You are here</h2>
+      <p class="big" id="phaseName"></p>
+      <p id="phaseText" style="margin:0 0 12px"></p>
+      <div class="bar" id="srcBar" role="img" aria-label="Sources by status"></div>
+      <div class="legend" id="srcLegend"></div>
+    </div>
+    <div class="card next">
+      <h2>Next up</h2>
+      <ol id="nextList"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="vision">
+  <h2>The long-term vision</h2>
+  <p class="sub">Where this is all heading. Only Chapter 1 is planned in detail so far.</p>
+  <div class="journey" id="journey"></div>
+</section>
+
+<section id="workflow">
+  <h2>How one job travels through the system</h2>
+  <p class="sub">This is the finished machine. Each box is coloured by how far along it is. Nothing here is built yet because we are still gathering information.</p>
+  <div class="pipe" id="pipe"></div>
+  <p class="loop">The whole line runs on a timer (daily to start with). A failed run never closes any job, because a broken source must not look like "all jobs vanished".</p>
+</section>
+
+<section id="flow">
+  <h2>How the sources lead in</h2>
+  <p class="sub">Left to right: where jobs live, how we reach them, and the shared steps every job goes through. Band thickness is not measured volume. It only shows which routes exist. <b>Click any group on the left to see every source in it.</b></p>
+  <div class="card scroll">
+    <div id="overview">
+    <svg id="sankey" viewBox="0 0 1000 480" role="img" aria-label="Diagram: the nine source groups lead through five access methods into one shared collection and storage line" style="min-width:820px;width:100%;height:auto"></svg>
+    <div class="legend" style="margin-top:6px">
+      <span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="#2a4fa3" stroke-width="3"/></svg>&nbsp;route we have tested</span>
+      <span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="#2a4fa3" stroke-width="3" stroke-dasharray="5 4" opacity=".55"/></svg>&nbsp;route expected, not tested yet</span>
+      <span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="#5d6677" stroke-width="2" stroke-dasharray="2 4"/></svg>&nbsp;gives employer names, not jobs</span>
+      <span><i class="b-done"></i>low risk</span><span><i class="b-doing"></i>medium</span><span><i class="b-blocked"></i>higher: may need a real browser</span>
+    </div>
+    </div>
+    <div id="groupView" hidden></div>
+  </div>
+</section>
+
+<section id="onejob">
+  <h2>One real job, followed through</h2>
+  <p class="sub">A real Reed result from our test on 14 Oct 2026, turned into our unified record. Left is what Reed sent. Right is what we would store.</p>
+  <div class="card scroll">
+    <table class="map">
+      <tr><th>Reed sends</th><th>Value</th><th></th><th>We store as</th><th>Value stored</th></tr>
+      <tr><td><code>jobId</code></td><td>57458871</td><td class="ar">&rarr;</td><td><code>source_job_id</code></td><td>57458871 (and <code>source</code> = reed)</td></tr>
+      <tr><td><code>jobUrl</code></td><td>reed.co.uk/jobs/psychology-graduate/57458871</td><td class="ar">&rarr;</td><td><code>source_url</code></td><td>same link</td></tr>
+      <tr><td><code>jobTitle</code></td><td>Psychology Graduate</td><td class="ar">&rarr;</td><td><code>title</code> / <code>title_norm</code></td><td>raw, plus a cleaned lowercase copy for matching</td></tr>
+      <tr><td><code>employerName</code></td><td>"Academics&nbsp;" (stray space)</td><td class="ar">&rarr;</td><td><code>company</code> / <code>company_norm</code></td><td>"Academics" after tidying</td></tr>
+      <tr><td><code>locationName</code></td><td>Barking</td><td class="ar">&rarr;</td><td><code>locations[]</code></td><td>["Barking"]</td></tr>
+      <tr><td><code>minimumSalary</code> / <code>maximumSalary</code></td><td>21,600 / 25,200 GBP</td><td class="ar">&rarr;</td><td><code>salary_min</code> / <code>salary_max</code></td><td>21600 / 25200, GBP</td></tr>
+      <tr><td><code>date</code></td><td>14/10/2026</td><td class="ar">&rarr;</td><td><code>posted_at</code></td><td>2026-10-14 (day-first text converted)</td></tr>
+      <tr><td><code>expirationDate</code></td><td>25/11/2026</td><td class="ar">&rarr;</td><td><code>closing_date</code></td><td>2026-11-25</td></tr>
+      <tr><td><code>jobDescription</code></td><td>short snippet, about 450 characters</td><td class="ar">&rarr;</td><td><code>description_text</code></td><td>full text, from a second call per job</td></tr>
+      <tr><td><code>externalUrl</code> (detail call)</td><td>a Reed link, not the employer's</td><td class="ar">&rarr;</td><td><code>apply_url</code></td><td>open question: it is not a real employer link</td></tr>
+      <tr class="added"><td colspan="2"><strong>Added by us, not sent by Reed</strong></td><td></td><td colspan="2"><code>first_seen_at</code>, <code>last_seen_at</code> (when our system saw it), <code>status</code> = open, <code>dedupe_key</code>, and <code>raw_json</code> (Reed's whole answer, kept untouched)</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="dedupe">
+  <h2>How repeats are removed</h2>
+  <p class="sub">The same job on three sites becomes one. The example company is made up, but the rules are the ones in the Chapter 1 plan.</p>
+  <div class="card">
+    <div class="merge">
+      <div class="mcol">
+        <div class="mini"><b>Reed</b><span>Graduate Analyst, Example Bank, London</span><em>snippet only; Reed link</em></div>
+        <div class="mini"><b>TARGETjobs</b><span>Graduate Analyst, Example Bank, London</span><em>full text; link to the employer</em></div>
+        <div class="mini win"><b>Employer's own feed</b><span>Graduate Analyst, Example Bank, London</span><em>full text; real apply link</em></div>
+      </div>
+      <div class="marrow">same <code>hash(company + title + location)</code><br>&rarr;<br>one cluster</div>
+      <div class="mini result"><b>One job in the database</b><span>Details and apply link come from the <b>employer's feed</b>, the winner.</span><em>also_seen_on: Reed, TARGETjobs</em></div>
+    </div>
+    <p style="margin:14px 0 6px"><b>Who wins:</b> employer feed &rarr; Reed &rarr; graduate board &rarr; Adzuna and other aggregators.</p>
+    <div class="grid g2" style="margin-top:8px">
+      <div><b>Kept apart, on purpose</b>
+        <ul class="plain"><li>"Data Analyst I" and "Data Analyst II"</li><li>Same title in London and in Leeds</li><li>The 2026 intake and the 2027 intake</li><li>Two real cohorts with different descriptions</li></ul></div>
+      <div><b>Flagged for you, not merged</b>
+        <ul class="plain"><li>Same company and city, very similar title and opening text: marked <code>possible_duplicate</code></li><li>Matching looks back 60 days, because employers repost old jobs under new IDs</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="lifecycle">
+  <h2>The life of a job</h2>
+  <p class="sub">How we decide a job is new, still open, or gone.</p>
+  <div class="card">
+    <div class="life">
+      <div class="ls"><h3>New</h3><p>First time we see it</p></div><span class="la">&rarr;</span>
+      <div class="ls"><h3>Open</h3><p>Seen again on each run</p></div><span class="la">&rarr;</span>
+      <div class="ls warn"><h3>Missing, 1 run</h3><p>Could be a glitch. Nothing changes</p></div><span class="la">&rarr;</span>
+      <div class="ls warn"><h3>Missing, 2 to 3 runs</h3><p>Looks gone</p></div><span class="la">&rarr;</span>
+      <div class="ls shut"><h3>Closed</h3><p>Hidden from your list</p></div>
+    </div>
+    <ul class="plain" style="margin-top:12px">
+      <li><b>If it reappears</b> at any point, it goes back to Open.</li>
+      <li><b>If a run failed</b>, no job anywhere is counted as missing. A broken connector must never wipe the database.</li>
+      <li><b>Employer feeds</b> can prove a job is gone. <b>Search sources (Reed, Adzuna)</b> cannot, because a job can drop out of results for other reasons, so we use their expiry date and occasionally re-check the apply link.</li>
+      <li>Where a closing date is given we keep it, and rolling jobs are flagged as rolling.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>The sources map</h2>
+  <p class="sub">The nine groups of places jobs can come from, and where each stands.</p>
+  <div class="grid g3" id="groups"></div>
+</section>
+
+<section id="coverage">
+  <h2>Why we need more than one group</h2>
+  <p class="sub">A rough estimate, not a measurement. It uses 1,000 jobs drawn evenly from groups 2 to 9.</p>
+  <div class="card">
+    <div class="stack" role="img" aria-label="About 600 of 1000 jobs also appear in the aggregators, about 400 do not">
+      <span class="st-in" style="width:60%">about 600 also in aggregators (Reed, Adzuna)</span>
+      <span class="st-out" style="width:40%">about 400 missed</span>
+    </div>
+    <p style="margin:10px 0 0;color:var(--muted)">The 400 that aggregators miss are mostly graduate schemes, public sector and policy jobs, the ones that matter most for finance and politics. The fix is a sample test: take about 50 known jobs from groups 2 to 6 and see how many Reed and Adzuna return. Not run yet.</p>
+  </div>
+</section>
+
+<section id="tasks">
+  <h2>Done, doing, to do</h2>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin:0">Phase 0: gathering</h3><p class="sub" id="p0count"></p><table id="p0"></table></div>
+    <div class="card"><h3 style="margin:0">Chapter 1 build phases</h3><p class="sub">Starts once gathering is finished.</p><table id="build"></table></div>
+  </div>
+</section>
+
+<section id="you">
+  <h2>Waiting on you</h2>
+  <div class="grid g2">
+    <div class="card you"><h3 style="margin:0 0 4px">Things only you can do</h3><ul class="plain" id="youList"></ul></div>
+    <div class="card"><h3 style="margin:0 0 4px">Decisions, parked until we get there</h3><ul class="plain" id="decList"></ul></div>
+  </div>
+</section>
+
+<section id="glossary">
+  <h2>Plain-English glossary</h2>
+  <div class="card"><dl id="gloss"></dl></div>
+</section>
+
+</main>
+<footer>Everything on this page comes from the data block at the top of the script in this file. When something changes, that block is the one place to update.</footer>
+
+<dialog id="srcDlg"></dialog>
+<script>
+/* ======== SOURCE DATA (one entry per source; edit here as we learn more) ========
+   row = [name, link, type, note, v]
+   type: A API | B public feed | C hidden feed | D readable pages | E needs real browser | F alerts/manual | G paid | H leads only | X not usable | ? unknown
+   v: 2 = type confirmed by our own test | 1 = looked at, type not settled | 0 = not looked at (type is an expectation)   */
+const TYPES = {
+  A: "Official API", B: "Public feed", C: "Hidden data feed", D: "Readable web pages", E: "Needs a real browser",
+  F: "Alerts / RSS / manual", G: "Paid service", H: "Leads only", X: "Not usable", "?": "Unknown"
+};
+const GROUP_NAMES = ["1 Search APIs, aggregators", "2 Graduate boards", "3 Employer ATS feeds", "4 Generic careers pages", "5 Public sector",
+  "6 Finance and policy sources", "7 Email alerts", "8 Lead lists", "9 VC and portfolio boards"];
+const SRC = [];
+function add(g, sub, rows) { rows.forEach(r => SRC.push({ g, sub, name: r[0], url: r[1] || "", type: r[2], note: r[3] || "", v: r[4] || 0 })); }
+const think = (n, u) => [n, u, "D", "Own vacancies page; expected readable page"];
+const emp = n => [n, "", "?", "Own careers site, often on Workday, SuccessFactors, Taleo or Oracle"];
+
+add(0, "APIs and aggregators", [
+  ["Reed", "https://www.reed.co.uk", "A", "Official API, free key", 2],
+  ["Adzuna", "https://www.adzuna.co.uk", "A", "Official API; website blocks scripts but the API host works", 2],
+  ["Jooble", "https://uk.jooble.org", "A", "API, free key, POST JSON, snippets only"],
+  ["Careerjet", "https://www.careerjet.co.uk", "A", "API with affiliate ID; end-user details needed per request"],
+  ["Findwork", "https://findwork.dev", "A", "API; mostly tech and remote"]]);
+add(0, "Scrape-only boards", [
+  ["Indeed", "https://uk.indeed.com", "E", "High risk; via JobSpy, last resort"],
+  ["LinkedIn Jobs", "https://www.linkedin.com/jobs", "E", "High risk; only real account-ban risk"],
+  ["Glassdoor", "https://www.glassdoor.co.uk", "E", "High risk; via JobSpy"],
+  ["Totaljobs", "https://www.totaljobs.com", "?", "Not researched"],
+  ["CV-Library", "https://www.cv-library.co.uk", "?", "Not researched"],
+  ["Monster UK", "https://www.monster.co.uk", "?", "Not researched"],
+  ["Talent.com", "https://uk.talent.com", "?", "Not researched"],
+  ["Jobtensor", "https://jobtensor.com", "?", "Not researched"]]);
+add(0, "Paid services", [
+  ["SerpAPI (Google Jobs)", "https://serpapi.com", "G", "Paid API; old project used it; about 40 rows"],
+  ["TheirStack", "https://theirstack.com", "G", "Paid API; old project used it"],
+  ["Fantastic.jobs", "https://fantastic.jobs", "G", "Paid API; old project used it"]]);
+add(0, "Remote and EU feeds", [
+  ["Remotive", "https://remotive.com", "B", "Public feed; low UK graduate relevance"],
+  ["Jobicy", "https://jobicy.com", "B", "Public feed; low UK graduate relevance"],
+  ["Arbeitnow", "https://www.arbeitnow.com", "B", "Public feed; low UK graduate relevance"],
+  ["RemoteOK", "https://remoteok.com", "B", "Public feed; low UK graduate relevance"],
+  ["We Work Remotely", "https://weworkremotely.com", "B", "RSS; low UK graduate relevance"],
+  ["The Muse", "https://www.themuse.com", "B", "Public API; low UK graduate relevance"],
+  ["Working Nomads", "https://www.workingnomads.com", "B", "Public feed; low UK graduate relevance"]]);
+
+add(1, "Boards", [
+  ["TARGETjobs", "https://targetjobs.co.uk", "C", "Internal JSON search service; tested", 2],
+  ["Bright Network", "https://www.brightnetwork.co.uk", "E", "Browser check; real Chrome loads it", 2],
+  ["Milkround", "https://www.milkround.com", "?", "Results not seen yet; waiting on your check", 1],
+  ["Prospects (Jisc)", "https://www.prospects.ac.uk", "D", "Largest UK graduate site by traffic"],
+  ["Graduate-Jobs.com", "https://www.graduate-jobs.com", "D", ""],
+  ["Gradcracker", "https://www.gradcracker.com", "D", "STEM focus"],
+  ["Handshake UK", "https://joinhandshake.co.uk", "X", "University login needed; skip"],
+  ["Ratemyplacement", "https://www.ratemyplacement.co.uk", "D", "Placements"],
+  ["RateMyApprenticeship", "https://www.ratemyapprenticeship.co.uk", "D", ""],
+  ["Not Going To Uni", "https://www.notgoingtouni.co.uk", "D", ""],
+  ["Find an Apprenticeship (DfE)", "https://www.findapprenticeship.service.gov.uk", "?", "May have an API; check"],
+  ["Student Ruby", "", "?", "Link not confirmed"],
+  ["Wise Owl", "", "?", "Link not confirmed"],
+  ["Graduate Recruitment Bureau", "", "?", "Link not confirmed"],
+  ["gradjobs", "", "?", "Link not confirmed"]]);
+add(1, "Scheme trackers (leads)", [
+  ["Unifresher", "", "H", "Employer and deadline lists, not postings"],
+  ["Rare Recruitment", "", "H", "Employer and deadline lists, not postings"],
+  ["Forage", "", "H", "Employer and deadline lists, not postings"],
+  ["CareerTestPrep", "", "H", "Deadline lists, not postings"]]);
+
+add(2, "Main platforms", [
+  ["Greenhouse", "https://www.greenhouse.com", "B", "boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true"],
+  ["Lever", "https://www.lever.co", "B", "api.lever.co/v0/postings/{slug}?mode=json; tested with one company", 2],
+  ["Ashby", "https://www.ashbyhq.com", "B", "api.ashbyhq.com/posting-api/job-board/{slug}"],
+  ["Workable", "https://www.workable.com", "B", "apply.workable.com/api/v1/widget/accounts/{slug}"],
+  ["SmartRecruiters", "https://www.smartrecruiters.com", "B", "api.smartrecruiters.com/v1/companies/{slug}/postings; robots.txt disputed"],
+  ["Recruitee", "https://recruitee.com", "B", "{slug}.recruitee.com/api/offers/"],
+  ["Teamtailor", "https://www.teamtailor.com", "B", "{slug}.teamtailor.com/jobs.rss"],
+  ["Personio", "https://www.personio.com", "B", "{slug}.jobs.personio.de/xml"],
+  ["Workday", "https://www.workday.com", "C", "POST {tenant}.wd{N}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs; tested on one tenant", 2]]);
+add(2, "Smaller platforms", [
+  ["BambooHR", "https://www.bamboohr.com", "?", "Not researched"], ["Breezy HR", "https://breezy.hr", "?", "Not researched"],
+  ["JazzHR", "https://www.jazzhr.com", "?", "Not researched"], ["Pinpoint", "https://www.pinpointhq.com", "?", "Not researched"],
+  ["Comeet", "https://www.comeet.com", "?", "Not researched"], ["Join.com", "https://join.com", "?", "Not researched"],
+  ["Homerun", "https://homerun.co", "?", "Not researched"], ["Rippling", "https://www.rippling.com", "?", "Not researched"],
+  ["Gem", "https://www.gem.com", "?", "Not researched"], ["Dayforce", "https://www.dayforce.com", "?", "Not researched"]]);
+add(2, "Big-employer systems", [
+  ["iCIMS", "https://www.icims.com", "D", "No clean public API; page data or per-site inspection"],
+  ["Taleo (Oracle)", "", "D", "No clean public API; page data or per-site inspection"],
+  ["SuccessFactors (SAP)", "", "D", "No clean public API; page data or per-site inspection"],
+  ["Oracle Recruiting Cloud", "", "D", "No clean public API; page data or per-site inspection"],
+  ["Eightfold", "https://eightfold.ai", "D", "No clean public API; page data or per-site inspection"],
+  ["Phenom", "https://www.phenom.com", "D", "No clean public API; page data or per-site inspection"],
+  ["Avature", "https://www.avature.net", "D", "No clean public API; page data or per-site inspection"],
+  ["Cornerstone", "https://www.cornerstoneondemand.com", "D", "No clean public API; page data or per-site inspection"],
+  ["Beamery", "https://beamery.com", "D", "No clean public API; page data or per-site inspection"]]);
+
+add(3, "Methods, not named sites", [
+  ["JobPosting page data (schema.org)", "https://schema.org/JobPosting", "D", "Many careers pages embed standard job data; one parser covers many sites"],
+  ["Sitemaps (sitemap.xml)", "", "D", "A cheap way to list a site's job pages"]]);
+
+add(4, "Portals", [
+  ["Civil Service Jobs", "https://www.civilservicejobs.service.gov.uk", "E", "Human check page for scripts and Chrome", 2],
+  ["Civil Service Fast Stream", "https://www.faststream.gov.uk", "F", "Annual intake; track by alerts or by hand"],
+  ["NHS Jobs (England, Wales)", "https://www.jobs.nhs.uk", "?", "Not researched; check for a feed"],
+  ["NHS Scotland (Jobs Scotland)", "https://apply.jobs.scot.nhs.uk", "D", "Separate portal"],
+  ["HSC Northern Ireland", "https://jobs.hscni.net", "D", "Separate portal"],
+  ["Find a Job (DWP)", "https://findajob.dwp.gov.uk", "D", "No API found; high volume entry level"],
+  ["LGJobs (Local Government Jobs)", "https://www.lgjobs.com", "D", "Council systems vary"],
+  ["Jobs Go Public", "https://www.jobsgopublic.com", "D", "Local government, housing, charity"],
+  ["Teaching Vacancies (DfE)", "https://teaching-vacancies.service.gov.uk", "?", "May publish a feed; check"],
+  ["jobs.ac.uk", "https://www.jobs.ac.uk", "D", "Academic jobs; tested", 2],
+  ["CharityJob", "https://www.charityjob.co.uk", "D", ""]]);
+add(4, "Regional and other", [
+  ["Scottish Government jobs", "", "?", "Link not confirmed"], ["Welsh public sector sites", "", "?", "Link not confirmed"],
+  ["Local Government Jobs NI", "", "?", "Link not confirmed"], ["Educators Wales", "", "?", "Link not confirmed"]]);
+add(4, "Security and emergency services", [
+  ["Police (forces, College of Policing)", "", "?", "Each force has its own portal"], ["Fire services", "", "?", "Own portals"],
+  ["MoD and Armed Forces careers", "", "?", "Own portals"], ["GCHQ careers", "", "?", "Own portal"],
+  ["MI5 careers", "", "?", "Own portal"], ["MI6 careers", "", "?", "Own portal"]]);
+
+add(5, "Finance boards", [
+  ["eFinancialCareers", "https://www.efinancialcareers.co.uk", "D", "Main finance and fintech board; UK student section"],
+  ["TopFinancialJobs", "https://www.topfinancialjobs.co.uk", "D", "UK finance board"],
+  ["CareersInAudit", "https://www.careersinaudit.co.uk", "D", "Audit and accounting"],
+  ["AccountingWEB", "https://www.accountingweb.co.uk", "D", "Accounting"],
+  ["Financial News (FN)", "https://www.fnlondon.com", "D", "Not confirmed by search"],
+  ["Wall Street Oasis UK", "https://www.wallstreetoasis.com", "D", "Not confirmed by search"],
+  ["ICAEW jobs", "https://www.icaew.com", "D", "Qualification-linked board"],
+  ["ACCA jobs", "https://www.accaglobal.com", "D", "Qualification-linked board"],
+  ["CFA UK jobs", "https://www.cfauk.org", "D", "Qualification-linked board"],
+  ["Insurance Times jobs", "", "?", "Link not confirmed"], ["Insurance Age jobs", "", "?", "Link not confirmed"],
+  ["Lloyd's careers", "", "?", "Link not confirmed"], ["Investment Week jobs", "", "?", "Link not confirmed"],
+  ["Financial Reporter jobs", "", "?", "Link not confirmed"]]);
+add(5, "Finance employers: investment banks", ["Goldman Sachs", "JPMorgan", "Barclays", "HSBC", "Morgan Stanley", "Citi", "UBS", "Deutsche Bank", "Bank of America",
+  "Rothschild", "Lazard", "Evercore", "Jefferies", "Nomura", "Macquarie"].map(emp));
+add(5, "Finance employers: asset and wealth", ["BlackRock", "Schroders", "Fidelity", "M&G", "Aviva Investors", "abrdn", "Legal & General", "Jupiter", "Baillie Gifford", "Brewin Dolphin"].map(emp));
+add(5, "Finance employers: insurance", ["Aviva", "Allianz", "AXA", "Zurich", "Hiscox", "Beazley", "Lloyd's of London", "Marsh", "Aon", "WTW"].map(emp));
+add(5, "Finance employers: Big Four and advisory", ["Deloitte", "PwC", "EY", "KPMG", "Grant Thornton", "BDO", "FTI Consulting"].map(emp));
+add(5, "Finance employers: retail banks", ["Lloyds Banking Group", "NatWest", "Santander UK", "Nationwide", "Virgin Money"].map(emp));
+add(5, "Finance employers: regulators", [
+  ["Bank of England", "https://www.bankofengland.co.uk/careers", "?", "2027 programme: register interest open; ads reportedly late Jan"],
+  ["FCA", "https://www.fca.org.uk/careers", "?", "2027 schemes; deadline reported 29 Nov 2026; also on Bright Network and TARGETjobs"],
+  emp("PRA (part of Bank of England)"), emp("HM Treasury (via Civil Service Jobs)"), emp("Payment Systems Regulator"), emp("CMA"), emp("Ofgem")]);
+add(5, "Politics and policy boards", [
+  ["W4MP Jobs", "https://www.w4mpjobs.org", "D", "Best single board: MPs, Peers, think tanks, lobbying"],
+  ["Parliament careers", "https://www.parliament.uk/careers", "?", "Commons, Lords, graduate programme; check for a feed"],
+  ["PoliticsHome jobs", "https://www.politicshome.com", "D", "Not confirmed by search"],
+  ["Scottish Parliament careers", "", "?", "Separate site"], ["Senedd careers", "", "?", "Separate site"], ["NI Assembly careers", "", "?", "Separate site"],
+  ["Labour jobs page", "", "?", "Small volume"], ["Conservative jobs page", "", "?", "Small volume"], ["Liberal Democrats jobs page", "", "?", "Small volume"],
+  ["Green Party jobs page", "", "?", "Small volume"], ["SNP jobs page", "", "?", "Small volume"],
+  ["Politics.co.uk jobs", "", "?", "Not confirmed"], ["Public Affairs Networking (PAN)", "", "?", "Not confirmed"], ["Epolitix", "", "?", "Not confirmed"],
+  ["Third Sector Jobs", "", "?", "Policy-adjacent"], ["Devex", "https://www.devex.com", "?", "International development; policy-adjacent"]]);
+add(5, "Think tanks", [
+  think("Institute for Government", "https://www.instituteforgovernment.org.uk"), think("IPPR", "https://www.ippr.org"),
+  think("Policy Exchange", "https://policyexchange.org.uk"), think("Onward", "https://www.ukonward.com"),
+  think("Resolution Foundation", "https://www.resolutionfoundation.org"), think("IFS", "https://ifs.org.uk"),
+  think("Chatham House", "https://www.chathamhouse.org"), think("Civitas", "https://www.civitas.org.uk"),
+  think("Adam Smith Institute", "https://www.adamsmith.org"), think("Centre for Policy Studies", "https://cps.org.uk"),
+  think("Demos", "https://demos.co.uk"), think("Fabian Society", "https://fabians.org.uk"), think("Bright Blue", "https://brightblue.org.uk"),
+  think("New Economics Foundation", "https://neweconomics.org"), think("Nesta", "https://www.nesta.org.uk"),
+  think("Centre for Cities", "https://www.centreforcities.org"), think("Tony Blair Institute", "https://institute.global"),
+  think("King's Fund", "https://www.kingsfund.org.uk"), think("Health Foundation", "https://www.health.org.uk"),
+  think("Nuffield Trust", "https://www.nuffieldtrust.org.uk"), think("Joseph Rowntree Foundation", "https://www.jrf.org.uk"),
+  think("Legatum Institute", "https://li.com"), think("Centre for European Reform", "https://www.cer.eu")]);
+add(5, "Public affairs and consultancy", ["Hanbury Strategy", "Portland", "APCO", "GK Strategy", "FTI Consulting (public affairs)", "Teneo", "Edelman", "Burson",
+  "Brunswick", "Finsbury Glover Hering", "Newgate", "Instinctif", "Cicero", "Vero Communications", "Weber Shandwick", "Hill+Knowlton"]
+  .map(n => [n, "", "?", "Own site, or a small hiring platform (Workable, Teamtailor, Recruitee)"]));
+
+add(6, "Channels", [
+  ["Email alerts from boards", "", "F", "Civil Service Jobs, Milkround, Bright Network, Reed, Adzuna, LinkedIn, Indeed"],
+  ["Employer talent-community alerts", "", "F", "Per employer"],
+  ["RSS feeds where offered", "", "F", "Per site; jobs.ac.uk feed pages returned 404 when we tried"],
+  ["Newsletters", "", "F", "Bright Network, TARGETjobs, Student Ruby"],
+  ["Reddit r/UKJobs and r/gradadvice", "https://www.reddit.com/r/UKJobs", "H", "Leads only; not scraped"]]);
+
+add(7, "Lists", [
+  ["Top 100 Graduate Employers (TARGETjobs / High Fliers)", "https://targetjobs.co.uk", "H", "Employer names, not jobs"],
+  ["The Times Top 100 Graduate Employers", "", "H", "Employer names, not jobs"],
+  ["Glassdoor Best Places to Work", "", "H", "Employer names, not jobs"],
+  ["Sunday Times Best Companies", "", "H", "Employer names, not jobs"],
+  ["FTSE 100 / 250 lists", "", "H", "Employer names, not jobs"],
+  ["Companies House", "https://find-and-update.company-information.service.gov.uk", "H", "Company records"],
+  ["Tech Nation", "", "H", "UK scale-ups"], ["Sifted", "", "H", "UK scale-ups"],
+  ["Y Combinator Work at a Startup", "https://www.workatastartup.com", "H", "Startup list"],
+  ["LastRoundAI ATS directory", "", "H", "Downloaded earlier; sits in the old project"]]);
+
+add(8, "Platforms", [
+  ["Getro", "https://www.getro.com", "C", "Platform behind many portfolio boards; common JSON pattern expected"],
+  ["Consider", "https://consider.com", "C", "Second platform behind portfolio boards"]]);
+add(8, "Portfolio boards", [
+  ["Balderton jobs board", "", "C", "Often Getro or Consider powered"], ["Atomico jobs board", "", "C", "Often Getro or Consider powered"],
+  ["Index Ventures jobs board", "", "C", "Often Getro or Consider powered"], ["Octopus jobs board", "", "C", "Often Getro or Consider powered"]]);
+
+/* ======== WHAT WE KNOW AND STILL NEED, for the sources we have tested ======== */
+const DETAIL = {
+  "Reed": { spec: "CONNECTOR_SPECS.md, section 4",
+    know: ["Official API. Key as the basic-auth username, blank password.", "100 results per call; page with resultsToSkip.", "85,904 jobs with no filters; 3,777 for \"graduate\".",
+      "Search gives a short snippet only; a second call per job gives the full text.", "A query cannot be read past about 5,000 to 10,000 rows (HTTP 500 beyond that).",
+      "About 8% of \"graduate\" results are from direct employers; the rest are agencies.", "externalUrl was a Reed link in all 20 jobs checked, not the employer's."],
+    need: ["Rate limit and daily quota (none shown in responses)", "Exact paging ceiling", "Whether postedWithin works as an incremental filter", "How to get the real employer apply link", "Decision: drop or flag agencies; keyword list"] },
+  "TARGETjobs": { spec: "CONNECTOR_SPECS.md, section 1",
+    know: ["The site's search page calls a JSON service by POST; a script can call it with no cookies.", "4,361 open jobs; one request can return all of them (limit up to 5,000).", "Filter last_published >= date works for daily pulls.",
+      "49% are scraped copies of other sites' jobs; 200 internal duplicate groups.", "uuid is the recommended stable key.", "35% have no deadline; locations are free text and can be lists."],
+    need: ["Decision: how to treat scraped copies and internal duplicates", "Decision: how to filter to UK jobs", "Nothing further is needed from you for collection"] },
+  "Bright Network": { spec: "CONNECTOR_SPECS.md, section 2",
+    know: ["Server-rendered HTML pages behind a browser check; a plain script gets a 403 \"Just a moment\" page; real Chrome loads normally.", "Search by GET with job_types, career_path_sectors and offset (steps of 10).",
+      "Job pages carry JobPosting data, but the location fields are wrong (New York tagged as United Kingdom).", "Same programme appears once per city as separate jobs; overseas roles included."],
+    need: ["The real employer apply link (the Apply button had no visible address)", "A job with several locations and one with a salary range", "Other job_types and sector values", "Decision: on-demand Chrome run, email alerts, or leads only"],
+    help: ["Open any job page in your normal Chrome and click \"Apply now\".", "Tell me the address you end up on (and whether a new tab opened).", "Repeat for one job from a different employer."] },
+  "Milkround": { spec: "CONNECTOR_SPECS.md, section 3",
+    know: ["Part of the StepStone / Totaljobs group.", "A plain script's request stalls with no reply.", "Chrome loads the homepage, but /jobs/graduate showed \"no job matching your search\" while filter counts still appeared.",
+      "The /jobs?q= form added a bm-verify token and an error page.", "robots.txt notes paging as a page parameter and job pages under /job/."],
+    need: ["Do job cards appear in your normal Chrome at /jobs/graduate, and how many?", "If yes: the data request, the page 2 address and one job page", "Whether the empty results were caused by the automated browser"],
+    help: ["Open https://www.milkround.com/jobs/graduate in your normal Chrome and tell me whether job cards appear and roughly how many.", "If they do: press F12, open Network, filter Fetch/XHR, reload, and send me any request that looks like a job list.", "Click page 2 and tell me what changes in the address.", "Click one job and send the address and a screenshot."] },
+  "Adzuna": { spec: "not yet in the spec",
+    know: ["The website (adzuna.co.uk) blocks plain scripts with a 403 from CloudFront, even robots.txt.", "The API host api.adzuna.com works with your key: 3,904 results for \"graduate\".", "50 results per page at most (asking for 100 still gave 50).",
+      "Fields: title, company, location, salary_min/max, salary_is_predicted, a 500-character description, redirect_url, created, id.", "redirect_url points to adzuna.co.uk, not the employer."],
+    need: ["Rate limits and the free-tier allowance (sources disagree)", "Paging ceiling", "What the redirect link does and whether the real employer link can be found", "Terms: attribution and commercial-use licence"],
+    help: ["Open the account page at developer.adzuna.com and tell me the limits shown there (do not paste the key)."] },
+  "Lever": { spec: "not yet in the spec",
+    know: ["lever.co is the vendor's marketing site; the jobs are per company.", "api.lever.co/v0/postings/{company}?mode=json returned JSON with no key for one test company (Palantir).",
+      "Fields include text, categories, descriptionPlain, hostedUrl, applyUrl and createdAt.", "applyUrl is a direct link on jobs.lever.co."],
+    need: ["A list of UK graduate employers that use Lever, with their slugs", "Check of the EU host (api.eu.lever.co)", "Rate limits and the requested 1-second crawl delay", "Whether closed jobs disappear from the feed"],
+    help: ["When you see a careers page whose address contains jobs.lever.co/{name}, send me the name."] },
+  "Workday": { spec: "not yet in the spec",
+    know: ["workday.com is the vendor's marketing site; the jobs are per employer.", "POST https://{tenant}.wd{N}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs with a small JSON body returned 200 for Workday's own tenant (376 jobs).",
+      "Fields: title, externalPath, locationsText, postedOn, remoteType.", "It is unofficial and undocumented, so it can change. No key or cookies needed."],
+    need: ["A list of employers that use Workday, each with its tenant name, number (wd1, wd3, wd5...) and site name", "Whether it works for other employers and from your connection", "Whether descriptions need a second call per job"],
+    help: ["Open a bank or employer careers page that ends in myworkdayjobs.com and send me the full address."] },
+  "jobs.ac.uk": { spec: "not yet in the spec",
+    know: ["A plain script can fetch the search page (25 jobs per page) and job pages.", "Each job page carries standard JobPosting data: title, description, dates, employment type, employer, location, salary.", "A sitemap index exists.",
+      "RSS: search results list /feeds/subject-areas/... pages, but they returned 404 when we tried, so RSS is not confirmed.", "Mostly academic jobs; relevance to finance and policy is limited."],
+    need: ["The paging parameter and the total count", "Whether any RSS feed still exists", "How many relevant jobs it holds (policy and research roles)"],
+    help: ["Open a search in your Chrome and click to page 2; tell me what changes in the address."] },
+  "Civil Service Jobs": { spec: "not yet in the spec",
+    know: ["A plain script gets 200 but is redirected to a \"Quick check needed\" page with an \"I'm not a robot\" box.", "Normal Chrome shows the same box, so even a real browser needs a human to pass it. I did not tick it.", "robots.txt allows everything except one bot (JoobleBot)."],
+    need: ["Whether the search works for you after you tick the box, and how often it asks again", "Whether email alerts are available and what they contain", "How Fast Stream roles are published"],
+    help: ["Open the site in your Chrome, pass the check yourself, and tell me whether the search then works normally.", "Set up an email alert for graduate roles and forward me the first email."] }
+};
+
+/* ======== GENERIC CHECKLISTS BY TYPE (used when nothing site-specific is known yet) ======== */
+const NET = "Open the site's search page in Chrome, press F12, open the Network tab, click Fetch/XHR, then run a search. Click the request that returns the job list and send me its address, method (GET or POST), payload and the first part of the response.";
+const GENERIC = {
+  A: { need: ["Link to the API documentation", "A free key (you may already have one)", "Rate limits and paging limits", "Which fields come back: title, employer, location, salary, dates, apply link"],
+       help: ["Open the site's developer or API page and send me the link.", "Register for a key if you do not have one. Do not paste the key in chat; I read it from your .env file.", "Tell me the free-tier limits shown on your account page."] },
+  B: { need: ["Confirm the feed address with one real company that uses this platform", "A list of UK graduate employers on the platform, with their names in the address", "Whether any key is needed", "Whether descriptions are in the list or need a second call"],
+       help: ["Find a company careers page that uses this platform (its address contains the platform's name).", "Send me that address and I will test the feed with it."] },
+  C: { need: ["The data request the search page makes (address, method, payload)", "A sample of the response", "Whether it works with no cookies", "How paging works and the largest page size"], help: [NET] },
+  D: { need: ["Where the jobs are: in the page itself, or in standard JobPosting data", "The address pattern for search, paging and a job page", "Fields on a job page: title, employer, location, salary, dates, apply link", "Whether a plain script can load the page"],
+       help: ["Open the search results page, press Ctrl+S and save it as \"Webpage, complete\" into the Technical Work folder.", "Do the same for one job page.", "Click page 2 and tell me what changes in the address."] },
+  E: { need: ["Whether results appear for you in your normal Chrome", "What the check looks like and how often it appears", "Whether email alerts exist as a fallback", "The data request after the check, if results appear"],
+       help: ["Open the search page in your normal Chrome and tell me whether job cards appear.", NET, "Set up an email alert and send me the first email."] },
+  F: { need: ["How to set up the alert, RSS feed or page watch", "A sample alert email or feed item", "How often it arrives"], help: ["Set up the alert with your finance and policy keywords.", "Forward or paste the first email to me."] },
+  G: { need: ["Pricing and any free trial", "Link to the API documentation", "Coverage and fields for UK graduate roles"], help: ["Open the pricing page and send me the link or a screenshot."] },
+  H: { need: ["Where the list lives and how often it changes", "Whether it can be downloaded or is only a web page"], help: ["Open the page and tell me how the list is shown."] },
+  X: { need: ["Nothing, unless there is a public part that needs no login"], help: ["Skip for now."] },
+  "?": { need: ["Everything: this source has not been looked at yet", "What kind of site it is, whether results show without a login, and where the jobs are"],
+         help: ["Open the site and find its jobs search.", "Tell me whether results appear for you and whether there are links to an API, RSS or email alerts."] }
+};
+
+
+/* ======== TEST RESULTS, group 1 (30 Oct 2026). Overrides the expectation in the rows above ======== */
+const UPDATES = {
+  "Jooble": { type: "A", v: 1, note: "Website: Cloudflare \"Just a moment\" challenge. API call with your key returned 403 twice, so the API is not confirmed" },
+  "Careerjet": { type: "A", v: 1, note: "Official API per its partner page (Basic auth, a publisher API key). Not called: we have no key" },
+  "Findwork": { type: "A", v: 2, note: "API works with your token: 73 results for \"graduate\"; mostly tech and remote" },
+  "Indeed": { type: "E", v: 2, note: "Plain request: 403 \"Security Check\" page (Cloudflare)" },
+  "LinkedIn Jobs": { type: "D", v: 2, note: "Guest search page loads for a plain request (60 job links) and job pages carry JobPosting data; no login. Terms and rate limits not checked" },
+  "Glassdoor": { type: "E", v: 2, note: "Plain request: 403 \"Security\" page (Cloudflare)" },
+  "Totaljobs": { type: "?", v: 1, note: "Plain request got no reply in 20 s, the same as Milkround (same group). Not settled" },
+  "CV-Library": { type: "E", v: 2, note: "Plain request: 403 from Cloudflare" },
+  "Monster UK": { type: "E", v: 2, note: "Plain request: 403 from CloudFront" },
+  "Talent.com": { type: "D", v: 2, note: "Search page loads for a plain request (40 job links); job page carries JobPosting data" },
+  "Jobtensor": { type: "?", v: 1, note: "Page loads, but only 3 job links on the page tried and no JobPosting data; not settled. Focus is IT and science" },
+  "SerpAPI (Google Jobs)": { type: "G", v: 2, note: "Paid API; docs page loads. Not called, to save credits" },
+  "TheirStack": { type: "G", v: 2, note: "Paid API; site loads. Not called, to save credits" },
+  "Fantastic.jobs": { type: "G", v: 2, note: "Paid API; site loads. Not called, to save credits" },
+  "Remotive": { type: "B", v: 2, note: "Public JSON API, no key. Remote jobs worldwide. Asks for attribution" },
+  "Jobicy": { type: "B", v: 2, note: "Public JSON API v2, no key. Remote jobs worldwide" },
+  "Arbeitnow": { type: "B", v: 2, note: "Public JSON API, no key: 300 jobs in one call. Mostly Germany" },
+  "RemoteOK": { type: "B", v: 2, note: "Public JSON API, no key: about 99 jobs. Terms ask for a link back" },
+  "We Work Remotely": { type: "B", v: 2, note: "Public RSS feed: 51 items. Remote jobs worldwide" },
+  "The Muse": { type: "B", v: 2, note: "Public JSON API, no key: 415,487 jobs, 20 per page. Mostly US" },
+  "Working Nomads": { type: "B", v: 2, note: "Public JSON API, no key: 38 jobs. Remote jobs worldwide" }
+};
+SRC.forEach(s => { const u = UPDATES[s.name]; if (u) Object.assign(s, u); });
+
+/* ======== STATUS: where each source stands. "dead", "skip" and "paid" are decisions; the reason is shown ======== */
+const ST_LABEL = { done: "Tested", needs: "Needs you", open: "Unsettled", todo: "Not looked at", dead: "Dead end", skip: "Low value, skip", paid: "Paid, parked" };
+const ST_WHY = {
+  done: "Tested by us and the way in is known. A connector is not built yet (Phase 0).",
+  needs: "Waiting on something only you can get: see the boxes below.",
+  open: "Looked at, but the result was not clear enough to call.",
+  todo: "Not looked at yet. The type shown is an expectation.",
+  dead: "Blocked by a bot check on our test. We will not get past it, and the aggregators already carry most of its jobs. Revisit only if coverage proves thin.",
+  skip: "Works, but it is remote, worldwide or non-UK work, so it adds little for UK finance and policy graduates. This is my judgement, not a test result.",
+  paid: "A paid service. Not called, to save credits. Revisit if free sources leave gaps."
+};
+const ST_BY = {};
+["Indeed", "Glassdoor", "CV-Library", "Monster UK"].forEach(n => ST_BY[n] = "dead");
+["Remotive", "Jobicy", "Arbeitnow", "RemoteOK", "We Work Remotely", "The Muse", "Working Nomads"].forEach(n => ST_BY[n] = "skip");
+["SerpAPI (Google Jobs)", "TheirStack", "Fantastic.jobs"].forEach(n => ST_BY[n] = "paid");
+["Bright Network", "Milkround", "Civil Service Jobs", "Jooble", "Careerjet", "Totaljobs", "Jobtensor"].forEach(n => ST_BY[n] = "needs");
+const stOf = s => ST_BY[s.name] || (s.v === 2 ? "done" : s.v === 1 ? "open" : "todo");
+
+/* ======== group and source views ======== */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+function openGroup(g) {
+  const list = SRC.map((s, i) => [s, i]).filter(([s]) => s.g === g);
+  const subs = [...new Set(list.map(([s]) => s.sub))];
+  const info = (typeof D !== "undefined" && D.groups[g]) || { kid: "", v: "" };
+  const seenCount = { 2: 0, 1: 0, 0: 0 }; list.forEach(([s]) => seenCount[s.v]++);
+  const stCount = {}; list.forEach(([s]) => { const c = stOf(s); stCount[c] = (stCount[c] || 0) + 1; });
+  const stKey = Object.keys(ST_LABEL).filter(c => stCount[c]).map(c => `<span class="sb sb-${c}">${ST_LABEL[c]}</span> ${stCount[c]}`).join("<br>");
+  document.getElementById("groupView").innerHTML =
+    `<div class="gv"><div class="gv-left"><div class="gbox">${esc(GROUP_NAMES[g])}<small>${list.length} sources</small></div>
+      <button class="back" id="gvBack">&larr; All groups</button>
+      <p class="gnote">${esc(info.kid)}</p><p class="gnote"><b>Why it matters:</b> ${esc(info.v)}</p>
+      <div class="gkey"><b>Status</b><br>${stKey}</div>
+      <div class="gkey"><span class="tile-key k2"></span>type confirmed by a test (${seenCount[2]})<br><span class="tile-key k1"></span>looked at, not settled (${seenCount[1]})<br><span class="tile-key k0"></span>not looked at, type is expected (${seenCount[0]})</div></div>
+    <div class="gv-right"><div class="gv-label">SOURCES IN THIS GROUP (${list.length}). CLICK ONE FOR DETAILS</div>` +
+    subs.map(sub => `<h3 class="gv-sub">${esc(sub)}</h3><div class="tiles">` + list.filter(([s]) => s.sub === sub).map(([s, i]) =>
+      `<button class="tile v${s.v} s-${stOf(s)}" data-i="${i}"><span class="tn">${esc(s.name)}</span><span class="sb sb-${stOf(s)}">${ST_LABEL[stOf(s)]}</span><span class="tt2"><b class="tt t-${s.type === "?" ? "Q" : s.type}">${s.type}</b> ${esc(TYPES[s.type])}${s.v === 0 && s.type !== "?" ? " (expected)" : ""}</span></button>`).join("") + `</div>`).join("") +
+    `</div></div>`;
+  document.getElementById("overview").hidden = true;
+  const gv = document.getElementById("groupView"); gv.hidden = false;
+  gv.querySelector("#gvBack").onclick = closeGroup;
+  gv.querySelectorAll(".tile").forEach(b => b.onclick = () => openSource(+b.dataset.i));
+  gv.querySelector(".gv-left .back").focus();
+}
+function closeGroup() { document.getElementById("groupView").hidden = true; document.getElementById("overview").hidden = false; }
+/* ======== WHAT WE KNOW, for the four group 1 sources we looked at but could not settle ======== */
+Object.assign(DETAIL, {
+  "Jooble": { know: ["The website gives a Cloudflare \"Just a moment\" check to plain scripts.", "An API call with the key from your old .env returned 403 twice, once in the format its documentation shows.", "So we cannot yet say whether the API works for us."],
+    need: ["Whether your Jooble key is still valid and active", "Whether the API is blocked from your connection"] },
+  "Careerjet": { know: ["Its partner page documents an API with Basic authentication and a publisher API key.", "No Careerjet key is in your old .env, so I have not called it.", "The homepage loads for a plain script."],
+    need: ["Whether you have, or can get, a publisher account and key", "The limits and terms for free use"] },
+  "Totaljobs": { know: ["A plain request got no reply within 20 seconds, the same as Milkround (same group).", "We do not yet know whether a normal Chrome shows results."],
+    need: ["Whether job cards show in your normal Chrome, and how many", "The data request, if they do"] },
+  "Jobtensor": { know: ["The page loads, but I found only 3 job links and no standard job data on the page I tried.", "Its focus is IT, science and AI, so relevance to finance and policy is probably low."],
+    need: ["The address of a search results page that lists jobs", "The address of one job page"] }
+});
+
+/* ======== THE PASTE BOXES: a shared library, then which boxes each type or site gets ======== */
+const FIELDS = {
+  shows: { l: "Do job results show for you in your normal Chrome? Roughly how many?", h: "Run a search for \"graduate\" and say whether job cards appear and any count such as \"1,234 jobs\".", k: "s" },
+  results_url: { l: "Address of a search results page", h: "With results showing, click the address bar, press Ctrl+A then Ctrl+C, and paste it here.", k: "s" },
+  page2: { l: "Address after clicking page 2 (or Next)", h: "Click page 2 and copy the address bar again. I only need to see what changed.", k: "s" },
+  job_url: { l: "Address of one job page", h: "Click any job and copy the address bar.", k: "s" },
+  apply: { l: "Where does \"Apply\" take you? (the address you land on)", h: "On a job page click Apply and copy the address of the page you land on, even if it opens in a new tab. Do not fill in an application.", k: "s" },
+  request: { l: "The data request: address and method (GET or POST)", h: "From the Network steps above: under Headers, copy \"Request URL\" and \"Request Method\".", k: "l" },
+  payload: { l: "Payload, if the method is POST", h: "In the same request click Payload and copy what is shown.", k: "l" },
+  response: { l: "First part of the response", h: "Click Preview (or Response) and copy the first 30 lines or so. Do not paste cookies or personal details.", k: "l" },
+  docs: { l: "Link to the API or developer documentation", h: "Look for \"API\", \"Developers\" or \"Partners\" in the site footer.", k: "s" },
+  limits: { l: "Limits shown on your account page", h: "Log in, find a page called Usage, Limits or Plan, and copy the lines about requests per minute, day or month. Never paste your key.", k: "l" },
+  sample_company: { l: "Address of one company careers page on this platform", h: "Open a UK employer's careers page and check that the address contains the platform's name. Copy it.", k: "s" },
+  alerts: { l: "Email alerts: do they exist? Paste the first alert email", h: "Look for \"Job alerts\" or \"Get jobs by email\", set one up for \"graduate\", and paste the first email (remove your own email address).", k: "l" },
+  pricing: { l: "Pricing and free-trial details", h: "Open the pricing page and copy the plan names, prices and any free allowance.", k: "l" },
+  list_url: { l: "Address of the page that holds the list", h: "Open the list and copy the address bar.", k: "s" },
+  apikey: { l: "Your API key for this site", h: "Stays in this browser only and is hidden as you type. It is left out of Copy everything unless you tick the box under the buttons.", k: "p" },
+  appid: { l: "Your app ID (Adzuna calls it app_id)", h: "Found on your Adzuna dashboard next to the key.", k: "s" },
+  notes: { l: "Anything else you noticed", h: "A login prompt, a cookie wall, a check, an odd message. Optional.", k: "l" }
+};
+const TYPE_FIELDS = {
+  A: ["apikey", "docs", "limits", "notes"], B: ["sample_company", "response", "notes"], C: ["results_url", "request", "payload", "response", "page2", "notes"],
+  D: ["shows", "results_url", "page2", "job_url", "apply", "notes"], E: ["shows", "results_url", "request", "response", "alerts", "apply", "notes"],
+  F: ["alerts", "notes"], G: ["apikey", "pricing", "docs", "notes"], H: ["list_url", "notes"], X: ["notes"], "?": ["shows", "results_url", "job_url", "apply", "notes"]
+};
+const SOURCE_FIELDS = {
+  "Bright Network": ["apply", { id: "multi_loc", l: "Address of a job that lists several locations (optional)", h: "Any job whose page shows more than one city.", k: "s" },
+    { id: "salary_job", l: "Address of a job that shows a salary range (optional)", h: "Any job whose page shows a salary.", k: "s" }, "notes"],
+  "Milkround": [{ id: "shows", l: "Do job cards appear at /jobs/graduate? Roughly how many?", h: "Say yes or no. Note the count if one is shown.", k: "s" }, "request", "payload", "response", "page2", "job_url", "notes"],
+  "Civil Service Jobs": [{ id: "shows", l: "After you tick the box yourself, does the search work normally?", h: "Say yes or no, and whether the check comes back when you search again.", k: "s" }, "alerts", "notes"],
+  "Reed": ["apikey", "limits", "apply", "notes"],
+  "Adzuna": ["appid", "apikey", "limits", "notes"],
+  "Findwork": ["apikey", "limits", "notes"], "SerpAPI (Google Jobs)": ["apikey", "pricing", "notes"], "TheirStack": ["apikey", "pricing", "notes"], "Fantastic.jobs": ["apikey", "pricing", "notes"],
+  "Lever": [{ id: "companies", l: "Companies using Lever: the part after jobs.lever.co/ (one per line)", h: "For example jobs.lever.co/palantir gives palantir.", k: "l" }, "notes"],
+  "Workday": [{ id: "tenants", l: "Employer careers addresses that contain myworkdayjobs.com (one per line)", h: "Copy the whole address. Three or four is plenty to start.", k: "l" }, "notes"],
+  "jobs.ac.uk": ["results_url", "page2", { id: "rss", l: "Do you see an RSS icon or a \"feeds\" link anywhere on the site?", h: "Say where, and paste the address if you find one.", k: "s" }, "notes"],
+  "Jooble": [{ id: "jkey", l: "Does your Jooble account show your API key as active? Any message?", h: "Say what the page shows.", k: "s" }, "apikey", "limits", "notes"],
+  "Careerjet": [{ id: "cjkey", l: "Do you have, or can you get, a Careerjet publisher account and API key?", h: "Say yes or no.", k: "s" }, "apikey", "limits", "notes"],
+  "Totaljobs": ["shows", "results_url", "request", "payload", "response", "job_url", "notes"],
+  "Jobtensor": ["results_url", "job_url", "notes"],
+  "TARGETjobs": [{ id: "d_scraped", l: "Your decision: scraped copies of other sites' jobs (keep, ignore or flag)", h: "49% of TARGETjobs results are copies of jobs from elsewhere.", k: "s" },
+    { id: "d_uk", l: "Your decision: how strictly to filter to UK jobs", h: "Locations are free text and can list several countries.", k: "s" }, "notes"]
+};
+
+/* ======== THE STEP-BY-STEP GUIDES ({link} is replaced by the site's address) ======== */
+const NETSTEPS = [
+  "Press F12 (or right-click the page and choose Inspect). A panel opens. Click the \"Network\" tab at the top of the panel.",
+  "Click the \"Fetch/XHR\" button in the row of filters under the tabs.",
+  "With the panel still open, run a search on the site (type \"graduate\" and press Enter). New lines appear in the list.",
+  "Click the line that looks like it carries the jobs. Try the largest one, or one with \"search\" or \"jobs\" in its name.",
+  "In the right-hand pane click \"Headers\". Copy the \"Request URL\" and \"Request Method\" into the request box.",
+  "If the method is POST, click \"Payload\" and copy what you see into the payload box.",
+  "Click \"Preview\" (or \"Response\") and copy the first 30 lines or so into the response box. Do not paste cookies or personal details."
+];
+const GUIDES = {
+  A: ["Open the developer page at {link}. Look for \"API\", \"Developers\" or \"Partners\" in the footer.", "Copy the address of the documentation page into the first box.",
+    "If you have an account, open its Usage or Plan page and copy the lines about limits (requests per minute, day or month) into the second box. Do not paste your key."],
+  B: ["Pick a UK employer you know hires through this platform and open its careers page.", "Look at the address bar. It should contain the platform's name (for example jobs.lever.co/companyname).",
+    "Copy that address into the first box.", "Skip the response box if you are unsure. I will test the feed myself."],
+  C: ["Open {link} in your normal Chrome.", ...NETSTEPS, "Click page 2 and copy the new address into the page-2 box."],
+  D: ["Open {link} in your normal Chrome and run a search for \"graduate\".", "Do job cards appear? Note roughly how many results the page says (for example \"1,234 jobs\").",
+    "Click the address bar, press Ctrl+A then Ctrl+C, and paste the address into the results-page box.", "Click page 2 (or Next) and paste the new address into the page-2 box. I only need to see what changed.",
+    "Click any job and paste its address into the job-page box.", "On the job page click Apply and note where you land. Do not fill in an application."],
+  E: ["Open {link} in your normal Chrome and run a search for \"graduate\".", "If a check appears (a tick box or \"Just a moment\"), complete it yourself and describe it in the notes box. I will not try to get past it.",
+    "Say in the first box whether results show, and roughly how many.", "If results show, paste the results address, then capture the data request:", ...NETSTEPS,
+    "Look for \"Job alerts\" or \"Get jobs by email\". Set one up for \"graduate\" and paste the first email in the alerts box (remove your own email address)."],
+  F: ["Open {link} and look for \"Job alerts\", \"Get jobs by email\" or an RSS icon.", "Set one up for \"graduate\" and your finance or policy interest.", "When the first email arrives, paste it into the box (remove your own email address)."],
+  G: ["Open {link} and find the pricing page.", "Copy the plan names, prices and any free allowance into the pricing box.", "Paste the address of the API documentation too, if you can find it."],
+  H: ["Open {link}, or search for the list by name.", "Paste the address of the page that shows the list.", "Say in the notes whether it can be downloaded or is only a web page."],
+  X: ["Nothing needed. This source needs a login that we will not use."],
+  "?": ["Open {link} in your normal Chrome.", "Find the jobs search and run a search for \"graduate\".", "Say whether job cards appear, and roughly how many.", "If they do, paste the results address and one job address into the boxes.", "Click Apply on a job and say where you land."]
+};
+const SOURCE_GUIDE = {
+  "Bright Network": ["Open https://www.brightnetwork.co.uk in your normal Chrome and search for graduate jobs.", "Click any job to open its page.", "Click the \"Apply now\" button. If a new tab opens, look at that tab.",
+    "Copy the address of the page you land on into the apply box. Do not fill in an application.", "Repeat with a job from a different employer and add it to the notes box.", "Optional: find a job that lists several locations and one that shows a salary range, and paste their addresses."],
+  "Milkround": ["Open https://www.milkround.com/jobs/graduate in your normal Chrome.", "Wait for the page to finish loading. If a check appears, complete it yourself and say so in the notes box.",
+    "Say in the first box whether job cards appear and roughly how many.", "If they do, capture the data request:", ...NETSTEPS, "Click page 2 and paste the new address into the page-2 box.", "Click a job and paste its address into the job-page box."],
+  "Civil Service Jobs": ["Open https://www.civilservicejobs.service.gov.uk in your normal Chrome.", "You will see a \"Quick check needed\" page. Tick \"I'm not a robot\" and click Continue yourself.",
+    "Search for graduate or policy jobs. Do results appear normally? Say so in the first box.", "Note whether the check comes back when you search again or open a job.",
+    "Look for \"Email alerts\" or \"Job alerts\", set one up, and paste the first email in the alerts box (remove your own email address)."],
+  "Reed": ["Log in at https://www.reed.co.uk and find the developer or API page (search the site for \"API\").", "Copy any lines about limits or quotas into the limits box. Do not paste your key.",
+    "Open a job posted by a direct employer (not an agency), click Apply, and paste the address you land on into the apply box."],
+  "Adzuna": ["Log in at https://developer.adzuna.com and open your account or dashboard page.", "Copy any lines about call limits (per minute, day or month) into the limits box. Do not paste your app key.",
+    "Put the address of the page that describes the terms or licence in the notes box."],
+  "Lever": ["Open the careers pages of UK graduate employers you know (banks, consultancies, scale-ups).", "Look at each address bar. If it contains jobs.lever.co/something, note the \"something\".", "Paste them into the companies box, one per line."],
+  "Workday": ["Open the careers page of an employer you know (a bank, Big Four firm or insurer).", "Look at the address bar. If it contains myworkdayjobs.com, copy the whole address.", "Paste them into the employers box, one per line. Three or four is plenty to start."],
+  "jobs.ac.uk": ["Open https://www.jobs.ac.uk and search for \"policy\".", "Paste the address of the results page into the first box.", "Click page 2 and paste the new address into the second box.", "Look around the site for an RSS icon or a \"feeds\" link and say what you find."],
+  "Jooble": ["Log in to your Jooble account and open its API page (https://jooble.org/api/about).", "Say whether your key shows as active, and any message shown. Do not paste the key.", "Copy any limits or terms text into the limits box."],
+  "Careerjet": ["Open https://www.careerjet.co.uk/partners/api.", "Say whether you have a publisher account, or can register for one, and whether it gives you an API key.", "Copy the limits or terms text into the limits box. Do not paste any key."],
+  "Totaljobs": ["Open https://www.totaljobs.com/jobs/graduate in your normal Chrome. It stalled for my script.", "Say whether job cards appear, and roughly how many.", "If they do, paste the results address, then capture the data request:", ...NETSTEPS, "Click a job and paste its address into the job-page box."],
+  "Jobtensor": ["Open https://jobtensor.com in your normal Chrome and find its job search.", "Run a search for \"graduate\" and paste the address of the results page.", "Click a job and paste its address."],
+  "TARGETjobs": ["Nothing needs collecting for this one.", "Two choices are yours, whenever you are ready: what to do with scraped copies, and how strictly to filter to UK jobs. Write your preference in the boxes below."]
+};
+const KEYSTEP = "Paste your API key into the key box if you want it stored here. It is hidden as you type and stays in this browser.";
+Object.assign(SOURCE_GUIDE, {
+  "Findwork": ["Your Findwork token already worked in our test.", KEYSTEP, "Copy any limits text from your account page into the limits box."],
+  "SerpAPI (Google Jobs)": ["Optional: only needed if you decide to pay for it.", KEYSTEP, "Copy the plan names and prices from the pricing page."],
+  "TheirStack": ["Optional: only needed if you decide to pay for it.", KEYSTEP, "Copy the plan names and prices from the pricing page."],
+  "Fantastic.jobs": ["Optional: only needed if you decide to pay for it.", KEYSTEP, "Copy the plan names and prices from the pricing page."]
+});
+["Reed", "Adzuna", "Jooble", "Careerjet"].forEach(n => SOURCE_GUIDE[n] = [...SOURCE_GUIDE[n], KEYSTEP]);
+Object.assign(DETAIL, {
+  "Findwork": { know: ["API works with your token: 73 results for \"graduate\"; mostly tech and remote."], need: ["Optional: limits from your account page"] },
+  "SerpAPI (Google Jobs)": { know: ["Paid API; docs page loads. Not called, to save credits."], need: ["Optional: your key and the plan prices, only if you decide to pay"] },
+  "TheirStack": { know: ["Paid API; site loads. Not called, to save credits."], need: ["Optional: your key and the plan prices, only if you decide to pay"] },
+  "Fantastic.jobs": { know: ["Paid API; site loads. Not called, to save credits."], need: ["Optional: your key and the plan prices, only if you decide to pay"] }
+});
+const NOTHING = ["Nothing needs collecting from you for this one. If you noticed anything odd, put it in the notes box."];
+
+/* ======== THE OVERLAY ======== */
+function lsGet(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+function lsSet(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) { } }
+function openSource(i) {
+  const s = SRC[i], d = DETAIL[s.name], gen = GENERIC[s.type] || GENERIC["?"];
+  const status = s.v === 2 ? "Type confirmed by our own test (30 Oct 2026)" : s.v === 1 ? "Looked at; type not settled yet" : "Not looked at yet. The type shown is an expectation, not a finding";
+  const know = d ? d.know : s.v > 0 && s.note ? [s.note] : [];
+  const need = d ? d.need : s.v === 2 ? ["Nothing from you right now. Rate limits, paging and terms are still for me to check."] : gen.need;
+  const specs = SOURCE_FIELDS[s.name] || (s.v === 2 && !d ? ["notes"] : TYPE_FIELDS[s.type] || TYPE_FIELDS["?"]);
+  const fields = specs.map(f => typeof f === "string" ? Object.assign({ id: f }, FIELDS[f]) : Object.assign({}, FIELDS[f.id] || {}, f));
+  const guide = (SOURCE_GUIDE[s.name] || (s.v === 2 && !d ? NOTHING : GUIDES[s.type] || GUIDES["?"])).map(x => x.replace("{link}", s.url || "the site"));
+  const li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const key = f => "jf:" + s.name + ":" + f.id;
+  const dlg = document.getElementById("srcDlg");
+  dlg.innerHTML = `<div class="dh"><div><h2>${esc(s.name)}</h2><p class="dsub">${esc(GROUP_NAMES[s.g])} &middot; ${esc(s.sub)}</p></div><button class="dx" aria-label="Close" autofocus>&times;</button></div>
+    <p><b class="tt t-${s.type === "?" ? "Q" : s.type}">${s.type}</b> ${esc(TYPES[s.type])} &middot; <span class="st${s.v}">${status}</span></p>
+    <div class="stbox st-${stOf(s)}"><span class="sb sb-${stOf(s)}">${ST_LABEL[stOf(s)]}</span> ${esc(ST_WHY[stOf(s)])}</div>
+    ${s.url ? `<p class="dl"><b>Link:</b> <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a> <span class="mut">(from memory, not checked)</span></p>` : `<p class="dl mut">No link recorded yet.</p>`}
+    ${s.note && !d && s.v === 0 ? `<p class="mut">${esc(s.note)}</p>` : ""}
+    <h3>What we know</h3>${know.length ? li(know) : `<p class="mut">Nothing tested yet for this source.</p>`}
+    <h3>What we still need</h3>${li(need)}
+    <h3>Step-by-step guide</h3><ol class="guide">${guide.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+    <h3>Paste your answers here <span class="mut" id="fcount"></span></h3>
+    ${fields.map(f => `<div class="fb"><label for="f-${f.id}">${esc(f.l)}</label><p class="fh">${esc(f.h || "")}</p>${f.k === "p" ? `<input class="fk" type="password" id="f-${f.id}" data-f="${f.id}" autocomplete="off" spellcheck="false">` : `<textarea id="f-${f.id}" data-f="${f.id}" rows="${f.k === "l" ? 4 : 1}" spellcheck="false"></textarea>`}</div>`).join("")}
+    ${fields.some(f => f.k === "p") ? `<label class="keyopt"><input type="checkbox" id="inclKey"> Include the key when I press Copy everything (it will then appear in the chat)</label>` : ""}
+    <div class="copybar"><button class="cp">Copy everything</button><button class="clr">Clear boxes</button><span class="cpm" role="status"></span></div>
+    <p class="mut" style="font-size:12.5px">Your answers are saved in this browser only. Press Copy everything, then paste the result into the chat.</p>`;
+  const boxes = [...dlg.querySelectorAll("[data-f]")], msg = dlg.querySelector(".cpm");
+  const count = () => { const n = boxes.filter(b => b.value.trim()).length; dlg.querySelector("#fcount").textContent = `(${n} of ${fields.length} filled)`; boxes.forEach(b => b.classList.toggle("filled", !!b.value.trim())); };
+  boxes.forEach((b, j) => { b.value = lsGet(key(fields[j])); b.oninput = () => { lsSet(key(fields[j]), b.value); count(); }; });
+  count();
+  dlg.querySelector(".cp").onclick = async () => {
+    const incl = dlg.querySelector("#inclKey");
+    const parts = fields.map((f, j) => { const v = boxes[j].value.trim(); if (!v) return ""; return f.k === "p" && !(incl && incl.checked) ? `${f.l}\n(entered, ${v.length} characters, not copied)` : `${f.l}\n${v}`; }).filter(Boolean);
+    if (!parts.length) { msg.textContent = "Nothing filled in yet."; return; }
+    const text = `SOURCE: ${s.name} (${GROUP_NAMES[s.g]})\nTYPE: ${s.type} ${TYPES[s.type]}\n\n` + parts.join("\n\n");
+    try { await navigator.clipboard.writeText(text); } catch (e) { const t = document.createElement("textarea"); t.value = text; dlg.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    msg.textContent = "Copied. Paste it into the chat.";
+  };
+  dlg.querySelector(".clr").onclick = () => { if (!boxes.some(b => b.value)) return; boxes.forEach((b, j) => { b.value = ""; lsSet(key(fields[j]), ""); }); count(); msg.textContent = "Cleared."; };
+  dlg.querySelector(".dx").onclick = () => dlg.close();
+  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  dlg.showModal();
+}
+
+</script>
+<script>
+/* ======== THE ONE PLACE TO UPDATE ======== */
+const D = {
+  updated: "30 Oct 2026",
+  phase: { name: "Phase 0: gathering and documenting",
+           text: "We are finding out how each source works and writing it down. No project code has been built, on purpose." },
+  next: [
+    "Adzuna: test the API and write its section in the spec",
+    "Employer ATS feeds (Greenhouse, Lever, Ashby): test one real company each",
+    "Public sector and finance/policy sources: look at how they publish jobs",
+    "Sample test: how many known jobs do Reed and Adzuna actually contain?"
+  ],
+  // status values: done | doing | blocked | todo
+  journey: [
+    { t: "Phase 0", d: "Gather: sources and how each works", s: "now" },
+    { t: "Chapter 1: Finding", d: "Build the collector: connectors, clean data, run daily", s: "next" },
+    { t: "Chapter 2: Filtering", d: "Decide which jobs suit you", s: "next" },
+    { t: "Later chapters", d: "Not yet planned", s: "next" },
+    { t: "The goal", d: "A personal dashboard of the best finance and policy graduate jobs, always fresh", s: "next" }
+  ],
+  pipe: [
+    ["Sources", "Job boards, employer feeds, public sector sites", "doing"],
+    ["Collect", "One connector per source fetches the postings", "doing"],
+    ["Keep the original", "Save the raw response so it can be re-read later", "todo"],
+    ["One shape", "Turn every posting into the same record", "todo"],
+    ["Remove repeats", "The same job on 3 sites becomes 1 job", "todo"],
+    ["Track status", "New, still open, or closed", "todo"],
+    ["Flag suspicious", "Ghost and scam jobs flagged, never deleted", "todo"],
+    ["Database", "One SQLite file of every job", "todo"],
+    ["Health report", "Warns you when a source silently breaks", "todo"],
+    ["To Chapter 2", "Filtering picks the jobs that suit you", "todo"]
+  ],
+  groups: [
+    { n: "1. Search APIs and aggregators", kid: "A giant lost-and-found box of jobs", v: "Wide coverage, little effort",
+      items: [["Reed", "done"], ["Adzuna", "todo"], ["Jooble / Careerjet", "todo"]] },
+    { n: "2. Graduate and early-careers boards", kid: "A shop that only sells student jobs", v: "Best fit for graduates",
+      items: [["TARGETjobs", "done"], ["Bright Network", "blocked"], ["Milkround", "blocked"], ["Gradcracker, Prospects", "todo"]] },
+    { n: "3. Employer ATS feeds", kid: "The company's own job cupboard, same brand for thousands", v: "Most valuable: fresh, original, one trick for many employers",
+      items: [["Greenhouse / Lever / Ashby", "todo"], ["Workday and others", "todo"]] },
+    { n: "4. Generic careers pages", kid: "Knocking on each company's front door", v: "High effort; catch-all for the rest",
+      items: [["Pages with JobPosting data", "todo"]] },
+    { n: "5. Public sector", kid: "Government job shops", v: "Big for policy roles",
+      items: [["Civil Service Jobs, Fast Stream", "todo"], ["Find a Job, NHS Jobs", "todo"]] },
+    { n: "6. Finance and politics/policy sources", kid: "Shops for exactly your kind of job", v: "Where specialist roles hide",
+      items: [["Specialist boards and employers", "todo"]] },
+    { n: "7. Safety-net channels", kid: "Asking shops to message you", v: "Zero risk backup (email alerts)",
+      items: [["Email alerts", "todo"]] },
+    { n: "8. Lead lists", kid: "A list of shop names, not jobs", v: "Tells us which employers to check",
+      items: [["Employer lists", "todo"]] },
+    { n: "9. VC and portfolio boards", kid: "Investors' boards for their startups", v: "Startup and fintech jobs",
+      items: [["Portfolio boards", "todo"]] }
+  ],
+  p0: [
+    ["Read the Chapter 1 plan", "done"], ["Review the old prototype", "done"],
+    ["Write the sources long-list (9 groups)", "done"], ["Design the connector spec template", "done"],
+    ["Spec TARGETjobs (tested)", "done"], ["Spec Reed (tested)", "done"],
+    ["Spec Bright Network (apply link missing)", "doing"], ["Spec Milkround (blocked, needs your check)", "blocked"],
+    ["Spec Adzuna", "todo"], ["Spec employer ATS platforms", "todo"],
+    ["Spec public sector and finance/policy sources", "todo"], ["Run the coverage sample test", "todo"]
+  ],
+  build: [
+    ["A. Foundations: project, keys, record, storage", "todo"], ["B. First connectors: Reed, Adzuna, ATS", "todo"],
+    ["C. Widen: graduate boards, Workday, public sector", "todo"], ["D. Clean: normalise, remove repeats, track closures", "todo"],
+    ["E. Run reliably: schedule, health, recovery", "todo"]
+  ],
+  you: [
+    "Milkround: open milkround.com/jobs/graduate in your normal Chrome. Do job cards appear? If yes, capture the data request, page 2 and one job page.",
+    "Bright Network: click \"Apply now\" on one job and tell me where it goes (I could not capture the real apply link)."
+  ],
+  decisions: [
+    "Reed: drop recruitment agencies (about 92% of \"graduate\" results) or keep and flag them?",
+    "Keyword list for finance and politics/policy searches",
+    "TARGETjobs: how to treat the 49% that are scraped copies, and how to filter to UK only",
+    "Bright Network and Milkround: Chrome-driven, email alerts, or lead list only?",
+    "Where it will run (your PC first is recommended), and Python + SQLite",
+    "Public sector scope (Fast Stream, NHS) and any paid shortcuts"
+  ],
+  gloss: [
+    ["API", "A door a website built on purpose for programs to ask for data. The safest way in."],
+    ["Aggregator", "A site that collects jobs from other places into one big list."],
+    ["ATS", "The system a company uses to run its hiring. Many companies share the same brand, so one method works for many."],
+    ["Connector", "A small program that knows how to get jobs from one source."],
+    ["Unified record", "One standard shape for a job, whichever site it came from."],
+    ["Raw JSON", "The original answer from the site, saved untouched."],
+    ["Deduplicate", "Spotting that two copies are the same job and keeping one."],
+    ["Spec", "Our written notes on exactly how to get data from one source."],
+    ["Ghost job", "An advert for a job that is not really open."]
+  ]
+};
+/* ======== end of data ======== */
+
+const LABEL = { done: "Done", doing: "In progress", blocked: "Blocked", todo: "Not started" };
+const chip = s => `<span class="chip ${s}">${LABEL[s]}</span>`;
+const $ = id => document.getElementById(id);
+
+$("updated").textContent = "Last updated " + D.updated + ". Gathering phase.";
+$("phaseName").textContent = D.phase.name;
+$("phaseText").textContent = D.phase.text;
+$("nextList").innerHTML = D.next.map(x => `<li>${x}</li>`).join("");
+
+// source status bar: count every source across the nine groups
+const all = D.groups.flatMap(g => g.items), count = {};
+all.forEach(([, s]) => count[s] = (count[s] || 0) + 1);
+const order = ["done", "doing", "blocked", "todo"], total = all.length;
+$("srcBar").innerHTML = order.filter(s => count[s]).map(s => `<span class="b-${s}" style="width:${count[s] / total * 100}%"></span>`).join("");
+$("srcLegend").innerHTML = order.filter(s => count[s]).map(s => `<span><i class="b-${s}"></i>${LABEL[s]}: ${count[s]}</span>`).join("") + `<span>of ${total} source entries</span>`;
+
+$("journey").innerHTML = D.journey.map(j =>
+  `<div class="step ${j.s === "now" ? "now" : ""}">${j.s === "now" ? '<span class="here">YOU ARE HERE</span>' : ""}<h3>${j.t}</h3><p>${j.d}</p></div>`).join("");
+
+$("pipe").innerHTML = D.pipe.map(([t, d, s]) => `<div class="node s-${s}"><h3>${t}</h3><p>${d}</p>${chip(s)}</div>`).join("");
+
+$("groups").innerHTML = D.groups.map(g =>
+  `<div class="card grp"><h3>${g.n}</h3><p class="kid">${g.kid}</p><ul>${g.items.map(([n, s]) => `<li><span>${n}</span>${chip(s)}</li>`).join("")}</ul><p class="value">Why it matters: ${g.v}</p></div>`).join("");
+
+const rows = list => list.map(([t, s]) => `<tr><td>${t}</td><td>${chip(s)}</td></tr>`).join("");
+$("p0").innerHTML = rows(D.p0);
+$("build").innerHTML = rows(D.build);
+$("p0count").textContent = D.p0.filter(x => x[1] === "done").length + " of " + D.p0.length + " done";
+
+$("youList").innerHTML = D.you.map(x => `<li>${x}</li>`).join("");
+$("decList").innerHTML = D.decisions.map(x => `<li>${x}</li>`).join("");
+$("gloss").innerHTML = D.gloss.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("");
+
+// ---- sources-to-database flow diagram ----
+(function () {
+  const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("sankey");
+  const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const txt = (x, y, s, o = {}) => { const e = el("text", Object.assign({ x, y, "font-size": 13, fill: "#1d2433" }, o)); e.textContent = s; return e; };
+  const groups = ["1 Search APIs, aggregators", "2 Graduate boards", "3 Employer ATS feeds", "4 Generic careers pages", "5 Public sector",
+    "6 Finance and policy sources", "7 Email alerts", "8 Lead lists", "9 VC and portfolio boards"];
+  const methods = [["Official API", "low", "done"], ["Employer feed (ATS)", "low", "done"], ["Hidden data feed", "medium", "doing"],
+    ["Reading web pages", "higher", "blocked"], ["Email alerts", "low", "done"]];
+  const COL = { done: "#1f7a4d", doing: "#b86e00", blocked: "#b3302f" };
+  // [group, method, kind]  kind: t = tested, e = expected, l = lead list
+  const edges = [[0, 0, "t"], [1, 2, "t"], [1, 3, "t"], [2, 1, "e"], [3, 3, "e"], [4, 3, "e"], [5, 1, "e"], [5, 3, "e"], [6, 4, "e"], [7, 1, "l"], [8, 2, "e"], [8, 3, "e"]];
+  const gy = i => 14 + i * 49, my = j => 22 + j * 90, GH = 38, MH = 54;
+  const steps = ["Collect and keep raw copy", "Unified record", "Remove repeats", "Database"];
+  const sy = k => 70 + k * 92, SH = 56;
+  const gx = 250, mx0 = 400, mx1 = 590, sx0 = 760;
+  const cnt = {}, cnt2 = {};
+  edges.forEach(([g, m, k]) => {
+    const n = methods.length; cnt[m] = (cnt[m] || 0) + 1;
+  });
+  const seen = {};
+  edges.forEach(([g, m, k]) => {
+    const idx = seen[m] = (seen[m] || 0) + 1, tot = cnt[m];
+    const y1 = gy(g) + GH / 2, y2 = my(m) + 8 + (MH - 16) * (tot > 1 ? (idx - 1) / (tot - 1) : .5), xm = (gx + mx0) / 2;
+    const a = { d: "M" + gx + "," + y1 + " C" + xm + "," + y1 + " " + xm + "," + y2 + " " + mx0 + "," + y2, fill: "none", stroke: k === "l" ? "#5d6677" : "#2a4fa3" };
+    if (k === "t") Object.assign(a, { "stroke-width": 3.5, opacity: .85 });
+    else if (k === "e") Object.assign(a, { "stroke-width": 3.5, opacity: .5, "stroke-dasharray": "6 5" });
+    else Object.assign(a, { "stroke-width": 2, "stroke-dasharray": "2 5" });
+    el("path", a);
+  });
+  methods.forEach((m, j) => {
+    const y1 = my(j) + MH / 2, y2 = sy(0) + SH / 2 + (j - 2) * 7, xm = (mx1 + sx0) / 2;
+    el("path", { d: "M" + mx1 + "," + y1 + " C" + xm + "," + y1 + " " + xm + "," + y2 + " " + sx0 + "," + y2, fill: "none", stroke: "#2a4fa3", "stroke-width": 3.5, opacity: .35 });
+  });
+  groups.forEach((g, i) => {
+    const gg = el("g", { class: "gnode", tabindex: 0, role: "button", "aria-label": "Show all sources in " + g });
+    el("rect", { x: 0, y: gy(i), width: gx, height: GH, rx: 8, fill: "#fff", stroke: "#dcdad2" }, gg);
+    const t = el("text", { x: 12, y: gy(i) + 24, "font-size": 13, fill: "#1d2433" }, gg); t.textContent = g;
+    const n = el("text", { x: gx - 12, y: gy(i) + 24, "font-size": 11, fill: "#5d6677", "text-anchor": "end" }, gg); n.textContent = SRC.filter(s => s.g === i).length;
+    gg.addEventListener("click", () => openGroup(i));
+    gg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGroup(i); } });
+  });
+  methods.forEach(([n, r, s], j) => {
+    el("rect", { x: mx0, y: my(j), width: mx1 - mx0, height: MH, rx: 8, fill: "#fff", stroke: "#dcdad2" });
+    el("rect", { x: mx0, y: my(j), width: 6, height: MH, rx: 3, fill: COL[s] });
+    txt(mx0 + 16, my(j) + 24, n, { "font-size": 14, "font-weight": 600 });
+    txt(mx0 + 16, my(j) + 43, r + " risk", { "font-size": 12, fill: "#5d6677" });
+  });
+  steps.forEach((s, k) => {
+    el("rect", { x: sx0, y: sy(k), width: 240, height: SH, rx: 8, fill: k === 3 ? "#e4ebf8" : "#fff", stroke: k === 3 ? "#2a4fa3" : "#dcdad2", "stroke-width": k === 3 ? 2 : 1 });
+    txt(sx0 + 14, sy(k) + 24, (k + 1) + ". " + s, { "font-size": 14, "font-weight": 600 });
+    txt(sx0 + 14, sy(k) + 43, ["a connector per source", "one shape for every job", "one cluster per real job", "one SQLite file"][k], { "font-size": 12, fill: "#5d6677" });
+    if (k < 3) el("path", { d: "M" + (sx0 + 120) + "," + (sy(k) + SH) + " v" + (92 - SH - 6) + " m-5,-7 l5,7 l5,-7", fill: "none", stroke: "#5d6677", "stroke-width": 2 });
+  });
+  txt(0, 8, "WHERE JOBS LIVE", { "font-size": 11, fill: "#5d6677", "letter-spacing": ".06em" });
+  txt(mx0, 8, "HOW WE REACH THEM", { "font-size": 11, fill: "#5d6677", "letter-spacing": ".06em" });
+  txt(sx0, 56, "THE SAME LINE FOR EVERY SOURCE", { "font-size": 11, fill: "#5d6677", "letter-spacing": ".06em" });
+})();
+</script>
+</body>
+</html>

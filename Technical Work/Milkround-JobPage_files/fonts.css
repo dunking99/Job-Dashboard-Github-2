@@ -1,0 +1,71 @@
+@font-face {
+  font-family: 'Relative Pro';
+  src: url('./Relative-Bold-Pro.eot');
+  src: url('./Relative-Bold-Pro.eot?#iefix') format('embedded-opentype'),
+    url('./Relative-Bold-Pro.woff2') format('woff2'),
+    url('./Relative-Bold-Pro.woff') format('woff'),
+    url('./Relative-Bold-Pro.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: 'Relative Pro';
+  src: url('./Relative-Medium-Pro.eot');
+  src: url('./Relative-Medium-Pro.eot?#iefix') format('embedded-opentype'),
+    url('./Relative-Medium-Pro.woff2') format('woff2'),
+    url('./Relative-Medium-Pro.woff') format('woff'),
+    url('./Relative-Medium-Pro.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: 'Relative Pro';
+  src: url('./Relative-Book-Pro.eot');
+  src: url('./Relative-Book-Pro.eot?#iefix') format('embedded-opentype'),
+    url('./Relative-Book-Pro.woff2') format('woff2'),
+    url('./Relative-Book-Pro.woff') format('woff'),
+    url('./Relative-Book-Pro.ttf') format('truetype');
+  font-weight: 350;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: 'Relative Pro';
+  src: url('./Relative-BoldItalic-Pro.eot');
+  src: url('./Relative-BoldItalic-Pro.eot?#iefix') format('embedded-opentype'),
+    url('./Relative-BoldItalic-Pro.woff2') format('woff2'),
+    url('./Relative-BoldItalic-Pro.woff') format('woff'),
+    url('./Relative-BoldItalic-Pro.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: 'Relative Pro';
+  src: url('./Relative-MediumItalic-Pro.eot');
+  src: url('./Relative-MediumItalic-Pro.eot?#iefix') format('embedded-opentype'),
+    url('./Relative-MediumItalic-Pro.woff2') format('woff2'),
+    url('./Relative-MediumItalic-Pro.woff') format('woff'),
+    url('./Relative-MediumItalic-Pro.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-stretch: normal;
+}
+
+@font-face {
+  font-family: 'Relative Pro';
+  src: url('./Relative-Italic-Pro.eot');
+  src: url('./Relative-Italic-Pro.eot?#iefix') format('embedded-opentype'),
+    url('./Relative-Italic-Pro.woff2') format('woff2'),
+    url('./Relative-Italic-Pro.woff') format('woff'),
+    url('./Relative-Italic-Pro.ttf') format('truetype');
+  font-weight: 350;
+  font-style: italic;
+  font-stretch: normal;
+}

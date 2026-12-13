@@ -1,0 +1,29 @@
+<!--slot title-->
+<title>Job Finder - Milkround</title>
+<!--slot brand-->
+    <span id="siteLine" hidden></span>
+    <button class="icon-btn rail-close" id="railClose" aria-label="Close filters"><svg><use href="#i-x"/></svg></button>
+<!--slot types_heading-->
+      <h2>Contract</h2>
+<!--slot sectors_heading-->
+      <h2>Industry <button class="linkish" id="clearSectors" hidden>clear</button></h2>
+<!--slot update_title-->
+      <h2 id="scrapeTitle">Update Milkround jobs</h2>
+<!--slot update_choices-->
+      <fieldset>
+        <legend>What to read</legend>
+        <label class="radio"><input type="radio" name="depth" data-opt="depth" value="list"><span><b>Results list only</b> (25 jobs per page, about 210 pages): title, company, place, salary, dates and a 300-character preview. About 20 minutes.</span></label>
+        <label class="radio"><input type="radio" name="depth" data-opt="depth" value="details"><span><b>Job pages only</b>: the full description, contract type and industry of every open job that does not have them yet. About 2.5 s per job.</span></label>
+        <label class="radio"><input type="radio" name="depth" data-opt="depth" value="both" checked><span><b>Results list, then job pages</b> for every open job still missing its full description.</span></label>
+<!--slot update_row-->
+          <label>First <input type="number" data-opt="pages" value="0" min="0"> list pages <small>(0 = all)</small></label>
+<!--slot update_delay-->
+          <label>Pause between list pages <input type="number" data-opt="delay" value="2" min="1" max="30" step="0.5"> s</label>
+          <label>Pause between job pages <input type="number" data-opt="detail_delay" value="1" min="0.5" max="30" step="0.5"> s</label>
+<!--slot update_note-->
+        <p class="hint">All list pages with no limit is a <b>full update</b>: stored jobs the site no longer lists are then hidden as closed. You can stop at any time; job pages already read are kept, and the next run carries on with the rest.</p>
+<!--slot update_footer-->
+      <p class="hint">A Chrome window opens for the update (Milkround's own, separate from your normal Chrome). Leave it open. The site runs a short automatic check now and then; it passes by itself. <b>Milkround only works from a UK address: if you use a VPN, set it to the UK.</b></p>
+<!--slot filter_labels-->
+  { key: "types", label: "Contract", set: () => state.types, limit: 60, noun: "contract types" },
+  { key: "sectors", label: "Industry", set: () => state.sectors, limit: 60, noun: "industries" },

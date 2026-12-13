@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graduate Scheme Radar</title>
+<style>
+:root{
+  --paper:#FFF1E5; --paper-2:#FBE7D9; --panel:#FFF9F4; --panel-2:#FFFDFB;
+  --ink:#17130F; --ink-2:#5E5149; --ink-3:#8C7C71;
+  --rule:#E7D2C2; --rule-2:#D6B9A5;
+  --teal:#0D7680; --teal-d:#08525A; --claret:#9E1B32; --amber:#B9740A;
+  --green:#2F6B45; --scope:#14110F; --scope-2:#211C18; --scope-line:#3A322C;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-d)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+/* ---------------------------------------------------------------- rail -- */
+.rail{background:var(--scope);color:#F3E6DA;padding:20px 16px 26px;
+  position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;gap:11px;align-items:center}
+.scope{width:38px;height:38px;border-radius:50%;flex:0 0 38px;position:relative;
+  background:radial-gradient(circle at 50% 50%,#0E2B2C 0%,#0A1A1B 70%,#071314 100%);
+  border:1px solid #2E4A4B;overflow:hidden}
+.scope::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(45,214,199,.55),rgba(45,214,199,0) 55%,rgba(45,214,199,0) 100%);
+  opacity:.75}
+.scope::before{content:"";position:absolute;left:50%;top:50%;width:1px;height:50%;
+  background:#2DD6C7;transform-origin:0 0;animation:sweep 4s linear infinite}
+.scope.sweeping::before{animation-duration:.7s}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.brand h1{font-family:var(--serif);font-size:16.5px;line-height:1.15;margin:0;
+  font-weight:600;letter-spacing:.2px}
+.brand .sub{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#9C8B7E}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{background:none;border:0;text-align:left;padding:8px 10px;border-radius:6px;
+  color:#D9C9BC;cursor:pointer;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.nav button:hover{background:#221D19;color:#fff}
+.nav button.on{background:#2A231E;color:#fff;box-shadow:inset 2px 0 0 #2DD6C7}
+.nav .n{font-family:var(--mono);font-size:12px;color:#2DD6C7}
+.rail h2{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#9C8B7E;
+  margin:0 0 8px;font-weight:600}
+.rail .btn{width:100%;justify-content:center}
+.srcs{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#C9B9AC}
+.srcs div{display:flex;gap:7px;align-items:baseline}
+.dot{width:7px;height:7px;border-radius:50%;background:#2DD6C7;flex:0 0 7px;
+  transform:translateY(-1px)}
+.dot.miss{background:#7A6A5E} .dot.err{background:#E4736F}
+.railfoot{margin-top:auto;font-size:12px;color:#8A7B70}
+.railfoot label{display:flex;gap:7px;align-items:center;cursor:pointer;margin-top:8px}
+
+/* --------------------------------------------------------------- main -- */
+main{min-width:0;padding:0 0 70px}
+.topbar{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;
+  padding:26px 34px 16px;border-bottom:1px solid var(--rule)}
+.topbar h2{font-family:var(--serif);font-size:31px;margin:0;letter-spacing:-.4px;font-weight:600}
+.topbar .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);
+  margin-bottom:4px}
+.topbar .meta{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);margin-top:5px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+  border:1px solid var(--rule-2);background:var(--panel-2);cursor:pointer;font-size:13.5px;
+  text-decoration:none;color:var(--ink);transition:background .15s,border-color .15s}
+.btn:hover{background:#fff;border-color:var(--ink-3)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#FFF1E5}
+.btn.primary:hover{background:#2C241D}
+.btn.tiny{padding:4px 10px;font-size:12.5px}
+.btn.go{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.danger{color:var(--claret);border-color:#E3C3C6}
+.btn[disabled]{opacity:.5;cursor:default}
+.view{display:none;padding:24px 34px}
+.view.on{display:block}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px}
+h3.sec{font-family:var(--serif);font-size:19px;margin:26px 0 12px;font-weight:600}
+h3.sec:first-child{margin-top:0}
+.label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:600}
+.muted{color:var(--ink-2)}
+.small{font-size:13px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;
+  border:1px solid var(--rule-2);background:#fff;color:var(--ink-2);white-space:nowrap}
+.chip.open{background:#E6F2F1;border-color:#A9CFCC;color:var(--teal-d)}
+.chip.soon{background:#FBEED8;border-color:#E7CFA1;color:#8A5806}
+.chip.closed{background:#F1EAE4;border-color:var(--rule-2);color:var(--ink-3)}
+.chip.applied{background:#E7F1EA;border-color:#B4CFBE;color:var(--green)}
+.chip.notopen{background:#EFF3F3;border-color:#C6D6D6;color:#4A5F5F}
+.chip.urgent{background:#F8E4E6;border-color:#E2B9BD;color:var(--claret)}
+.chip.est{background:#F2ECF7;border-color:#CFC2DE;color:#5A3F7A;border-style:dashed}
+
+/* ------------------------------------------------------- year instrument */
+.scopeband{background:var(--scope);border-radius:14px;padding:20px 22px 16px;color:#EFE2D6;
+  position:relative;overflow:hidden}
+.scopeband h3{font-family:var(--serif);margin:0;font-size:17px;color:#FFF6EC}
+.scopeband .label{color:#8E7F73}
+.bandhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;
+  margin-bottom:14px;flex-wrap:wrap}
+.yearsel{display:flex;gap:6px;align-items:center}
+.yearsel button{background:#221D19;border:1px solid #3A322C;color:#D9C9BC;border-radius:6px;
+  cursor:pointer;padding:3px 9px;font-family:var(--mono);font-size:13px}
+.yearsel button:hover{background:#2E2721;color:#fff}
+.yearsel .yr{font-family:var(--mono);font-size:15px;color:#fff;padding:0 6px}
+.track{position:relative;height:calc(var(--lanes,6) * 26px + 34px);
+  border-left:1px solid var(--scope-line);border-right:1px solid var(--scope-line)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);font-family:var(--mono);
+  font-size:11px;color:#8E7F73;border-bottom:1px solid var(--scope-line);padding-bottom:5px}
+.months span{border-left:1px solid var(--scope-line);padding-left:5px}
+.months span:first-child{border-left:0;padding-left:0}
+.lanes{position:relative;height:calc(var(--lanes,6) * 26px + 8px);margin-top:6px}
+.gridcol{position:absolute;top:0;bottom:0;width:1px;background:var(--scope-line);opacity:.7}
+.today{position:absolute;top:-4px;bottom:-4px;width:1px;background:#E4736F;z-index:4}
+.today::after{content:"today";position:absolute;top:-16px;left:-16px;font-size:9.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:#E4736F}
+.bar{position:absolute;height:17px;border-radius:3px;cursor:pointer;overflow:hidden;
+  font-size:10.5px;line-height:17px;padding:0 6px;color:#0B1413;white-space:nowrap;
+  text-overflow:ellipsis;background:#2DD6C7;transition:filter .15s,transform .15s}
+.bar:hover{filter:brightness(1.15);transform:translateY(-1px);z-index:5}
+.bar.s-open{background:#2DD6C7}
+.bar.s-soon{background:#F2A93B;color:#251703}
+.bar.s-closed{background:#5B5149;color:#CFC2B6}
+.bar.s-applied{background:#7FD3A2;color:#0D2A1B}
+.bar.s-notopen{background:transparent;border:1px dashed #6FA9AC;color:#9FCFD1}
+.bar.s-nodate{background:#4A423B;color:#B9AB9E}
+.bar.est{background:repeating-linear-gradient(45deg,#7A5FA8,#7A5FA8 4px,#5B4479 4px,#5B4479 8px);
+  color:#EFE7FA}
+.mark{position:absolute;top:2px;width:0;height:0;transform:translateX(-4px);z-index:3;
+  border-left:5px solid transparent;border-right:5px solid transparent}
+.mark.close{border-top:9px solid #E4736F}
+.mark.open{border-bottom:9px solid #2DD6C7}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#A6968A}
+.legend i{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:5px;
+  vertical-align:middle}
+.d60{display:grid;grid-template-columns:repeat(61,1fr);height:74px;align-items:end;
+  border-bottom:1px solid var(--scope-line);position:relative;margin-top:6px}
+.d60 .tick{position:absolute;bottom:0;width:1px;background:var(--scope-line);height:100%}
+.d60 .tick b{position:absolute;bottom:-19px;left:-13px;font-size:9.5px;font-weight:400;
+  color:#8E7F73;font-family:var(--mono)}
+.pin{position:absolute;bottom:0;width:12px;transform:translateX(-6px);cursor:pointer}
+.pin .stem{width:2px;height:var(--h,34px);margin:0 auto;background:#2DD6C7}
+.pin .head{width:11px;height:11px;border-radius:50%;background:#2DD6C7;margin:0 auto;
+  border:2px solid var(--scope)}
+.pin.c .stem,.pin.c .head{background:#F2A93B}
+.pin.x .stem,.pin.x .head{background:#E4736F}
+.pin.e .stem{background:repeating-linear-gradient(90deg,#9C82C4 0 3px,transparent 3px 6px)}
+.pin.e .head{background:#9C82C4}
+.pin span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);
+  font-size:10.5px;color:#E7DACD;white-space:nowrap;font-family:var(--mono)}
+.d60foot{margin-top:26px;font-size:12px;color:#8E7F73}
+
+/* ------------------------------------------------------------- alerts -- */
+.alerts{display:flex;flex-direction:column;gap:9px}
+.alert{display:flex;gap:11px;padding:11px 13px;border:1px solid var(--rule);border-radius:10px;
+  background:var(--panel-2);align-items:flex-start}
+.alert .ic{width:22px;height:22px;border-radius:50%;flex:0 0 22px;display:grid;place-items:center;
+  font-size:12px;font-weight:700;background:#F1EAE4;color:var(--ink-2)}
+.alert.a-close .ic{background:#F8E4E6;color:var(--claret)}
+.alert.a-open .ic{background:#E6F2F1;color:var(--teal-d)}
+.alert.a-est .ic{background:#F2ECF7;color:#5A3F7A;border-style:dashed}
+.alert.a-clash .ic{background:#FBEED8;color:#8A5806}
+.alert .t{font-size:13.5px}
+.alert .d{font-size:12.5px;color:var(--ink-2)}
+.feed{display:flex;flex-direction:column;gap:0}
+.feed li{list-style:none;padding:8px 0;border-bottom:1px dashed var(--rule);font-size:13.5px;
+  display:flex;gap:10px}
+.feed li:last-child{border-bottom:0}
+.feed time{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);flex:0 0 96px}
+
+/* -------------------------------------------------------------- table -- */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;padding:7px 9px;border-bottom:1px solid var(--rule-2)}
+td{padding:9px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:hover td{background:#FFFDFB}
+.exp{cursor:pointer}
+.employer td{background:var(--paper-2);font-family:var(--serif);font-size:15.5px}
+.employer:hover td{background:#F8E0D0}
+.sect{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+input[type=text],input[type=date],input[type=number],select,textarea{
+  background:#fff;border:1px solid var(--rule-2);border-radius:7px;padding:6px 8px;font-size:13.5px;
+  width:100%;min-width:0}
+textarea{min-height:60px;resize:vertical;font-family:var(--sans)}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;
+  box-shadow:0 0 0 3px rgba(13,118,128,.14)}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row .f{display:flex;flex-direction:column;gap:4px;min-width:120px;flex:1 1 130px}
+.detail{background:#FFFCF9;border:1px solid var(--rule);
+  border-radius:10px;padding:14px;margin:6px 0 12px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:7px}
+.checks label{display:flex;gap:8px;align-items:center;font-size:13.5px;background:#fff;
+  border:1px solid var(--rule);border-radius:8px;padding:7px 9px;cursor:pointer}
+.checks label.auto{cursor:default;background:#FBF6F1;color:var(--ink-2)}
+.checks input{accent-color:var(--teal);width:auto}
+.reasons{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-top:5px}
+.match{border:1px solid var(--rule);border-radius:12px;background:var(--panel-2);padding:14px 16px;
+  margin-bottom:11px}
+.match h4{margin:0 0 3px;font-family:var(--serif);font-size:17px;font-weight:600}
+.match .co{font-size:13.5px;color:var(--ink-2)}
+.match .why{font-size:13px;margin-top:7px}
+.score{font-family:var(--mono);font-size:12.5px}
+.seedgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:11px}
+.seed{border:1px solid var(--rule);border-radius:11px;background:var(--panel-2);padding:13px 15px;
+  display:flex;flex-direction:column;gap:7px}
+.seed.gone{opacity:.5}
+.seed b{font-family:var(--serif);font-size:15.5px;font-weight:600}
+.empty{padding:26px;text-align:center;color:var(--ink-3);font-family:var(--serif);font-size:16px}
+/* --------------------------------------------------------------- modal -- */
+.mask{position:fixed;inset:0;background:rgba(23,19,15,.5);display:none;
+  align-items:flex-start;justify-content:center;padding:60px 18px;z-index:50;overflow:auto}
+.mask.on{display:flex}
+.sheet{background:var(--paper);border-radius:14px;max-width:640px;width:100%;
+  border:1px solid var(--rule-2);box-shadow:0 24px 60px rgba(23,19,15,.3);padding:22px 24px}
+.sheet h3{font-family:var(--serif);font-size:22px;margin:0 0 4px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);
+  color:#FFF1E5;padding:11px 18px;border-radius:999px;font-size:13.5px;opacity:0;
+  pointer-events:none;transition:opacity .25s;z-index:80;max-width:90vw}
+#toast.on{opacity:1}
+#toast.err{background:var(--claret)}
+.skel{height:14px;background:linear-gradient(90deg,#F3E4D8,#FFF6EF,#F3E4D8);
+  background-size:200% 100%;animation:sh 1.2s infinite;border-radius:4px}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.scope::before{animation:none}
+  *{transition:none!important}}
+@media (max-width:960px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static;height:auto;flex-direction:column}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .grid2{grid-template-columns:1fr}
+  .topbar,.view{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="rail">
+    <div class="brand">
+      <div class="scope" id="scope"></div>
+      <div>
+        <h1>Graduate Scheme Radar</h1>
+        <div class="sub">local &middot; offline</div>
+      </div>
+    </div>
+
+    <div class="nav" id="nav">
+      <button data-go="year" class="on">Year at a glance <span class="n" id="n-year"></span></button>
+      <button data-go="watchlist">Watchlist <span class="n" id="n-watchlist"></span></button>
+      <button data-go="matches">Matches to confirm <span class="n" id="n-matches"></span></button>
+      <button data-go="seeds">Seed list <span class="n" id="n-seeds"></span></button>
+      <button data-go="missed">Missed &amp; returns <span class="n" id="n-missed"></span></button>
+    </div>
+
+    <div>
+      <h2>Job databases</h2>
+      <div class="srcs" id="srcs"><div class="skel"></div></div>
+    </div>
+
+    <div class="railfoot">
+      <button class="btn go" id="runCheck" style="width:100%;justify-content:center">
+        Run a check now</button>
+      <label><input type="checkbox" id="notify"> macOS notification</label>
+      <div class="small" style="margin-top:10px">
+        <a href="/export/ics" style="color:#9FCFD1">Calendar (.ics)</a> &middot;
+        <a href="/export/csv" style="color:#9FCFD1">Watchlist (.csv)</a>
+      </div>
+      <div class="small" style="margin-top:8px" id="lastrun"></div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="topbar">
+      <div>
+        <div class="kicker" id="kicker">Graduate &amp; junior routes, UK</div>
+        <h2 id="pageTitle">Your year at a glance</h2>
+        <div class="meta" id="meta">&hellip;</div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="addEmployerBtn">Add employer</button>
+        <button class="btn" id="addSchemeBtn">Add scheme</button>
+        <a class="btn" href="/export/ics">Export .ics</a>
+        <a class="btn" href="/export/csv">Export .csv</a>
+      </div>
+    </div>
+
+    <!-- ============================================================ YEAR -->
+    <section class="view on" id="view-year">
+      <div class="scopeband">
+        <div class="bandhead">
+          <div>
+            <div class="label">Cycle band</div>
+            <h3 id="bandTitle">Every recorded scheme, January to December</h3>
+          </div>
+          <div class="yearsel">
+            <button id="yPrev" title="previous year">&larr;</button>
+            <span class="yr" id="yLabel">2026</span>
+            <button id="yNext" title="next year">&rarr;</button>
+            <button id="yToday" title="back to this year">today</button>
+          </div>
+        </div>
+        <div class="months" id="months"></div>
+        <div class="track" id="track" style="--lanes:6"><div class="lanes" id="lanes"></div></div>
+        <div class="legend">
+          <span><i style="background:#2DD6C7"></i>open</span>
+          <span><i style="background:#F2A93B"></i>closing soon</span>
+          <span><i style="background:#7FD3A2"></i>applied</span>
+          <span><i style="background:#5B5149"></i>closed</span>
+          <span><i style="border:1px dashed #6FA9AC;background:transparent"></i>not open yet</span>
+          <span><i style="background:repeating-linear-gradient(45deg,#7A5FA8,#7A5FA8 3px,#5B4479 3px,#5B4479 6px)"></i>estimate (not a fact)</span>
+          <span><i style="background:#E4736F;width:3px"></i>today</span>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:20px">
+        <div class="card">
+          <div class="label">Next 60 days</div>
+          <div class="scopeband" style="margin-top:10px;padding-bottom:34px">
+            <div class="d60" id="d60"></div>
+            <div class="d60foot" id="d60foot"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="label">Needs your attention</div>
+          <div class="alerts" id="alerts" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:20px">
+        <div class="card">
+          <div class="label">What happened recently</div>
+          <ul class="feed" id="feed" style="padding:8px 0 0;margin:6px 0 0"></ul>
+        </div>
+        <div class="card">
+          <div class="label">Deadline clashes</div>
+          <div id="clashes" class="small" style="margin-top:8px"></div>
+          <div class="label" style="margin-top:18px">Checks</div>
+          <div id="runs" class="small mono" style="margin-top:6px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== WATCHLIST -->
+    <section class="view" id="view-watchlist">
+      <div class="card">
+        <div class="label">Add an employer by hand</div>
+        <div class="row" style="margin-top:9px">
+          <div class="f"><span class="small muted">Name</span>
+            <input type="text" id="w_name" placeholder="e.g. Bank of England"></div>
+          <div class="f"><span class="small muted">Sector</span>
+            <input type="text" id="w_sector" placeholder="e.g. Regulator"></div>
+          <div class="f" style="flex:2 1 240px"><span class="small muted">
+            Other spellings (separate with |)</span>
+            <input type="text" id="w_sp" placeholder="e.g. BoE|Bank of England plc"></div>
+          <div class="f"><span class="small muted">Notes</span>
+            <input type="text" id="w_notes"></div>
+          <div class="f" style="flex:0 0 auto;min-width:0">
+            <span class="small muted">&nbsp;</span>
+            <button class="btn primary" id="w_add">Watch</button></div>
+        </div>
+        <div class="small muted" style="margin-top:8px">
+          Other spellings let one source's "Deloitte LLP" and another's "Deloitte"
+          count as the same employer. A shared short word on its own is never enough.
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:16px;justify-content:space-between">
+        <h3 class="sec" style="margin:0">Employers &amp; schemes
+          <span class="muted small" id="wCount"></span></h3>
+        <div class="row">
+          <button class="btn tiny" id="exportCsv">Export CSV</button>
+          <button class="btn tiny" id="importBtn">Import CSV</button>
+        </div>
+      </div>
+      <div class="card" style="padding:6px 8px" id="watchTable"></div>
+
+      <div class="card" id="importCard" style="display:none;margin-top:14px">
+        <div class="label">Import a watchlist CSV</div>
+        <textarea id="importText" style="margin-top:8px;font-family:var(--mono);font-size:12.5px"
+          placeholder="employer,sector,spellings,scheme,cycle_year,opens,closes,stage,url,certainty,notes"></textarea>
+        <div class="row" style="margin-top:9px">
+          <button class="btn primary" id="importGo">Import</button>
+          <button class="btn" id="importCancel">Cancel</button>
+          <span class="small muted">Blank dates stay blank. Nothing is invented.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== MATCHES -->
+    <section class="view" id="view-matches">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h3 class="sec" style="margin:0">Proposed matches
+          <span class="muted small">adverts that look like your schemes</span></h3>
+        <label class="small muted"><input type="checkbox" id="showDup"> show
+          duplicate adverts</label>
+      </div>
+      <div id="proposed" style="margin-top:14px"></div>
+
+      <h3 class="sec">Decided</h3>
+      <div class="row" style="margin-bottom:10px">
+        <button class="btn tiny" id="showRejected">show rejected</button>
+        <span class="small muted">Decisions are remembered: a rejected advert is
+          never offered again.</span>
+      </div>
+      <div id="decided"></div>
+    </section>
+
+    <!-- ========================================================== SEEDS -->
+    <section class="view" id="view-seeds">
+      <div class="card">
+        <h3 class="sec" style="margin-top:0">Well-known UK graduate schemes</h3>
+        <div class="small muted" style="max-width:70ch">
+          A starting list in finance and in politics &amp; public policy. Accept the
+          ones you care about, remove the rest. <b>Every date is blank on purpose</b>:
+          nothing here is a fact until you record it from the employer's own careers
+          page, and the certainty field says how you know.
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" id="acceptAll">Accept all</button>
+          <button class="btn" id="resetSeeds">Reset to pending</button>
+          <span class="small muted" id="seedCount"></span>
+        </div>
+      </div>
+      <div class="seedgrid" id="seeds" style="margin-top:16px"></div>
+    </section>
+
+    <!-- ========================================================= MISSED -->
+    <section class="view" id="view-missed">
+      <div class="card">
+        <h3 class="sec" style="margin-top:0">What did I miss, and when does it return?</h3>
+        <div class="small muted" style="max-width:74ch">
+          Schemes whose closing date has passed. The return date is an
+          <b>estimate</b> built only from cycles you have actually recorded;
+          with fewer than two cycles on file it says so instead of guessing.
+        </div>
+      </div>
+      <div id="missed" style="margin-top:16px"></div>
+
+      <h3 class="sec">What each employer has taught us so far</h3>
+      <div class="card" id="patterns"></div>
+    </section>
+  </main>
+</div>
+
+<div class="mask" id="mask">
+  <div class="sheet" id="sheet"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ---------------------------------------------------------------- utils */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(String(u || "")) ? u : "";
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const FULL = ["January","February","March","April","May","June","July","August",
+  "September","October","November","December"];
+let S = null, year = null, showRejected = false;
+
+function toast(msg, err) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.className = "on" + (err ? " err" : "");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.className = "", 4200);
+}
+async function post(path, data) {
+  const r = await fetch(path, {method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data || {})});
+  let j = {};
+  try { j = await r.json(); } catch (e) { j = {ok: false, error: "bad response"}; }
+  if (!r.ok || j.ok === false) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+const dparse = s => (s && /^\d{4}-\d{2}-\d{2}/.test(s)) ? new Date(s.slice(0,10) + "T00:00:00") : null;
+const dstr = d => d ? d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") +
+  "-" + String(d.getDate()).padStart(2,"0") : "";
+function human(dstrv) {
+  const d = dparse(dstrv);
+  return d ? d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear() : "";
+}
+function daysFromToday(dstrv) {
+  const d = dparse(dstrv), t = dparse(S.today);
+  if (!d || !t) return null;
+  return Math.round((d - t) / 86400000);
+}
+const CERT = {confirmed:"confirmed by me", advert:"from an advert",
+  estimate:"estimate", "":"not recorded"};
+
+/* ------------------------------------------------------------ loading -- */
+async function load() {
+  const r = await fetch("/api/state");
+  S = await r.json();
+  if (!S || S.error) throw new Error((S && S.error) || "no state");
+  if (year === null) year = parseInt((S.today || "").slice(0,4), 10) || 2026;
+  render();
+}
+function render() {
+  renderRail(); renderYear(); render60(); renderAlerts(); renderFeed();
+  renderClashes(); renderWatch(); renderMatches(); renderSeeds(); renderMissed();
+  const c = S.counts || {};
+  $("#meta").innerHTML = esc(S.today) + " &middot; " + esc(c.employers || 0) +
+    " employers &middot; " + esc(c.schemes || 0) + " schemes &middot; " +
+    esc(c.proposed || 0) + " to confirm";
+  const run = (S.runs || [])[0];
+  $("#lastrun").innerHTML = run ? "last check " + esc(run.at) : "no check yet";
+  $("#n-year").textContent = (c.schemes || 0);
+  $("#n-watchlist").textContent = (c.employers || 0);
+  $("#n-matches").textContent = (c.proposed || 0) || "";
+  $("#n-seeds").textContent = (S.seeds || []).filter(x => x.state === "pending").length || "";
+  $("#n-missed").textContent = missedList().length || "";
+}
+function renderRail() {
+  const ok = (S.sources || []).filter(s => s.status === "ok").length;
+  const total = (S.sources || []).length;
+  $("#srcs").innerHTML = (S.sources || []).map(s => {
+    const cls = s.status === "ok" ? "" : (s.status === "not found" ? "miss" : "err");
+    return '<div><span class="dot ' + cls + '"></span><span>' + esc(s.label) +
+      '<br><span style="color:#8A7B70">' + esc(s.status) + "</span></span></div>";
+  }).join("") + '<div style="color:#8A7B70;margin-top:4px">' + ok + " of " + total +
+    " found</div>";
+  $("#notify").checked = !!(S.config && S.config.notify);
+}
+
+/* --------------------------------------------------------------- year -- */
+function stageClass(st) {
+  return ({open:"s-open", "closing soon":"s-soon", closed:"s-closed",
+    applied:"s-applied", "not open":"s-notopen", "no dates":"s-nodate"})[st] || "s-nodate";
+}
+function frac(d, y) {
+  const start = new Date(y, 0, 1), end = new Date(y + 1, 0, 1);
+  return Math.max(0, Math.min(1, (d - start) / (end - start)));
+}
+function renderYear() {
+  $("#yLabel").textContent = year;
+  $("#months").innerHTML = MONTHS.map(m => "<span>" + m + "</span>").join("");
+  const lanes = $("#lanes");
+  const schemes = (S.schemes || []).filter(s => dparse(s.opens) || dparse(s.closes) ||
+    (s.estimate && s.estimate.enough && dparse(s.estimate.open)));
+  const items = [];
+  schemes.forEach(s => {
+    const o = dparse(s.opens), c = dparse(s.closes);
+    const est = s.estimate && s.estimate.enough && dparse(s.estimate.open);
+    let a = null, b = null, kind = "bar";
+    if (o && c) { a = o; b = c; }
+    else if (c) { a = new Date(c.getTime() - 86400000 * 10); b = c; }
+    else if (o) { a = o; b = new Date(o.getTime() + 86400000 * 10); }
+    if (a && b) {
+      const inYear = (a.getFullYear() <= year && b.getFullYear() >= year);
+      if (inYear) items.push({s, a, b, kind:"bar"});
+    }
+    if (est && est.getFullYear() === year) items.push({s, a:est, b:est, kind:"est"});
+  });
+  items.sort((x, y) => x.a - y.a);
+  const used = [];
+  items.forEach(it => {
+    const l = frac(it.a, year), r = Math.max(frac(it.b, year), l + 0.012);
+    let lane = 0;
+    while (used[lane] !== undefined && used[lane] > l - 0.004) lane++;
+    used[lane] = r;
+    it.lane = lane; it.l = l; it.r = r;
+  });
+  const lanesN = Math.max(6, used.length);
+  $("#track").style.setProperty("--lanes", lanesN);
+  let html = "";
+  for (let i = 1; i < 12; i++)
+    html += '<div class="gridcol" style="left:' + (i / 12 * 100) + '%"></div>';
+  const ty = frac(dparse(S.today), year);
+  if (dparse(S.today).getFullYear() === year)
+    html += '<div class="today" style="left:' + (ty * 100) + '%"></div>';
+  items.forEach(it => {
+    const s = it.s, left = it.l * 100, w = Math.max(0.6, (it.r - it.l) * 100);
+    const st = s.stage || "";
+    const cls = it.kind === "est" ? "est" : stageClass(st);
+    const label = esc((s.employer_name || "") + " " + (s.name || ""));
+    const tip = label + " — " + human(s.opens || s.closes) +
+      (st ? " (" + st + ")" : "") + (it.kind === "est" ? " — ESTIMATE" : "");
+    html += '<div class="bar ' + cls + '" data-scheme="' + s.id + '" style="left:' +
+      left + "%;width:" + w + "%;top:" + (it.lane * 26) + 'px" title="' +
+      esc(tip) + '">' + (w > 7 ? label : "") + "</div>";
+  });
+  lanes.innerHTML = html;
+  lanes.querySelectorAll(".bar").forEach(b => b.onclick = () => {
+    go("watchlist"); setTimeout(() => openScheme(+b.dataset.scheme), 60);
+  });
+  $("#bandTitle").textContent = year === new Date().getFullYear()
+    ? "Every recorded scheme, January to December"
+    : "Every recorded scheme in " + year;
+}
+function render60() {
+  const box = $("#d60"), t0 = dparse(S.today);
+  const days = 60;
+  let html = "";
+  for (let i = 0; i <= days; i += 7) {
+    const d = new Date(t0.getTime() + i * 86400000);
+    html += '<div class="tick" style="left:' + (i / days * 100) + '%"><b>' +
+      d.getDate() + " " + MONTHS[d.getMonth()] + "</b></div>";
+  }
+  const pins = [];
+  (S.schemes || []).forEach(s => {
+    const c = dparse(s.closes), o = dparse(s.opens);
+    if (c) { const n = daysFromToday(s.closes);
+      if (n !== null && n >= 0 && n <= days)
+        pins.push({d:c, cls:(n <= 7 ? "x" : "c"), s, what:"closes", n}); }
+    if (o) { const n = daysFromToday(s.opens);
+      if (n !== null && n >= 0 && n <= days)
+        pins.push({d:o, cls:"", s, what:"opens", n}); }
+    const est = s.estimate && s.estimate.enough && s.estimate.open;
+    if (est) { const n = daysFromToday(est);
+      if (n !== null && n >= 0 && n <= days)
+        pins.push({d:dparse(est), cls:"e", s, what:"expected to open (estimate)", n}); }
+  });
+  pins.sort((a, b) => a.d - b.d);
+  pins.forEach((p, i) => {
+    const off = Math.round((p.d - t0) / 86400000);
+    const h = 30 + (i % 3) * 13;
+    html += '<div class="pin ' + p.cls + '" style="left:' + (off / days * 100) +
+      '%;--h:' + h + 'px" title="' + esc(p.s.employer_name + " " + p.s.name + " " +
+      p.what + " " + human(dstr(p.d))) + '"><span>' +
+      esc((p.s.employer_name || "").split(" ")[0]) + "</span><div class='head'></div><div class='stem' style='height:" +
+      h + "px'></div></div>";
+  });
+  box.innerHTML = html;
+  $("#d60foot").innerHTML = pins.length
+    ? pins.length + " date" + (pins.length === 1 ? "" : "s") + " in the next 60 days. " +
+      pins.slice(0, 4).map(p => esc(p.s.employer_name + " " + (p.s.name || "") + " " +
+        p.what + " " + human(dstr(p.d)) + (p.n === 0 ? " (today)" : " in " + p.n + "d"))).join(" &middot; ")
+    : "Nothing recorded in the next 60 days yet.";
+}
+function renderAlerts() {
+  const out = [];
+  const c = S.counts || {};
+  if (c.proposed)
+    out.push({cls:"", ic:"?", t: c.proposed + " advert" + (c.proposed === 1 ? "" : "s") +
+      " waiting to be confirmed", d: "Look-alike employers are never guessed at.",
+      go:"matches"});
+  (S.schemes || []).forEach(s => {
+    if (s.stage === "closing soon")
+      out.push({cls:"a-close", ic:"!", t: (s.employer_name || "") + " " +
+        (s.name || "") + " closes in " + s.days_to_close + " day" +
+        (s.days_to_close === 1 ? "" : "s"), d: human(s.closes) +
+        (s.certainty ? " · " + (CERT[s.certainty] || s.certainty) : "")});
+    if (s.stage === "not open" && s.days_to_open !== null && s.days_to_open >= 0 &&
+        s.days_to_open <= (S.config || {}).opening_soon_days)
+      out.push({cls:"a-open", ic:"↑", t: (s.employer_name || "") + " " +
+        (s.name || "") + " opens in " + s.days_to_open + " days",
+        d: human(s.opens)});
+    if (s.estimate && s.estimate.enough && s.estimate.open) {
+      const n = daysFromToday(s.estimate.open);
+      if (n !== null && n >= 0 && n <= 14)
+        out.push({cls:"a-est", ic:"≈", t: (s.employer_name || "") + " " +
+          (s.name || "") + " expected to open " + human(s.estimate.open),
+          d: "ESTIMATE · " + (s.estimate_text || "")});
+    }
+  });
+  (S.clashes || []).forEach(x => out.push({cls:"a-clash", ic:"⇄",
+    t: "Two deadlines " + x.days + " day" + (x.days === 1 ? "" : "s") + " apart",
+    d: human(x.date) + " · " + x.a.employer + " " + x.a.name + " vs " +
+       x.b.employer + " " + x.b.name}));
+  const box = $("#alerts");
+  box.innerHTML = out.length ? out.map(a => '<div class="alert ' + a.cls +
+    '"><div class="ic">' + a.ic + '</div><div><div class="t">' +
+    (a.go ? '<a href="#/' + a.go + '">' + esc(a.t) + "</a>" : esc(a.t)) +
+    '</div><div class="d">' + esc(a.d || "") + "</div></div></div>").join("")
+    : '<div class="empty">Nothing needs you today.</div>';
+}
+function renderFeed() {
+  $("#feed").innerHTML = (S.events || []).length
+    ? (S.events || []).slice(0, 18).map(e =>
+      "<li><time>" + esc((e.at || "").replace("T", " ").slice(0, 16)) +
+      "</time><span>" + esc(e.title) +
+      (e.detail ? '<br><span class="muted small">' + esc(e.detail) + "</span>" : "") +
+      "</span></li>").join("")
+    : '<li class="muted">No events yet. Run a check to start the log.</li>';
+}
+function renderClashes() {
+  $("#clashes").innerHTML = (S.clashes || []).length
+    ? (S.clashes || []).map(x => '<div style="padding:5px 0;border-bottom:1px dashed var(--rule)">' +
+        esc(x.a.employer + " " + x.a.name) + " &amp; " +
+        esc(x.b.employer + " " + x.b.name) +
+        '<br><span class="muted small">both close around ' + esc(human(x.date)) + "</span></div>").join("")
+    : '<span class="muted">No deadlines are stepping on each other.</span>';
+  $("#runs").innerHTML = (S.runs || []).length
+    ? (S.runs || []).slice(0, 5).map(r => esc(r.at) + " — " + esc(r.checked) +
+        " adverts, " + esc(r.new_matches) + " new, " + esc(r.ms) + "ms").join("<br>")
+    : "not run yet";
+}
+
+/* ----------------------------------------------------------- watchlist -- */
+function renderWatch() {
+  const emps = S.employers || [];
+  $("#wCount").textContent = emps.length ? "(" + emps.length + ")" : "";
+  if (!emps.length) {
+    $("#watchTable").innerHTML = '<div class="empty">No employers yet. Add one above, ' +
+      "accept some seeds, or use &ldquo;Watch this employer&rdquo; from a job page.</div>";
+    return;
+  }
+  const byEmp = {};
+  (S.schemes || []).forEach(s => (byEmp[s.employer_id] = byEmp[s.employer_id] || []).push(s));
+  const mByEmp = {};
+  (S.matches || []).forEach(m => {
+    if (m.status === "proposed") mByEmp[m.employer_id] = (mByEmp[m.employer_id] || 0) + 1;
+  });
+  let html = "<table><thead><tr><th>Employer</th><th>Sector</th><th>Other spellings</th>" +
+    "<th>Schemes</th><th>To confirm</th><th></th></tr></thead><tbody>";
+  emps.forEach(e => {
+    const list = byEmp[e.id] || [];
+    html += '<tr class="employer exp" data-emp="' + e.id + '"><td>' + esc(e.name) +
+      "</td><td class=\"sect\">" + esc(e.sector || "—") + '</td><td class="small mono">' +
+      esc((e.spellings || []).join(", ") || "—") + '</td><td class="mono">' + list.length +
+      '</td><td class="mono">' + (mByEmp[e.id] || "") +
+      '</td><td style="text-align:right"><button class="btn tiny" data-newScheme="' +
+      e.id + '">+ scheme</button> <button class="btn tiny danger" data-delEmp="' +
+      e.id + '">remove</button></td></tr>';
+    list.forEach(s => {
+      html += '<tr data-srow="' + s.id + '"><td colspan="6">' + schemeEditor(s) + "</td></tr>";
+    });
+    if (!list.length)
+      html += '<tr data-srow="0"><td colspan="6" class="small muted">' +
+        "No scheme recorded yet — add one with its dates, or leave it blank.</td></tr>";
+  });
+  html += "</tbody></table>";
+  $("#watchTable").innerHTML = html;
+  wireWatch();
+}
+function schemeEditor(s) {
+  const st = s.stage || "";
+  const est = s.estimate || {};
+  const stageChip = '<span class="chip ' + ({open:"open","closing soon":"soon",
+    closed:"closed", applied:"applied","not open":"notopen","no dates":"closed"})[st] +
+    '">' + esc(st) + "</span>";
+  let estLine = "";
+  if (est.enough && (est.open || est.close))
+    estLine = '<div class="small" style="color:#5A3F7A;margin-top:6px">ESTIMATE — ' +
+      esc(est.open ? "opens ~" + human(est.open) : "") +
+      (est.open && est.close ? ", " : "") +
+      esc(est.close ? "closes ~" + human(est.close) : "") +
+      '<br><span class="muted">' + esc(s.estimate_text || "") + "</span></div>";
+  else if (est.evidence && est.evidence.note)
+    estLine = '<div class="small muted" style="margin-top:6px">' +
+      esc(est.evidence.note) + "</div>";
+  const checks = (s.readiness || []).map((c, i) =>
+    '<label class="' + (c.auto ? "auto" : "") + '"><input type="checkbox" ' +
+    (c.done ? "checked " : "") + (c.auto ? "disabled " : "") +
+    'data-check="' + s.id + '" data-item="' + esc(c.item) + '">' +
+    esc(c.item) + "</label>").join("");
+  return '<div class="detail">' +
+    '<div class="row" style="justify-content:space-between">' +
+      "<div><b>" + esc(s.employer_name) + " — " + esc(s.name || "(unnamed scheme)") +
+      '</b> <span class="mono small muted">cycle ' + esc(s.cycle_year || "?") +
+      "</span> " + stageChip + " <span class=\"small muted\">stage from " +
+      esc(s.stage_source || "?") + "</span></div>" +
+      '<div class="row"><span class="chip">' + esc(s.readiness_score || "") +
+      ' ready</span><button class="btn tiny danger" data-delScheme="' + s.id +
+      '">delete</button></div></div>' +
+    '<div class="row" style="margin-top:11px">' +
+      field("Scheme name", '<input type="text" data-f="name" value="' + esc(s.name || "") + '">') +
+      field("Cycle year", '<input type="number" data-f="cycle_year" style="max-width:100px" value="' +
+        esc(s.cycle_year || "") + '">') +
+      field("Opens", '<input type="date" data-f="opens" value="' + esc(s.opens || "") + '">') +
+      field("Closes", '<input type="date" data-f="closes" value="' + esc(s.closes || "") + '">') +
+      field("Stage", '<select data-f="stage">' + ["", "not open", "open", "closing soon",
+        "closed", "applied"].map(o =>
+        '<option value="' + o + '"' + (o === s.stage ? " selected" : "") + ">" +
+        (o || "auto (from dates)") + "</option>").join("") + "</select>") +
+      field("How sure", '<select data-f="certainty">' + ["", "confirmed", "advert",
+        "estimate"].map(o => '<option value="' + o + '"' +
+        (o === s.certainty ? " selected" : "") + ">" +
+        (o ? CERT[o] : "not recorded") + "</option>").join("") + "</select>") +
+    "</div>" +
+    '<div class="row" style="margin-top:9px">' +
+      field("Source link (http/https only)",
+        '<input type="text" data-f="url" placeholder="https://…" value="' +
+        esc(s.url || "") + '">') +
+      field("Notes", '<input type="text" data-f="notes" value="' + esc(s.notes || "") + '">') +
+      '<div class="f" style="flex:0 0 auto"><span class="small muted">&nbsp;</span>' +
+      '<button class="btn primary" data-save="' + s.id + '">Save</button></div>' +
+    "</div>" +
+    (safeUrl(s.url) ? '<div class="small" style="margin-top:6px">Source: <a href="' +
+      esc(safeUrl(s.url)) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(s.url) + "</a></div>" : "") +
+    estLine +
+    '<div class="label" style="margin-top:13px">Application readiness</div>' +
+    '<div class="checks" style="margin-top:7px">' + checks + "</div>" +
+    "</div>";
+}
+const field = (label, ctl) => '<div class="f"><span class="small muted">' + label +
+  "</span>" + ctl + "</div>";
+function wireWatch() {
+  document.querySelectorAll("[data-newScheme]").forEach(b => b.onclick = () =>
+    openSchemeForm(+b.dataset.newscheme));
+  document.querySelectorAll("[data-delEmp]").forEach(b => b.onclick = async () => {
+    const id = +b.dataset.delemp;
+    const e = (S.employers || []).find(x => x.id === id);
+    if (!confirm("Remove " + (e ? e.name : "this employer") +
+        " and its schemes and matches? Decisions about adverts go too.")) return;
+    try { await post("/api/employer", {action:"delete", id}); await load();
+      toast("Removed."); } catch (err) { toast(err.message, true); }
+  });
+  document.querySelectorAll("[data-delScheme]").forEach(b => b.onclick = async () => {
+    if (!confirm("Delete this scheme?")) return;
+    try { await post("/api/scheme", {action:"delete", id: +b.dataset.delscheme});
+      await load(); toast("Scheme deleted."); } catch (err) { toast(err.message, true); }
+  });
+  document.querySelectorAll("[data-save]").forEach(b => b.onclick = async () => {
+    const id = +b.dataset.save;
+    const row = document.querySelector('[data-srow="' + id + '"]');
+    const data = {id};
+    row.querySelectorAll("[data-f]").forEach(i => data[i.dataset.f] = i.value);
+    try { await post("/api/scheme", data); await load(); toast("Saved."); }
+    catch (err) { toast(err.message, true); }
+  });
+  document.querySelectorAll("[data-check]").forEach(i => i.onchange = async () => {
+    try {
+      await post("/api/checklist", {scheme_id: +i.dataset.check,
+        item: i.dataset.item, done: i.checked});
+      await load();
+    } catch (err) { toast(err.message, true); }
+  });
+}
+function openScheme(id) {
+  const row = document.querySelector('[data-srow="' + id + '"]');
+  if (row) { row.scrollIntoView({behavior:"smooth", block:"center"});
+    const d = row.querySelector(".detail");
+    if (d) { d.style.boxShadow = "0 0 0 3px rgba(13,118,128,.25)";
+      setTimeout(() => d.style.boxShadow = "", 1600); } }
+}
+function openSchemeForm(empId) {
+  const emps = S.employers || [];
+  sheet("Add a scheme", '<div class="row">' +
+    field("Employer", '<select id="f_emp">' + emps.map(e =>
+      '<option value="' + e.id + '"' + (e.id === empId ? " selected" : "") + ">" +
+      esc(e.name) + "</option>").join("") + "</select>") +
+    field("Scheme name", '<input type="text" id="f_name" placeholder="Graduate Programme">') +
+    field("Cycle year", '<input type="number" id="f_year" value="' +
+      (parseInt((S.today || "").slice(0,4),10) || "") + '">') +
+    field("Opens", '<input type="date" id="f_opens">') +
+    field("Closes", '<input type="date" id="f_closes">') +
+    field("How sure", '<select id="f_cert"><option value="">not recorded</option>' +
+      '<option value="confirmed">confirmed by me</option>' +
+      '<option value="advert">from an advert</option>' +
+      '<option value="estimate">estimate</option></select>') +
+    field("Source link", '<input type="text" id="f_url" placeholder="https://…">') +
+    field("Notes", '<input type="text" id="f_notes">') + "</div>" +
+    '<div class="small muted" style="margin-top:9px">Leave dates blank rather than ' +
+    'guessing. Blank dates show as &ldquo;no dates&rdquo;, never as open or closed.</div>' +
+    '<div class="row" style="margin-top:14px"><button class="btn primary" id="f_save">' +
+    'Save scheme</button><button class="btn" id="f_cancel">Cancel</button></div>',
+    () => {
+      $("#f_save").onclick = async () => {
+        try {
+          await post("/api/scheme", {employer_id: +$("#f_emp").value,
+            name: $("#f_name").value, cycle_year: $("#f_year").value,
+            opens: $("#f_opens").value, closes: $("#f_closes").value,
+            certainty: $("#f_cert").value, url: $("#f_url").value,
+            notes: $("#f_notes").value});
+          closeSheet(); await load(); toast("Scheme added.");
+        } catch (err) { toast(err.message, true); }
+      };
+      $("#f_cancel").onclick = closeSheet;
+    });
+}
+function openEmployerForm(prefill) {
+  sheet("Watch an employer", '<div class="row">' +
+    field("Name", '<input type="text" id="e_name" value="' + esc(prefill || "") +
+      '" placeholder="e.g. Financial Conduct Authority">') +
+    field("Sector", '<input type="text" id="e_sector" placeholder="Regulator">') +
+    field("Other spellings (separated with |)",
+      '<input type="text" id="e_sp" placeholder="FCA|Financial Conduct Auth">') +
+    field("Notes", '<input type="text" id="e_notes">') + "</div>" +
+    '<div class="small muted" style="margin-top:9px">Add every spelling you have seen ' +
+    'in the job databases so one advert is not missed twice.</div>' +
+    '<div class="row" style="margin-top:14px"><button class="btn primary" id="e_save">' +
+    'Watch</button><button class="btn" id="e_cancel">Cancel</button></div>', () => {
+      $("#e_save").onclick = async () => {
+        try {
+          await post("/api/employer", {name: $("#e_name").value,
+            sector: $("#e_sector").value, spellings: $("#e_sp").value,
+            notes: $("#e_notes").value});
+          closeSheet(); await load(); toast("Now watching.");
+        } catch (err) { toast(err.message, true); }
+      };
+      $("#e_cancel").onclick = closeSheet;
+    });
+}
+
+/* ------------------------------------------------------------ matches -- */
+function matchCard(m, decided) {
+  const band = m.score_band || m.band || "";
+  const score = (m.score === null || m.score === undefined)
+    ? '<span class="chip">not scored</span>'
+    : '<span class="score">' + esc(m.score) + " " + esc(band) + "</span>";
+  const emps = (S.employers || []);
+  const url = safeUrl(m.url);
+  return '<div class="match">' +
+    "<h4>" + esc(m.title || "(no title)") + "</h4>" +
+    '<div class="co">' + esc(m.company || "") + " &middot; " + esc(m.label || m.site) +
+    ' &middot; <span class="mono">' + esc(m.job_id) + "</span></div>" +
+    '<div class="why">' + esc((m.reasons || []).join(" · ") || m.reason || "") + "</div>" +
+    '<div class="row" style="margin-top:9px">' + score +
+      (m.dup ? '<span class="chip">duplicate advert</span>' : "") +
+      (m.uk ? '<span class="chip">' + esc(m.uk) + "</span>" : "") +
+      (m.closed ? '<span class="chip">closed</span>' : '<span class="chip open">live</span>') +
+      (m.shortlisted ? '<span class="chip">on your shortlist</span>' : "") +
+      (m.desk_status ? '<span class="chip applied">desk: ' + esc(m.desk_status) + "</span>" : "") +
+      '<span class="chip">for ' + esc(m.employer || "?") + "</span>" +
+      (url ? '<a class="btn tiny" href="' + esc(url) +
+        '" target="_blank" rel="noopener noreferrer">open advert</a>' : "") +
+    "</div>" +
+    (decided ? '<div class="small muted" style="margin-top:7px">' +
+      esc(m.status) + " &middot; first seen " + esc(m.first_found || "?") +
+      " &middot; last seen " + esc(m.last_found || "?") + "</div>" :
+      '<div class="row" style="margin-top:11px">' +
+      '<div class="f" style="max-width:260px"><span class="small muted">Employer</span>' +
+      '<select data-memp="' + esc(m.job_key) + '">' + emps.map(e =>
+        '<option value="' + e.id + '"' + (e.id === m.employer_id ? " selected" : "") +
+        ">" + esc(e.name) + "</option>").join("") + "</select></div>" +
+      '<button class="btn go" data-confirm="' + esc(m.job_key) + '">Confirm match</button>' +
+      '<button class="btn" data-reject="' + esc(m.job_key) + '">Not the same employer</button>' +
+      '<span class="small muted">Rejecting remembers this advert for good.</span></div>') +
+    "</div>";
+}
+function renderMatches() {
+  const all = S.matches || [];
+  const showDup = $("#showDup").checked;
+  const prop = all.filter(m => m.status === "proposed" &&
+    (showDup || !m.dup));
+  const hiddenDup = all.filter(m => m.status === "proposed" && m.dup).length;
+  $("#proposed").innerHTML = prop.length
+    ? prop.map(m => matchCard(m, false)).join("") +
+      (hiddenDup && !showDup ? '<div class="small muted">' + hiddenDup +
+        " duplicate advert(s) hidden — tick &ldquo;show duplicate adverts&rdquo;." : "")
+    : '<div class="empty">Nothing waiting. The next check will bring any new ones here.</div>';
+  const decided = all.filter(m => m.status !== "proposed" &&
+    (showRejected || m.status === "confirmed"));
+  $("#decided").innerHTML = decided.length
+    ? decided.map(m => matchCard(m, true)).join("")
+    : '<div class="empty">No decisions yet.</div>';
+  document.querySelectorAll("[data-confirm]").forEach(b => b.onclick = () =>
+    decide(b.dataset.confirm, "confirm"));
+  document.querySelectorAll("[data-reject]").forEach(b => b.onclick = () =>
+    decide(b.dataset.reject, "reject"));
+  document.querySelectorAll("[data-memp]").forEach(sel => sel.onchange = async () => {
+    try { await post("/api/match", {job_key: sel.dataset.memp, action:"propose",
+      employer_id: +sel.value}); }
+    catch (err) { toast(err.message, true); }
+  });
+}
+async function decide(key, action) {
+  const sel = Array.prototype.find.call(
+    document.querySelectorAll("[data-memp]"),
+    x => x.dataset.memp === key);
+  try {
+    if (action === "confirm" && sel)
+      await post("/api/match", {job_key:key, action:"propose",
+        employer_id:+sel.value});
+    await post("/api/match", {job_key:key, action});
+    await load();
+    toast(action === "confirm" ? "Confirmed — remembered." : "Rejected — remembered.");
+  } catch (err) { toast(err.message, true); }
+}
+
+/* -------------------------------------------------------------- seeds -- */
+function renderSeeds() {
+  const seeds = S.seeds || [];
+  const pend = seeds.filter(s => s.state === "pending").length;
+  $("#seedCount").textContent = pend + " waiting, " +
+    seeds.filter(s => s.state === "accepted").length + " accepted, " +
+    seeds.filter(s => s.state === "removed").length + " removed";
+  $("#seeds").innerHTML = seeds.map(s => {
+    const url = safeUrl(s.url);
+    return '<div class="seed' + (s.state === "removed" ? " gone" : "") + '">' +
+      '<div class="row" style="justify-content:space-between"><b>' + esc(s.name) +
+      '</b><span class="sect">' + esc(s.sector) + "</span></div>" +
+      '<div class="small">' + esc(s.scheme) + "</div>" +
+      (s.notes ? '<div class="small muted">' + esc(s.notes) + "</div>" : "") +
+      (url ? '<div class="small"><a href="' + esc(url) +
+        '" target="_blank" rel="noopener noreferrer">careers page</a></div>' : "") +
+      '<div class="row" style="margin-top:3px">' +
+      (s.state !== "accepted" ? '<button class="btn tiny go" data-seed="' +
+        esc(s.slug) + '" data-act="accept">accept</button>' :
+        '<span class="chip applied">on the watchlist</span>') +
+      (s.state !== "removed" ? '<button class="btn tiny" data-seed="' + esc(s.slug) +
+        '" data-act="remove">remove</button>' : "") +
+      (s.state !== "pending" ? '<button class="btn tiny" data-seed="' + esc(s.slug) +
+        '" data-act="pending">undo</button>' : "") +
+      "</div></div>";
+  }).join("");
+  document.querySelectorAll("[data-seed]").forEach(b => b.onclick = async () => {
+    try { await post("/api/seeds", {slug:b.dataset.seed, action:b.dataset.act});
+      await load(); } catch (err) { toast(err.message, true); }
+  });
+}
+
+/* ------------------------------------------------------------- missed -- */
+function missedList() {
+  return (S.schemes || []).filter(s => {
+    const c = dparse(s.closes);
+    return c && c < dparse(S.today);
+  }).sort((a, b) => (b.closes || "").localeCompare(a.closes || ""));
+}
+function renderMissed() {
+  const list = missedList();
+  $("#missed").innerHTML = list.length ? list.map(s => {
+    const est = s.estimate || {};
+    const note = est.enough
+      ? 'ESTIMATE — expected to return around <b>' + human(est.open || est.close) +
+        "</b><br><span class=\"muted small\">" + esc(s.estimate_text || "") + "</span>"
+      : '<span class="muted">No return date: ' +
+        esc((est.evidence && est.evidence.note) || "not enough cycles recorded") + "</span>";
+    return '<div class="match"><h4>' + esc(s.employer_name) + " — " +
+      esc(s.name || "scheme") + '</h4><div class="co">closed ' +
+      esc(human(s.closes)) + " &middot; cycle " + esc(s.cycle_year || "?") +
+      " &middot; stage " + esc(s.stage) + "</div>" +
+      '<div class="why">' + note + "</div>" +
+      '<div class="small muted" style="margin-top:6px">' +
+      esc((s.readiness || []).filter(c => c.done).length) + " of " +
+      (s.readiness || []).length + " readiness items done for the next round</div></div>";
+  }).join("") : '<div class="empty">Nothing has closed yet — the year is young.</div>';
+
+  const groups = {};
+  (S.schemes || []).forEach(s => {
+    const k = s.employer_name + " — " + (s.name || "scheme");
+    (groups[k] = groups[k] || []).push(s);
+  });
+  const keys = Object.keys(groups).sort();
+  $("#patterns").innerHTML = keys.length ? keys.map(k => {
+    const rows = groups[k];
+    const years = rows.map(r => r.cycle_year).filter(Boolean).sort();
+    const est = rows[0].estimate || {};
+    const ev = est.evidence || {};
+    return '<div style="padding:9px 0;border-bottom:1px dashed var(--rule)">' +
+      "<b>" + esc(k) + '</b> <span class="mono small muted">' +
+      esc(years.join(", ") || "no cycle years") + "</span><br>" +
+      '<span class="small">' + (ev.cycles
+        ? esc(ev.cycles + " cycle" + (ev.cycles === 1 ? "" : "s") + " on record") +
+          (est.enough ? " → " + esc(rows[0].estimate_text || "") :
+            " — " + esc(ev.note || ""))
+        : '<span class="muted">no dates recorded yet</span>') + "</span></div>";
+  }).join("") : '<span class="muted">Add schemes and their dates, and the pattern ' +
+    "builds itself as the years go by.</span>";
+}
+
+/* -------------------------------------------------------------- modal -- */
+function sheet(title, body, wire) {
+  $("#sheet").innerHTML = "<h3>" + esc(title) + "</h3>" + body;
+  $("#mask").classList.add("on");
+  if (wire) wire();
+}
+function closeSheet() { $("#mask").classList.remove("on"); $("#sheet").innerHTML = ""; }
+$("#mask").addEventListener("click", e => { if (e.target.id === "mask") closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+async function intakeJob(site, jobId) {
+  let job = null;
+  try {
+    const r = await fetch("/api/job?site=" + encodeURIComponent(site) +
+      "&job_id=" + encodeURIComponent(jobId));
+    const j = await r.json();
+    job = j.job;
+  } catch (e) {}
+  const emps = S ? (S.employers || []) : [];
+  sheet("Add to radar", (job
+    ? '<div class="match" style="margin-bottom:12px"><h4>' +
+      esc(job.title || "(no title)") + '</h4><div class="co">' +
+      esc(job.company || "") + " &middot; " + esc(job.label || site) + "</div>" +
+      '<div class="small muted">' + esc(job.location || "") +
+      (job.closing_date ? " · closes " + esc(human(job.closing_date)) : "") + "</div>" +
+      (safeUrl(job.job_url) ? '<div class="small"><a href="' + esc(safeUrl(job.job_url)) +
+        '" target="_blank" rel="noopener noreferrer">open advert</a></div>' : "") +
+      "</div>"
+    : '<div class="small muted" style="margin-bottom:10px">That advert could not be ' +
+      'read from ' + esc(site) + '. You can still watch the employer.</div>') +
+    '<div class="row">' +
+    field("Employer", '<select id="j_emp">' + emps.map(e =>
+      '<option value="' + e.id + '">' + esc(e.name) + "</option>").join("") +
+      '<option value="0">— type a new employer —</option></select>') +
+    field("New employer name", '<input type="text" id="j_new" placeholder="only if not listed">') +
+    field("Scheme name (optional)", '<input type="text" id="j_scheme" placeholder="Graduate Programme">') +
+    field("Cycle year", '<input type="number" id="j_year" value="' +
+      (parseInt((S && S.today || "").slice(0,4), 10) || "") + '">') + "</div>" +
+    '<div class="row" style="margin-top:14px"><button class="btn primary" id="j_go">' +
+    'Add to watchlist</button><button class="btn" id="j_cancel">Cancel</button></div>', () => {
+      $("#j_cancel").onclick = closeSheet;
+      $("#j_go").onclick = async () => {
+        try {
+          await post("/api/job", {site, job_id: jobId,
+            employer_id: +$("#j_emp").value || null,
+            employer_name: $("#j_new").value,
+            scheme_name: $("#j_scheme").value,
+            cycle_year: $("#j_year").value});
+          closeSheet(); await load(); toast("Added to the watchlist.");
+        } catch (err) { toast(err.message, true); }
+      };
+    });
+}
+function intakeCompany(name) {
+  sheet("Watch this employer",
+    '<div class="small muted" style="margin-bottom:10px">From your job dashboard: ' +
+    "<b>" + esc(name) + "</b></div>",
+    () => { closeSheet(); openEmployerForm(name); });
+}
+
+/* ------------------------------------------------------------ plumbing -- */
+function go(view) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
+  const el = document.getElementById("view-" + view);
+  if (el) el.classList.add("on");
+  document.querySelectorAll("#nav button").forEach(b =>
+    b.classList.toggle("on", b.dataset.go === view));
+  if (location.hash !== "#/" + view) location.hash = "#/" + view;
+  const titles = {year:"Your year at a glance", watchlist:"Employers & schemes",
+    matches:"Matches to confirm", seeds:"Seed list", missed:"Missed & returns"};
+  $("#pageTitle").textContent = titles[view] || "Graduate Scheme Radar";
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#nav button").forEach(b =>
+  b.onclick = () => go(b.dataset.go));
+window.addEventListener("hashchange", () => {
+  const v = (location.hash || "").replace("#/", "");
+  if (v) go(v);
+});
+$("#yPrev").onclick = () => { year--; renderYear(); };
+$("#yNext").onclick = () => { year++; renderYear(); };
+$("#yToday").onclick = () => { year = parseInt((S.today || "").slice(0,4), 10); renderYear(); };
+$("#showDup").onchange = renderMatches;
+$("#showRejected").onclick = () => {
+  showRejected = !showRejected;
+  $("#showRejected").textContent = showRejected ? "hide rejected" : "show rejected";
+  renderMatches();
+};
+$("#addEmployerBtn").onclick = () => openEmployerForm("");
+$("#addSchemeBtn").onclick = () => openSchemeForm(null);
+$("#w_add").onclick = async () => {
+  try {
+    await post("/api/employer", {name:$("#w_name").value, sector:$("#w_sector").value,
+      spellings:$("#w_sp").value, notes:$("#w_notes").value});
+    $("#w_name").value = $("#w_sector").value = $("#w_sp").value = $("#w_notes").value = "";
+    await load(); toast("Now watching.");
+  } catch (err) { toast(err.message, true); }
+};
+$("#exportCsv").onclick = () => location.href = "/export/csv";
+$("#importBtn").onclick = () => { $("#importCard").style.display = "block"; };
+$("#importCancel").onclick = () => { $("#importCard").style.display = "none"; };
+$("#importGo").onclick = async () => {
+  try {
+    const j = await post("/api/import", {csv: $("#importText").value});
+    $("#importCard").style.display = "none";
+    $("#importText").value = "";
+    await load();
+    toast("Imported " + JSON.stringify(j.imported));
+  } catch (err) { toast(err.message, true); }
+};
+$("#acceptAll").onclick = async () => {
+  try { await post("/api/seeds", {action:"accept_all"}); await load();
+    toast("Accepted. Dates are blank until you record them."); }
+  catch (err) { toast(err.message, true); }
+};
+$("#resetSeeds").onclick = async () => {
+  try {
+    for (const s of (S.seeds || []))
+      await post("/api/seeds", {slug:s.slug, action:"pending"});
+    await load(); toast("Seed list reset.");
+  } catch (err) { toast(err.message, true); }
+};
+$("#notify").onchange = async e => {
+  try { await post("/api/config", {notify: e.target.checked}); toast("Saved."); }
+  catch (err) { toast(err.message, true); }
+};
+$("#runCheck").onclick = async () => {
+  const b = $("#runCheck"), sc = $("#scope");
+  b.disabled = true; b.textContent = "Checking…"; sc.classList.add("sweeping");
+  try {
+    const j = await post("/api/check", {});
+    const r = j.result || {};
+    await load();
+    toast((r.new_matches || []).length + " new match(es), " +
+      (r.alerts || []).length + " alert(s), " + r.ms + "ms");
+  } catch (err) { toast(err.message, true); }
+  b.disabled = false; b.textContent = "Run a check now"; sc.classList.remove("sweeping");
+};
+
+/* ------------------------------------------------------------- start -- */
+(async function start() {
+  try { await load(); }
+  catch (err) { $("#meta").textContent = "Could not load: " + err.message; }
+  const v = (location.hash || "").replace("#/", "");
+  if (v) go(v);
+  const q = new URLSearchParams(location.search);
+  if (q.get("site") && q.get("job_id")) intakeJob(q.get("site"), q.get("job_id"));
+  else if (q.get("name")) intakeCompany(q.get("name"));
+})();
+</script>
+</body>
+</html>

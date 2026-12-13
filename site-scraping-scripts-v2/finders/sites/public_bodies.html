@@ -1,0 +1,39 @@
+<!--slot title-->
+<title>Job Finder - Public bodies</title>
+<!--slot brand-->
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <div class="brand-name">Job Finder</div>
+        <div class="brand-sub" id="siteLine">Public bodies</div>
+      </div>
+      <button class="icon-btn rail-close" id="railClose" aria-label="Close filters"><svg><use href="#i-x"/></svg></button>
+    </div>
+<!--slot types_heading-->
+      <h2>Type of job</h2>
+<!--slot sectors_heading-->
+      <h2>Sector <button class="linkish" id="clearSectors" hidden>clear</button></h2>
+<!--slot update_title-->
+      <h2 id="scrapeTitle">Update Public bodies jobs</h2>
+<!--slot update_choices-->
+      <fieldset>
+        <legend>What to read</legend>
+        <label class="radio"><input type="radio" name="mode" data-opt="mode" value="new" checked><span><b>New jobs only</b>: reads every employer's own job list (Bank of England, FCA, Ofcom, ICO, BBC, British Council, Scottish Government, NI Assembly ...) and opens only the jobs not stored yet. A few minutes.</span></label>
+        <label class="radio"><input type="radio" name="mode" data-opt="mode" value="all"><span><b>Everything again</b>: re-reads every job page too.</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Employers <button class="linkish" id="typesAll" type="button">all</button> <button class="linkish" id="typesNone" type="button">none</button></legend>
+        <div class="checks" id="scrapeTypes"></div>
+        <p class="hint">Nothing ticked = every employer.</p>
+<!--slot update_row-->
+          
+<!--slot update_delay-->
+          <label>Pause between requests <input type="number" data-opt="delay" value="1" min="1" max="10" step="0.05"> s</label>
+<!--slot update_note-->
+        <p class="hint">With no employer ticked and no limit this is a <b>full update</b>: it also notes which jobs Public bodies still lists, and stored jobs it no longer lists are hidden as closed.</p>
+<!--slot update_footer-->
+      <p class="hint">Public bodies needs no login and no browser: the update runs in the background on this computer.</p>
+<!--slot filter_labels-->
+  { key: "types", label: "Type of job", set: () => state.types, limit: 60, noun: "types" },
+  { key: "sectors", label: "Sector", set: () => state.sectors, limit: 60, noun: "sectors" },

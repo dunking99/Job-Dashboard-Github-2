@@ -1,0 +1,501 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset0 LucidaGrande;\f2\fswiss\fcharset0 Helvetica-BoldOblique;
+}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 1. **Pick one primary source first** \'97 API-first; scraper only as fallback.\
+- Primary: SofaScore (scraper, TLS impersonation)\
+- Fallback: FotMob (scraper)\
+- Lineups: MVP (maybe ignore)\
+\
+2. **Define one normalized schema** \'97 `Match`, `Lineup`, `MatchEvent`, `Stat`, plus `source`, `confidence`, `updatedAt`.\
+- Match, Lineup, Match Events, News, Team and Player Stats, (Betting Odds),\
+\
+\
+3. **Build a small ingestion layer** \'97 poller 
+\f1 \uc0\u8594 
+\f0  normalizer 
+\f1 \uc0\u8594 
+\f0  dedupe 
+\f1 \uc0\u8594 
+\f0  cache 
+\f1 \uc0\u8594 
+\f0  event bus.\
+4. **Expose it internally** \'97 REST for snapshots, SSE/WebSocket for live events.\
+5. **Create canonical match IDs** \'97 map provider IDs; allow manual override.\
+6. **Plan failure states from day one** \'97 stale, missing, conflicting, unofficial; event data must never block the stream.\
+7. **Keep clocks separate** \'97 API match clock \uc0\u8800  stream health \u8800  stream uptime. Label source and manual sync.\
+8. **UI surfaces** \'97 live event feed, timeline markers, lineups/stats, data-health strip.\
+9. **Add a second provider only after the first is stable.**\
+\
+\
+\
+\
+\
+\
+\
+\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\qc\partightenfactor0
+
+\f2\i\b\fs36 \cf0 \ul \ulc0 2. **Define one normalized schema** \'97 `Match`, `Lineup`, `MatchEvent`, `Stat`, plus `source`, `confidence`, `updatedAt`.\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\i0\b0\fs24 \cf0 \ulnone \
+Here's the schema. It's deliberately small \'97 four objects plus one shared envelope. Everything provider-specific lives in a `providerIds` map, never in the top-level fields.\
+\
+### Design rules (frozen)\
+\
+- **Canonical ID is yours.** Providers supply `providerIds`; you own `id`.\
+- **Team side is always `home`/`away`**, never team names. Names are display-only.\
+- **Clock is structured**, never a formatted string.\
+- **Every record carries provenance.** No exceptions.\
+- **Enums are closed.** Unknown values go to `unknown`, not free text.\
+\
+---\
+\
+### Shared envelope (every record)\
+\
+```ts\
+type Source = 'sofascore' | 'fotmob' | 'espn' | 'manual';\
+type Confidence = 'official' | 'unofficial' | 'scraped' | 'manual';\
+\
+interface Provenance \{\
+  source: Source;\
+  confidence: Confidence;\
+  updatedAt: string;   // ISO 8601 UTC \'97 when the data last changed upstream\
+  fetchedAt: string;   // ISO 8601 UTC \'97 when we last pulled it\
+  stale: boolean;      // true if we missed the expected refresh window\
+\}\
+```\
+\
+---\
+\
+### `Match`\
+\
+```ts\
+interface Match extends Provenance \{\
+  id: string;                          // canonical\
+  providerIds: Record<Source, string | null>;\
+\
+  sport: 'football';                   // widen later\
+  competition: \{ id: string; name: string; season: string \};\
+  round?: string;\
+\
+  homeTeam: Team;\
+  awayTeam: Team;\
+\
+  kickoffUtc: string;                  // ISO 8601 UTC\
+  status: 'scheduled' | 'live' | 'halftime' | 'finished'\
+        | 'postponed' | 'cancelled' | 'unknown';\
+  period: 'pre' | 'first_half' | 'halftime' | 'second_half'\
+        | 'extra_time' | 'penalties' | 'post' | 'unknown';\
+\
+  clock: \{\
+    minute: number | null;             // 0\'96120, null if not running\
+    addedTime: number | null;          // stoppage minutes, null if none\
+    running: boolean;\
+  \};\
+\
+  score: \{ home: number | null; away: number | null \};\
+\
+  venue?: \{ name: string; city?: string \};\
+\}\
+\
+interface Team \{\
+  id: string;                          // canonical\
+  providerIds: Record<Source, string | null>;\
+  name: string;\
+  shortName?: string;\
+  logoUrl?: string;\
+\}\
+```\
+\
+**Decision:** `clock.minute` + `clock.addedTime` is the only representation. `67:24` is a *render*, never stored. `45+2` is `\{ minute: 45, addedTime: 2 \}`.\
+\
+---\
+\
+### `Lineup`\
+\
+```ts\
+interface Lineup extends Provenance \{\
+  matchId: string;\
+  teamId: string;\
+  side: 'home' | 'away';\
+  formation?: string;                  // "4-3-3", display-only\
+  coach?: Player;\
+  starters: Player[];\
+  bench: Player[];\
+  confirmed: boolean;                  // false = predicted/unconfirmed\
+\}\
+\
+interface Player \{\
+  id: string;                          // canonical\
+  providerIds: Record<Source, string | null>;\
+  name: string;\
+  shirtNumber?: number;\
+  position?: 'GK' | 'DF' | 'MF' | 'FW' | 'unknown';\
+\}\
+```\
+\
+**Decision:** `confirmed: false` is how you represent pre-match/predicted lineups. This is what lets the UI say "Predicted" vs "Confirmed" without extra fields.\
+\
+---\
+\
+### `MatchEvent`\
+\
+```ts\
+interface MatchEvent extends Provenance \{\
+  id: string;                          // canonical\
+  providerIds: Record<Source, string | null>;\
+  matchId: string;\
+\
+  type: 'goal' | 'own_goal' | 'penalty_goal' | 'penalty_missed'\
+      | 'yellow_card' | 'second_yellow' | 'red_card'\
+      | 'substitution' | 'var' | 'kickoff' | 'halftime' | 'fulltime'\
+      | 'unknown';\
+\
+  minute: number;\
+  addedTime?: number;\
+\
+  side: 'home' | 'away' | 'neutral';   // 'neutral' for kickoff/halftime\
+  playerId?: string;\
+  relatedPlayerId?: string;            // assist, player coming off, etc.\
+  description?: string;                // display-only, never parsed\
+\
+  dedupeKey: string;                   // see below\
+\}\
+```\
+\
+**Decision:** `dedupeKey = hash(matchId, type, minute, addedTime, side, playerId)`. This is what lets you collapse the same goal arriving from two providers.\
+\
+**Decision:** `kickoff`, `halftime`, `fulltime` are events, not just `Match.status` transitions. That way the timeline is complete from one source.\
+\
+---\
+\
+### `Stat`\
+\
+```ts\
+interface Stat extends Provenance \{\
+  matchId: string;\
+  side: 'home' | 'away';\
+  period: 'first_half' | 'second_half' | 'full' | 'unknown';\
+  key: 'possession' | 'shots' | 'shots_on_target' | 'xg'\
+     | 'corners' | 'fouls' | 'yellow_cards' | 'red_cards'\
+     | 'passes' | 'pass_accuracy' | 'unknown';\
+  value: number;\
+  unit?: '%' | 'count';\
+\}\
+```\
+\
+**Decision:** stats are **one row per (side, key, period)**, not a nested object. This makes partial updates, staleness, and provider disagreements trivial to represent. The UI aggregates for display.\
+\
+---\
+\
+### What this deliberately does *not* include\
+\
+- No formatted strings (`"2-1"`, `"67'"`, `"45+2"`).\
+- No match clock *derived* from sequence numbers.\
+- No `streamUrl`, `manifestUrl`, or stream health \'97 that belongs to the stream layer, joined by `matchId` only.\
+- No historical/aggregate stats (season totals) \'97 separate schema later.\
+- No OCR or manual-offset fields yet \'97 those attach to a future `StreamSync` object.\
+\
+### Still open (decide before Step 3)\
+\
+1. **Team/Player canonical IDs** \'97 do you mint your own (`t_<hash>`) or adopt one provider's IDs as canonical? Adopting SofaScore's is pragmatic but makes provider #2 expensive.\
+2. **`addedTime` on `clock.minute`** \'97 is `45+2` stored as `minute: 45, addedTime: 2`, or as `minute: 47`? I've chosen the former; confirm.\
+3. **Period boundary ownership** \'97 does `Match.period` come from the primary, or is it derived from `MatchEvent` (`halftime` event flips it)? Deriving is more consistent but lags.\
+\
+If you're happy with those three decisions, Step 2 is done and Step 3 (ingestion layer) can start.\
+\
+\
+\
+\
+Fair. Here's the schema pinned down in plain language \'97 no code, just the contract.\
+\
+---\
+\
+## Shared envelope (on every record)\
+\
+Every `Match`, `Lineup`, `MatchEvent`, and `Stat` carries these five fields:\
+\
+- **source** \'97 which provider produced it (`sofascore`, `fotmob`, `espn`, `manual`).\
+- **confidence** \'97 `official`, `unofficial`, `scraped`, or `manual`.\
+- **updatedAt** \'97 when the data last changed upstream (UTC).\
+- **fetchedAt** \'97 when *we* last pulled it (UTC).\
+- **stale** \'97 boolean; true if we missed the expected refresh window.\
+\
+No record exists without provenance. That's non-negotiable.\
+\
+---\
+\
+## `Match`\
+\
+The fixture itself.\
+\
+- **id** \'97 your canonical ID.\
+- **providerIds** \'97 map of provider 
+\f1 \uc0\u8594 
+\f0  that provider's ID (nullable per provider).\
+- **sport** \'97 `football` for now; widen later.\
+- **competition** \'97 id, name, season.\
+- **round** \'97 optional.\
+- **homeTeam / awayTeam** \'97 each has canonical id, providerIds, name, shortName, logoUrl.\
+- **kickoffUtc** \'97 ISO 8601 UTC.\
+- **status** \'97 `scheduled | live | halftime | finished | postponed | cancelled | unknown`.\
+- **period** \'97 `pre | first_half | halftime | second_half | extra_time | penalties | post | unknown`.\
+- **clock** \'97 `\{ minute, addedTime, running \}`. Minute 0\'96120; addedTime nullable; running boolean.\
+- **score** \'97 `\{ home, away \}`, nullable numbers.\
+- **venue** \'97 optional `\{ name, city \}`.\
+\
+**Pinned decisions:**\
+- Team side is always `home`/`away`. Names are display-only.\
+- Clock is structured, never a formatted string. `45+2` is `\{ minute: 45, addedTime: 2 \}`, not `47` and not `"45+2"`.\
+- No stream fields here. Streams join by `matchId` only.\
+\
+---\
+\
+## `Lineup`\
+\
+One record per team per match.\
+\
+- **matchId**, **teamId**, **side** (`home`/`away`).\
+- **formation** \'97 optional, display-only string.\
+- **coach** \'97 optional player-shaped record.\
+- **starters** \'97 array of players.\
+- **bench** \'97 array of players.\
+- **confirmed** \'97 boolean. `false` = predicted/unconfirmed.\
+\
+**Player shape:** canonical id, providerIds, name, shirtNumber (optional), position (`GK | DF | MF | FW | unknown`).\
+\
+**Pinned decision:** `confirmed` is how you represent "predicted" vs "confirmed" lineups. No separate record type.\
+\
+---\
+\
+## `MatchEvent`\
+\
+One record per discrete thing that happened.\
+\
+- **id** \'97 canonical.\
+- **providerIds** \'97 map.\
+- **matchId**.\
+- **type** \'97 `goal | own_goal | penalty_goal | penalty_missed | yellow_card | second_yellow | red_card | substitution | var | kickoff | halftime | fulltime | unknown`.\
+- **minute**, **addedTime** (optional).\
+- **side** \'97 `home | away | neutral` (neutral for kickoff/halftime/fulltime).\
+- **playerId** \'97 optional.\
+- **relatedPlayerId** \'97 optional (assist, player coming off, etc.).\
+- **description** \'97 optional, display-only, never parsed.\
+- **dedupeKey** \'97 deterministic hash of `(matchId, type, minute, addedTime, side, playerId)`.\
+\
+**Pinned decisions:**\
+- `kickoff`, `halftime`, `fulltime` are events, not just status transitions. The timeline is complete from one source.\
+- `dedupeKey` is what lets you collapse the same goal arriving from two providers.\
+\
+---\
+\
+## `Stat`\
+\
+One row per `(match, side, key, period)`.\
+\
+- **matchId**, **side** (`home`/`away`).\
+- **period** \'97 `first_half | second_half | full | unknown`.\
+- **key** \'97 `possession | shots | shots_on_target | xg | corners | fouls | yellow_cards | red_cards | passes | pass_accuracy | unknown`.\
+- **value** \'97 number.\
+- **unit** \'97 optional (`%` or `count`).\
+\
+**Pinned decision:** flat rows, not a nested per-team object. Partial updates and provider disagreements stay trivial; the UI aggregates.\
+\
+---\
+\
+## Explicitly out of scope (for this schema)\
+\
+- Formatted display strings (`"2-1"`, `"67'"`).\
+- Any match clock derived from stream sequence numbers.\
+- Stream URLs, manifests, stream health.\
+- Season/aggregate stats.\
+- OCR or manual sync offset fields.\
+\
+---\
+\
+## Three decisions still open\
+\
+1. **Canonical team/player IDs** \'97 mint your own IDs, or adopt SofaScore's as canonical? Adopting is fast; it makes adding provider #2 expensive.\
+2. **`addedTime` semantics** \'97 confirmed as `\{ minute: 45, addedTime: 2 \}` rather than `minute: 47`?\
+3. **Period ownership** \'97 does `Match.period` come from the primary provider, or is it derived from `MatchEvent` boundaries? Deriving is more consistent but lags slightly.\
+\
+Answer those three and Step 2 is closed.\
+\
+\
+\
+\
+\
+\
+Here's the revised entity set, pinned in plain language, consistent with the envelope and decisions already frozen. No code.\
+\
+---\
+\
+## Entity set (revised)\
+\
+1. **Match**\
+2. **Lineup**\
+3. **Match Event**\
+4. **News**\
+5. **Team Stat**\
+6. **Player Stat**\
+7. **(Betting Odds)** \'97 optional, separate source, separable from the rest\
+\
+`Stat` from before is now split into **Team Stat** and **Player Stat**. That's a real scope change: player stats require canonical player IDs and a per-match player-stat record. It makes open decision #1 (canonical IDs) more urgent, not less.\
+\
+---\
+\
+## Shared envelope (unchanged)\
+\
+Every record carries: **source**, **confidence**, **updatedAt**, **fetchedAt**, **stale**.\
+\
+Two clarifications for the new entities:\
+\
+- **News:** `updatedAt` means "last edited upstream" and is often absent; `fetchedAt` is the meaningful one. `publishedAt` lives on the record itself.\
+- **Odds:** `updatedAt` is the quote timestamp, not the match's. Odds are time-series; see below.\
+\
+---\
+\
+## 1. `Match` (unchanged)\
+\
+As previously pinned: canonical id, providerIds, sport, competition, round, home/away teams, kickoffUtc, status, period, structured clock (`minute` + `addedTime` + `running`), nullable score, optional venue.\
+\
+No changes. Still no stream fields.\
+\
+---\
+\
+## 2. `Lineup` (unchanged)\
+\
+One per team per match: matchId, teamId, side, formation, coach, starters, bench, `confirmed` boolean. Player shape: canonical id, providerIds, name, shirtNumber, position.\
+\
+No changes.\
+\
+---\
+\
+## 3. `Match Event` (unchanged)\
+\
+Canonical id, providerIds, matchId, closed type enum, structured minute + addedTime, side (`home`/`away`/`neutral`), playerId, relatedPlayerId, description, `dedupeKey`.\
+\
+No changes. `kickoff`/`halftime`/`fulltime` remain events.\
+\
+---\
+\
+## 4. `News` (new)\
+\
+A news item is **not** match-bound. It can attach to a match, a team, a competition, or stand alone.\
+\
+Fields:\
+\
+- **id** \'97 canonical.\
+- **scope** \'97 `match | team | competition | global`.\
+- **refs** \'97 one or more of `matchId`, `teamId`, `competitionId`, depending on scope.\
+- **headline**, **summary**, **body** (optional), **url** (canonical source URL).\
+- **publishedAt** \'97 UTC.\
+- **author** \'97 optional.\
+- **language** \'97 ISO code; default `en`.\
+- **imageUrl** \'97 optional.\
+- **tags** \'97 free-form strings (e.g., `injury`, `transfer`, `press-conference`).\
+- **dedupeKey** \'97 normalized URL hash, plus a normalized-headline hash for syndicated copies.\
+\
+Pinned decisions:\
+\
+- **News is scraped, always.** No provider gives you clean news. Expect RSS/HTML scraping. `confidence` is still populated for uniformity but is effectively always `scraped`.\
+- **News never blocks anything.** It is enrichment only. If the news poller dies, the dashboard is unaffected.\
+- **Dedupe is mandatory.** The same story appears on five sites. Collapse by canonical URL and normalized headline; keep the earliest `publishedAt` and the best `imageUrl`.\
+- **Body is optional and often truncated.** Do not promise full articles. Link out.\
+- **News source is separate from event data.** It is not SofaScore/FotMob's match API. Plan a distinct scraper (RSS is the sane start).\
+\
+Open sub-decision: **is news match-scoped at ingest, or global and joined later?** Recommend: ingest global with tags, join to matches via team/competition refs. Joining at ingest is brittle.\
+\
+---\
+\
+## 5. `Team Stat` (was `Stat`)\
+\
+One row per `(match, side, key, period)`.\
+\
+- matchId, side (`home`/`away`), period (`first_half | second_half | full | unknown`), key (closed enum: possession, shots, shots_on_target, xg, corners, fouls, cards, passes, pass_accuracy, unknown), value, unit.\
+\
+Pinned decision unchanged: **flat rows, not nested per-team objects.**\
+\
+---\
+\
+## 6. `Player Stat` (new)\
+\
+One row per `(match, playerId, key, period)`.\
+\
+- **matchId**, **playerId**, **teamId**, **side**.\
+- **period** \'97 same enum as team stats.\
+- **key** \'97 closed enum: `minutes_played`, `goals`, `assists`, `shots`, `shots_on_target`, `xg`, `xa`, `passes`, `pass_accuracy`, `touches`, `duels_won`, `rating`, `yellow_cards`, `red_cards`, `saves`, `unknown`.\
+- **value**, **unit** (optional).\
+\
+Pinned decisions:\
+\
+- **Same flat-row shape as Team Stat.** Symmetry matters: one aggregation path in the UI.\
+- **`rating` is provider-specific and non-comparable.** Store it, but label it as provider rating. Never compare ratings across providers, and never compute your own rating in this schema.\
+- **Player stats only exist for players who appear in the match.** No record for unused bench. Absence is meaningful; do not fabricate zeros.\
+- **Season/aggregate player stats are out of scope** for this schema. Separate concern later.\
+\
+This entity is what forces the canonical-player-ID decision. You cannot key player stats on a provider's ID and survive adding a second provider.\
+\
+---\
+\
+## 7. `Betting Odds` (optional, parenthetical)\
+\
+Odds are **not** an enrichment of the match. They are a separate time-series with their own source, own failure modes, and their own legal/regulatory surface.\
+\
+Shape: one **quote** record per `(match, bookmaker, market, selection)` at a point in time.\
+\
+- **matchId**.\
+- **bookmaker** \'97 canonical name + provider id.\
+- **market** \'97 closed enum to start: `1x2`, `over_under`, `btts`, `handicap`, `unknown`.\
+- **selection** \'97 e.g., `home`/`draw`/`away`, `over_2.5`, `under_2.5`.\
+- **price** \'97 decimal.\
+- **impliedProbability** \'97 derived, stored for convenience.\
+- **isLive** \'97 boolean. Pre-match and in-play are different markets.\
+- **quotedAt** \'97 UTC.\
+- **limit** \'97 optional.\
+\
+Pinned decisions:\
+\
+- **Append-only. Never overwrite.** Odds are a stream of quotes; the history is the product.\
+- **Dedupe by `(matchId, bookmaker, market, selection, quotedAt)` bucketed to the minute.** Do not dedupe by price.\
+- **Separate poller, separate source.** The event-data scraper does not produce odds. Likely candidates: The Odds API (free tier is capped, so it is not "no limits"), or a scraped odds aggregator \'97 which is fragile and legally murkier.\
+- **Legal/ToS risk is real.** Displaying odds can be regulated depending on jurisdiction and audience. If this dashboard is private, the risk is lower; if it is ever shown publicly, get advice. This is the one entity where "we scraped it" is not a sufficient answer.\
+- **UI must show `quotedAt` and staleness.** A stale odds panel is worse than no odds panel.\
+\
+Recommendation: **defer odds.** It is the only entity here that adds a new legal surface, a new source with no free unlimited option, and no dependency from the rest of the dashboard. Ship the other six first.\
+\
+---\
+\
+## Relationships (plain)\
+\
+- Match **has many** Lineups (one per side).\
+- Match **has many** Match Events.\
+- Match **has many** Team Stats (per side, per period) and Player Stats (per player, per period).\
+- News **may reference** a Match, a Team, a Competition, or nothing.\
+- Odds **belong to** a Match, and are append-only.\
+\
+---\
+\
+## What this changes from the earlier pinning\
+\
+- **Player stats are now in scope.** That was previously excluded. It makes canonical player IDs a hard prerequisite, not a nice-to-have.\
+- **News has no natural provider.** It needs its own ingestion path and its own dedupe strategy. Treat it as a separate mini-pipeline.\
+- **Odds are additive and isolatable.** They should not shape the core schema. Design them so they can be dropped without a refactor.\
+- **The envelope still holds.** No entity gets an exemption from provenance.\
+\
+---\
+\
+## Open decisions (now four)\
+\
+1. **Canonical team/player IDs** \'97 mint your own, or adopt SofaScore's? *Now blocking, because player stats need it.*\
+2. **`addedTime` semantics** \'97 confirmed as `\{ minute: 45, addedTime: 2 \}` rather than `minute: 47`?\
+3. **Period ownership** \'97 `Match.period` from the primary, or derived from MatchEvent boundaries?\
+4. **Odds in or out of v1?** Recommendation: out. Confirm, and the schema closes.\
+\
+Answer 1\'964 and Step 2 is done.}

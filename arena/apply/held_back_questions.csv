@@ -1,0 +1,185 @@
+label,kind,required,options_json,jobs
+"1. Describe your experience in forecasting, modelling and/or prediciton markets.",written,1,[],1
+"3. If offered this role, when are you available to start?",written,1,[],3
+"4. For which country/countries do you possess the right to work, without requiring company sponsorship?",written,1,[],3
+AI Policy for Application,choice,1,"[""Yes"", ""No""]",3
+Address,text,1,[],34
+Age Bracket,choice,0,[],3
+Anticipated Graduation Date,text,1,[],2
+"Are you AI-native? Beyond the chat box. You've used Claude (or equivalent) to build things that run on their own: skills, agents, or automated workflows. Not just back-and-forth chat.",choice,1,"[""Yes"", ""No""]",1
+Are you able to work in the UK without the need for a work permit?,choice,1,"[""Yes"", ""No""]",1
+Are you currently authorized to work in the United Kingdom?,choice,1,"[""Yes"", ""No""]",5
+Are you currently enrolled in an accredited undergraduate or graduate degree program?,choice,1,"[""Yes"", ""No""]",2
+Are you happy with the hybrid working arrangement with 2 days a week in the London office?,choice,0,"[""Yes"", ""No""]",1
+Base Salary Currency,choice,1,"[""AED"", ""AFN"", ""ALL"", ""AMD"", ""ANG"", ""AOA"", ""ARS"", ""AUD"", ""AWG"", ""AZN"", ""BAM"", ""BBD"", ""BDT"", ""BGN"", ""BHD"", ""BIF"", ""BMD"", ""BND"", ""BOB"", ""BOV"", ""BRL"", ""BSD"", ""BTN"", ""BWP"", ""BYN""]",4
+Briefly describe your experience in performing in an internal audit function.,written,1,[],1
+Course Transcript (encouraged for recent graduates),file,0,[],2
+Current Academic Degree,choice,1,"[""Bachelor's Degree"", ""Master's Degree"", ""Engineering Degree"", ""PhD"", ""Postdoc""]",6
+Current Country:,choice,1,"[""Angola"", ""Argentina"", ""Australia"", ""Austria"", ""Azerbaijan"", ""Belgium"", ""Bosnia and Herzegovina"", ""Brazil"", ""Canada"", ""Cayman Islands"", ""China"", ""Colombia"", ""Croatia"", ""Czech Republic"", ""Denmark"", ""Finland"", ""France"", ""Germany"", ""Greece"", ""Hong Kong"", ""Hungary"", ""Iceland"", ""India"", ""Indonesia"", ""Ireland""]",1
+Current Title,text,1,[],4
+Date Attended From - Day,choice,1,"[""Day"", ""1"", ""2"", ""3"", ""4"", ""5"", ""6"", ""7"", ""8"", ""9"", ""10"", ""11"", ""12"", ""13"", ""14"", ""15"", ""16"", ""17"", ""18"", ""19"", ""20"", ""21"", ""22"", ""23"", ""24""]",1
+Date Attended To - Year,choice,1,"[""Year"", ""2049"", ""2048"", ""2047"", ""2046"", ""2045"", ""2044"", ""2043"", ""2042"", ""2041"", ""2040"", ""2039"", ""2038"", ""2037"", ""2036"", ""2035"", ""2034"", ""2033"", ""2032"", ""2031"", ""2030"", ""2029"", ""2028"", ""2027"", ""2026""]",1
+Do you currently (or will you at any point in the future) require visa sponsorship?,choice,1,"[""Yes"", ""No""]",3
+Do you currently have the legal right to work in the country where you are applying for this role?,choice,1,"[""Yes"", ""No""]",1
+Do you have Python coding experience?,choice,0,"[""Yes"", ""No""]",1
+Do you have an up to date and current license to practice law?,choice,1,"[""Yes"", ""No"", ""Not Applicable"", ""Other""]",3
+Do you have any convictions or conditional cautions which are currently unspent under the Rehabilitation of Offenders Act 1974?,written,1,[],1
+"Do you have any family members currently employed by KKR (inclusive of Global Atlantic Financial Company (“GA”)? For purposes of this question, a “family member” includes (a) anyone related to a KKR or GA employee by blood, adoption, foster care or marriage (including step-relationships); or (b) a spouse, fiancé(e), domestic partner, or any individual with whom the employee has a relationship that is substantially similar to a familial or marital relationship.",choice,1,"[""Yes"", ""No""]",1
+Do you have any family members or individuals with whom you have a close personal relationship currently employed by Octus?,choice,1,"[""Yes"", ""No""]",1
+Do you have experience as an accountant for a lender?,choice,1,"[""Yes"", ""No""]",1
+Do you have experience working at a proprietary trading firm?,choice,1,"[""Yes"", ""No""]",3
+Do you have the Right to Work in the UK?,choice,1,"[""467500"", ""467501""]",1
+Do you have the right to work without the need for company sponsorship?,multichoice,1,"[""Yes"", ""No""]",1
+Do you hold a full and valid UK driving licence and have regular access to a car?,choice,1,"[""244913"", ""244914""]",2
+Do you require any reasonable adjustments or accommodations to participate in the recruitment process?,choice,1,"[""Yes"", ""No""]",1
+Do you require visa sponsorship?,choice,1,"[""Yes"", ""No""]",1
+"During this application process I agree to use only my own words. I understand that plagiarism, the use of AI or other generated content will disqualify my application.",choice,1,"[""Yes"", ""No""]",4
+"Ekimetrics is committed to being a diverse and inclusive organisation. We are constantly striving to make all of our recruitment processes fair, inclusive, and unbiased. In order to help us achieve this, it is important that we are able to track and report on key diversity metrics. The following questions are asked exclusively for diversity reporting purposes. Your responses will not be viewed as part of the recruitment process. If you are uncomfortable answering any or all of the questions, then please select the option “Prefer not to say.”",choice,0,"[""Gender"", ""Male"", ""Female"", ""Non Binary"", ""Prefer not to say""]",1
+Employment History - Finish Date - Day,choice,0,"[""Day"", ""1"", ""2"", ""3"", ""4"", ""5"", ""6"", ""7"", ""8"", ""9"", ""10"", ""11"", ""12"", ""13"", ""14"", ""15"", ""16"", ""17"", ""18"", ""19"", ""20"", ""21"", ""22"", ""23"", ""24""]",1
+Employment History - Start Date - Month,choice,0,"[""Month"", ""January"", ""February"", ""March"", ""April"", ""May"", ""June"", ""July"", ""August"", ""September"", ""October"", ""November"", ""December""]",1
+Employment History - Start Date - Year,choice,0,"[""Year"", ""2049"", ""2048"", ""2047"", ""2046"", ""2045"", ""2044"", ""2043"", ""2042"", ""2041"", ""2040"", ""2039"", ""2038"", ""2037"", ""2036"", ""2035"", ""2034"", ""2033"", ""2032"", ""2031"", ""2030"", ""2029"", ""2028"", ""2027"", ""2026""]",1
+Examination Subject,text,1,[],1
+Experience,text,0,[],23
+"For your most recent degree, what is/was your GPA (normalized to a 4.0 scale)?",choice,1,"[""NA "", ""< 3.0"", ""3.0 -3.5"", ""3.6-4.0""]",1
+Gender (we only ask this for statistical purposes - replying is not obligatory if you do not wish to),choice,0,"[""Male"", ""Female"", ""Other""]",6
+Graduate Qualification - Degree & Major (if applicable),text,0,[],1
+"Graduation Year
+(please include closest month and year for your expected graduation)",text,1,[],2
+"Have you ever applied for Graham employment before? If yes, please list dates and position.",text,1,[],1
+"Have you ever deployed a Solidity contract, queried on-chain data, or built an automation/AI tool? If yes, briefly mention what you worked on.",written,1,[],1
+Have you handled claims involving  taxi/motorbike hires?,choice,1,"[""Yes"", ""No""]",2
+Have you previously applied to work at Point72?,choice,1,"[""Yes"", ""No""]",5
+Have you tried the Investa app?,choice,1,"[""Yes - I'm an active user / trader"", ""Yes - I downloaded it, but haven't traded yet"", ""Not yet - but I plan to check it out!""]",1
+Home Address,text,0,[],1
+How available are you to teach during business hours?,text,1,[],1
+How did you hear about Axiom?,choice,1,"[""Contacted by Axiom"", ""Axiom Website"", ""Job Board"", ""Marketing & Press"", ""Recruitment Agency"", ""Social Media"", ""Word of Mouth"", ""Other""]",9
+How did you hear about DV Trading?,choice,1,"[""LinkedIn"", ""DV Recruitment"", ""DV Employee"", ""DV Intern"", ""DV Website"", ""Student Organization"", ""Campus Event"", ""Word of Mouth"", ""SHRM"", ""Other""]",4
+How did you learn about Keyrock?,text,1,[],6
+"How have you incorporated AI tools or technologies into your daily work or projects to improve efficiency or outcomes? Please provide a specific example, including the tool used and the impact it had on your work.",written,0,[],1
+How many days per week are you comfortable working on-site in a hybrid environment?,text,1,[],1
+How would you describe your nationality and/or ethnicity?,choice,0,"[""White - British - English, Scottish or Welsh"", ""White - Irish"", ""White - Other White background"", ""Mixed Race - White and Black Caribbean"", ""Mixed Race - White and Black African"", ""Mixed Race - White and Asian"", ""Mixed Race - Other Mixed background"", ""Asian or Asian British - Indian"", ""Asian or Asian British - Pakistani"", ""Asian or Asian British - Bangladeshi"", ""Asian or Asian British - Other Asian background"", ""Black or Black British - Caribbean"", ""Black or Black British - African"", ""Black or Black British - Other Black background"", ""Chinese - Chinese"", ""Other Ethnic group"", ""Prefer not to say""]",6
+I agree with the terms and conditions,choice,1,"[""I agree with the terms and conditions""]",1
+"If other, please specify",text,0,[],6
+"If yes, briefly outline an example where you successfully challenged daily rates, period length, or impecuniosity. (1-2 sentences)",written,0,[],2
+"If yes, please provide your Deloitte employment details: job title, employment dates (MM/YYYY - MM/YYYY or MM/YYYY - Present, and office/location (city, country).",text,1,[],1
+"If yes, please provide your visa type and expiration date.",text,0,[],4
+"If yes, select your most recent proprietary trading firm",choice,0,"[""Jane Street"", ""Citadel Securities"", ""Jump Trading"", ""Hudson River Trading (HRT)"", ""Susquehanna International Group (SIG)"", ""DRW"", ""Optiver"", ""IMC Trading"", ""Tower Research Capital"", ""Virtu Financial"", ""Flow Traders"", ""XTX Markets"", ""Five Rings Capital"", ""Akuna Capital"", ""Wolverine Trading"", ""Geneva Trading"", ""Chicago Trading Company (CTC)"", ""Belvedere Trading"", ""Old Mission Capital"", ""3Red Partners"", ""Gelber Group"", ""XR Trading"", ""Spot Trading"", ""TransMarket Group"", ""HAP Capital""]",3
+"If you answered yes to the Reasonable Adjustments question, please provide additional details. If not, enter N/A.",text,1,[],2
+"If you are currently employed, what is the length of your notice period or non compete (weeks and months)?",written,1,[],2
+"If you are currently on a visa, please provide the details (visa type, end date etc)",written,0,[],1
+"If you do not currently live in the UK, are you open to moving to the UK?",choice,1,"[""Yes"", ""No""]",1
+"If you have taken a gap year or there is a period of more than 3 months since graduation in which you have not been employed, please give brief details of this period and what you did.",written,0,[],1
+"If you heard about this opportunity from a Sotheby's employee, who referred you?",text,0,[],1
+If you require any reasonable adjustments; please outline below,written,1,[],5
+"If you require any support or adjustments during the recruitment process for any reason including those related to a disability, please indicate yes here and we will be in contact. If you click Yes or No to this question you are opting in and consent to the collection of this information for the purposes of enabling Maven to facilitate any required support or adjustments.",choice,1,"[""Yes"", ""No""]",1
+"If you responded ""yes"" to the previous question, please give details",written,0,[],1
+"If you selected ""Other"" please add details here.",text,1,[],1
+"If you were referred by a Graham Capital employee, please enter their name. If not, write N/A.",text,1,[],1
+"In your own words, what do you understand by ""Marketing Mix Modelling""?",written,0,[],1
+Internal only-referral details,text,0,[],1
+Legal First and Last Name,text,1,[],1
+Legal Last Name (if different from preferred name),written,0,[],4
+LinkedIn Profile Link/Handle,text,0,[],1
+Marital Status,choice,0,[],1
+Our early career opportunities within our Actuarial and Consulting team require successful candidates to have achieved an Maths A-Level grade B or higher regardless of degree subject. Please confirm if you have obtained this.*,choice,0,"[""Yes"", ""No""]",1
+PLease describe your expereince of Python development and software engineering.,written,1,[],1
+Personal Site / LinkedIn / Github / X,text,0,[],2
+Phone Number,text,0,[],6
+Phone number,text,1,[],5
+"Please confirm that you have an ACCA, CA, CPA, ACA, or similar professional active qualification?",choice,1,"[""Yes"", ""No""]",1
+"Please confirm that you hold a CA, CPA, or equivalent professional qualification relevant to this role.",choice,1,"[""Yes"", ""No""]",1
+Please confirm the status of your other interview processes.,written,1,[],2
+Please confirm you can commence employment on the start date for this programme (14 September 2027 ).,choice,1,"[""Yes"", ""No""]",1
+Please confirm your highest level of education completed.,choice,1,"[""Less than high school"", ""High school diploma or equivalent (e.g., GED)"", ""Associate's Degree"", ""Bachelor's Degree"", ""Master's Degree"", ""Professional Degree (e.g., JD, MD)"", ""Doctorate Degree (e.g., PhD, EdD)""]",3
+Please confirm your location.,text,0,[],1
+Please confirm your notice period.,text,1,[],1
+Please confirm your salary expectations.,text,1,[],1
+Please confirm your salary expectations?,text,1,[],1
+Please confirm your salary expectations?,written,0,[],2
+"Please indicate your current Grade Point Average (GPA), or equivalent, and the maximum GPA/equivalent on the grading scale used by your institution",text,1,[],1
+Please provide a link to your LinkedIn profile.,text,1,[],2
+"Please provide a list of your publications, or the link to your Google Scholar profile.",written,0,[],1
+Please review Graham's Privacy Notice for Job Applicants below and acknowledge/confirm.,choice,1,"[""Acknowledge/Confirm""]",1
+Please sign a message containing your GitHub handle on the Sepolia testnet and share the transaction hash here.,written,1,[],1
+"Please specifically be advised that interviews conducted during our recruitment process may be subject to audio or video recording. This recording is conducted to ensure our recruitment processes’ fairness, efficiency, and legal compliance.",choice,1,"[""Opt in"", ""Opt out""]",11
+Please upload your degree transcript with course breakdown here.,file,1,[],1
+Preferred Squarepoint Office Location (please make sure the role is open to your preferred location),multichoice,1,"[""Aarhus"", ""Bangalore"", ""Boston"", ""Dubai"", ""Geneva"", ""Hong Kong"", ""Houston"", ""Jersey"", ""London"", ""Los Angeles"", ""Madrid"", ""Montreal"", ""New York"", ""Paris"", ""Shanghai"", ""Singapore"", ""Zug"", ""Warsaw""]",2
+Preferred Squarepoint Office Location (please make sure the role is open to your preferred location).,multichoice,1,"[""Aarhus"", ""Bangalore"", ""Boston"", ""Dubai"", ""Geneva"", ""Hong Kong"", ""Houston"", ""Jersey"", ""London"", ""Los Angeles"", ""Madrid"", ""Montreal"", ""New York"", ""Paris"", ""Shanghai"", ""Singapore"", ""Zug"", ""Warsaw""]",1
+Prior Total Comp,choice,1,"[""<£34,999"", ""£35,000–£39,999"", ""£40,000–£44,999"", ""£45,000–£49,999"", ""£50,000–£54,999"", ""£55,000–£59,999"", ""£60,000–£64,999"", ""£65,000–£69,999"", ""£70,000–£74,999"", ""£75,000–£79,999"", ""£80,000–£89,999"", ""£90,000–£99,999"", ""£100,000–£124,999"", ""£125,000–£149,999"", ""£150,000–£199,999"", ""£200,000–£249,999"", ""£250,000–£299,999"", ""£300,000–£349,999"", ""£350,000–£399,999"", ""£400,000–£499,999"", ""£500,000–£599,999"", ""£600,000–£699,999"", ""£700,000–£799,999"", ""£800,000–£899,999"", ""£900,000–£999,999""]",1
+Privacy,choice,1,"[""Yes"", ""No""]",5
+Recruiting Timelines Details,text,0,[],3
+"Referral - If you have been referred by an internal employee, please share their name.",text,0,[],1
+Related industry experience?,multichoice,1,"[""Crypto"", ""Prop Trading"", ""Hedge Fund"", ""Banking"", ""Tech"", ""Other Financial Services"", ""Other"", ""Education""]",1
+Resume,file,1,[],82
+SMS Consent,choice,1,"[""Yes"", ""No""]",4
+Salary expectations,text,1,[],1
+Second Preferred Location,choice,0,"[""Paris"", ""London"", ""Zurich"", ""Dubai"", ""Aarhus"", ""Geneva"", ""Budapest"", ""Amsterdam"", ""Wroclaw"", ""New York"", ""Chicago""]",2
+Secondary Education: Please provide details of 'other' UCAS points as indicated above,text,0,[],1
+"Some roles are subject to UK government security clearance requirements. Have you lived continuously in the United Kingdom for the past 10 years?   **Please note: This is not a requirement to apply to Grayce, and your answer to this question will not impact the progression or assessment of your application. This information is collected only to help us understand which client opportunities you may be eligible for at a later stage.",choice,1,"[""597652"", ""597653""]",2
+"Some roles are subject to UK government security clearance requirements. Have you lived continuously in the United Kingdom for the past 5 years?  **Please note: This is not a requirement to apply to Grayce, and your answer to this question will not impact the progression or assessment of your application. This information is collected only to help us understand which client opportunities you may be eligible for at a later stage.",choice,1,"[""597650"", ""597651""]",2
+"State, Province or Region of Residence:",text,1,[],9
+Tell me an example of excellence you have demonstrated that is NOT on your CV (could be academic or non academic related!),written,1,[],2
+"Tell us about a financial market concept, crypto/DeFi dynamic (e.g. MEV, AMMs, liquidations), or research paper/article that caught your attention recently. Why did you find it interesting",written,1,[],1
+"Tell us about a time you used data to solve a problem. What tools did you use , what did you learn and what was the outcome?",written,0,[],1
+"This requirement applies specifically to Grayce Consultant roles due to the nature of our client-deployed model. Grayce does not have a sponsorship licence and is therefore unable to sponsor visa applications.
+
+Due to the expected recruitment and onboarding timeline and the minimum two-year programme commitment, you must have the right to work in the UK without requiring Grayce sponsorship at any point within the next 36 months.
+
+Can you confirm that you will be able to work in the UK without requiring Grayce to sponsor you for a UK work visa at any point within the next 36 months?",choice,1,"[""Yes"", ""No""]",2
+"This role is based in our Blackpool office, five days a week, and follows a shift rota between 8AM and 7PM set by the managers. Would this arrangement work for you?",text,1,[],1
+Unspent criminal convictions,choice,1,"[""336690"", ""336691""]",1
+Upload CV*,file,1,[],1
+"Using the list provided, please confirm which university you are currently studying or where you completed your bachelors/undergraduate degree.* Required If your university if not listed, select other.",text,1,[],1
+"We recognise that generative AI can support you when completing your application. However, we have seen how over-reliance can lead to generic, same-sounding submissions that lack individuality. At Weatherbys Bank we value authenticity. If you choose to use generative AI it should enhance your application, not replace your voice or experience.  Please indicate in the box below that you have understood this advice.",text,1,[],1
+"We recognize that the options above may not cover all global grading systems. Please feel free to write in your GPA below without conversion, along with the corresponding scale and any other relevant details.",text,0,[],1
+"We require all colleagues to meet in person 2-4 times a year, at internal company events lasting between 1-2 weeks. We try to pick new and interesting locations that will likely require international travel and entry requirement visas and vaccinations. Are you willing and able to commit to this?",choice,1,"[""Yes"", ""No""]",3
+What are you salary expectations?,text,1,[],2
+What are your achieved/predicted grades at College and University?,written,1,[],1
+What are your annual salary expectations in GBP?,text,1,[],1
+What are your salary expectations for your next role?,text,1,[],1
+What business and/or team did you work on in that internship?,written,1,[],1
+What country do you currently reside in?,choice,1,"[""Afghanistan"", ""Albania"", ""Algeria"", ""Andorra"", ""Angola"", ""Antigua and Barbuda"", ""Argentina"", ""Armenia"", ""Australia"", ""Austria"", ""Azerbaijan"", ""Bahamas"", ""Bahrain"", ""Bangladesh"", ""Barbados"", ""Belarus"", ""Belgium"", ""Belize"", ""Benin"", ""Bhutan"", ""Bolivia"", ""Bosnia and Herzegovina"", ""Botswana"", ""Brazil"", ""Brunei""]",4
+What ethnicity do you identify as?,choice,0,"[""Asian British"", ""Asian - Bangladeshi"", ""Asian - Chinese"", ""Asian - Indian"", ""Asian - Pakistani"", ""Asian - Other"", ""Black - British"", ""Black - African"", ""Black - Caribbean"", ""Black - Other"", ""White - British"", ""White - Irish"", ""White - Other"", ""Multiple ethnic background"", ""Middle Eastern"", ""North African"", ""Indigenous Peoples, First Nations, Native American, or Alaska Native"", ""Hispanic, Latino, or Spanish origin"", ""Native Hawaiian or other Pacific Islander"", ""Other race, ethnicity, or origin"", ""I'd prefer not to say""]",3
+What is the highest level of education completed by either of your parents or guardians?,choice,1,"[""Primary school or below"", ""Secondary school (High school)"", ""Vocational, technical, or professional certificate"", ""Bachelor's degree (University undergraduate degree)"", ""Master's, doctoral, or professional degree (e.g., PhD, MD, JD)"", ""Don't know / Prefer not to say""]",2
+What is your Right to Work status in the UK?,choice,0,"[""Please select the option that applies to you."", ""I have the full unrestricted right to work in the UK (e.g. British Citizen)"", ""I am a EU Citizen with Settled or Pre-Settled Status"", ""I am on a Student Visa and will need a graduate Visa"", ""I have a Graduate Visa"", ""I do not currently have the right to work in the UK"", ""Other (e.g. Dependant Visa)"", ""I have the Right to Work on a Tier 2 or Skilled work Visa""]",1
+What is your anticipated graduation year?,choice,1,"[""2027"", ""2028"", ""2029"", ""2030""]",3
+What is your current salary?,text,1,[],8
+What is your desired annual salary? (include currency symbol),text,1,[],1
+What is your preferred location?,choice,1,"[""New York"", ""Hong Kong"", ""London"", ""Singapore"", ""Remote""]",2
+What is your preferred office location?,choice,1,"[""Central London - Capper Street"", ""Uxbridge - Stockley Park"", ""No preference""]",2
+What is your salary expectation?,text,1,[],5
+What is your salary expectation?,written,1,[],1
+What is your strategy focus?,written,1,[],2
+What is your visa status for the country the role is based in?,text,1,[],1
+What is your year of graduation?,text,1,[],2
+"What motivated you to apply for this internship, and
+what do you hope to gain from the experience?",written,1,[],5
+"What pronouns do you use, and would you like us to use when referring to you?",choice,1,"[""598668"", ""598669"", ""598670"", ""598671"", ""598672""]",2
+What was (or are you expecting as) your final grade average for your bachelors degree?,text,0,[],51
+What will be your highest academic qualification by September 2028?,choice,1,"[""Bachelor's"", ""Master's"", ""PhD/ Doctorate"", ""None of the above""]",1
+"What’s one way AI has improved efficiency in your
+work?​",written,1,[],5
+When are you available to start your internship?,multichoice,1,"[""January 2027"", ""April 2027"", ""September 2027""]",1
+"Where are you currently based, and can you commit to working from our office at least two days a week?",text,1,[],2
+Which HRT office listed in the job posting are you applying to?,choice,1,"[""Austin"", ""Boulder"", ""Chicago"", ""Dublin"", ""Hong Kong"", ""London"", ""Mumbai"", ""New York"", ""Shanghai"", ""Singapore""]",2
+Which gender do you identify as?,choice,1,"[""Female"", ""Male"", ""Not listed above"", ""Prefer not to say""]",4
+"Which locations are you open to, and do you have any preferences?",written,1,[],2
+Which office location are you interested in?,choice,1,"[""Amsterdam"", ""London"", ""Both""]",1
+Which statement best describes your preferred location and working rights?,choice,1,"[""London - with existing working rights"", ""Zug - with existing working rights"", ""United States - with existing working rights"", ""Visa sponsorship or relocation support required""]",1
+"Which university are you currently attending or did you last attend? Please select ""Other (School Not Listed)"" if your school is not listed.",choice,1,"[""Click Here (If you encounter an issue, make sure your browser is updated and try clearing cache & cookies)"", ""Aalborg University"", ""Aalto University"", ""Aarhus University"", ""Abdullah Gul University"", ""Abertay University"", ""Aberystwyth University"", ""Abilene Christian University"", ""Abo Akademi University"", ""Abubakar Tafawa Balewa University"", ""Academy of Art University"", ""Academy of Economic Studies of Moldova"", ""Academy of Fine Arts in Warsaw"", ""Academy of Information Technology"", ""Academy of Technology - AOT"", ""Acharya Nagarjuna University"", ""Adam Mickiewicz University in Poznan"", ""Adams State College"", ""Adana Science and Technology University"", ""Addis Ababa Institute of Technology"", ""Addis Ababa University"", ""Adelphi University"", ""Adi Shankara Institute of Engineering and Technology"", ""Adina Institute of Science and Technology - AIST"", ""Adiyaman University""]",2
+Why do you want to work at Palantir?,written,0,[],2
+Why do you want to work for CoT?,written,0,[],1
+Will you be available for a full-time role immediately post-internship?,choice,1,"[""Yes"", ""No"", ""I am awaiting further information before making a decision""]",6
+Will you in the future require employer sponsorship for work authorization in the country where this position is based?,choice,1,"[""Yes"", ""No""]",1
+Will you now or in the future need sponsorship to work in the location this role is based in?,choice,1,"[""Yes"", ""No""]",5
+"Will you now or in the future require employer sponsorship for employment (e.g., visa sponsorship)?",choice,1,"[""Yes"", ""No""]",2
+Will you now or in the future require employer sponsorship for work authorization in this country?,choice,1,"[""No, I will not require sponsorship now or in the future to work in this country"", ""Yes, I will require sponsorship now or in the future to work in this country""]",3
+"Will you now or in the future require employer sponsorship for work authorization in this country? If you will be working under a student visa for this role, please select ""Yes.""",choice,1,"[""No, I will not require sponsorship now or in the future to work in this country"", ""Yes, I will require sponsorship now or in the future to work in this country""]",1
+Will you now or in the future require sponsorship for a UK visa to work in this role? *,choice,0,"[""Yes"", ""No""]",2
+Will you now or in the future require sponsorship for employment visa status within the location of the role?,choice,1,"[""Yes"", ""No""]",1
+Will you now or in the future require sponsorship?,multichoice,1,"[""Yes"", ""No""]",1
+Will you now or in the future require the company to sponsor a visa or work permit in order to work in this location?,choice,1,"[""Yes"", ""No""]",1
+"Will you now, or in the future, require work sponsorship for your preferred location by the Company/Squarepoint Group?",choice,1,"[""Yes"", ""No""]",11
+Will you remain enrolled in your academic program for the full duration of the internship or co-op?,choice,1,"[""Yes"", ""No""]",2
+Will you require Sponsorship or a Visa to continue working in the UK now or in the future?,written,0,[],1
+Would you now or in the future require a visa for employment for where this job is based?,choice,1,"[""Yes"", ""No""]",1

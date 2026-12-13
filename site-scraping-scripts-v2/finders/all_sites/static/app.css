@@ -1,0 +1,57 @@
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+
+/* the same colours and fonts as the per-site finders */
+:root{
+  --ground:oklch(0.972 0.014 285);
+  --surface:oklch(0.995 0.004 285);
+  --line:oklch(0.9 0.02 285);
+  --ink:oklch(0.25 0.04 285);
+  --ink-3:oklch(0.55 0.035 285);
+  --rail:oklch(0.4 0.2 276);
+  --rail-2:oklch(0.35 0.19 276);
+  --rail-ink:oklch(0.97 0.02 280);
+  --rail-ink-2:oklch(0.84 0.07 280);
+  --accent:oklch(0.62 0.22 18);
+  --accent-ink:oklch(0.99 0.01 18);
+  --up:oklch(0.78 0.18 150);
+  --display:"Bricolage","Segoe UI",system-ui,sans-serif;
+  --ui:"Figtree","Segoe UI",system-ui,sans-serif;
+  --bar:56px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--ground);color:var(--ink);font:15px/1.5 var(--ui);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid oklch(0.68 0.2 276);outline-offset:2px;border-radius:8px}
+
+.topbar{position:fixed;inset:var(--jd-h) 0 auto 0;height:var(--bar);background:var(--rail-2);color:var(--rail-ink);display:flex;align-items:flex-end;gap:26px;padding:0 18px 0 22px;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;align-self:center}
+.brand-mark{display:grid;grid-template-columns:repeat(2,9px);gap:3px}
+.brand-mark i{display:block;width:9px;height:9px;border-radius:3px}
+.brand-mark i:nth-child(1){background:oklch(0.82 0.17 85)}
+.brand-mark i:nth-child(2){background:oklch(0.7 0.2 18)}
+.brand-mark i:nth-child(3){background:oklch(0.78 0.15 190);grid-column:1 / 3;width:21px;height:6px}
+.brand-name{font:700 19px/1 var(--display);letter-spacing:-.01em}
+
+/* tabs sit on the bottom edge of the bar; the active one is the light "page" colour, so it joins the page below */
+.tabs{display:flex;gap:6px;align-items:flex-end;height:100%;padding-top:10px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;white-space:nowrap;display:flex;align-items:center;gap:9px;border:0;background:transparent;color:var(--rail-ink-2);padding:0 18px;height:100%;border-radius:12px 12px 0 0;font-weight:700;font-size:15px;transition:background .15s,color .15s}
+.tab:hover{background:oklch(0.4 0.2 276 / .7);color:var(--rail-ink)}
+.tab[aria-selected=true]{background:var(--rail);color:var(--rail-ink)}
+.dot{width:9px;height:9px;border-radius:50%;background:oklch(0.62 0.03 280);flex:none}
+.tab.up .dot{background:var(--up);box-shadow:0 0 0 3px oklch(0.78 0.18 150 / .22)}
+.count{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:oklch(0.3 0.17 276 / .8);color:var(--rail-ink-2)}
+.tab[aria-selected=true] .count{background:oklch(0.97 0.02 280 / .16);color:var(--rail-ink)}
+.bar-note{margin-left:auto;align-self:center;font-size:12.5px;color:var(--rail-ink-2)}
+
+.stage{position:fixed;inset:calc(var(--bar) + var(--jd-h)) 0 0 0}
+.pane{position:absolute;inset:0;background:var(--ground)}
+.pane iframe{width:100%;height:100%;border:0;display:block;background:var(--ground)}
+.down{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:var(--ground);padding:30px}
+.down h2{margin:0;font:700 24px/1.2 var(--display)}
+.down p{margin:0;color:var(--ink-3);max-width:46ch}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;box-shadow:0 6px 16px -6px oklch(0.5 0.2 18 / .6)}
+.btn:disabled{opacity:.6;cursor:default}

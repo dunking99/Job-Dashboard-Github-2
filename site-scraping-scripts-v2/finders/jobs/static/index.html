@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Finder - All Jobs</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4.5l3 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <aside class="rail" id="rail" aria-label="Filters">
+    <span id="siteLine" hidden></span>
+    <button class="icon-btn rail-close" id="railClose" aria-label="Close filters"><svg><use href="#i-x"/></svg></button>
+
+    <section class="facet">
+      <h2>Job type</h2>
+      <div class="opts" id="typeOpts"></div>
+    </section>
+
+    <section class="facet grow" id="facetSite" hidden>
+      <h2>Site</h2><div class="opts" id="siteOpts"></div>
+    </section>
+  </aside>
+
+  <main class="main">
+    <header class="bar">
+      <button class="icon-btn only-narrow" id="railOpen" aria-label="Open filters"><svg><use href="#i-filter"/></svg></button>
+      <label class="search">
+        <svg><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Search title, company or place" autocomplete="off" spellcheck="false">
+        <kbd id="slash">/</kbd>
+      </label>
+      <label class="check"><input type="checkbox" id="ukOnly" checked><span>Hide outside UK</span></label>
+      <label class="sort">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="newest">Newest posted</option>
+          <option value="match">Best match first</option>
+          <option value="closing">Closing soonest</option>
+          <option value="company">Company A–Z</option>
+          <option value="title">Job title A–Z</option>
+          <option value="score">Best old score first</option>
+        </select>
+      </label>
+      <label class="sort">
+        <span>Old score</span>
+        <select id="minScore">
+          <option value="0">Any score</option>
+          <option value="30">30 and up</option>
+          <option value="50">50 and up</option>
+          <option value="70">70 and up (Strong only)</option>
+        </select>
+      </label>
+      <button class="btn rate-toggle" id="rateToggle">Rate 25</button>
+      <button class="btn rate-toggle" id="learnedOpen">What it learned</button>
+    </header>
+
+    <div class="filterbar" id="filterbar"></div>
+
+    <div class="split">
+      <section class="list-col" aria-label="Jobs">
+        <div class="list-head">
+          <div class="count"><b id="count">–</b> <span id="countLabel">jobs</span><span class="muted" id="hiddenNote"></span></div>
+          <div class="chips" id="activeChips"></div>
+        </div>
+        <ul class="list" id="list" role="listbox" aria-label="Job list" tabindex="0"></ul>
+        <div class="empty" id="empty" hidden>
+          <div class="empty-art" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>No jobs match that</h3>
+          <p id="emptyHint">Try fewer words, or clear a filter.</p>
+          <button class="btn" id="resetAll">Clear all filters</button>
+        </div>
+      </section>
+
+      <section class="detail" id="detail" aria-label="Job details">
+        <div class="detail-empty" id="detailEmpty">
+          <div class="empty-art big" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>Pick a job to read it</h3>
+          <p>Use <kbd>↑</kbd> <kbd>↓</kbd> to move through the list, <kbd>/</kbd> to search.</p>
+        </div>
+        <article class="detail-body" id="detailBody" hidden></article>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="learned" role="dialog" aria-modal="true" aria-labelledby="learnedTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="learnedTitle">What it learned</h2><button class="btn small" id="learnedClose">Close</button></div>
+    <div id="learnedBody"></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+PIECE 1.1  -  CHAPTER 1: FINDING
+REQUIREMENT: Clean company / title / location text so two copies of the same job look the same
+THIS FILE IS ONE STAND-ALONE PIECE. IT IS NOT AN APP.
+Runs alone:  python normalise.py --demo     |     python normalise.py --selftest
+Depends on: nothing
+=====================================================================
+This HTML page is only a browser preview of that ONE piece. No navigation,
+no other piece, no shared code, no app.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIECE 1.1 | CHAPTER 1 | make equal jobs look equal</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  :root{
+    --paper:#f7f4ec; --card:#fffdf7; --ink:#1c2733; --muted:#5d6b78;
+    --line:#ded8c8; --blue:#e7f0fb; --blue-line:#9ec2ea; --blue-ink:#1b4d80;
+    --amber:#e8a33d; --green:#1f7a54; --red:#b23a34; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink)}
+  body{font-family:Georgia,"Times New Roman",serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 64px}
+  .banner{background:var(--blue);border:1px solid var(--blue-line);border-left:6px solid var(--blue-ink);
+          border-radius:10px;padding:18px 22px;box-shadow:0 2px 0 rgba(28,39,51,.06)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-ink);font-weight:700}
+  .banner h1{font-size:24px;line-height:1.25;margin:8px 0 6px;font-weight:700;letter-spacing:-.01em}
+  .banner p{margin:0;font-size:15px;color:#294b6c}
+  details.scope{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:16px;padding:0 18px}
+  details.scope summary{cursor:pointer;padding:13px 0;font-size:15px;font-weight:700;list-style-position:outside}
+  .scope-body{border-top:1px dashed var(--line);padding:12px 0 16px;font-size:14.5px;color:#364451}
+  .scope-body p{margin:0 0 8px}
+  .scope-body ul{margin:6px 0 0;padding-left:20px}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:16px 2px 18px;line-height:1.7}
+  .meta b{color:var(--ink)}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:0 3px 14px rgba(28,39,51,.05)}
+  .card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+  .hint{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .buttons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  button{font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer;border-radius:7px;
+         border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 13px;transition:transform .12s,background .12s}
+  button:hover{transform:translateY(-1px);background:#31465a}
+  button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+  button.secondary:hover{background:#f0eadb}
+  /* Tailwind's base styles are injected at run time, so these class-based rules
+     win on specificity and keep the buttons readable either way. */
+  .buttons button, .row button{background:var(--ink) !important;color:#fff !important}
+  .buttons button.secondary, .row button.secondary{background:transparent !important;color:var(--ink) !important}
+  pre.output{font-family:var(--mono);font-size:12px;line-height:1.62;white-space:pre-wrap;word-break:break-word;
+             background:#16212c;color:#e7eee6;border-radius:8px;padding:14px;min-height:280px;max-height:520px;overflow:auto;margin:0}
+  pre.code{font-family:var(--mono);font-size:11.5px;line-height:1.55;white-space:pre;word-break:normal;
+           background:#f3efe4;color:#263442;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:520px;overflow:auto;margin:0}
+  .functions{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .functions h2{font-size:16px;margin:0 0 10px}
+  .fn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  @media(max-width:900px){.fn-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.fn-grid{grid-template-columns:1fr}}
+  .fn{border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:#fbf8ef}
+  .fn code{font-family:var(--mono);font-size:12px;color:var(--blue-ink);font-weight:700}
+  .fn span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+  footer{margin-top:22px;font-family:var(--mono);font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;line-height:1.8}
+  .tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+       border:1px solid var(--blue-line);color:var(--blue-ink);background:#f2f8ff;border-radius:99px;padding:3px 9px;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- The first thing drawn on the page: the required banner. -->
+  <div class="banner" role="note">
+    <div class="kicker">Stand-alone piece &middot; Chapter 1: Finding</div>
+    <h1>PIECE 1.1 &nbsp;|&nbsp; CHAPTER 1 &nbsp;|&nbsp; make equal jobs look equal</h1>
+    <p>Stand-alone piece. It is not the app. It does only this one requirement.</p>
+  </div>
+
+  <details class="scope" open>
+    <summary>What this piece does / does not do</summary>
+    <div class="scope-body">
+      <p><b>Does:</b> six small, pure text functions that clean company, title, location and description
+      text so two copies of the same job look the same. It runs on its own fake data, and shows every
+      result on screen. No guessing: unknown text becomes <code>_unknown_</code> or an empty string.</p>
+      <p><b>Does NOT do:</b>
+      <ul>
+        <li>No duplicate matching, no merged list, no database, no website or API calls.</li>
+        <li>No navigation, no menu, no other requirement, no shared "core" code.</li>
+        <li>No real personal data and no real source files are read.</li>
+      </ul></p>
+      <p><span class="tag">demo</span><span class="tag">self-test</span>
+      This page is a browser preview of the single file <code>normalise.py</code>, which is printed
+      in full on the right. The buttons below run the same fake data in JavaScript so you can see it work
+      here; the Python file has its own <code>--demo</code> and <code>--selftest</code> commands.</p>
+    </div>
+  </details>
+
+  <div class="meta">
+    Depends on: <b>nothing</b><br>
+    Reads: <b>its own small fake JSON sample, created at run time</b><br>
+    Writes: <b>a temporary demo folder next to the script, deleted after the run</b>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Demo &amp; self-test</h2>
+      <p class="hint">Fake data only. Every normalised value is printed so you can check it.</p>
+      <div class="buttons">
+        <button id="demoBtn">Run demo</button>
+        <button id="testBtn">Run self-test</button>
+        <button id="clearBtn" class="secondary">Clear</button>
+      </div>
+      <pre class="output" id="out" aria-live="polite">No run yet. Click "Run demo" or "Run self-test".</pre>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>File: normalise.py</h2>
+        <button id="copyBtn" class="secondary">Copy .py file</button>
+      </div>
+      <p class="hint">The complete stand-alone Python file. Save it as normalise.py and run the two commands below.</p>
+      <pre class="code" id="source"></pre>
+    </section>
+  </div>
+
+  <section class="functions">
+    <h2>The six functions</h2>
+    <div class="fn-grid">
+      <div class="fn"><code>norm_company(text)</code><span>Lowercase, &amp; to "and", drop punctuation and legal endings.</span></div>
+      <div class="fn"><code>norm_title(text)</code><span>Drop bracket noise; drop a trailing dash only for known UK places.</span></div>
+      <div class="fn"><code>split_locations(text)</code><span>Split on ; and | only, never on commas inside a place.</span></div>
+      <div class="fn"><code>norm_place(text)</code><span>Remove "United Kingdom", "UK", "England", "Greater", "City of".</span></div>
+      <div class="fn"><code>primary_place(text)</code><span>The first place in the list, normalised.</span></div>
+      <div class="fn"><code>strip_html_noise(text)</code><span>Remove stray tags and &amp;nbsp;-style entities from descriptions.</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="tag">how to run</span>
+    Demo: <code>python normalise.py --demo</code><br>
+    Self-test: <code>python normalise.py --selftest</code><br>
+    Python 3.10 on Windows 11, standard library only. This page is a preview; it is not a second piece.
+  </footer>
+</div>
+
+<!-- The complete Python source of this ONE piece, shown verbatim on screen. -->
+<script type="text/plain" id="py-source">
+"""
+=====================================================================
+PIECE 1.1  -  CHAPTER 1: FINDING
+REQUIREMENT: Clean company / title / location text so two copies of the same job look the same
+THIS FILE IS ONE STAND-ALONE PIECE. IT IS NOT AN APP.
+Runs alone:  python normalise.py --demo     |     python normalise.py --selftest
+Depends on: nothing
+=====================================================================
+"""
+# Beginner note: this file has NO database, NO website calls and NO other pieces.
+# It is six small text-cleaning functions, plus a demo and a self-test.
+# It never fills in a missing value: unknown text becomes "" or stays "_unknown_".
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+UNKNOWN = "_unknown_"
+MAX_CHARS = 500  # Cut very long strings here, so bad data cannot slow us down.
+
+# About 40 UK cities / regions. Only these words may be removed after a trailing
+# dash in a job title. "New York" is deliberately NOT in this list.
+UK_PLACES = (
+    "london", "manchester", "birmingham", "edinburgh", "glasgow", "cardiff",
+    "belfast", "bristol", "leeds", "liverpool", "sheffield", "nottingham",
+    "newcastle", "oxford", "cambridge", "reading", "brighton", "bath", "york",
+    "exeter", "plymouth", "southampton", "portsmouth", "coventry", "derby",
+    "leicester", "hull", "norwich", "swansea", "aberdeen", "dundee", "guildford",
+    "canary wharf", "milton keynes", "croydon", "watford", "scotland", "wales",
+    "northern ireland", "yorkshire", "west midlands", "uk wide", "essex",
+    "kent", "surrey", "remote", "hybrid", "nationwide",
+)
+UK_PLACE_WORDS = {word for place in UK_PLACES for word in place.split()}
+PLACE_FILLER_WORDS = {
+    "and", "or", "the", "of", "north", "south", "east", "west",
+    "central", "office", "based", "flexible",
+}
+COUNTRY_WORDS = {"uk", "united kingdom", "england", "scotland", "wales", "northern ireland"}
+
+# Endings that carry no meaning when comparing two company names.
+# "bank" is NOT here: for "Barclays Bank" it might matter.
+LEGAL_ENDINGS = frozenset({
+    "ltd", "limited", "plc", "llp", "llc", "inc", "incorporated", "corp",
+    "corporation", "co", "uk", "group", "holdings",
+})
+
+
+def _base(value) -> str:
+    """Turn None, empty text and the literal _unknown_ into an empty string."""
+    if value is None:
+        return ""
+    text = value if isinstance(value, str) else str(value)
+    if text.strip() == UNKNOWN:
+        return ""
+    return text[:MAX_CHARS]
+
+
+def _clean_words(text: str) -> str:
+    """Lowercase, turn punctuation into spaces, collapse spaces. Keeps accents."""
+    text = html.unescape(text).lower()
+    text = text.replace("&", " and ")
+    text = re.sub(r"[^\w\s]", " ", text, flags=re.UNICODE)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def norm_place(text) -> str:
+    """'London, United Kingdom' -> 'london'. No guessing: unknown -> ''."""
+    base = _base(text)
+    if not base:
+        return ""
+    s = html.unescape(base).lower()
+    for phrase in ("united kingdom", "city of", "greater", "uk", "england"):
+        s = re.sub(r"\b" + re.escape(phrase) + r"\b", " ", s)
+    s = re.sub(r"[^\w\s]", " ", s, flags=re.UNICODE)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _is_uk_place_phrase(candidate: str) -> bool:
+    """True only when the whole dash-part is made of known UK place words."""
+    raw = html.unescape(candidate).strip().lower()
+    if raw in COUNTRY_WORDS:
+        return True
+    cleaned = norm_place(candidate)
+    if not cleaned:
+        return False
+    words = cleaned.split()
+    if not any(word in UK_PLACE_WORDS for word in words):
+        return False
+    return all(word in UK_PLACE_WORDS or word in PLACE_FILLER_WORDS for word in words)
+
+
+def norm_company(text) -> str:
+    """Lowercase, & -> and, drop punctuation and legal endings. Unknown -> ''."""
+    base = _base(text)
+    if not base:
+        return ""
+    words = _clean_words(base).split()
+    while words and words[-1] in LEGAL_ENDINGS:
+        words.pop()
+    return " ".join(words)
+
+
+def norm_title(text) -> str:
+    """Drop bracketed noise and a trailing dash ONLY when it is a known UK place."""
+    base = _base(text)
+    if not base:
+        return ""
+    s = html.unescape(base).lower()
+    s = re.sub(r"[\(\[\{][^\)\]\}]*[\)\]\}]", " ", s)  # (2027 intake), [Remote]
+    s = re.sub(r"[\(\[\{\)\]\}]", " ", s)              # leftover loose brackets
+    match = re.search(r"\s[-–—]\s*([^-–—]+)$", s)
+    if match and _is_uk_place_phrase(match.group(1)):
+        s = s[:match.start()]
+    return _clean_words(s)
+
+
+def split_locations(text) -> list[str]:
+    """Split on ';' and '|' only. Never split 'London, United Kingdom'."""
+    base = _base(text)
+    if not base.strip():
+        return []
+    return [part.strip() for part in re.split(r"[;|]", base) if part.strip()]
+
+
+def primary_place(text) -> str:
+    """First place in the list, normalised; '' when there is none."""
+    parts = split_locations(text)
+    return norm_place(parts[0]) if parts else ""
+
+
+def strip_html_noise(text) -> str:
+    """Remove stray tags and &nbsp;-style entities from a description."""
+    if text is None:
+        return ""
+    if str(text).strip() == UNKNOWN:
+        return UNKNOWN
+    base = str(text)[:MAX_CHARS]
+    base = re.sub(r"<[^>]*>", " ", base)
+    base = html.unescape(base).replace("\xa0", " ")
+    return re.sub(r"\s+", " ", base).strip()
+
+
+# ---------------------------------------------------------------------------
+# DEMO: makes its own tiny fake data in a temp folder next to this script.
+# ---------------------------------------------------------------------------
+def demo() -> int:
+    sample = [
+        {"company": "Barclays Bank PLC", "title": "Graduate Analyst (m/f/d) - London",
+         "location": "London, United Kingdom; New York, NY, United States"},
+        {"company": "Barclays", "title": "Graduate Analyst - London", "location": "London, UK"},
+        {"company": "Wise Payments Ltd", "title": "Policy Analyst (2027 intake) - Manchester",
+         "location": "Greater Manchester, England"},
+        {"company": "The Co-operative Group", "title": "Public Affairs Assistant [Remote] 2027",
+         "location": "Remote"},
+        {"company": "HM Treasury", "title": "Economist - New York",
+         "location": "New York, NY, United States"},
+        {"company": "_unknown_", "title": "Research Officer - Edinburgh", "location": "_unknown_"},
+        {"company": "Zürich Office GmbH", "title": "GRADUATE ANALYST (m/f/d)",
+         "location": "Zürich; São Paulo"},
+        {"company": "Example University", "title": "Intern - London, United Kingdom",
+         "location": "City of London, England | Leeds"},
+    ]
+    folder = Path(__file__).resolve().parent
+    with tempfile.TemporaryDirectory(prefix="normalise_demo_", dir=folder) as tmp:
+        path = Path(tmp) / "sample_jobs.json"
+        path.write_text(json.dumps(sample, ensure_ascii=False, indent=2), encoding="utf-8")
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        print("PIECE 1.1 | CHAPTER 1 | make equal jobs look equal -- DEMO")
+        print("Stand-alone piece. It is not the app. It does only this one requirement.")
+        print("Fake sample file: " + str(path) + " (auto-deleted after this run)")
+        print("Fake rows read: " + str(len(rows)))
+        for number, row in enumerate(rows, 1):
+            print("")
+            print("[" + str(number) + "] company  : " + str(row["company"]))
+            print("    -> " + repr(norm_company(row["company"])))
+            print("    title    : " + str(row["title"]))
+            print("    -> " + repr(norm_title(row["title"])))
+            print("    location : " + str(row["location"]))
+            print("    -> places " + repr(split_locations(row["location"])))
+            print("    -> primary " + repr(primary_place(row["location"])))
+        print("")
+        print("Extra: strip_html_noise('<p>Hello&nbsp;  world</p>') -> " +
+              repr(strip_html_noise("<p>Hello&nbsp;  world</p>")))
+        print("Rows skipped: 0. No real database was opened. No file was left behind.")
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# SELF-TEST: plain asserts, one line printed per check.
+# ---------------------------------------------------------------------------
+def selftest() -> int:
+    results = []
+
+    def check(name, got, expected):
+        try:
+            assert got == expected, name + ": got " + repr(got) + ", expected " + repr(expected)
+            results.append((name, True))
+            print("PASS  " + name)
+        except AssertionError as error:
+            results.append((name, False))
+            print("FAIL  " + str(error))
+
+    check("Barclays Bank PLC", norm_company("Barclays Bank PLC"), "barclays bank")
+    check("Wise Payments Ltd", norm_company("Wise Payments Ltd"), "wise payments")
+    check("legal endings chain", norm_company("Example Holdings Group Ltd"), "example")
+    check("The Co-operative Group", norm_company("The Co-operative Group"), "the co operative")
+    check("unknown company", norm_company(UNKNOWN), "")
+    check("None company", norm_company(None), "")
+    check("empty company", norm_company(""), "")
+    check("unicode company", norm_company("Zürich São Paulo"), "zürich são paulo")
+    check("500 char cut", len(norm_company("a" * 600)) <= 500, True)
+    check("bracket + UK dash", norm_title("Graduate Analyst (m/f/d) - London"), "graduate analyst")
+    check("keep year outside brackets", norm_title("Policy Analyst 2027 (2028 intake)"),
+          "policy analyst 2027")
+    check("all caps title", norm_title("GRADUATE ANALYST (M/F/D)"), "graduate analyst")
+    check("title only a bracket", norm_title("(m/f/d)"), "")
+    check("non-UK dash kept", "new york" in norm_title("Economist - New York"), True)
+    check("ampersand", norm_company("Smith & Sons Ltd"), "smith and sons")
+    check("london place", norm_place("London, United Kingdom"), "london")
+    check("city of london", norm_place("City of London, England"), "london")
+    check("greater manchester", norm_place("Greater Manchester, England"), "manchester")
+    check("split locations", split_locations("London, United Kingdom; New York, NY, United States"),
+          ["London, United Kingdom", "New York, NY, United States"])
+    check("pipe split", split_locations("London|Leeds"), ["London", "Leeds"])
+    check("unknown locations", split_locations(UNKNOWN), [])
+    check("primary place", primary_place("London, United Kingdom; Manchester, UK"), "london")
+    check("primary place unknown", primary_place(UNKNOWN), "")
+    check("html noise", strip_html_noise("<p>Hello&nbsp;  world</p>"), "Hello world")
+    check("unknown description stays unknown", strip_html_noise(UNKNOWN), UNKNOWN)
+
+    failed = [name for name, ok in results if not ok]
+    print("")
+    if failed:
+        print("SELFTEST FAILED: " + ", ".join(failed))
+        return 1
+    print("SELFTEST PASSED (" + str(len(results)) + " checks)")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="PIECE 1.1 normalise.py -- standalone")
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--demo", action="store_true", help="run the small fake-data demo")
+    group.add_argument("--selftest", action="store_true", help="run the plain assert checks")
+    args = parser.parse_args()
+    return demo() if args.demo else selftest()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+</script>
+
+<script>
+/* ---------------------------------------------------------------------------
+   Browser preview of the SAME piece only. These six functions mirror the Python
+   functions above so the demo and self-test can be seen without running Python.
+   Nothing here connects to another piece, a database or the internet.
+   --------------------------------------------------------------------------- */
+const UNKNOWN = "_unknown_";
+const MAX_CHARS = 500;
+
+const UK_PLACES = [
+  "london","manchester","birmingham","edinburgh","glasgow","cardiff","belfast","bristol",
+  "leeds","liverpool","sheffield","nottingham","newcastle","oxford","cambridge","reading",
+  "brighton","bath","york","exeter","plymouth","southampton","portsmouth","coventry","derby",
+  "leicester","hull","norwich","swansea","aberdeen","dundee","guildford","canary wharf",
+  "milton keynes","croydon","watford","scotland","wales","northern ireland","yorkshire",
+  "west midlands","uk wide","essex","kent","surrey","remote","hybrid","nationwide"
+];
+const UK_PLACE_WORDS = new Set(UK_PLACES.join(" ").split(" "));
+const PLACE_FILLER_WORDS = new Set(["and","or","the","of","north","south","east","west","central","office","based","flexible"]);
+const COUNTRY_WORDS = new Set(["uk","united kingdom","england","scotland","wales","northern ireland"]);
+const LEGAL_ENDINGS = new Set(["ltd","limited","plc","llp","llc","inc","incorporated","corp","corporation","co","uk","group","holdings"]);
+
+const decoder = document.createElement("textarea");
+function unescapeHtml(text){ decoder.innerHTML = text; return decoder.value; }
+
+function base(value){
+  if(value === null || value === undefined) return "";
+  const text = String(value);
+  if(text.trim() === UNKNOWN) return "";
+  return text.slice(0, MAX_CHARS);
+}
+function cleanWords(text){
+  text = unescapeHtml(text).toLowerCase().replace(/&/g, " and ");
+  text = text.replace(/[^\p{L}\p{N}\s]/gu, " ");
+  return text.replace(/\s+/g, " ").trim();
+}
+function normPlace(text){
+  const b = base(text);
+  if(!b) return "";
+  let s = unescapeHtml(b).toLowerCase();
+  for(const phrase of ["united kingdom","city of","greater","uk","england"]){
+    s = s.replace(new RegExp("\\b" + phrase.replace(/ /g, "\\s+") + "\\b", "g"), " ");
+  }
+  s = s.replace(/[^\p{L}\p{N}\s]/gu, " ");
+  return s.replace(/\s+/g, " ").trim();
+}
+function isUkPlacePhrase(candidate){
+  const raw = unescapeHtml(candidate).trim().toLowerCase();
+  if(COUNTRY_WORDS.has(raw)) return true;
+  const cleaned = normPlace(candidate);
+  if(!cleaned) return false;
+  const words = cleaned.split(" ");
+  if(!words.some(w => UK_PLACE_WORDS.has(w))) return false;
+  return words.every(w => UK_PLACE_WORDS.has(w) || PLACE_FILLER_WORDS.has(w));
+}
+function normCompany(text){
+  const b = base(text);
+  if(!b) return "";
+  const words = cleanWords(b).split(" ").filter(Boolean);
+  while(words.length && LEGAL_ENDINGS.has(words[words.length - 1])) words.pop();
+  return words.join(" ");
+}
+function normTitle(text){
+  const b = base(text);
+  if(!b) return "";
+  let s = unescapeHtml(b).toLowerCase();
+  s = s.replace(/[\(\[\{][^\)\]\}]*[\)\]\}]/g, " ");
+  s = s.replace(/[\(\[\{\)\]\}]/g, " ");
+  const match = s.match(/\s[-–—]\s*([^-–—]+)$/u);
+  if(match && isUkPlacePhrase(match[1])) s = s.slice(0, match.index);
+  return cleanWords(s);
+}
+function splitLocations(text){
+  const b = base(text);
+  if(!b.trim()) return [];
+  return b.split(/[;|]/).map(p => p.trim()).filter(Boolean);
+}
+function primaryPlace(text){
+  const parts = splitLocations(text);
+  return parts.length ? normPlace(parts[0]) : "";
+}
+function stripHtmlNoise(text){
+  if(text === null || text === undefined) return "";
+  if(String(text).trim() === UNKNOWN) return UNKNOWN;
+  let s = String(text).slice(0, MAX_CHARS).replace(/<[^>]*>/g, " ");
+  s = unescapeHtml(s).replace(/\u00a0/g, " ");
+  return s.replace(/\s+/g, " ").trim();
+}
+
+const SAMPLE = [
+  {company:"Barclays Bank PLC", title:"Graduate Analyst (m/f/d) - London", location:"London, United Kingdom; New York, NY, United States"},
+  {company:"Barclays", title:"Graduate Analyst - London", location:"London, UK"},
+  {company:"Wise Payments Ltd", title:"Policy Analyst (2027 intake) - Manchester", location:"Greater Manchester, England"},
+  {company:"The Co-operative Group", title:"Public Affairs Assistant [Remote] 2027", location:"Remote"},
+  {company:"HM Treasury", title:"Economist - New York", location:"New York, NY, United States"},
+  {company:"_unknown_", title:"Research Officer - Edinburgh", location:"_unknown_"},
+  {company:"Zürich Office GmbH", title:"GRADUATE ANALYST (m/f/d)", location:"Zürich; São Paulo"},
+  {company:"Example University", title:"Intern - London, United Kingdom", location:"City of London, England | Leeds"}
+];
+
+const out = document.getElementById("out");
+function show(lines){ out.textContent = lines.join("\n"); out.scrollTop = 0; }
+function quote(value){ return JSON.stringify(value); }
+
+function runDemo(){
+  const lines = [
+    "PIECE 1.1 | CHAPTER 1 | make equal jobs look equal -- DEMO (browser preview)",
+    "Stand-alone piece. It is not the app. It does only this one requirement.",
+    "Fake sample data: 8 rows made in this page (the .py file writes a temp JSON file).",
+    "Fake rows read: " + SAMPLE.length
+  ];
+  SAMPLE.forEach((row, i) => {
+    lines.push("", "[" + (i + 1) + "] company  : " + row.company);
+    lines.push("    -> " + quote(normCompany(row.company)));
+    lines.push("    title    : " + row.title);
+    lines.push("    -> " + quote(normTitle(row.title)));
+    lines.push("    location : " + row.location);
+    lines.push("    -> places " + quote(splitLocations(row.location)));
+    lines.push("    -> primary " + quote(primaryPlace(row.location)));
+  });
+  lines.push("", "Extra: strip_html_noise('<p>Hello&nbsp;  world</p>') -> " +
+    quote(stripHtmlNoise("<p>Hello&nbsp;  world</p>")));
+  lines.push("Rows skipped: 0. No real database was opened. Nothing was saved.");
+  show(lines);
+}
+
+function runSelftest(){
+  const lines = ["PIECE 1.1 | CHAPTER 1 | SELF-TEST (browser preview)"];
+  const checks = [
+    ["Barclays Bank PLC", normCompany("Barclays Bank PLC"), "barclays bank"],
+    ["Wise Payments Ltd", normCompany("Wise Payments Ltd"), "wise payments"],
+    ["legal endings chain", normCompany("Example Holdings Group Ltd"), "example"],
+    ["The Co-operative Group", normCompany("The Co-operative Group"), "the co operative"],
+    ["unknown company", normCompany(UNKNOWN), ""],
+    ["None company", normCompany(null), ""],
+    ["empty company", normCompany(""), ""],
+    ["unicode company", normCompany("Zürich São Paulo"), "zürich são paulo"],
+    ["500 char cut", normCompany("a".repeat(600)).length <= 500, true],
+    ["bracket + UK dash", normTitle("Graduate Analyst (m/f/d) - London"), "graduate analyst"],
+    ["keep year outside brackets", normTitle("Policy Analyst 2027 (2028 intake)"), "policy analyst 2027"],
+    ["all caps title", normTitle("GRADUATE ANALYST (M/F/D)"), "graduate analyst"],
+    ["title only a bracket", normTitle("(m/f/d)"), ""],
+    ["non-UK dash kept", normTitle("Economist - New York").includes("new york"), true],
+    ["ampersand", normCompany("Smith & Sons Ltd"), "smith and sons"],
+    ["london place", normPlace("London, United Kingdom"), "london"],
+    ["city of london", normPlace("City of London, England"), "london"],
+    ["greater manchester", normPlace("Greater Manchester, England"), "manchester"],
+    ["split locations", JSON.stringify(splitLocations("London, United Kingdom; New York, NY, United States")), JSON.stringify(["London, United Kingdom","New York, NY, United States"])],
+    ["pipe split", JSON.stringify(splitLocations("London|Leeds")), JSON.stringify(["London","Leeds"])],
+    ["unknown locations", JSON.stringify(splitLocations(UNKNOWN)), "[]"],
+    ["primary place", primaryPlace("London, United Kingdom; Manchester, UK"), "london"],
+    ["primary place unknown", primaryPlace(UNKNOWN), ""],
+    ["html noise", stripHtmlNoise("<p>Hello&nbsp;  world</p>"), "Hello world"],
+    ["unknown description stays unknown", stripHtmlNoise(UNKNOWN), UNKNOWN]
+  ];
+  const failed = [];
+  checks.forEach(([name, got, expected]) => {
+    const ok = got === expected;
+    if(!ok) failed.push(name + ": got " + quote(got) + ", expected " + quote(expected));
+    lines.push((ok ? "PASS  " : "FAIL  ") + name);
+  });
+  lines.push("");
+  lines.push(failed.length ? "SELFTEST FAILED: " + failed.join(" | ")
+                          : "SELFTEST PASSED (" + checks.length + " checks)");
+  show(lines);
+}
+
+/* Show the complete Python file verbatim, and offer a copy button. */
+const pythonSource = document.getElementById("py-source").textContent.replace(/^\n/, "").replace(/\s+$/, "");
+document.getElementById("source").textContent = pythonSource;
+
+document.getElementById("demoBtn").addEventListener("click", runDemo);
+document.getElementById("testBtn").addEventListener("click", runSelftest);
+document.getElementById("clearBtn").addEventListener("click", () => show(["No run yet. Click \"Run demo\" or \"Run self-test\"."]));
+document.getElementById("copyBtn").addEventListener("click", async (event) => {
+  try {
+    await navigator.clipboard.writeText(pythonSource);
+    event.target.textContent = "Copied";
+    setTimeout(() => { event.target.textContent = "Copy .py file"; }, 1600);
+  } catch (error) {
+    event.target.textContent = "Select and copy manually";
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+{"key": "job_reader", "label": "AI Job Reader", "port": 8640, "start": "server.py", "order": 40,
+"job_action": {"label": "Read with AI", "path": "/job"}}

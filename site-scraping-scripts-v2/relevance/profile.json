@@ -1,0 +1,116 @@
+{
+  "_read_me": "Alex's profile for score.py. EDIT THIS FILE: it is a first guess made from his known goals (UK, graduate/junior, finance + politics/public policy). Every number is a points value you can change. Keys starting with _ are notes and are ignored. Term rules (same as level_rules.json): whole words; a * at the end = any ending (graduat* = graduate, graduates, graduation); a space in a phrase also matches a hyphen. After editing, run: venv-mac/bin/python site-scraping-scripts/relevance/score.py   (about 2-3 minutes). See profile.example.jsonc for every option explained.",
+  "name": "Alex (first guess, please edit)",
+
+  "fields": {
+    "Finance": {
+      "weight": 1.0,
+      "_title_strong": "one of these in the TITLE is enough to call the job a finance job",
+      "title_strong": ["financ*", "investment*", "investor*", "banking", "banker*", "investment bank*", "accountan*", "accounting", "accounts assistant*", "accounts administrator*", "accounts officer*", "accounts clerk*", "accounts graduate*", "accounts associate*", "accounts trainee*", "accounts junior*", "accounts apprentice*", "management accounts", "audit*", "tax", "taxation", "treasury", "actuar*", "equity", "equities", "private equity", "asset management", "asset manager*", "wealth", "fund manager*", "fund accountant*", "fund administrat*", "funds administrat*", "hedge fund*", "trading", "trader*", "capital markets", "fixed income", "credit", "corporate finance", "m&a", "mergers and acquisitions", "valuation*", "underwrit*", "quant", "quants", "quantitative", "economist*", "economics", "economic", "fp&a", "portfolio", "bookkeep*", "payroll", "accounts payable", "accounts receivable", "credit control*", "kyc", "aml", "anti-money laundering", "securities", "derivatives", "commodities", "insurance", "reinsurance", "pensions", "lending", "mortgage*"],
+      "_title_weak": "these in the title give a few points but never count as 'a finance job' on their own (Data Analyst, Bank Staff Nurse, Risk Assessor)",
+      "title_weak": ["analyst*", "bank", "fund", "funds", "accounts", "risk", "compliance", "commercial", "pricing", "controller", "business analyst*"],
+      "_description_terms": "words in the ADVERT; points go up with the number of DIFFERENT terms found",
+      "description_terms": ["financial markets", "financial services", "investment banking", "investment bank*", "asset management", "wealth management", "portfolio*", "equities", "equity research", "fixed income", "derivatives", "valuation*", "financial model*", "financial statements", "financial reporting", "financial analysis", "balance sheet*", "p&l", "profit and loss", "forecasting", "budgeting", "reconciliation*", "ledger*", "ifrs", "gaap", "aca", "acca", "cima", "cfa", "audit*", "tax", "taxation", "treasury", "capital markets", "mergers", "acquisitions", "due diligence", "credit risk", "market risk", "liquidity", "hedge fund*", "private equity", "venture capital", "trading", "bloomberg", "economics", "econometric*", "actuarial", "underwriting", "regulatory reporting", "fca", "pra", "basel", "kyc", "anti-money laundering", "investment*", "investor*", "accounting", "accountancy", "banking", "corporate finance", "securities", "asset manager*", "fund manager*", "insurance", "pensions"],
+      "_description_context_terms": "advert words that describe the EMPLOYER (a bank, an insurer) more than the job: they add points but do not count as evidence that the job itself is finance",
+      "description_context_terms": ["financial services", "banking", "investment*", "investor*", "insurance", "fca", "pra", "asset manager*", "pensions"],
+      "ignore_phrases": ["tax-free", "tax free", "salary sacrifice", "financial wellbeing", "financial well-being", "financial wellness", "financial support", "financial assistance", "financial security", "financial benefits", "financial education", "financial coaching", "life insurance", "health insurance", "medical insurance", "dental insurance", "travel insurance", "income protection insurance", "pension scheme", "pension contribution*", "company pension", "workplace pension", "investment in you", "investment in your", "invest in you", "investing in you", "investing in our people", "investment in our people", "investment in training"]
+    },
+    "Politics & public policy": {
+      "weight": 1.0,
+      "title_strong": ["policy", "policies", "public policy", "public affairs", "government affairs", "government relations", "parliament*", "political", "politics", "politician*", "think tank", "lobby*", "civil service", "fast stream", "mp", "mps", "member of parliament", "constituency", "legislative", "legislation", "election*", "electoral", "democracy", "democratic", "diplomat*", "fcdo", "foreign office", "economist*", "devolved", "regulatory affairs"],
+      "_westminster": "Westminster / Whitehall are also place names (Trainee Estate Agent Westminster), so weak in titles",
+      "title_weak": ["westminster", "whitehall", "public sector", "local government", "research", "researcher*", "caseworker*", "case worker*", "government", "advocacy", "campaign*", "campaigner*", "public relations", "stakeholder*", "international development", "consultation*", "strategy", "insight*"],
+      "description_terms": ["public policy", "policy development", "policy analysis", "policy making", "policymaking", "policy makers", "policymakers", "policy research", "policy work", "policy team", "policy officer*", "policy adviser*", "policy advisor*", "parliament*", "ministers", "minister", "ministerial", "whitehall", "westminster", "government department*", "select committee*", "legislation", "legislative", "think tank*", "public affairs", "political", "politics", "civil servant*", "civil service", "constituency", "constituents", "mp", "mps", "lobbying", "consultation response*", "local government", "devolved", "elections", "democracy", "campaigning", "public sector", "government relations", "policy"],
+      "description_context_terms": ["civil service", "civil servant*", "public sector", "government department*", "local government", "devolved"],
+      "ignore_phrases": ["privacy policy", "privacy policies", "cookie policy", "cookies policy", "insurance policy", "insurance policies", "policy holder*", "policyholder*", "policy servicing", "policy administration", "policy administrator*", "policy admin", "policy wording*", "returns policy", "refund policy", "equal opportunit* policy", "equal opportunities policies", "equality policy", "diversity policy", "inclusion policy", "company policy", "company policies", "our policy", "our policies", "policies and procedures", "policy and procedure*", "procedures and policies", "data protection policy", "safeguarding polic*", "health and safety polic*", "recruitment policy", "travel policy", "hybrid working policy", "remote working policy", "flexible working policy", "this policy", "relocation policy", "expenses policy", "candidate privacy", "privacy notice", "politically exposed", "political opinion*", "political belief*", "political affiliation*", "political views", "sex, race, religion", "regardless of political"]
+    }
+  },
+  "field_rules": {
+    "title_strong_points": 30,
+    "title_weak_points": 10,
+    "_description_points": "number of DIFFERENT advert terms needed -> points (highest step reached counts)",
+    "description_points": {"2": 6, "3": 10, "5": 15},
+    "_evidence": "a job counts as in-field only with a strong title term, or at least this many different advert terms",
+    "evidence_min_description_terms": 3,
+    "max_points": 45,
+    "no_field_cap": 40
+  },
+
+  "level": {
+    "_labels_file": "early-career and 'Experienced' title terms are read from Alex's own level_rules.json (the browse dashboard's labels)",
+    "labels_file": "../level_rules.json",
+    "_wanted_labels": "label name -> points when a title term of that label is in the job title (the best one counts)",
+    "wanted_labels": {"Graduate": 35, "Graduate schemes (extra)": 35, "Junior": 30, "Internship": 30, "Trainee": 30, "Early careers": 30, "Placement": 25, "Spring / summer / insight": 25, "Apprentice": 20},
+    "_senior_labels": "a title with one of these labels' terms and NO wanted-label term = 'No' (clearly senior)",
+    "senior_labels": ["Experienced", "Experienced (extra)"],
+    "_labels": "extra labels defined here (same shape as level_rules.json); Experienced (extra) adds bank titles not in Alex's list",
+    "labels": {"Graduate schemes (extra)": {"terms": ["fast stream", "fast streamer*", "ngdp", "vacation scheme*", "insight day*", "work experience programme*", "virtual work experience"], "never": []}, "Experienced (extra)": {"terms": ["avp", "svp", "evp", "associate director", "managing director", "executive director", "assistant vice president", "c-suite", "cfo", "ceo", "coo", "cto"], "never": []}},
+    "senior_with_early_points": -25,
+    "_senior_ignore": "title text from these words on is not checked for senior words ('Assistant to the Director')",
+    "senior_ignore_after": ["assistant to", "pa to", "ea to", "secretary to", "support to", "reporting to"],
+    "_soft_senior": "seniority hints in the title that are not a hard 'No' (applied only when there is no wanted-label term)",
+    "soft_senior_terms": {"manager": -20, "managers": -20, "head": -20, "lead": -15, "partner": -15, "architect": -15, "specialist": -5, "expert": -10, "supervisor": -10},
+    "_junior_hints": "junior-sounding title words (only when there is no wanted-label term and no senior word)",
+    "junior_hint_terms": {"assistant": 15, "assistants": 15, "administrator": 8, "coordinator": 8, "co-ordinator": 8, "analyst": 8, "analysts": 8, "associate": 4, "officer": 4, "executive": 3},
+    "_description_terms": "early-career phrases in the advert, used only when the title has no wanted-label term",
+    "description_terms": ["graduate scheme*", "graduate programme*", "graduate program*", "graduate role*", "graduate position*", "graduate intake", "recent graduate*", "new graduate*", "graduating in", "graduated in", "final year", "penultimate year", "2:1", "upper second", "entry level", "early careers", "school leaver*", "first job", "start your career", "launch your career", "kick-start your career", "kickstart your career", "career starter*"],
+    "description_points": {"1": 6, "2": 10},
+    "no_experience_points": 8,
+    "max_years": 2,
+    "years_within_points": 5,
+    "years_over_small_points": -20,
+    "_years_big": "asks for max_years + 3 or more (5+ for Alex)",
+    "years_over_big_points": -40,
+    "_graduate_sites": "jobs on these sites get points when the title has no level words (graduate boards)",
+    "graduate_sites": ["targetjobs", "brightnetwork", "milkround", "prospects", "unihub", "gradcracker"],
+    "graduate_site_points": 10,
+    "_source_tag_points": "eFinancialCareers' own seniority tags",
+    "source_tag_points": {"entry": 15, "mid": -10, "senior": -30},
+    "max_points": 40
+  },
+
+  "places": {
+    "_countries": "only UK is supported (uses uk_filter.py's rules)",
+    "countries": ["UK"],
+    "in_country_points": 5,
+    "unclear_points": -3,
+    "_preferred": "place word in the location -> extra points",
+    "preferred": {"london": 5},
+    "excluded": [],
+    "remote_terms": ["remote", "home based", "home-based", "work from home"],
+    "remote_points": 0
+  },
+
+  "avoid": {
+    "_title_terms": "title words for jobs you do not want -> points. Skipped when the title also has a strong term from one of your fields (e.g. 'Finance Engineer')",
+    "title_terms": {"chef*": -40, "sous": -40, "cook": -40, "cooks": -40, "kitchen": -40, "driver*": -40, "hgv": -40, "courier*": -40, "cleaner*": -40, "cleaning": -40, "housekeep*": -40, "porter*": -35, "warehouse": -35, "picker*": -35, "packer*": -35, "forklift": -40, "nurse*": -40, "nursing": -40, "carer*": -40, "care assistant*": -40, "care worker*": -40, "support worker*": -40, "healthcare assistant*": -40, "teacher*": -35, "teaching assistant*": -35, "nanny": -40, "nursery": -35, "childcare": -35, "electrician*": -40, "plumber*": -40, "mechanic*": -40, "joiner*": -40, "carpenter*": -40, "bricklayer*": -40, "labourer*": -40, "scaffold*": -40, "welder*": -40, "hairdress*": -40, "barista*": -40, "bartender*": -40, "bar staff": -40, "waiter*": -40, "waitress*": -40, "waiting staff": -40, "front of house": -35, "team member": -25, "crew member": -30, "retail assistant*": -35, "sales assistant*": -35, "store assistant*": -35, "customer assistant*": -30, "cashier*": -35, "security officer*": -30, "steward*": -30, "physiotherap*": -40, "pharmacist*": -40, "pharmacy": -30, "dental": -35, "dentist*": -40, "veterinary": -35, "vet": -35, "midwife": -40, "therapist*": -30, "social worker*": -35, "engineer": -15, "engineers": -15, "engineering": -10, "developer*": -10, "technician*": -20, "operative*": -30, "installer*": -30, "surveyor*": -15, "surveying": -15, "estimator*": -15, "sales executive*": -10, "account executive*": -10, "recruitment consultant*": -30, "recruiter*": -30, "head hunter*": -30, "headhunter*": -30, "talent acquisition": -20, "tutor*": -20, "professor*": -40, "lecturer*": -30, "mba": -20, "postdoc*": -25, "postdoctoral": -25, "doctor": -30, "surgeon*": -40, "psychologist*": -20, "radiograph*": -40, "phlebotom*": -40, "optometrist*": -40, "dispenser*": -35, "lifeguard*": -40, "receptionist*": -10},
+    "_field_title_factor": "avoid points are multiplied by this when the title also has a strong field word ('Teacher in Charge of Politics')",
+    "field_title_factor": 0.5,
+    "_always_full": "avoid words that are never reduced: in these jobs the field word only says WHAT they recruit or teach",
+    "always_full": ["recruiter*", "head hunter*", "headhunter*", "recruitment consultant*", "talent acquisition", "teacher*", "tutor*", "lecturer*"],
+    "description_terms": {"job guarantee": -40, "guaranteed job": -40, "cscs": -10, "forklift": -10, "hgv licence": -10, "food hygiene": -5},
+    "max_penalty": -50
+  },
+
+  "must_have": {
+    "_terms": "optional: if you list terms here, a job with none of them in title or advert is capped at 'Weak'",
+    "terms": [],
+    "cap": 40
+  },
+
+  "sectors": {
+    "_sectors": "company sector from jobs_unique_sectors.csv (a rough company label, not the job). Multi-sector labels ('Recruitment / Finance') count as liked if any part is liked, disliked only if every part is disliked. Recruitment left neutral on purpose (undecided).",
+    "liked": {"Finance": 6, "Public Sector & Politics": 6, "Professional Services": 3, "Charity": 2},
+    "disliked": {"Food & Hospitality": -8, "Cleaning": -8, "Beauty, Leisure & Sport": -6, "Social Care": -6, "Trades & Construction": -6, "Retail & Wholesale": -5, "Transport & Logistics": -5, "Manufacturing": -4, "Health": -4, "Education & Childcare": -4}
+  },
+
+  "cv": {
+    "_text": "optional: paste CV or 'about me' text here; rarer shared words between it and the advert add a few points",
+    "text": "",
+    "max_points": 10
+  },
+
+  "bands": {"Strong": 70, "Possible": 50, "Weak": 30},
+  "confidence": {"_note": "cleaned advert length in characters", "high": 1500, "medium": 300},
+  "hard_no_score_cap": 20
+}

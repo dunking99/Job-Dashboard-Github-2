@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 2 desk — filter and shortlist</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Outfit:wght@380;520;640&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1c1712;
+      --paper: #f4efe4;
+      --rule: #e4d8c4;
+      --navy: #1b3348;
+      --wine: #8d2f2a;
+      --moss: #2f5d50;
+      --stamp: #c4553a;
+    }
+    body {
+      font-family: Outfit, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(141, 47, 42, 0.08), transparent 28%),
+        linear-gradient(180deg, #f7f1e7 0%, #efe6d6 100%);
+    }
+    h1, h2, h3, .serif { font-family: Fraunces, serif; font-weight: 560; }
+    .stamp {
+      display: inline-block;
+      border: 1.5px solid var(--stamp);
+      color: var(--stamp);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+      font-weight: 640;
+      padding: 0.2rem 0.45rem;
+      transform: rotate(-1.5deg);
+    }
+    .ledger tr:nth-child(even) { background: rgba(255, 252, 246, 0.65); }
+    .ledger tr.picked { outline: 2px solid var(--navy); background: #fff8ea; }
+    .days-hot { color: var(--wine); font-weight: 640; }
+    .days-grey { color: #8a8175; }
+    input, select, textarea, button { font-family: inherit; }
+    .paper-card {
+      background: rgba(255, 252, 247, 0.92);
+      border: 1px solid #ddcfb8;
+      box-shadow: 0 18px 40px rgba(48, 32, 16, 0.06);
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="border-b border-[#ddcfb8]">
+    <div class="mx-auto grid max-w-6xl gap-6 px-5 py-8 md:grid-cols-[1.3fr_0.7fr] md:items-end">
+      <div>
+        <p class="stamp">Chapter 2 · not the app</p>
+        <h1 class="mt-4 text-4xl leading-tight md:text-6xl">The shortlist desk</h1>
+        <p class="mt-4 max-w-xl text-lg leading-relaxed text-[#4d453c]">
+          A private reading desk for UK graduate roles in finance and public policy.
+          This page lets you try the filtering idea. The real work lives in eleven separate Python files. They do not link to each other.
+        </p>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <img src="https://images.pexels.com/photos/1578319/pexels-photo-1578319.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=420&w=280" alt="London towers at night, including the Shard" class="h-36 w-full object-cover">
+        <img src="https://images.pexels.com/photos/5209876/pexels-photo-5209876.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=420&w=280" alt="Palace of Westminster beside the Thames" class="h-36 w-full object-cover">
+        <img src="https://images.pexels.com/photos/14697602/pexels-photo-14697602.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=420&w=280" alt="Typewriter and notebooks on a library desk" class="h-36 w-full object-cover">
+      </div>
+    </div>
+    <p class="mx-auto max-w-6xl px-5 pb-4 text-xs text-[#8a8175]">Photographs: Naveen Annam, Gotta Be Worth It, Sami TÜRK — Pexels. All names below are fake.</p>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-5 py-8">
+    <section class="paper-card p-5 md:p-7">
+      <h2 class="text-2xl">What you are looking at</h2>
+      <p class="mt-2 max-w-3xl leading-relaxed">
+        Each Python file does one job and can be run alone. This browser page is only a desk copy, so you can see the shape of the work without installing anything. It does not scrape job sites, does not log in, and does not submit an application.
+      </p>
+      <div class="mt-5 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="text-xs uppercase tracking-wider text-[#8a8175]">
+            <tr><th class="py-2 pr-3">Piece</th><th class="py-2 pr-3">File</th><th class="py-2">How to try it</th></tr>
+          </thead>
+          <tbody class="divide-y divide-[#eadfce]">
+            <tr><td class="py-2 pr-3">2.1</td><td>salary_parser.py</td><td>python salary_parser.py --demo</td></tr>
+            <tr><td class="py-2 pr-3">2.2</td><td>criteria_profile.py</td><td>streamlit run criteria_profile.py</td></tr>
+            <tr><td class="py-2 pr-3">2.3</td><td>classify_job.py</td><td>python classify_job.py --demo</td></tr>
+            <tr><td class="py-2 pr-3">2.4</td><td>score_job.py</td><td>python score_job.py --demo</td></tr>
+            <tr><td class="py-2 pr-3">2.5</td><td>compute_scores.py</td><td>python compute_scores.py --demo</td></tr>
+            <tr><td class="py-2 pr-3">2.6</td><td>shortlist_store.py</td><td>python shortlist_store.py --demo</td></tr>
+            <tr><td class="py-2 pr-3">2.7</td><td>page_browse_jobs.py</td><td>streamlit run page_browse_jobs.py</td></tr>
+            <tr><td class="py-2 pr-3">2.8</td><td>page_shortlist.py</td><td>streamlit run page_shortlist.py</td></tr>
+            <tr><td class="py-2 pr-3">2.9</td><td>page_new_since_visit.py</td><td>streamlit run page_new_since_visit.py</td></tr>
+            <tr><td class="py-2 pr-3">2.10</td><td>full_description_queue.py</td><td>python full_description_queue.py --demo</td></tr>
+            <tr><td class="py-2 pr-3">2.11</td><td>export_jobs.py</td><td>python export_jobs.py --demo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-sm text-[#6d645b]">Every file also accepts <span class="font-medium">--selftest</span>. A passing file prints SELFTEST PASSED.</p>
+    </section>
+
+    <section class="mt-8 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+      <article class="paper-card p-5">
+        <p class="stamp">Piece 2.1</p>
+        <h2 class="mt-3 text-3xl">Read a salary, honestly</h2>
+        <p class="mt-2 text-sm leading-relaxed text-[#4d453c]">Competitive stays blank. A day rate is an estimate, never a true annual figure. Foreign currency is refused.</p>
+        <label class="mt-4 block text-sm" for="salary-input">Salary text</label>
+        <input id="salary-input" class="mt-1 w-full border border-[#ddcfb8] bg-white px-3 py-2" value="£30,000 - £35,000">
+        <div id="salary-samples" class="mt-3 flex flex-wrap gap-2"></div>
+        <pre id="salary-out" class="mt-4 overflow-x-auto bg-[#1c1712] p-3 text-xs leading-relaxed text-[#f4efe4]"></pre>
+      </article>
+
+      <article class="paper-card p-5">
+        <p class="stamp">Piece 2.2</p>
+        <h2 class="mt-3 text-3xl">What suits you</h2>
+        <p class="mt-2 text-sm text-[#4d453c]">Weights must add up to 100. Zero means “ignore this part”. Nothing here is your real CV.</p>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <label class="text-sm">Minimum yearly pay
+            <input id="min-pay" type="number" min="0" step="500" class="mt-1 w-full border border-[#ddcfb8] bg-white px-3 py-2" value="25000">
+          </label>
+          <label class="text-sm">If pay is unknown
+            <select id="pay-policy" class="mt-1 w-full border border-[#ddcfb8] bg-white px-3 py-2">
+              <option value="include">include (half points)</option>
+              <option value="neutral">neutral (half points)</option>
+              <option value="exclude">exclude the job</option>
+            </select>
+          </label>
+          <label class="text-sm sm:col-span-2">Places, one per line, then a weight from 0 to 1
+            <textarea id="places" class="mt-1 h-20 w-full border border-[#ddcfb8] bg-white px-3 py-2" >London, 1.0
+Edinburgh, 0.6</textarea>
+          </label>
+        </div>
+        <div id="weights" class="mt-4 grid grid-cols-3 gap-2 text-sm"></div>
+        <p id="weight-total" class="mt-3 text-sm"></p>
+        <label class="mt-2 flex items-center gap-2 text-sm"><input id="remote-ok" type="checkbox" checked> Remote or hybrid is acceptable</label>
+        <button id="save-profile" class="mt-4 bg-[#1b3348] px-4 py-2 text-sm text-white">Save criteria on this browser</button>
+        <p id="profile-note" class="mt-2 text-sm text-[#6d645b]"></p>
+      </article>
+    </section>
+
+    <section class="paper-card mt-8 p-5 md:p-7">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="stamp">Pieces 2.3 · 2.4 · 2.7</p>
+          <h2 class="mt-3 text-3xl">The ledger</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#4d453c]">Sixty would be tedious here, so this desk holds a messy sample: mixed cities, unknown pay, a snippet, a closed role, and one job outside the UK. Scores are worked out in the page from the criteria above. The Python scorer does the same job on its own file.</p>
+        </div>
+        <div class="text-right text-sm">
+          <p id="match-count" class="serif text-3xl"></p>
+          <p class="text-[#6d645b]">matching rows</p>
+        </div>
+      </div>
+      <div class="mt-4 grid gap-3 md:grid-cols-4">
+        <input id="filter-text" class="border border-[#ddcfb8] bg-white px-3 py-2" placeholder="Title or company">
+        <input id="filter-place" class="border border-[#ddcfb8] bg-white px-3 py-2" placeholder="Location contains">
+        <label class="text-sm">Minimum score <span id="min-score-label">40</span>
+          <input id="filter-score" type="range" min="0" max="100" value="40" class="w-full">
+        </label>
+        <label class="flex items-center gap-2 text-sm"><input id="hide-excluded" type="checkbox" checked> Hide excluded</label>
+      </div>
+      <div class="mt-4 overflow-x-auto">
+        <table class="ledger w-full text-left text-sm">
+          <thead class="text-xs uppercase tracking-wider text-[#8a8175]">
+            <tr>
+              <th class="py-2 pr-3">Score</th><th class="py-2 pr-3">Title</th><th class="py-2 pr-3">Company</th>
+              <th class="py-2 pr-3">Place</th><th class="py-2 pr-3">Pay</th><th class="py-2">State</th>
+            </tr>
+          </thead>
+          <tbody id="job-rows"></tbody>
+        </table>
+      </div>
+      <div id="detail" class="mt-6 border-t border-[#eadfce] pt-5"></div>
+    </section>
+
+    <section class="mt-8 grid gap-6 lg:grid-cols-2">
+      <article class="paper-card p-5">
+        <p class="stamp">Pieces 2.6 · 2.8</p>
+        <h2 class="mt-3 text-3xl">Your shortlist</h2>
+        <p class="mt-2 text-sm text-[#4d453c]">Saved, maybe, and ignored stay here. A closed job is marked, not deleted. Deadlines under 7 days are red. Unknown deadlines stay grey.</p>
+        <div id="shortlist" class="mt-4 space-y-3"></div>
+        <button id="copy-list" class="mt-4 border border-[#1b3348] px-4 py-2 text-sm">Copy list as text</button>
+        <textarea id="copy-box" class="mt-3 hidden h-28 w-full border border-[#ddcfb8] bg-white p-2 text-sm" readonly></textarea>
+      </article>
+      <article class="paper-card p-5">
+        <p class="stamp">Pieces 2.5 · 2.9 · 2.10 · 2.11</p>
+        <h2 class="mt-3 text-3xl">New, queued, exported</h2>
+        <p id="visit-line" class="mt-2 text-sm leading-relaxed"></p>
+        <div id="new-groups" class="mt-4 space-y-3 text-sm"></div>
+        <button id="mark-seen" class="mt-4 bg-[#8d2f2a] px-4 py-2 text-sm text-white">Mark everything as seen</button>
+        <p id="seen-confirm" class="mt-2 hidden text-sm">This clears the “new” list. <button id="seen-yes" class="underline">Yes, do that</button> · <button id="seen-no" class="underline">No</button></p>
+        <h3 class="mt-6 text-xl">Snippet queue</h3>
+        <p class="text-sm text-[#6d645b]">Shortlisted jobs with only a snippet. This page does not fetch them.</p>
+        <ul id="queue" class="mt-2 list-disc pl-5 text-sm"></ul>
+        <h3 class="mt-6 text-xl">Score spread</h3>
+        <pre id="histogram" class="mt-2 bg-[#1c1712] p-3 text-xs text-[#f4efe4]"></pre>
+        <button id="export-csv" class="mt-4 border border-[#1b3348] px-4 py-2 text-sm">Download shortlist CSV</button>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // Desk copy of the Chapter 2 rules. Fake people only. Alex Example is not you.
+    const DAYS = 260, WEEKS = 52, MONTHS = 12, HOURS = 1950;
+    const WEIGHT_KEYS = ["sector", "level", "location", "salary", "company", "freshness"];
+    const DEFAULT_WEIGHTS = { sector: 35, level: 25, location: 15, salary: 10, company: 10, freshness: 5 };
+
+    function iso(offset) {
+      const date = new Date();
+      date.setDate(date.getDate() + offset);
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return date.getFullYear() + "-" + month + "-" + day;
+    }
+    const TODAY = iso(0);
+
+    const JOBS = [
+      { id: "m01", title: "Investment Banking Analyst", company: "Example Bank", location: "London, United Kingdom", salary: "£45,000", description: "Investment banking graduate scheme. Mergers and acquisitions coverage in the City.", full: true, posted: iso(-2), closing: iso(24), status: "open", firstSeen: iso(-2), sources: ["reed", "ats"], flags: [], apply: "https://example.invalid/ib" },
+      { id: "m02", title: "Public Policy Intern", company: "Example Think Tank", location: "London, United Kingdom", salary: "£24,000", description: "Public policy internship drafting a consultation response.", full: true, posted: iso(-1), closing: iso(5), status: "open", firstSeen: iso(-1), sources: ["prospects"], flags: [], apply: "https://example.invalid/policy" },
+      { id: "m03", title: "Asset Management Junior", company: "Harbour Asset Management", location: "Edinburgh, Scotland", salary: "£30,000", description: "Asset management junior supporting a fixed income portfolio.", full: true, posted: iso(-12), closing: iso(18), status: "open", firstSeen: iso(-12), sources: ["ats"], flags: [], apply: "https://example.invalid/am" },
+      { id: "m04", title: "Risk Analyst", company: "Example Bank", location: "London, United Kingdom; New York, NY, United States", salary: "_unknown_", description: "Credit risk reporting. Snippet only from the aggregator.", full: false, posted: iso(-4), closing: "", status: "open", firstSeen: iso(-3), sources: ["adzuna", "jooble"], flags: ["snippet_only"], apply: "https://example.invalid/risk" },
+      { id: "m05", title: "Audit Trainee", company: "Ledger Partners", location: "Manchester, United Kingdom", salary: "£28,000", description: "ACA audit trainee. Three-year training contract.", full: true, posted: iso(-20), closing: iso(40), status: "closed", firstSeen: iso(-30), sources: ["reed"], flags: [], apply: "https://example.invalid/audit", closedOn: iso(-1) },
+      { id: "m06", title: "Unpaid Campaign Intern", company: "Blocked Recruiters Ltd", location: "London, United Kingdom", salary: "Competitive", description: "Unpaid internship. Commission only after month three.", full: true, posted: iso(-6), closing: iso(10), status: "open", firstSeen: iso(-6), sources: ["totaljobs"], flags: ["pay_to_apply"], apply: "https://example.invalid/unpaid" },
+      { id: "m07", title: "Fast Stream Policy", company: "Cabinet Office", location: "London, United Kingdom", salary: "£31,000", description: "Civil Service Fast Stream. Public policy and government.", full: true, posted: iso(-8), closing: iso(3), status: "open", firstSeen: iso(-8), sources: ["ats"], flags: [], apply: "https://example.invalid/fast" },
+      { id: "m08", title: "Quantitative Trading Graduate", company: "Northbridge Capital", location: "London, United Kingdom", salary: "£180.00 - £220.00 per day", description: "Quantitative trading graduate seat. Derivatives market making.", full: true, posted: iso(-3), closing: iso(15), status: "open", firstSeen: iso(-3), sources: ["ats", "reed"], flags: [], apply: "https://example.invalid/quant" },
+      { id: "m09", title: "Senior Policy Manager", company: "Example Think Tank", location: "Remote", salary: "£55,000", description: "Senior policy manager. Minimum of 5 years experience.", full: true, posted: iso(-9), closing: iso(12), status: "open", firstSeen: iso(-9), sources: ["prospects"], flags: [], apply: "https://example.invalid/senior" },
+      { id: "m10", title: "Parliamentary Assistant", company: "Office of Alex Example MP", location: "Westminster, United Kingdom", salary: "_unknown_", description: "Casework for an MP and select committee briefing.", full: true, posted: iso(-2), closing: iso(9), status: "open", firstSeen: iso(-2), sources: ["ats"], flags: ["no_apply_link"], apply: "" },
+      { id: "m11", title: "New York Coverage Analyst", company: "Example Bank", location: "New York, NY, United States", salary: "$80,000", description: "Investment banking analyst based only in New York.", full: true, posted: iso(-5), closing: iso(20), status: "open", firstSeen: iso(-5), sources: ["adzuna"], flags: [], apply: "https://example.invalid/ny" },
+      { id: "m12", title: "Charity Research Assistant", company: "River Trust", location: "_unknown_", salary: "£23,000", description: "Charity research assistant. Entry level. Place not stated.", full: false, posted: iso(-15), closing: "", status: "open", firstSeen: iso(-14), sources: ["jooble"], flags: ["snippet_only"], apply: "https://example.invalid/charity" },
+      { id: "m13", title: "Consulting Graduate Scheme", company: "Example Consulting", location: "Bristol, United Kingdom", salary: "£36,000", description: "Consulting graduate scheme. Strategy projects.", full: true, posted: iso(-40), closing: iso(6), status: "open", firstSeen: iso(-11), sources: ["reed"], flags: [], apply: "https://example.invalid/consult" },
+      { id: "m14", title: "Office Tea Coordinator", company: "Random Widgets", location: "Leeds, United Kingdom", salary: "£18,000", description: "Makes tea. No finance or policy work.", full: true, posted: iso(-1), closing: iso(30), status: "open", firstSeen: iso(-1), sources: ["totaljobs"], flags: ["vague_description"], apply: "https://example.invalid/tea" },
+      { id: "m15", title: "FCA Graduate Programme", company: "Financial Conduct Authority", location: "London, United Kingdom", salary: "£33,000 (estimated)", description: "FCA graduate programme in supervision.", full: true, posted: iso(-7), closing: iso(16), status: "open", firstSeen: iso(-6), sources: ["ats"], flags: [], apply: "https://example.invalid/fca" }
+    ];
+
+    const SECTOR_WORDS = {
+      "Investment banking": ["investment banking", "mergers and acquisitions", "capital markets"],
+      "Asset management": ["asset management"],
+      "Trading and quant": ["quantitative", "trading", "derivatives"],
+      "Risk and compliance": ["risk"],
+      "Audit, tax and accounting": ["audit", "aca"],
+      "Consulting and strategy": ["consulting", "strategy"],
+      "Central banks and regulators": ["fca", "regulator"],
+      "Public policy": ["public policy", "policy", "consultation"],
+      "Civil service and government": ["civil service", "fast stream", "government"],
+      "Parliament and political offices": ["mp", "select committee", "parliamentary"],
+      "Charity and NGO": ["charity"]
+    };
+
+    function wordHit(text, term) {
+      const pattern = new RegExp("\\b" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
+      return pattern.test(text || "");
+    }
+
+    function parseSalary(text) {
+      const result = { min: null, max: null, currency: "", period: "unknown", annual_min: null, annual_max: null, estimate_annual_min: null, estimate_annual_max: null, trust: "unknown", notes: [] };
+      const notes = result.notes;
+      let original = text == null ? "" : String(text).trim();
+      if (!original || original.toLowerCase() === "_unknown_") {
+        notes.push("empty or unknown salary text");
+        return result;
+      }
+      let cleaned = original;
+      let trustFlag = null;
+      let blocked = false;
+      if (/\(period not stated; not an annual figure\)/i.test(cleaned)) {
+        blocked = true; trustFlag = "unreliable";
+        notes.push("flag: period not stated; not an annual figure");
+        cleaned = cleaned.replace(/\(period not stated; not an annual figure\)/ig, " ");
+      }
+      if (/\(unreliable\)/i.test(cleaned)) {
+        trustFlag = "unreliable"; notes.push("flag: unreliable");
+        cleaned = cleaned.replace(/\(unreliable\)/ig, " ");
+      }
+      if (/\(estimated\)/i.test(cleaned)) {
+        if (trustFlag !== "unreliable") trustFlag = "estimated_by_source";
+        notes.push("flag: estimated");
+        cleaned = cleaned.replace(/\(estimated\)/ig, " ");
+      }
+      cleaned = cleaned.replace(/\s+/g, " ").trim();
+      const hasGbp = /£|\bGBP\b|\bpounds?\b/i.test(cleaned);
+      const hasOther = /[€$]|\bUSD\b|\bEUR\b|\beuros?\b|\bdollars?\b/i.test(cleaned);
+      if (hasOther) { notes.push("not GBP"); return result; }
+      if (!/\d/.test(cleaned)) {
+        notes.push("no figure stated");
+        return result;
+      }
+      result.currency = hasGbp ? "GBP" : "";
+      if (!hasGbp) notes.push("no currency symbol");
+      if (/\bbonus\b/i.test(cleaned)) notes.push("bonus mentioned");
+      const numbers = [];
+      const re = /(?:£\s*)?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*([kK])?/g;
+      let match;
+      while ((match = re.exec(cleaned))) {
+        let value = parseFloat(match[1].replace(/,/g, "") + (match[2] ? "." + match[2] : ""));
+        if (match[3]) value *= 1000;
+        numbers.push(value);
+      }
+      if (!numbers.length) { notes.push("no figure found"); return result; }
+      if (numbers.length >= 2) {
+        let low = numbers[0], high = numbers[1];
+        if (low > high) { const swap = low; low = high; high = swap; notes.push("range swapped because min was greater than max"); }
+        result.min = low; result.max = high;
+      } else if (/\bup to\b/i.test(cleaned)) {
+        result.max = numbers[0]; notes.push("upper bound only");
+      } else if (/\bfrom\b/i.test(cleaned) || /\d\s*[kK]?\s*\+/.test(cleaned)) {
+        result.min = numbers[0]; notes.push("lower bound only");
+      } else {
+        result.min = result.max = numbers[0];
+      }
+      if (blocked) { result.period = "unknown"; result.trust = "unreliable"; return result; }
+      let period = null;
+      const tests = [["hour", /per\s*hour|\bhourly\b/i], ["day", /per\s*day|\bdaily\b/i], ["week", /per\s*week/i], ["month", /per\s*month/i], ["year", /per\s*annum|\bp\.?\s*a\.?\b|\ba\s+year\b|\bannual/i]];
+      for (const pair of tests) if (pair[1].test(cleaned)) { period = pair[0]; break; }
+      if (period) result.period = period;
+      else {
+        const representative = result.max != null ? result.max : result.min;
+        if (representative >= 10000) {
+          result.period = "year";
+          notes.push("no period stated; treated as annual because number is 10,000 or more");
+        } else {
+          notes.push("number too small to be an annual salary");
+        }
+      }
+      result.trust = trustFlag || "stated";
+      const multiplier = { month: MONTHS, week: WEEKS, day: DAYS, hour: HOURS };
+      if (result.period === "year") {
+        result.annual_min = result.min; result.annual_max = result.max;
+      } else if (multiplier[result.period]) {
+        if (result.min != null) result.estimate_annual_min = Math.round(result.min * multiplier[result.period] * 100) / 100;
+        if (result.max != null) result.estimate_annual_max = Math.round(result.max * multiplier[result.period] * 100) / 100;
+        notes.push("annual figure is an estimate from " + result.period);
+      }
+      return result;
+    }
+
+    function classify(job) {
+      const title = job.title || "";
+      const description = job.full ? (job.description || "") : "";
+      const blob = title + " " + (job.description || "");
+      const sectors = [];
+      Object.keys(SECTOR_WORDS).forEach(function (name) {
+        const evidence = SECTOR_WORDS[name].filter(function (term) { return wordHit(title, term) || (job.full && wordHit(description, term)); });
+        if (!evidence.length) return;
+        const titleHits = evidence.filter(function (term) { return wordHit(title, term); }).length;
+        let points = titleHits * 6 + (evidence.length - titleHits) * 2;
+        if (!job.full) points = Math.min(points, titleHits * 6 + 1);
+        if (points >= 4) sectors.push({ name: name, points: points, evidence: evidence, where: titleHits ? "title" : "description" });
+      });
+      sectors.sort(function (a, b) { return b.points - a.points; });
+      let level = "unclear";
+      let levelEvidence = [];
+      if (wordHit(blob, "graduate programme manager") || wordHit(blob, "senior")) {
+        level = "experienced"; levelEvidence = ["senior or programme manager"];
+      } else if (wordHit(blob, "graduate scheme") || wordHit(blob, "graduate programme") || wordHit(blob, "fast stream")) {
+        level = "graduate scheme"; levelEvidence = ["graduate scheme"];
+      } else if (wordHit(blob, "intern")) {
+        level = "internship"; levelEvidence = ["intern"];
+      } else if (wordHit(blob, "trainee")) {
+        level = "trainee"; levelEvidence = ["trainee"];
+      } else if (wordHit(blob, "junior")) {
+        level = "junior"; levelEvidence = ["junior"];
+      } else if (wordHit(blob, "analyst")) {
+        level = "analyst"; levelEvidence = ["analyst"];
+      } else if (wordHit(blob, "entry level")) {
+        level = "entry level"; levelEvidence = ["entry level"];
+      }
+      const years = /minimum of (\d+) years/i.exec(blob);
+      return {
+        sectors: sectors.slice(0, 3),
+        level: level,
+        levelEvidence: levelEvidence,
+        years: years ? Number(years[1]) : null,
+        notes: job.full ? [] : ["snippet only"]
+      };
+    }
+
+    function outsideUk(location) {
+      if (!location || location === "_unknown_") return false;
+      const parts = location.split(";");
+      let uk = false, outside = false, unsure = false;
+      parts.forEach(function (part) {
+        const hasUk = /\b(united kingdom|london|edinburgh|manchester|bristol|leeds|westminster|uk|scotland)\b/i.test(part);
+        const hasOut = /\b(united states|new york|paris)\b/i.test(part);
+        if (hasUk) uk = true;
+        else if (hasOut) outside = true;
+        else unsure = true;
+      });
+      return !uk && outside && !unsure;
+    }
+
+    function loadProfile() {
+      const saved = localStorage.getItem("desk2-profile");
+      if (saved) {
+        try { return JSON.parse(saved); } catch (error) { /* fall through to the sample */ }
+      }
+      return {
+        minPay: 25000,
+        policy: "include",
+        remote: true,
+        places: [{ place: "London", weight: 1 }, { place: "Edinburgh", weight: 0.6 }],
+        weights: Object.assign({}, DEFAULT_WEIGHTS),
+        avoid: ["unpaid", "commission only"],
+        blocked: ["Blocked Recruiters Ltd"],
+        targets: ["Investment banking", "Asset management", "Public policy", "Civil service and government", "Parliament and political offices", "Central banks and regulators"]
+      };
+    }
+    let profile = loadProfile();
+    let shortlist = JSON.parse(localStorage.getItem("desk2-shortlist") || "{}");
+    let lastVisit = localStorage.getItem("desk2-visit") || "";
+    let assumedVisit = false;
+    if (!lastVisit) {
+      lastVisit = iso(-7);
+      assumedVisit = true;
+    }
+    let pickedId = "m01";
+
+    function money(value) {
+      if (value == null) return "—";
+      return String(Math.round(value));
+    }
+
+    function showSalary(text) {
+      const parsed = parseSalary(text);
+      const lines = [
+        "min: " + money(parsed.min),
+        "max: " + money(parsed.max),
+        "currency: " + (parsed.currency || "(blank)"),
+        "period: " + parsed.period,
+        "trust: " + parsed.trust,
+        "annual: " + money(parsed.annual_min) + " to " + money(parsed.annual_max),
+        "estimate annual: " + money(parsed.estimate_annual_min) + " to " + money(parsed.estimate_annual_max),
+        "notes: " + (parsed.notes.join("; ") || "(none)")
+      ];
+      document.getElementById("salary-out").textContent = lines.join("\n");
+    }
+
+    function readWeights() {
+      const weights = {};
+      WEIGHT_KEYS.forEach(function (key) {
+        weights[key] = Number(document.getElementById("w-" + key).value || 0);
+      });
+      return weights;
+    }
+
+    function readPlaces() {
+      return document.getElementById("places").value.split("\n").map(function (line) {
+        const bits = line.split(",");
+        if (bits.length < 2) return null;
+        const weight = Number(bits.pop());
+        const place = bits.join(",").trim();
+        if (!place || Number.isNaN(weight)) return null;
+        return { place: place, weight: weight };
+      }).filter(Boolean);
+    }
+
+    function currentProfileFromForm() {
+      return {
+        minPay: Number(document.getElementById("min-pay").value || 0),
+        policy: document.getElementById("pay-policy").value,
+        remote: document.getElementById("remote-ok").checked,
+        places: readPlaces(),
+        weights: readWeights(),
+        avoid: profile.avoid,
+        blocked: profile.blocked,
+        targets: profile.targets
+      };
+    }
+
+    function scoreJob(job, current) {
+      const classified = classify(job);
+      const reasons = [];
+      const blob = (job.title + " " + job.description).toLowerCase();
+      if ((current.blocked || []).some(function (name) { return job.company.toLowerCase().indexOf(name.toLowerCase()) >= 0; })) reasons.push("blocked employer");
+      (current.avoid || []).forEach(function (word) { if (wordHit(blob, word)) reasons.push("avoid keyword: " + word); });
+      if (job.status === "closed") reasons.push("job is closed");
+      if (classified.years != null && classified.years > 1) reasons.push("asks for more experience than the sample limit of 1 year");
+      if (classified.level === "experienced") reasons.push("level is experienced");
+      if (outsideUk(job.location)) reasons.push("location appears to be outside the UK");
+      const weights = current.weights;
+      const totalWeight = WEIGHT_KEYS.reduce(function (sum, key) { return sum + Number(weights[key] || 0); }, 0);
+      const scale = totalWeight && Math.abs(totalWeight - 100) > 0.01 ? 100 / totalWeight : 1;
+      const maxOf = function (key) { return Number(weights[key] || 0) * scale; };
+      const parts = [];
+      const sectorMax = maxOf("sector");
+      const hit = classified.sectors.find(function (item) { return current.targets.indexOf(item.name) >= 0; });
+      parts.push({ part: "sector", points: hit ? sectorMax : 0, max: sectorMax, reason: hit ? "matches " + hit.name + " via " + hit.where + " words " + hit.evidence.join(", ") : "no target sector" });
+      const levelMax = maxOf("level");
+      const wanted = ["graduate scheme", "internship", "placement", "junior"];
+      let levelPoints = 0;
+      let levelReason = "level " + classified.level + " is not in the wanted list";
+      if (wanted.indexOf(classified.level) >= 0) { levelPoints = levelMax; levelReason = "level is wanted"; }
+      else if (classified.level === "analyst" || classified.level === "entry level") { levelPoints = levelMax * 0.5; levelReason = "close to entry level, half points"; }
+      parts.push({ part: "level", points: levelPoints, max: levelMax, reason: levelReason });
+      const placeMax = maxOf("location");
+      let placePoints = 0;
+      let placeReason = "no place match";
+      if (!job.location || job.location === "_unknown_") { placePoints = placeMax * 0.4; placeReason = "place unknown, 40%"; }
+      else {
+        current.places.forEach(function (place) {
+          if (job.location.toLowerCase().indexOf(place.place.toLowerCase()) >= 0 && place.weight * placeMax > placePoints) {
+            placePoints = place.weight * placeMax;
+            placeReason = "matches " + place.place + " at weight " + place.weight;
+          }
+        });
+        if (current.remote && /\b(remote|hybrid)\b/i.test(job.location)) { placePoints = placeMax; placeReason = "remote is allowed"; }
+      }
+      parts.push({ part: "location", points: placePoints, max: placeMax, reason: placeReason });
+      const payMax = maxOf("salary");
+      const parsed = parseSalary(job.salary);
+      let annual = parsed.period === "year" ? (parsed.annual_max || parsed.annual_min) : null;
+      if (parsed.trust === "estimated_by_source" || parsed.trust === "unreliable") annual = null;
+      let payPoints = payMax * 0.5;
+      let payReason = "salary unknown; policy " + current.policy;
+      if (current.policy === "exclude" && annual == null) reasons.push("salary unknown and policy is exclude");
+      if (annual != null) {
+        if (current.minPay <= 0 || annual >= current.minPay) { payPoints = payMax; payReason = "meets the minimum"; }
+        else if (annual <= current.minPay * 0.7) { payPoints = 0; payReason = "at or below 70% of the minimum"; }
+        else { payPoints = payMax * ((annual - current.minPay * 0.7) / (current.minPay * 0.3)); payReason = "between 70% and the minimum"; }
+      }
+      parts.push({ part: "salary", points: payPoints, max: payMax, reason: payReason });
+      const companyMax = maxOf("company");
+      const favourite = job.company === "Example Bank";
+      parts.push({ part: "company", points: favourite ? companyMax : companyMax * 0.35, max: companyMax, reason: favourite ? "sample favourite employer" : "not a sample favourite, partial credit so the desk is readable" });
+      const freshMax = maxOf("freshness");
+      const age = Math.round((new Date(TODAY) - new Date(job.posted)) / 86400000);
+      let freshPoints = 0;
+      let freshReason = "older than 30 days";
+      if (age <= 7) { freshPoints = freshMax; freshReason = "posted within 7 days"; }
+      else if (age <= 30) { freshPoints = freshMax * 0.5; freshReason = "posted within 30 days"; }
+      parts.push({ part: "freshness", points: freshPoints, max: freshMax, reason: freshReason });
+      let penalty = 0;
+      (job.flags || []).forEach(function (flag) {
+        if (flag === "no_apply_link" || flag === "vague_description" || flag === "snippet_only") penalty += flag === "snippet_only" ? 2 : 5;
+        if (flag === "pay_to_apply") penalty += 10;
+      });
+      penalty = Math.min(15, penalty);
+      let raw = parts.reduce(function (sum, part) { return sum + part.points; }, 0) - penalty;
+      raw = Math.max(0, Math.min(100, Math.round(raw)));
+      return { score: reasons.length ? 0 : raw, excluded: reasons.length > 0, reasons: reasons, parts: parts, classified: classified, penalty: penalty };
+    }
+
+    function stateOf(id) { return shortlist[id] ? shortlist[id].state : ""; }
+
+    function renderTable() {
+      const current = currentProfileFromForm();
+      const text = document.getElementById("filter-text").value.toLowerCase();
+      const place = document.getElementById("filter-place").value.toLowerCase();
+      const minScore = Number(document.getElementById("filter-score").value);
+      const hide = document.getElementById("hide-excluded").checked;
+      document.getElementById("min-score-label").textContent = minScore;
+      const rows = JOBS.map(function (job) { return { job: job, result: scoreJob(job, current) }; }).filter(function (item) {
+        if (text && (item.job.title + " " + item.job.company).toLowerCase().indexOf(text) < 0) return false;
+        if (place && item.job.location.toLowerCase().indexOf(place) < 0) return false;
+        if (item.result.score < minScore) return false;
+        if (hide && item.result.excluded) return false;
+        return true;
+      }).sort(function (a, b) { return b.result.score - a.result.score; });
+      document.getElementById("match-count").textContent = rows.length;
+      const body = document.getElementById("job-rows");
+      body.innerHTML = "";
+      rows.forEach(function (item) {
+        const tr = document.createElement("tr");
+        tr.className = "cursor-pointer border-t border-[#eadfce] " + (item.job.id === pickedId ? "picked" : "");
+        tr.innerHTML = "<td class='py-2 pr-3 font-medium'>" + item.result.score + "</td><td class='py-2 pr-3'>" + item.job.title + "</td><td class='py-2 pr-3'>" + item.job.company + "</td><td class='py-2 pr-3'>" + item.job.location.split(";")[0] + "</td><td class='py-2 pr-3'>" + item.job.salary + "</td><td class='py-2'>" + (stateOf(item.job.id) || "—") + "</td>";
+        tr.addEventListener("click", function () { pickedId = item.job.id; render(); });
+        body.appendChild(tr);
+      });
+      renderDetail(current);
+      renderShortlist(current);
+      renderSide(current);
+    }
+
+    function renderDetail(current) {
+      const job = JOBS.find(function (item) { return item.id === pickedId; }) || JOBS[0];
+      const result = scoreJob(job, current);
+      const box = document.getElementById("detail");
+      const evidence = result.classified.sectors.map(function (item) {
+        return item.name + " (" + item.evidence.join(", ") + ")";
+      }).join("; ") || "no sector tag";
+      box.innerHTML = ""
+        + "<p class='stamp'>Selected job</p>"
+        + "<h3 class='mt-3 text-2xl'>" + job.title + "</h3>"
+        + "<p class='mt-1 text-sm'>" + job.company + " · " + job.location + "</p>"
+        + (job.full ? "" : "<p class='mt-2 text-sm text-[#8d2f2a]'>Snippet only. The full advert is not here.</p>")
+        + (job.status === "closed" ? "<p class='mt-2 text-sm text-[#8d2f2a]'>This job appears to have closed.</p>" : "")
+        + "<p class='mt-3 text-sm leading-relaxed'>" + job.description + "</p>"
+        + "<p class='mt-3 text-sm'><span class='font-medium'>Level:</span> " + result.classified.level + " · <span class='font-medium'>Sectors:</span> " + evidence + "</p>"
+        + (result.reasons.length ? "<p class='mt-2 text-sm text-[#8d2f2a]'>Excluded: " + result.reasons.join("; ") + "</p>" : "")
+        + "<ul class='mt-3 space-y-1 text-sm'>" + result.parts.map(function (part) {
+            return "<li><span class='font-medium'>" + part.part + "</span> " + Math.round(part.points) + "/" + Math.round(part.max) + " — " + part.reason + "</li>";
+          }).join("") + "</ul>"
+        + "<div class='mt-4 flex flex-wrap gap-2'>"
+        + ["saved", "interested", "maybe", "ignored"].map(function (state) {
+            return "<button data-state='" + state + "' class='state-btn border border-[#1b3348] px-3 py-1 text-sm'>" + state + "</button>";
+          }).join("")
+        + "</div>";
+      box.querySelectorAll(".state-btn").forEach(function (button) {
+        button.addEventListener("click", function () {
+          shortlist[job.id] = { state: button.getAttribute("data-state"), note: "", title: job.title, company: job.company, location: job.location, apply: job.apply, deadline: job.closing };
+          localStorage.setItem("desk2-shortlist", JSON.stringify(shortlist));
+          render();
+        });
+      });
+    }
+
+    function daysLeft(date) {
+      if (!date) return null;
+      return Math.round((new Date(date) - new Date(TODAY)) / 86400000);
+    }
+
+    function renderShortlist() {
+      const box = document.getElementById("shortlist");
+      const ids = Object.keys(shortlist);
+      if (!ids.length) {
+        box.innerHTML = "<p class='text-sm text-[#6d645b]'>Nothing saved yet. Pick a row and choose a state.</p>";
+        return;
+      }
+      box.innerHTML = ids.map(function (id) {
+        const item = shortlist[id];
+        const job = JOBS.find(function (row) { return row.id === id; });
+        const left = daysLeft(item.deadline);
+        const badge = left == null ? "<span class='days-grey'>deadline unknown</span>" : (left < 7 ? "<span class='days-hot'>" + left + " days left</span>" : left + " days left");
+        const closed = job && job.status === "closed" ? "<p class='text-sm text-[#8d2f2a]'>This job appears to have closed</p>" : "";
+        return "<div class='border border-[#eadfce] p-3'><p class='text-xs uppercase tracking-wider text-[#8d2f2a]'>" + item.state + "</p><p class='font-medium'>" + item.title + "</p><p class='text-sm'>" + item.company + " · " + item.location + "</p><p class='text-sm'>" + badge + "</p>" + closed + "</div>";
+      }).join("");
+    }
+
+    function renderSide(current) {
+      const visitText = assumedVisit
+        ? "First look on this browser. Treating last visit as " + lastVisit + " (7 days ago). That guess is not saved until you press the button."
+        : "New since " + lastVisit + ".";
+      document.getElementById("visit-line").textContent = visitText;
+      const fresh = JOBS.map(function (job) { return { job: job, result: scoreJob(job, current) }; }).filter(function (item) {
+        return item.job.firstSeen > lastVisit && !item.result.excluded && stateOf(item.job.id) !== "ignored" && item.result.score >= 40;
+      });
+      const groups = { strong: [], good: [], other: [] };
+      fresh.forEach(function (item) {
+        const name = item.result.score >= 70 ? "strong" : item.result.score >= 50 ? "good" : "other";
+        groups[name].push(item);
+      });
+      document.getElementById("new-groups").innerHTML = ["strong", "good", "other"].map(function (name) {
+        const label = name === "strong" ? "Strong matches (70+)" : name === "good" ? "Good (50–69)" : "Other";
+        const lines = groups[name].map(function (item) { return item.result.score + " · " + item.job.title; }).join("<br>") || "None.";
+        return "<div><p class='font-medium'>" + label + "</p><p>" + lines + "</p></div>";
+      }).join("");
+      const queued = Object.keys(shortlist).map(function (id) { return JOBS.find(function (job) { return job.id === id; }); }).filter(function (job) { return job && !job.full && job.apply; });
+      document.getElementById("queue").innerHTML = queued.length ? queued.map(function (job) { return "<li>" + job.title + " — waiting, not fetched</li>"; }).join("") : "<li>No snippet jobs on the shortlist.</li>";
+      const buckets = {};
+      for (let start = 0; start <= 100; start += 10) buckets[start === 100 ? "100" : start + "-" + (start + 9)] = 0;
+      JOBS.forEach(function (job) {
+        const score = scoreJob(job, current).score;
+        const key = score >= 100 ? "100" : (Math.floor(score / 10) * 10) + "-" + (Math.floor(score / 10) * 10 + 9);
+        buckets[key] += 1;
+      });
+      document.getElementById("histogram").textContent = Object.keys(buckets).map(function (key) {
+        return key.padEnd(7, " ") + String(buckets[key]).padStart(2, " ") + " " + "#".repeat(buckets[key]);
+      }).join("\n");
+    }
+
+    function render() {
+      const total = WEIGHT_KEYS.reduce(function (sum, key) { return sum + Number(document.getElementById("w-" + key).value || 0); }, 0);
+      const totalLine = document.getElementById("weight-total");
+      totalLine.textContent = "Weights add up to " + total + (total === 100 ? ". Ready to save." : ". They must add up to 100.");
+      totalLine.style.color = total === 100 ? "#2f5d50" : "#8d2f2a";
+      document.getElementById("save-profile").disabled = total !== 100;
+      renderTable();
+    }
+
+    const samples = ["£30,000 - £35,000", "£30k-£35k", "£45,500", "£180.00 - £220.00 per day", "£12.50 per hour", "up to £40,000", "from £30,000", "£30,000 plus bonus", "Competitive", "_unknown_", "£9,999", "£10,000", "$80,000", "£12 (period not stated; not an annual figure)"];
+    const sampleBox = document.getElementById("salary-samples");
+    samples.forEach(function (sample) {
+      const button = document.createElement("button");
+      button.className = "border border-[#ddcfb8] bg-white px-2 py-1 text-xs";
+      button.textContent = sample || "(empty)";
+      button.addEventListener("click", function () {
+        document.getElementById("salary-input").value = sample;
+        showSalary(sample);
+      });
+      sampleBox.appendChild(button);
+    });
+    document.getElementById("salary-input").addEventListener("input", function (event) { showSalary(event.target.value); });
+    showSalary(document.getElementById("salary-input").value);
+
+    const weightBox = document.getElementById("weights");
+    WEIGHT_KEYS.forEach(function (key) {
+      const label = document.createElement("label");
+      label.className = "text-xs";
+      label.textContent = key;
+      const input = document.createElement("input");
+      input.id = "w-" + key;
+      input.type = "number";
+      input.min = "0";
+      input.max = "100";
+      input.value = profile.weights[key];
+      input.className = "mt-1 w-full border border-[#ddcfb8] bg-white px-2 py-1";
+      input.addEventListener("input", render);
+      label.appendChild(input);
+      weightBox.appendChild(label);
+    });
+    document.getElementById("min-pay").value = profile.minPay;
+    document.getElementById("pay-policy").value = profile.policy;
+    document.getElementById("remote-ok").checked = profile.remote;
+    document.getElementById("places").value = profile.places.map(function (place) { return place.place + ", " + place.weight; }).join("\n");
+    ["min-pay", "pay-policy", "remote-ok", "places", "filter-text", "filter-place", "filter-score", "hide-excluded"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+    document.getElementById("save-profile").addEventListener("click", function () {
+      profile = currentProfileFromForm();
+      localStorage.setItem("desk2-profile", JSON.stringify(profile));
+      document.getElementById("profile-note").textContent = "Saved in this browser only. The Python piece writes profile.json instead.";
+    });
+    document.getElementById("copy-list").addEventListener("click", function () {
+      const lines = Object.keys(shortlist).map(function (id) {
+        const item = shortlist[id];
+        return [item.company, item.title, item.location, item.deadline || "_unknown_", item.apply || "_unknown_"].join(" | ");
+      });
+      const box = document.getElementById("copy-box");
+      box.value = lines.join("\n") || "Nothing to copy.";
+      box.classList.remove("hidden");
+    });
+    document.getElementById("mark-seen").addEventListener("click", function () {
+      document.getElementById("seen-confirm").classList.remove("hidden");
+    });
+    document.getElementById("seen-yes").addEventListener("click", function () {
+      lastVisit = TODAY;
+      assumedVisit = false;
+      localStorage.setItem("desk2-visit", lastVisit);
+      document.getElementById("seen-confirm").classList.add("hidden");
+      render();
+    });
+    document.getElementById("seen-no").addEventListener("click", function () {
+      document.getElementById("seen-confirm").classList.add("hidden");
+    });
+    document.getElementById("export-csv").addEventListener("click", function () {
+      const header = ["company", "title", "location", "salary", "deadline", "score", "state", "note", "apply_url", "sources"];
+      const current = currentProfileFromForm();
+      const lines = [header.join(",")];
+      Object.keys(shortlist).forEach(function (id) {
+        const item = shortlist[id];
+        const job = JOBS.find(function (row) { return row.id === id; }) || {};
+        const result = job.id ? scoreJob(job, current) : { score: "" };
+        const cells = [item.company, item.title, item.location, job.salary || "_unknown_", item.deadline || "", result.score, item.state, item.note || "", item.apply || "_unknown_", (job.sources || []).join("; ") || "_unknown_"];
+        lines.push(cells.map(function (cell) {
+          const text = String(cell);
+          return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+        }).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "shortlist.csv";
+      link.click();
+    });
+    render();
+  </script>
+</body>
+</html>

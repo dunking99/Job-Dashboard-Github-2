@@ -1,0 +1,2 @@
+# Workable employer feeds: one slug per line, optionally "slug, Display Name"
+starling-bank, Starling Bank

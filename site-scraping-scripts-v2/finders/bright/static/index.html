@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Finder</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4.5l3 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <aside class="rail" id="rail" aria-label="Filters">
+    <span id="siteLine" hidden></span>
+    <button class="icon-btn rail-close" id="railClose" aria-label="Close filters"><svg><use href="#i-x"/></svg></button>
+
+    <section class="facet" id="facetSite" hidden>
+      <h2>Site</h2><div class="opts" id="siteOpts"></div>
+    </section>
+
+    <section class="facet">
+      <h2>Type of job</h2>
+      <div class="opts" id="typeOpts"></div>
+    </section>
+
+    <section class="facet grow">
+      <h2>Sector <button class="linkish" id="clearSectors" hidden>clear</button></h2>
+      <div class="opts" id="sectorOpts"></div>
+    </section>
+  </aside>
+
+  <main class="main">
+    <header class="bar">
+      <button class="icon-btn only-narrow" id="railOpen" aria-label="Open filters"><svg><use href="#i-filter"/></svg></button>
+      <label class="search">
+        <svg><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Search title, company or place" autocomplete="off" spellcheck="false">
+        <kbd id="slash">/</kbd>
+      </label>
+      <label class="check"><input type="checkbox" id="inDesc"><span>Search descriptions too</span></label>
+      <label class="check"><input type="checkbox" id="hideClosed" checked><span>Hide closed</span></label>
+      <label class="sort">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="newest">Newest posted</option>
+          <option value="closing">Closing soonest</option>
+          <option value="company">Company A–Z</option>
+          <option value="title">Job title A–Z</option>
+        </select>
+      </label>
+      <button class="btn rate-toggle" id="rateToggle" type="button">Rate 50 jobs</button>
+      <button class="btn rate-toggle" id="scrapeOpen" type="button">Update jobs</button>
+    </header>
+
+    <div class="filterbar" id="filterbar"></div>
+
+    <div class="ratebar" id="ratebar" hidden></div>
+
+    <div class="split">
+      <section class="list-col" aria-label="Jobs">
+        <div class="list-head">
+          <div class="count"><b id="count">–</b> <span id="countLabel">jobs</span><span class="muted" id="hiddenNote"></span></div>
+          <div class="chips" id="activeChips"></div>
+        </div>
+        <ul class="list" id="list" role="listbox" aria-label="Job list" tabindex="0"></ul>
+        <div class="empty" id="empty" hidden>
+          <div class="empty-art" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>No jobs match that</h3>
+          <p id="emptyHint">Try fewer words, or clear a filter.</p>
+          <button class="btn" id="resetAll">Clear all filters</button>
+        </div>
+      </section>
+
+      <section class="detail" id="detail" aria-label="Job details">
+        <div class="detail-empty" id="detailEmpty">
+          <div class="empty-art big" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>Pick a job to read it</h3>
+          <p>Use <kbd>↑</kbd> <kbd>↓</kbd> to move through the list, <kbd>/</kbd> to search.</p>
+        </div>
+        <article class="detail-body" id="detailBody" hidden></article>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="scrapeModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="scrapeTitle">
+    <div class="modal-head">
+      <h2 id="scrapeTitle">Update Bright Network jobs</h2>
+      <button class="icon-btn" id="scrapeClose" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    </div>
+
+    <div id="scrapeForm">
+      <fieldset>
+        <legend>Job types <button class="linkish" id="typesAll" type="button">all</button> <button class="linkish" id="typesNone" type="button">none</button></legend>
+        <div class="checks" id="scrapeTypes"></div>
+        <p class="hint" id="typesHint">Nothing ticked = every job type.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>What to scrape</legend>
+        <label class="radio"><input type="radio" name="depth" value="list"><span><b>Lists only</b> (10 jobs per page): title, company, location, salary, deadline, job page link, job type. Fast.</span></label>
+        <label class="radio"><input type="radio" name="depth" value="details"><span><b>Job pages only</b>: description, exact posted and closing dates, sector. Only jobs still missing a description.</span></label>
+        <label class="radio"><input type="radio" name="depth" value="both" checked><span><b>Lists, then job pages</b> for anything new.</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>How much</legend>
+        <label class="radio"><input type="radio" name="scope" value="newest" checked><span><b>Newest only</b>: the first <input type="number" id="pages" value="10" min="1" max="100"> pages (10 jobs each), newest first.</span></label>
+        <label class="radio"><input type="radio" name="scope" value="all"><span><b>Everything</b> that matches. Splits by job type and sector to get past the site's 1,000-result limit. Slow.</span></label>
+        <div class="row">
+          <label>Stop after <input type="number" id="limit" value="0" min="0"> jobs <small>(0 = no limit)</small></label>
+          <label>Order
+            <select id="sortBy"><option value="recent">Recently opened</option><option value="relevant">Most relevant</option><option value="deadline">Closing soon</option></select>
+          </label>
+          <label>Search term <input type="text" id="keyword" placeholder="optional"></label>
+          <label>Pause between pages <input type="number" id="delay" value="2" min="2" max="30"> s</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Also</legend>
+        <label class="check"><input type="checkbox" id="optBackup" checked><span>Back up the database first</span></label>
+        <label class="check"><input type="checkbox" id="optAutoClick"><span>Try to tick the browser-check box automatically (if it fails 3 times it waits for you)</span></label>
+        <label class="check"><input type="checkbox" id="optLogos"><span>Fetch missing company logos afterwards</span></label>
+      </fieldset>
+
+      <p class="hint">A Chrome window opens for the scrape. Leave it open. If Bright Network shows a browser check ("Just a moment..."), pass it in that window.</p>
+      <div class="modal-actions">
+        <button class="btn" id="scrapePlan" type="button">Preview searches</button>
+        <button class="btn primary" id="scrapeGo" type="button">Start</button>
+      </div>
+    </div>
+
+    <div id="scrapeRun" hidden>
+      <div class="run-head"><b id="runStep">Starting</b> <span id="runProgress" class="muted"></span> <span id="runTime" class="muted"></span></div>
+      <div class="bar-track"><i id="runBar"></i></div>
+      <pre class="log" id="runLog"></pre>
+      <p class="hint" id="runResult"></p>
+      <div class="modal-actions">
+        <button class="btn" id="scrapeStop" type="button">Stop</button>
+        <button class="btn primary" id="scrapeBack" type="button" hidden>Back to options</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="scrape.js"></script>
+</body>
+</html>

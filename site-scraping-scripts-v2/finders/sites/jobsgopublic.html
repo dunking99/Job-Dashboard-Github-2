@@ -1,0 +1,39 @@
+<!--slot title-->
+<title>Job Finder - Jobs Go Public</title>
+<!--slot brand-->
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <div class="brand-name">Job Finder</div>
+        <div class="brand-sub" id="siteLine">Jobs Go Public</div>
+      </div>
+      <button class="icon-btn rail-close" id="railClose" aria-label="Close filters"><svg><use href="#i-x"/></svg></button>
+    </div>
+<!--slot types_heading-->
+      <h2>Type of job</h2>
+<!--slot sectors_heading-->
+      <h2>Sector <button class="linkish" id="clearSectors" hidden>clear</button></h2>
+<!--slot update_title-->
+      <h2 id="scrapeTitle">Update Jobs Go Public jobs</h2>
+<!--slot update_choices-->
+      <fieldset>
+        <legend>What to read</legend>
+        <label class="radio"><input type="radio" name="mode" data-opt="mode" value="new" checked><span><b>New jobs only</b>: reads the site's whole list (about 1,050 pages of 10 jobs, about 45 minutes) and saves the jobs not stored yet.</span></label>
+        <label class="radio"><input type="radio" name="mode" data-opt="mode" value="all"><span><b>Everything again</b>: the same list, then opens job pages still missing a description (about 2 s each; many hours for 10,000 jobs, it carries on where it stopped).</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Type of job (not used for this site) <button class="linkish" id="typesAll" type="button">all</button> <button class="linkish" id="typesNone" type="button">none</button></legend>
+        <div class="checks" id="scrapeTypes"></div>
+        <p class="hint">This site's update always reads the whole list.</p>
+<!--slot update_row-->
+          
+<!--slot update_delay-->
+          <label>Pause between requests <input type="number" data-opt="delay" value="1" min="1" max="10" step="0.05"> s</label>
+<!--slot update_note-->
+        <p class="hint">With no limit this is a <b>full update</b>: it also notes which jobs Jobs Go Public still lists, and stored jobs it no longer lists are hidden as closed.</p>
+<!--slot update_footer-->
+      <p class="hint">Jobs Go Public needs no login and no browser: the update runs in the background on this computer.</p>
+<!--slot filter_labels-->
+  { key: "types", label: "Type of job", set: () => state.types, limit: 60, noun: "types" },
+  { key: "sectors", label: "Sector", set: () => state.sectors, limit: 60, noun: "sectors" },

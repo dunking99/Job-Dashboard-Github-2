@@ -1,0 +1,1184 @@
+# Connector specs
+
+One section per source. The **core template** below is the shared skeleton; each source may drop headings that don't apply and add its own.
+
+Conventions
+- `_unknown_` = not yet obtained. Fill from DevTools captures or docs, never guess.
+- **Observed** = seen first-hand in a DevTools capture by Alex (date given). **Tested** = a request we made ourselves. Anything else is marked as an inference.
+- Dates are 2026 unless stated.
+
+## Source index
+| # | Source | Type | Spec status | Sample saved |
+| --- | --- | --- | --- | --- |
+| 1 | TARGETjobs | Internal JSON (POST) | **built; live verification pending** (31 Oct) | yes (`samples/targetjobs_*.json`) |
+| 2 | Bright Network | Server-rendered HTML, behind a browser check | structure known; apply link unknown; blocked for plain scripts | yes (saved pages in Technical Work/) |
+| 3 | Milkround | _unknown_ (results did not render in driven browser) | early | no |
+| 4 | Reed | Official JSON API (GET, key as basic-auth user) | **rebuilt to standard** (1 Nov), see 13.2 | yes (`samples/reed_sample.json`) |
+| 5 | Adzuna | Official JSON API (GET, app_id + app_key) | **rebuilt to standard** (1 Nov), see 13.3 | no |
+| 6 | Jooble | Official JSON API (POST, key in URL) | **rebuilt to standard** (1 Nov), see 13.4 | no |
+| 7 | Careerjet | Official JSON API (GET v4, key as basic-auth user) | **built, live-tested** (31 Oct), see 7.7 | no |
+| 8 | Findwork | JSON API (GET, key in Authorization header) | **built, live-tested** (31 Oct), see 8.7 | no |
+| 9 | SerpApi (Google Jobs) | Paid-style JSON API with a free tier (GET, key in query) | **built, live-tested** (31 Oct), see 9.8 | no |
+| 10 | Prospects (Jisc) | Unauthenticated JSON API + schema.org JSON-LD detail pages | **built, verified** (1 Nov), see 10.7 | no |
+| 11 | StudentJob UK | Server-rendered HTML + schema.org JSON-LD | **built, live-tested** (1 Nov), see 11.5 | no |
+| 12 | Employer ATS feeds (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Workday) | Public JSON feeds, no key | **built, 6 platforms tested** (1 Nov), employer list pending, see 12.4 | no |
+
+## Core template
+1. Identity: name, URL, type, priority, status, date checked
+2. Access: auth, cookies needed?, headers, rate limits
+3. List request: URL, method, headers, full payload, parameter meanings, paging, max page size
+4. Detail request: only if the list lacks full descriptions
+5. Response shape: where the jobs array and totals sit, with a trimmed sample
+6. Field map: source field to unified record field
+7. Quirks and traps
+8. Freshness and closure
+9. Health checks
+10. Open items
+
+---
+
+# 1. TARGETjobs
+
+## 1.1 Identity
+| | |
+| --- | --- |
+| Site | https://targetjobs.co.uk |
+| Browse page used | `https://targetjobs.co.uk/search/jobs?search=graduate` |
+| Type | Site's own internal JSON search service (not a documented public API) |
+| Site tech (observed) | Gatsby front end (`page-data.json`, `gatsby-browser.js` in network list); search calls come from `search.ts:96` |
+| Backend (observed) | Response header `X-Powered-By: Express` |
+| Search service base URL (observed 29 Oct) | `https://targetjobs.co.uk/ext/svc/inferno-search-service-1-0`, published by the site itself as `siteMetadata.searchServiceUrl` in a Gatsby `page-data.json` (careers-advice sector hub page). This is front-end site config, so the base is likely stable. The `/search` suffix is the endpoint in 1.3 |
+| Coverage | Graduate-focused: graduate jobs, internships, placements, work experience (opportunity types seen below) |
+| Priority | _unknown_ |
+| Status | Spec largely complete and replay-tested 29 Oct 2026. Connector built 31 Oct; live verification pending |
+| Robots.txt (fetched 29 Oct) | `User-agent: *`, `Allow: /`, no disallow rules, no crawl-delay. Sitemap: `https://targetjobs.co.uk/sitemap/sitemap-index.xml` |
+| Terms of use | _not read_ (deliberately out of scope for now) |
+
+## 1.2 Access
+| | |
+| --- | --- |
+| Auth | None. A plain script with no cookies got `200 OK` and results (**Tested** 29 Oct) |
+| Cookies | Browser sent `session`, `client_session_id`, `Pageview-Context-Id` and AWS load-balancer cookies. Not needed for the minimal call. Do not store these |
+| Headers in the working test | `Content-Type: application/json`, `Accept: application/json`, `User-Agent: Mozilla/5.0`, `Origin: https://targetjobs.co.uk` |
+| Extra header the browser sent | `X-Host: users.targetjobs.co.uk` (not sent in our test, still worked) |
+| CORS (response) | `Access-Control-Allow-Origin: https://targetjobs.co.uk`, `Allow-Credentials: true` |
+| Rate limits | None encountered in ~60 test requests (see 1.9). True limit _unknown_ |
+| Our chosen delay | ~1.2 s between requests during testing. A full snapshot needs only 1 to 5 requests |
+
+## 1.3 List request
+| | |
+| --- | --- |
+| URL | `https://targetjobs.co.uk/ext/svc/inferno-search-service-1-0/search` |
+| Method | `POST` |
+| Body type | JSON (`Content-Type: application/json`); browser body length 1588 bytes |
+
+**Full browser payload for the search `graduate` (Observed 29 Oct 2026, copied from DevTools Payload → View source), reformatted:**
+```json
+{
+  "fields": [
+    "nid","uuid","abstract","promoted","title","featured","location",
+    "parent_organisation_title","parent_organisation_uuid","parent_organisation_logo",
+    "parent_organisation_status","parent_organisation_url","featured_image_url",
+    "thumbnail_image_url","type","body","url","application_email","application_url",
+    "application_deadline_date","opportunity_start_date","benefits","salary_range",
+    "salary_upper","salary_lower","currency","regions","location","degree_requirements",
+    "degree_subjects","opportunity_type","organisation_name","source_organisation_name",
+    "pre_register","application_open","free_job","scraped_job","gradsimThumbnailPath",
+    "gradsimFeaturedImagePath","gradsimPrimaryCTAUrl","gradsimPrimaryCTAText",
+    "gradsimTitle","external_id"
+  ],
+  "keys": ["graduate", "graduate"],
+  "groupBy": null,
+  "conditionGroup": {
+    "conjunction": "AND",
+    "groups": [
+      { "conjunction": "OR",
+        "conditions": [ { "name": "application_deadline_date", "value": ["0","NOW"], "operator": "NOT BETWEEN" } ],
+        "tags": ["facet:application_deadline_date"] },
+      { "conjunction": "OR",
+        "conditions": [ { "name": "type", "value": "opportunity", "operator": "=" } ],
+        "tags": ["facet:type"] }
+    ]
+  },
+  "facets": [
+    { "field": "sectors", "min_count": 1, "operator": "OR", "limit": -1 },
+    { "field": "opportunity_type", "min_count": 1, "operator": "OR", "limit": -1 },
+    { "field": "city", "min_count": 1, "operator": "OR", "limit": -1 },
+    { "field": "parent_organisation_title", "min_count": 1, "operator": "OR", "limit": -1 }
+  ],
+  "sort": [ { "field": "search_api_relevance", "value": "desc" } ],
+  "conditions": [ { "name": "last_published", "value": "2026-10-29T15:50:02.000Z", "operator": "<=" } ],
+  "limit": 21,
+  "offset": 0,
+  "includePromoted": true
+}
+```
+
+**The request field names are snake_case index names; the response uses camelCase.** Mapping (inferred by matching the two lists, not confirmed one by one):
+| Request `fields` name | Response field |
+| --- | --- |
+| `application_deadline_date` | `applicationDeadline` |
+| `application_url` | `applicationUrl` |
+| `application_open` | `applicationOpen` |
+| `opportunity_start_date` | `opportunityStartDate` |
+| `opportunity_type` | `opportunityType` |
+| `scraped_job` / `free_job` / `pre_register` | `scrapedJob` / `freeJob` / `preregister` |
+| `source_organisation_name` | `sourceOrganisationName` |
+| `external_id` | `externalId` |
+| `parent_organisation_title`, `organisation_name` | `organisation.title` (which one feeds it: _unknown_) |
+| `salary_lower`, `salary_upper`, `currency`, `salary_range` | `salary.lower`, `salary.upper`, `salary.currency`, `salary.ranges` |
+
+**Fields in this list that are never returned (Tested on 4,361 jobs):** `abstract`, `benefits`, `degree_requirements`, `degree_subjects`, `url`, `salary_range`, `featured_image_url`, `thumbnail_image_url`, flat `parent_organisation_*`. Rarely returned: `regions` (3 docs), `application_email` (16), `gradsim*` (2). See 1.6. `location` appears twice in the list (harmless).
+**Privacy note:** `application_email` can hold a contact email address. Don't request or store it (UK GDPR data minimisation).
+
+**Parameter meanings**
+| Param | Meaning | Confidence |
+| --- | --- | --- |
+| `keys` | Search words. Browser sent the term twice (`["graduate","graduate"]`) | observed; why twice _unknown_ |
+| `limit` / `offset` | Page size / start index. Browser used 21 / 0 | observed |
+| `sort` | Browser used `search_api_relevance` desc (and `free_job asc` + `random_1000 asc` for the empty default). Working sorts are listed in 1.8; newest-first is `last_published desc` | observed + tested |
+| `includePromoted` | Returns the sponsored block (`promoted`) alongside normal results | observed (inferred from response) |
+| `conditionGroup.groups[type = "opportunity"]` | **This is the job filter.** Restricts results to jobs, not employers/articles. Explains 3,198 (browser) vs 10,163 (our loose test) | observed + tested result |
+| `conditionGroup.groups[application_deadline_date NOT BETWEEN 0 and NOW]` | Excludes jobs whose deadline is already past, so expired jobs vanish from results while this is sent. Jobs with **no** deadline: whether they are kept is _unknown_ | observed; effect inferred |
+| `conditionGroup` `tags` (`facet:type`, `facet:application_deadline_date`) | Each UI filter appears to be one group tagged `facet:<field>`. The dropdown filters (location, role type, employer, sector) probably add more such groups (inferred, not captured) | inferred |
+| `conditions[].last_published <= value` | Cut-off timestamp equal to the request time. Purpose _unknown_ (could be reused as a "published since" filter, untested) | observed |
+| `facets` | Asks for counts by `sectors`, `opportunity_type`, `city`, `parent_organisation_title` (employer). `limit: -1` = all values | observed |
+| `fields` | Which fields to return. The full list is above. Our earlier guess failed because it used camelCase response names | observed; failure explained |
+
+**Paging:** `offset` + `limit`. `limit` up to at least 5,000 accepted (Tested). Offset past the last page returns 200 with no documents. See 1.9.
+**Extra fields can be requested** by adding names to `fields`: `sectors`, `city`, `changed` (returns `updatedAt`). Tested.
+**Recommended base request for a full snapshot:** the payload above with `keys: [""]`, `sort: [{"field":"search_api_relevance","value":"desc"}]`, `limit: 1000`, paging `offset` 0, 1000, 2000... until fewer than `limit` documents come back; add `sectors`, `city`, `changed` to `fields`; drop `application_email` from `fields`.
+**Filters (the dropdowns on the site). Observed 29 Oct from six payloads, all with `keys: [""]`; each differs from the empty search only by what is described here:**
+
+Each active filter adds one group to the front of `conditionGroup.groups`:
+```json
+{ "conjunction": "OR",
+  "conditions": [ { "name": "<field>", "value": "<exact value>", "operator": "=" } ],
+  "tags": ["facet:<field>"] }
+```
+| UI filter | `name` | Example value sent |
+| --- | --- | --- |
+| Role type | `opportunity_type` | `"Graduate job"` (singular) |
+| Location | `city` | `"London"` |
+| Employer | `parent_organisation_title` | `"KPMG"` |
+| Sector | `sectors` | `"Investment banking & fund management"` |
+
+- **Several values in one filter = OR.** They are extra entries in the same group's `conditions`. Seen for sectors: `"Banking, insurance & financial services"` + `"Investment banking & fund management"`.
+- **Different filters = AND.** Top-level `conjunction` is `AND`; Graduate job + London gave two groups.
+- **Values are exact strings** (case, `&`, commas). Take them from the facet lists in the response (`facets`), don't type them.
+- **Always present, no matter what:** the `application_deadline_date NOT BETWEEN 0 AND NOW` group and the `type = opportunity` group, placed after any filter groups.
+- **`facets`, `sort`, `fields`, `conditions`, `limit`, `offset` do not change** when filters are applied. So every response carries the full facet lists (sectors, opportunity types, cities, employers).
+- **Group order** (opportunity_type before city in the combined case) may follow click order or a fixed UI order: _unknown_, likely irrelevant.
+- Sector values seen so far: `Banking, insurance & financial services`, `Investment banking & fund management`. Full list: in the `facets` of any response (not yet captured).
+**Request with no search term** (site showed 4,361 results with no term on 29 Oct). Observed from two DevTools screenshots (parsed and raw views), exact full text not copied:
+- `keys` is `[""]` (an empty string, not omitted).
+- `sort` is `[{"field":"free_job","value":"asc"},{"field":"random_1000","value":"asc"}]`. This is the site's default order: non-free jobs first, then a shuffled order from `random_1000`. **Unstable ordering, don't page through a full pull with it.**
+- Other keys (`fields`, `conditionGroup`, `facets`, `conditions`, `limit` 21, `offset` 0, `includePromoted` true) appear identical to the `graduate` request. The `conditions` timestamp was `2026-10-29T15:50:02.000Z`, the same value as in the `graduate` request (it did not update between requests).
+
+## 1.4 Detail request
+Not needed. The full job text (`body`, HTML) is in the list response for every one of 4,361 jobs (**Tested** 29 Oct). A separate per-job request was not investigated.
+
+## 1.5 Response shape (Tested 29 Oct, replaying the full browser payload from a script)
+```
+{
+  "search":   { "result_count": 3198, "documents": [ ... ], "facets": [ {name, values:[{count:"1053", filter:"\"Engineering\""}, ...]}, ... ] },
+  "promoted": { "result_count": 44-57 (changed between calls), "documents": [ 3 docs only ], "facets": ... }
+}
+```
+- `search.documents` = the real result list. `promoted.documents` always held only **3** docs even when `result_count` said 44 to 57. All 3 were also present in `search.documents`, and 57 docs carry `promoted: true` inside `search`. **The `promoted` block can be ignored.** Effect of `includePromoted: false`: _untested_.
+- Facet value shape: `{"count": "1053", "filter": "\"Engineering\""}`. Count is a string; `filter` is the JSON-quoted value to send back in a filter group. Sizes (29 Oct, empty search): sectors 151, opportunity_type 11, city 334, parent_organisation_title (employer) 185. Full dump: `samples/targetjobs_facets.json`.
+- Some facet values have a **trailing space** (`"Internal audit "`, `"Corporate finance "`). Send them exactly as given.
+- Past the last page: `offset` beyond total returns `200` with 0 documents (no error). Deep offset 20,000 also fine.
+- Saved samples: `samples/targetjobs_search_graduate_p1.json` (first 21 results for `graduate`), `samples/targetjobs_facets.json`. The full 4,361-job pull (22 MB) is kept outside the project, in the session scratchpad, not in `samples/`.
+
+## 1.6 Field map (job documents)
+Presence is out of the full empty-search pull of **4,361 jobs** (Tested 29 Oct).
+
+| Unified record field | TARGETjobs field | Present | Format / notes |
+| --- | --- | --- | --- |
+| `source` | constant `targetjobs` | | |
+| `source_job_id` | `uuid` | 4361 | Unique across all 4,361 (also `nid`, unique). **Recommended key: `uuid`.** `externalId` is only present on 2,169 and unique among those; mostly on native (non-copied) jobs |
+| `title` | `title` | 4361 | string; intake year in 1,469 titles |
+| `company` | `organisation.title` | 2208 | Native jobs. **Missing on 2,153 of the 2,154 copied jobs** |
+| `company` (copies) | `sourceOrganisationName` | 2154 | Present on exactly the copied jobs |
+| `company_url` (extra) | `organisation.path` | 2208 | e.g. `/organisations/bdo` |
+| `locations[]` | `location` | 4104 | One free-text string, comma-separated. **Missing on 257 (5.9%)**. International lists occur (e.g. "London, Dublin, Hong Kong, Tokyo, New York..."), so UK filtering must be done in code |
+| `locations[]` (alt) | `city` (must be requested in `fields`) | | Array of city names, e.g. `["Manchester","Newcastle","Newcastle upon Tyne"]` |
+| `regions` | `regions` | 3 | Array (e.g. `["Europe","UK"]`); almost never present |
+| `description_html` | `body` | 4361 | HTML in all 4,361. Min / median / max length 105 / 4,648 / 28,278 characters |
+| `closing_date` | `applicationDeadline` | 2846 (65%) | Unix seconds; **always 00:00:00 UTC**; range 2026-10-29 to 2028-01-08. **Missing on 1,515 (35%)**: candidates for `is_rolling` / unknown (not confirmed) |
+| `start_date` (extra) | `opportunityStartDate` | 1321 | Unix seconds |
+| `is_open` (extra) | `applicationOpen` | 4361 | `true` 4,335, `false` 26 |
+| `is_preregister` (extra) | `preregister` | 4361 | The 26 `applicationOpen: false` examples are "register your interest" / "Insight Programme" / "Training Contract" style; no deadline. Candidates for `status = upcoming` |
+| `apply_url` | `applicationUrl` | 4312 | **Missing on 49**. See quirks for redirect and tracking |
+| `source_url` | `https://targetjobs.co.uk` + `path` | 4361 | `/jobs/{slug}-{nid}` |
+| `contract_type` / type | `opportunityType[]` | 4348 | Array. 13 empty. Counts (4,361 pull): Graduate job 2,260; Placement 1,046; Internship 748; Training 95; Vacation scheme 88; Insight programme 48; Law training contract 40; Work experience 11; Postgraduate study 5; Casual work 4; Law pupillage 3 |
+| `sectors` (extra) | `sectors` (must be requested) | | Array of strings, a job can have several (e.g. `["Engineering","Mechanical","Automotive"]`) |
+| `updated_at` (extra) | `updatedAt` (request field **`changed`**) | | ISO, e.g. `2026-10-29T12:59:16Z` |
+| `salary_*` | `salary` object | 1,420 have one | Shapes (4,361): none 2,941; `{currency, lower, upper}` 830; `{ranges: ["£25,000 to £30,000"]}` 538; `{lower, upper}` (no currency) 51; `{currency}` only 1. Values are **strings** |
+| `is_scraped` (extra) | `scrapedJob` | 4300 | `true` 2,154; `false` 2,146; null/absent 61 |
+| `free_job` (extra) | `freeJob` | 4300 | Same counts as `scrapedJob` (looks identical) |
+| `posted_at` | not returned | | See 1.8: filterable and sortable via `last_published`, but not a returned field |
+| `raw_json` | whole document | | |
+| `remote_type` | _not available_ | | |
+| `is_rolling` | _no field_ | | |
+
+**Requested in `fields` but never returned** (absent from all 4,361 documents): `abstract`, `benefits`, `degree_requirements`, `degree_subjects`, `url`, `salary_range`, flat `parent_organisation_*` (the info arrives inside the `organisation` object instead).
+**Rare:** `applicationEmail` on 16 docs (**contact email, personal data: do not store**); `gradsimTitle`, `gradsimPrimaryCTAUrl`, `gradsimPrimaryCTAText`, thumbnail/featured paths on 2 docs (employer promo text, ignore).
+**Always present but not needed:** `asyncContent`, `featured`, `promoted`, `type` (`"opportunity"`), `thumbnailImage`, `featuredImage`.
+**Field names to request for extras:** add `sectors`, `city`, `changed` to the `fields` array.
+
+## 1.7 Quirks and traps (Tested 29 Oct on 4,361 jobs unless noted)
+1. **About half the listings are copies.** 2,154 of 4,361 (49%) have `scrapedJob: true`: no `organisation.title`, `sourceOrganisationName` instead, `freeJob: true`, no `externalId`, and tracking in the apply URL. These are secondary copies of jobs that live on the employer's own site or another board. Rank below employer-feed originals when deduping. The other 2,146 are native TARGETjobs listings (employer `organisation` present, `externalId` present).
+2. **61 documents have null `scrapedJob`/`freeJob`.** 59 of them have an `externalId` and an `organisation.title`, so they look native. Unconfirmed.
+3. **Internal duplicates.** 200 groups (410 jobs, 9.4%) share company + title + location but have different `nid`/`uuid` (e.g. "Graduate - Operations" at Rapid Repair Network ×3, Costain "Graduate System Engineer (PRAMS) - HS2" ×2). Reposts. Dedupe in Phase D.
+4. **Apply links.** 435 go through `ad.doubleclick.net` (ad redirect), 2,367 carry `utm_*`, 49 are missing. The remaining links point to employer ATS hosts: many Workday (`*.wd3.myworkdayjobs.com`, `wd107`), Oracle Cloud (`*.oraclecloud.com`), SmartRecruiters, Greenhouse (incl. `job-boards.eu.greenhouse.io`), and employers' own sites. **These URLs are a free source for discovering each employer's ATS and slug** (feeds step 10 of the roadmap).
+5. **Everything but a handful of fields is optional.** See the presence column in 1.6.
+6. **Salary has four shapes plus none**, values are strings, `ranges` is display text with `£` inside.
+7. **Loose requests return non-jobs.** Fixed by sending the `type = opportunity` group (see 1.3).
+8. **Request field names are snake_case, response names camelCase.** Replaying the full browser payload returned 3,198 for `graduate` and 4,361 for the empty search, matching the browser exactly.
+9. **Counts depend on query and on the deadline filter:** empty search 4,361 with the deadline group, **10,145 without** (5,784 extra, mostly past-deadline jobs); `graduate` 3,198 with, 7,672 without. Counts drift as jobs are added.
+10. **International and multi-city locations are common**; `regions` is almost never set. Needs UK detection in code, or a city-facet filter.
+11. **Promoted block is redundant** (see 1.5).
+12. **Some facet values have trailing spaces.**
+13. **Intake year in titles** (2026 to 2028): 1,469 titles. Keep as its own field.
+
+## 1.8 Freshness, sorting and closure
+- **Default view hides past-deadline jobs.** The deadline group removes any job whose deadline is before today (earliest deadline in the pull: 2026-10-29). **Jobs with no deadline are kept** (1,515 of the 4,361). Removing the group returns 10,145.
+- **Closure:** an expired job drops out of the default results. What happens to no-deadline jobs when they close is _unknown_; needs observation over several days.
+- **Posting date:** no date field is returned, but `last_published` works as a **filter** (`operator ">="`, ISO value) and as a **sort**. Counts on 29 Oct (empty search, deadline group on): published since 27 Oct 319; since 22 Oct 383; since 29 Sep 2,494; since 1 Jan 2027 0. So an incremental "new since X" pull is possible.
+- **Sorts that work** (Tested): `search_api_relevance desc` (stable: same results on repeat, pages don't overlap); `last_published desc` (newest first; top results matched `nid desc`); `nid desc`; `application_deadline_date` asc and desc; `changed desc`; `free_job asc` + `random_1000 asc` (the site default; repeat calls returned the same order). `created`, `published_at`, `search_api_created`, `search_api_changed` were accepted but gave the same order as the default (likely ignored).
+- **`updatedAt`:** request field `changed`.
+
+## 1.9 Performance and limits (Tested 29 Oct, ~60 requests at ~1.2 s spacing; no errors, no throttling seen)
+- Maximum page size: `limit` of **1,000** (1.3 s, ~5.8 MB), **2,000** (2.2 s, ~11 MB) and **5,000** (4.8 s, ~25 MB, returned all 4,361) all worked. Higher untested.
+- **A full snapshot of every open job is one request** with `limit` 5000 and empty `keys`, or five requests of 1,000.
+- No rate limit or blocking encountered at this volume. The real limit is unknown.
+- Normal size for health checks (29 Oct): 4,361 open jobs (empty search).
+
+## 1.10 Open items
+- [ ] How do jobs without a deadline close? Compare snapshots over several days
+- [ ] Does `includePromoted: false` change anything? (promoted block looks redundant)
+- [ ] What distinguishes the 61 null-`scrapedJob` jobs?
+- [ ] Why does the browser send `keys` twice?
+- [ ] Per-job detail request: not investigated (not needed for fields)
+- [ ] True rate limit (none hit)
+- [ ] Exact meaning of `last_published` (first publish vs republish)
+- [ ] Does keyword search match title only, body too? (relevance quality)
+- [ ] Decision: how to treat copied jobs (`scrapedJob`) and the 200 internal duplicate groups
+- [ ] Decision: UK-only filtering method (city facet vs location text vs both)
+
+## 1.11 Implementation (built 31 Oct 2026; live verification pending)
+Script: `site-scraping-scripts/targetjobs/targetjobs.py`.
+
+**Run**
+```
+python3 targetjobs.py ["keywords"] [--pages N] [--page-size N] [--delay SECONDS] [--list-results] [--preview] [--site-order] [--role-type VALUE] [--location CITY] [--employer NAME] [--sector NAME]
+```
+An omitted keyword asks for all open opportunities. The default is one page of 1,000 results; use `--pages 5` for an approximately complete 5,000-result snapshot. The script sends the tested expiry and `type = opportunity` filters, sorts by `last_published desc`, waits 1.2 seconds between pages, and does not request `application_email`.
+
+For a non-writing visual comparison with the TARGETjobs results page, pass `--list-results --preview --site-order --page-size 21`. This mirrors its keyword-search relevance order and prints title, company, location, and closing date for every returned listing.
+
+**Page filters.** `--role-type`, `--location`, `--employer`, and `--sector` correspond directly to the visible Role type, Location, Employer, and Sector controls. Values must be the exact strings displayed by the page; repeat the same option to OR several values, while different option types are ANDed. Example: `--role-type "Graduate job" --location London --sector "Investment banking & fund management"`.
+
+**Stored fields.** Uses `uuid` with `source='targetjobs'` as the shared-table key. It stores the full description from `body`, normalises `applicationDeadline` Unix seconds to ISO `closing_date`, uses `organisation.title` with `sourceOrganisationName` as the copied-listing fallback, and retains the original document in `raw_record`. `posted_date` remains blank because no publish date is returned in a job document. Salary handles both the numeric and display-range shapes.
+
+**Verification still required.** Run a five-job request first, for example:
+```
+python3 targetjobs.py "graduate finance" --page-size 5
+```
+Then inspect the saved rows, repeat it to confirm refresh/idempotency, and only then make a larger snapshot pull.
+
+---
+
+# 2. Bright Network
+
+Evidence base: (a) Alex's DevTools observations and URL tests, 29 Oct 2026; (b) two pages saved from Chrome ("Save as", so they are the rendered page, not the raw server response): `Technical Work/Bright-Network-ResultsPage.html` (search results page 2, i.e. `offset=10`, "Showing results 11 to 20 of 68") and `Technical Work/Bright-Network-Financial-Markets-Graduate-Programme-New-York.html` (one job page, job 498538); (c) my own plain-script requests (blocked, see 2.2). Selectors below come from the saved files. Live pages use relative links (`/graduate-jobs/...`); the saved files show absolute ones because the browser rewrote them.
+
+## 2.1 Identity
+| | |
+| --- | --- |
+| Site | https://www.brightnetwork.co.uk |
+| Type | **Server-rendered HTML.** Job cards sit in the page; no job-list JSON seen in Fetch/XHR |
+| Coverage | Graduate jobs, internships and similar across sectors, including finance and public-sector schemes. **Includes overseas roles** (e.g. New York, Wuhan, Shanghai, Seoul, Monaco appeared on one page of results) |
+| Status | Structure well understood. **Plain scripts are blocked** (2.2). Real apply link not yet found (2.4) |
+| Priority | _unknown_ |
+| Terms of use | _not read_ (out of scope for now) |
+
+## 2.2 Access
+| | |
+| --- | --- |
+| Browser check | **Present.** A plain script request (`curl` with a browser User-Agent, 29 Oct) got `403` and a "Just a moment…" challenge page on three URLs: `/robots.txt`, `/graduate-jobs/`, and the `/search/` URL in 2.3 |
+| **Real browser works (Tested 29 Oct)** | Driving Alex's own Chrome with the Claude-in-Chrome tools, the search URL loaded with **no challenge**: 10 cards, "Showing results 1 to 10 of 68", page JavaScript could read the cards. So collection is possible **through a real browser session**; plain `curl`/script requests stay blocked. See 2.11 |
+| Login | Not needed to view results or job pages. Account needed for the tracker (bookmark) |
+| Robots.txt | _could not be read_ (blocked by the same check) |
+| Fallback | Email job alerts (see 2.9) |
+
+## 2.3 List request (search pages)
+A normal `GET`; the response is an HTML page.
+
+| | |
+| --- | --- |
+| Base URL | `https://www.brightnetwork.co.uk/search/` |
+| Method | `GET` |
+| Example | `https://www.brightnetwork.co.uk/search/?content_types=jobs&job_types=Graduate+job&career_path_sectors=Investment+Banking+%26+Asset+Management` |
+
+| Query param | Meaning | Notes |
+| --- | --- | --- |
+| `content_types` | What to list: `jobs`, `success-stories`, `employers` seen in sidebar links | |
+| `job_types` | Role type, e.g. `Graduate job` | Other values _unknown_ |
+| `career_path_sectors` | Sector, e.g. `Investment Banking & Asset Management`, `Consulting`, `Consumer, FMCG & Retail`, `Engineering, Energy & Infrastructure`, `Financial Services` | **Repeatable**: several sectors = param repeated (`...&career_path_sectors=A&career_path_sectors=B`). `&` is `%26`, spaces `+`, commas `%2C` |
+| `career_path_subsector` | Sub-sector (e.g. Financial Consulting, Management Consulting) | Seen in sidebar links; value format as above |
+| `s` | **Keyword search.** The search box is a GET form to `/search/` with a single field named `s` | Inferred from the form markup; not yet tried |
+| `offset` | Zero-based start index, **steps of 10** | `offset=0` equals first page |
+
+Paging (Observed):
+- 10 results per page. A page reports its position and total as text: **"Showing results 11 to 20 of 68"** (appears twice, desktop and mobile). Page 1 omits `offset`; Next adds `&offset=10`; later pages put `offset` first. **Param order doesn't matter.** Editing `offset` by hand to 10/20/30 works; `offset=0` equals page 1.
+- Pagination links: "Previous" and "Next". The Next link is an `<a>` whose `href` contains `offset=`.
+- Sidebar counts (e.g. "Jobs (68)", "Success stories (24)") match the total. The count was 69 earlier the same day and 68 on the saved page.
+- Whether a larger page size can be requested: _unknown_.
+- Sort control: **none found** on the page (no `<select>`). Observed order on the saved page: job IDs roughly descending (499917, 499835, 498538 ... 497967), i.e. roughly newest-first, but not strictly.
+- Filters for location, employer or deadline type: _no params seen_. Locations appear in the sidebar only as sector/sub-sector filters.
+
+## 2.4 Detail request (job page)
+`GET https://www.brightnetwork.co.uk/graduate-jobs/{employer-slug}/{job-slug}` (strip the `?search_id=...&search_position=...` tracking). Needed for the description: **the list page has no description.** One detail fetch per job (10 per results page).
+
+**Live-page test (29 Oct, job 501045, Marsh):** on the live page the Apply button's `href` attribute is **empty** (`""`), with `class="bk-btn js-redirect-link"`, `target="_blank"`, `rel="nofollow"`. A scripted `.click()` and a real click through the browser tool produced **no visible navigation and no new tab in the tool's tab group**, and no network request was recorded. None of the 18 loaded script files contained the string `js-redirect-link`. So the redirect mechanism is still unknown. A human click in the browser (watching for a new tab) is the next test.
+
+**Real apply link: _unknown_.** The "Apply now" buttons (`a#apply-button-upper`, `a#apply-button-lower`, class `bk-btn js-redirect-link`, `target="_blank"`, `rel="nofollow"`) have as their `href` the **job's own Bright Network URL** (plus the `search_id` params), not the employer's site. Clicking presumably triggers a redirect (server or JavaScript) to the employer. No external URL was found anywhere in the saved page (no `data-*` attribute, no inline script with it). To find out: click Apply now with DevTools Network open (All, not just Fetch/XHR) and note the request. The page also mentions `/api/v1/quick_signin/` and `/api/v1/quick_signup/` (with `object_id=498538`), which suggests a `/api/v1/` namespace exists; nothing else known about it.
+
+## 2.5 Response shape (HTML)
+
+### Results page (one card per job)
+```html
+<div class="search-result-card ..." data-href="/graduate-jobs/{employer-slug}/{job-slug}?search_id=...&search_position=3">
+  <a data-object-id="job.Job:498538" data-result-index="13" data-testid="search-result-link" href="...">
+    <h6>Financial Markets Graduate Programme - New York</h6>          <!-- title -->
+  </a>
+  <a class="tracker-bookmark-btn" data-content-type="job" data-id="498538" data-name="..." data-url="...">  <!-- bookmark, has id and name -->
+  <a data-object-id="job.Job:498538" ...><img alt="" src=".../logos/..."></a>                          <!-- logo -->
+  <!-- Employer link -->
+  <a href="/graduate-employer-company/standard-chartered-bank/">Standard Chartered</a>
+  <!-- Locations -->
+  <div><img alt="Available locations"> New York </div>
+  <!-- Salary -->                                   <!-- ONLY on some cards -->
+  <div><img alt="Salary"><span>£36,000</span></div>
+  <!-- Deadline -->
+  <div><img alt="Calendar"><span><b>Deadline:</b> 13th Nov 2026</span></div>     <!-- or: <span>Rolling deadline</span> -->
+</div>
+<!-- Desktop job pills -->   <!-- Mobile pills -->     (empty on this page; the "Recently opened" pill is probably here, see open items)
+```
+- Section markers are HTML comments (`<!-- Employer link -->`, `<!-- Locations -->`, `<!-- Salary -->`, `<!-- Deadline -->`), which give stable anchors.
+
+### Job page
+- **`<script type="application/ld+json">` with a `JobPosting`** (Observed). Example values (job 498538):
+```json
+{ "@type": "JobPosting",
+  "title": "Financial Markets Graduate Programme - New York",
+  "description": "<p><span>Our Markets team helps clients ... (HTML, 6,039 characters)",
+  "datePosted": "2026-10-08T10:48:57.059074+00:00",
+  "hiringOrganization": { "@type": "Organization", "name": "Standard Chartered", "sameAs": null, "url": null },
+  "employmentType": "FULL_TIME",
+  "validThrough": "2026-11-13",
+  "jobLocation": [ { "@type": "Place", "address": { "@type": "PostalAddress",
+      "addressCountry": "United Kingdom", "addressLocality": "New York", "addressRegion": "East Midlands" } } ] }
+```
+- **The JSON-LD location is wrong:** a New York job carries `addressCountry: "United Kingdom"` and `addressRegion: "East Midlands"`. Don't trust country or region from it; use the visible "Locations" text or `addressLocality` only.
+- The visible info panel (page HTML, with comment markers `<!-- Deadline -->`, `<!-- Published Date -->`, `<!-- Subsector -->`, `<!-- Job Type -->`, `<!-- Locations -->`) holds: `Deadline: 13th Nov 2026`; `Published 3 weeks ago` (relative text; the exact date is `datePosted`); subsector link (`/graduate-jobs/investment-banking/`, text "Investment Banking"); job type link ("Graduate job"); `Locations` ("New York"); and a line `Start Date: July 2027`.
+- Employer block: name and sector text ("Standard Chartered", "Financial Services"), link `/graduate-employer-company/standard-chartered-bank/`.
+- `<title>`: "{title} - {employer} | Bright Network". Canonical/og:url carries the `search_id` params.
+- Saved page size: ~2.8 MB (mostly inlined resources). Normal raw response size: _unknown_.
+
+## 2.6 Field map
+| Unified record field | Source | Notes |
+| --- | --- | --- |
+| `source` | constant `brightnetwork` | |
+| `source_job_id` | card `a[data-object-id]` → `job.Job:498538` (also `data-id="498538"`) | Numeric part is the key |
+| `title` | card `h6` / job JSON-LD `title` | Includes intake year often ("2027") |
+| `company` | card employer link text / JSON-LD `hiringOrganization.name` | |
+| `company_slug` | employer link href `/graduate-employer-company/{slug}/` | |
+| `locations[]` | card "Locations" div text; job page "Locations" | Single string seen ("London", "New York", "Milton Keynes"). Multiple-location format _unknown_. Overseas jobs present, so UK filtering needed |
+| `source_url` | card link, tracking removed | |
+| `apply_url` | **_unknown_** (see 2.4) | |
+| `closing_date` | card: `Deadline: 13th Nov 2026` (format `13th Nov 2026`: ordinal day, abbreviated month); job: JSON-LD `validThrough` (`2026-11-13`, ISO date) | Prefer `validThrough` |
+| `is_rolling` | card shows `Rolling deadline` instead of a date | Job-page and JSON-LD form for rolling jobs: _unknown_ (validThrough probably absent) |
+| `posted_at` | JSON-LD `datePosted` (ISO UTC); card has none | Job page also says "Published 3 weeks ago" |
+| `contract_type` | JSON-LD `employmentType` (`FULL_TIME`); page "Job Type" says "Graduate job" | Two different meanings |
+| `salary_min`/`max` | card Salary span, e.g. `£36,000`, `£30,000` | Only on some cards; range format _unknown_; JSON-LD salary field not seen |
+| `start_date` (extra) | job page `Start Date: July 2027` | Format free text |
+| `sector` (extra) | employer block text ("Financial Services"); subsector link ("Investment Banking") | |
+| `description_html` | JSON-LD `description` | HTML, `<p><span>...` |
+| `raw_json` | JSON-LD object + card HTML | |
+
+## 2.7 Quirks and traps
+- **Overseas roles appear** in a "graduate-jobs" search (Wuhan, Shanghai, Seoul, New York, Monaco on one page). Filter in code.
+- **JSON-LD country/region are wrong** (New York → "United Kingdom", "East Midlands").
+- **Same programme, many cities:** Standard Chartered lists "Coverage Banking Graduate Programme" separately for Wuhan and Shanghai, "Mergers & Acquisitions" for London and Korea, etc., each as its own job ID. Not duplicates; do not merge across locations (matches the Chapter 1 dedupe rule).
+- **Tracking params** (`search_id`, `search_position`) on every link; strip.
+- **Sidebar counts** include cross-sector numbers (e.g. "Engineering (499)" inside the filtered view); don't use them for totals. Use "Showing results X to Y of N".
+- **Deadline text format** is human ("13th Nov 2026"); the job page gives the ISO date in JSON-LD.
+- **Many cards share one deadline** (13th Nov 2026) for one employer's programmes.
+- The saved HTML is the rendered DOM; the raw server response might differ slightly.
+
+## 2.8 Freshness and closure
+- `datePosted` and the "Published N weeks ago" text give freshness; `validThrough` / card deadline give the close date; `Rolling deadline` flags rolling jobs.
+- How closed jobs disappear from search, and how "Recently opened" is decided (seen as a green tag on a Cooper Parry card on page 1): _unknown_.
+
+## 2.9 Alerts (fallback)
+Bright Network offers email job alerts (not set up). They are the fallback if scripts cannot reach the pages.
+
+## 2.11 Browser-driven collection (what works)
+Tested 29 Oct 2026 with the Claude-in-Chrome tools on Alex's own Chrome:
+- Loading the `/search/` URL works with no challenge; the page's own JavaScript can read all cards in one call: `document.querySelectorAll('div.search-result-card')` gives 10 cards; `a[data-object-id]` gives `job.Job:<id>`; `h6` gives the title; `a[href*="/graduate-employer-company/"]` gives the employer.
+- Card text on page 1 (live): `"{title} {employer} {location} [£salary] {Rolling deadline | Deadline: 13th Nov 2026} [Recently opened]"`. The **"Recently opened"** tag is plain text in the card (pill markup not captured).
+- The tool blocks returning values that contain query strings (it hid `href`s with `?search_id=`), so extraction should return ids, slugs and text, not full URLs.
+- A job page's JSON-LD can be read the same way. For a **rolling** job (Marsh 501045) the `JobPosting` has `datePosted` ("2026-10-28T10:44:11+00:00"), `description` (7,448 chars), `hiringOrganization` with `sameAs`/`url` set (`https://www.mmc.com/`), and **no `validThrough`**; so a missing `validThrough` plus "Rolling deadline" on the page means rolling.
+- Cost: 7 results pages (68 jobs for one sector filter) plus 68 job pages per sector per run. Needs Chrome open on this machine; not a headless scheduled job.
+- Not done: no attempt to solve or bypass the browser check by script; a challenge that needs a human click would have to be clicked by Alex.
+
+## 2.10 Open items
+- [ ] **Real apply link:** a human click on "Apply now" watching for a new tab/redirect (automated clicks showed nothing)
+- [x] Can the pages be read at all? Plain scripts: no. Real Chrome: yes (2.11)
+- [x] Page 1 content: "Recently opened" is plain text in the card; markup not captured
+- [ ] A job with multiple locations (none seen: each city is its own job, e.g. Schroders "Wealth Trainee 2027" in 6 cities as 6 IDs) and one with a salary range (only single figures seen: £50,000, £36,000, £30,000)
+- [ ] Keyword param `s`: confirm by typing a word in the search box and copying the URL
+- [ ] Other `job_types` values (internship, placement, etc.) and other `career_path_sectors` values; value format for sub-sectors
+- [ ] Any location/employer filter in the URL
+- [ ] Larger page size possible?
+- [ ] How closed jobs disappear; how "Recently opened" is decided
+- [ ] Robots.txt content (needs a browser to read it)
+- [ ] Decision: set up email alerts as the practical route, and/or save pages by hand as a long-term source?
+
+---
+
+# 3. Milkround
+
+Evidence base, 29 Oct 2026: (a) plain script requests (`curl`); (b) Alex's Chrome driven with the Claude-in-Chrome tools. Nothing from Alex's own DevTools yet. **Results markup, paging and job URLs are not captured.**
+
+## 3.1 Identity
+| | |
+| --- | --- |
+| Site | https://www.milkround.com |
+| Operator | Part of the StepStone/Totaljobs group (the consent manager loads `stepstone-uk` assets; footer links to the "StepStoneGroup/totaljobs-group" careers page). Observed, not otherwise confirmed |
+| Type | _unknown_ (HTML or hidden JSON; see 3.5) |
+| Coverage | Graduate jobs, schemes, internships (homepage title: "Graduate Jobs, Schemes & Internships") |
+| Status | Early. Results did not render in the driven browser (3.2) |
+| Priority | _unknown_ |
+| Terms of use | _not read_ (out of scope for now) |
+
+## 3.2 Access
+| | |
+| --- | --- |
+| Plain script | `/robots.txt` returned `200` immediately. A request to the homepage returned no response (curl code `000`), and a request to a search URL hung for over 120 s until stopped. So plain scripts are stalled or filtered, not given a visible challenge page |
+| Real Chrome, homepage | Loads normally. A cookie-consent dialog appears; I chose "Just Necessary" |
+| Real Chrome, `/jobs?q=graduate` | The address gained a `bm-verify=...` token parameter and the tab showed a browser error page ("Frame ... is showing error page"). Consistent with a bot-verification step; vendor not identified |
+| Real Chrome, `/jobs/graduate` | Page loads with filters and the text **"There is no job matching your search: Graduate"**, while the sidebar still shows facet counts (Job types: Part Time 466, Temporary 97). **Unknown whether this is true (no matching jobs) or an effect of the automated session suppressing results.** Needs a human check |
+| Search URL pattern | Submitting the homepage search box goes to `/jobs/{keyword}?searchOrigin=Homepage_top-search`. Also seen: `/jobs?q={keyword}` (triggered the `bm-verify` step) |
+| Other URLs seen | `/browse-graduate-jobs` (browse by keyword, sector and location), `/browse-jobs`, `/jobs-at/...`, `/job/...` (from robots.txt) |
+| Login | Not needed to view the search page. "Sign in" and "CV Registration" exist |
+
+## 3.3 robots.txt (fetched 29 Oct 2026, recorded for reference, not acted on)
+- Named agents (Twitterbot, Bingbot, etc.) get allow-lists for `/job/`, `/jobs/`, `/jobs-at/`, `/advice/` and similar; Amazonbot is disallowed entirely.
+- `User-agent: *` block: disallows `/*&page=*`, `/*?sort=*` and `/*?Sort=*`, `/*?salary=*`, `/*postedwithin=*`, `/*/apply?` and `/*/apply$`, `/Login/`, `/savedjobs`, `/personalisation/`, `/JobSearch/RSS.aspx`, `/WebServices/`, `/cannedsearch/`, among others. Allows `/*?q*&page=`.
+- Crawl-delay: 5 (only in the Bing/Yahoo/Applebot block).
+- Implies: job detail pages live under `/job/...` and keyword searches under `/jobs/{keyword}`; paging is a `page` query parameter; sorting and date-posted filters use `sort` and `postedwithin` parameters (names inferred from the disallow lines).
+
+## 3.4 List request
+_unknown._ Observed so far: GET `/jobs/{keyword}`. Paging parameter likely `page` (inferred from robots.txt). Filters in the sidebar: Locations (popular locations), Job types (Part Time, Temporary), Date posted, Commute time, Type of Company, Salaries. Their parameter names: _unknown_.
+
+## 3.5 Response shape
+- Page is not a Next.js page (`__NEXT_DATA__` absent). Only JSON-LD present: a `BreadcrumbList`.
+- Components carry `data-genesis-element` attributes (e.g. `CARD`, `CARD_HEADER_CONTAINER`, `CARD_HEADING`, `CARD_CONTENT`); on the empty-results page the `article` elements were filter panels, not jobs.
+- Background requests seen on the results page (none was a job list): `/candidate-auth/whoami`, `/header-footer-bff/latest-search-track`, `/header-footer-bff/candidate/auth`, `/header-footer-bff/saved-jobs-count`, `/sp/api/recommender-widget/site-id/9/lang-name/en/user/{uuid}` (a recommendations widget, not examined), consent-manager JSON files, an Optimizely datafile, Amplitude config.
+- Job-list markup, field names, count text, pagination: _unknown_ (no job cards rendered).
+
+## 3.6 Field map
+_not started._
+
+## 3.7 Quirks and traps
+- Results were empty in the driven browser despite facet counts.
+- `?q=` URL form triggered a verification token and error page; the `/jobs/{keyword}` form loaded.
+
+## 3.8 Freshness and closure
+_unknown._
+
+## 3.9 Alerts (fallback)
+The homepage offers "Get job matches by email" (set up a targeted alert). Not set up.
+
+## 3.10 Open items
+- [ ] **Human check:** open `https://www.milkround.com/jobs/graduate` in your normal Chrome. Do job results appear? How many?
+- [ ] If results appear: DevTools Network (All, then Fetch/XHR) capture as for TARGETjobs: is the list in the HTML or from a data request? Copy request URL, method, payload, and a preview
+- [ ] Results markup (one card), paging (click page 2: what changes in the URL?), total count text
+- [ ] One job page (`/job/...`): structure, JSON-LD, apply link
+- [ ] Parameter names for sort, date posted, location, job type, salary
+- [ ] Whether the driven (automated) browser gets suppressed results while a human gets real ones
+- [ ] Decision: alerts as fallback
+
+---
+
+# 4. Reed
+
+Evidence base, 30 Oct 2026: live calls to the official API with the key from the old project's `.env` (variable `REED_API_KEY`). Sample: `samples/reed_sample.json` (one 100-job search page plus one detail response).
+
+## 4.1 Identity
+| | |
+|---|---|
+| Site | https://www.reed.co.uk |
+| API base | `https://www.reed.co.uk/api/1.0/` |
+| Type | Official JSON API |
+| Coverage | General UK jobs board (all levels and sectors). 85,904 results with no filters on 30 Oct 2026 |
+| Priority | Plan priority: employer ATS > Reed > graduate boards > Adzuna |
+| Credentials | Have a key (`REED_API_KEY`). Not stored in this repo |
+
+## 4.2 Access
+- Auth: HTTP Basic, the API key as the username and an empty password. Header `Authorization: Basic base64("<key>:")`.
+- Plain `GET` with `Accept: application/json` works from a script. No browser check seen.
+- Rate-limit headers: none returned. Quota: **1,000 calls per day per key** (figure from third-party integration guides, not Reed's docs; not tested to failure). Third-party reports also describe an **hourly** limit that answers HTTP 403 with a message containing "per-hour request limit". Treat both as unconfirmed until we hit one.
+
+## 4.3 List request
+`GET /search` with query parameters. Tested:
+| Parameter | Effect (tested) |
+|---|---|
+| `keywords` | free text. `graduate` -> 3,777; `graduate finance` -> 429; `policy graduate` -> 930 |
+| `graduate=true` | the Reed graduate flag. With no keyword 3,502; with keyword `graduate` 1,157 |
+| `locationName`, `distanceFromLocation` | `graduate` + London + 10 miles -> 968 |
+| `resultsToTake` | **capped at 100.** Asking for 500 returns 100 |
+| `resultsToSkip` | paging offset. Works at 100, 1,000 and 5,000 |
+| `postedByDirectEmployer=true` | `graduate` -> 315 (so ~92% of "graduate" results are not from direct employers) |
+| `permanent`, `fullTime` | filter flags, both work |
+| `postedByRecruitmentAgency=false` | **no effect** (count unchanged at 3,777). Use `postedByDirectEmployer=true` instead |
+
+Not tested: `minimumSalary`, `maximumSalary`, `partTime`, `contract`, `temp`, `postedWithin`, `employerId`, `employerProfileId`, `distanceFromLocation` limits.
+
+## 4.4 Response shape
+Search returns `{results[], ambiguousLocations, totalResults}`.
+
+Search result fields: `jobId`, `employerId`, `employerName`, `employerProfileId`, `employerProfileName`, `jobTitle`, `locationName`, `minimumSalary`, `maximumSalary`, `currency`, `expirationDate`, `date`, `jobDescription`, `applications`, `jobUrl`.
+
+- `jobDescription` in search is a **truncated snippet** (~450 chars, ends "..."). Not the full text.
+- `GET /jobs/{jobId}` returns the full record: adds `datePosted`, `yearlyMinimumSalary`, `yearlyMaximumSalary`, `salaryType`, `salary`, `externalUrl`, `partTime`, `fullTime`, `contractType`, `applicationCount`, and a full `jobDescription` (2,780 chars in the sample; HTML-free text not checked).
+- Dates are `dd/mm/yyyy` strings (`"25/11/2026"`), not ISO.
+
+## 4.5 Paging and limits
+- 100 per call, offset by `resultsToSkip`.
+- **Hard ceiling between skip 5,000 and 10,000.** Skip 5,000 returned 100 rows; skip 10,000, 20,000 and 50,000 returned HTTP 500 `{"message":"An error has occurred."}`. So a single query cannot read past roughly the first 5,000 to 10,000 rows. Split big pulls by keyword, location or other filters.
+- Exact ceiling: _unknown_ (between 5,100 and 10,000).
+
+## 4.6 Field map (to the unified record)
+| Reed | Unified | Note |
+|---|---|---|
+| `jobId` | source_job_id | integer. Stable key |
+| `jobUrl` | source_url | Reed page |
+| `jobTitle` | title | |
+| `employerName` | employer | can have trailing spaces (`"Academics "`). Trim. Often a recruiter, not the real employer |
+| `employerId` | employer_source_id | |
+| `locationName` | location | free text, one town |
+| `minimumSalary` / `maximumSalary` / `currency` | salary_min / max / currency | annual figures are in `yearly*` on the detail call |
+| `date` / `datePosted` | posted_at | convert from dd/mm/yyyy |
+| `expirationDate` | closes_at | convert from dd/mm/yyyy |
+| `jobDescription` (detail) | description | use the detail call for full text |
+| `applications` / `applicationCount` | n/a | not needed |
+| `externalUrl` | apply_url | **in 20 of 20 sampled detail calls it was a Reed URL, not the employer's.** Treat as unreliable for the real apply link |
+
+## 4.7 Quirks and traps
+- Mostly agencies: only ~8% of "graduate" results are direct employers (315 of 3,777).
+- Same advert repeated: the first search page was 31 of 100 from one employer (`Academics`) for near-identical roles.
+- Keyword `graduate` matches non-graduate wording ("Psychology Graduate ... SEN Teaching Assistant"). Expect noise.
+- `postedByRecruitmentAgency=false` is ignored.
+- Search description is truncated, so a detail call per job is needed for full text (one extra call per job).
+- Results beyond the ceiling fail with a 500, not an empty page. Treat a 500 at high skip as "end of reachable results".
+
+## 4.8 Freshness and closure
+- `expirationDate` is returned on every result, which gives a built-in closing date.
+- Whether expired or withdrawn jobs vanish from search the same day: _unknown_.
+- Closure rule (from Chapter 1): only after 2-3 missed successful runs, never on a failed run.
+
+## 4.9 Open items
+- [ ] Rate limit and daily quota (none seen; test or check the account page)
+- [ ] Exact paging ceiling
+- [ ] Does `postedWithin` work as an incremental filter? (would cut daily pulls)
+- [ ] How to get the real employer apply link (the `externalUrl` samples were all Reed URLs)
+- [ ] Detail description: plain text or HTML?
+- [ ] Decision: filter out agencies (`postedByDirectEmployer=true`) or keep and flag them
+- [ ] Decide the query set for finance and politics/policy (a keyword list)
+
+## 4.10 Implementation (built 31 Oct 2026)
+Script: `site-scraping-scripts/reed/reed.py`. Key in `site-scraping-scripts/reed/.env` as `REED_API_KEY` (gitignore it).
+
+**Run**
+```
+python3 reed.py "<keywords>" [max_new] [--pages N] [--graduate] [--direct] [--location X [--distance MILES]]
+```
+`max_new` defaults to 100 new jobs, `--pages` to 5 (500 results scanned). `--graduate` sends `graduate=true`; `--direct` sends `postedByDirectEmployer=true`. The dashboard calls it with the keyword only.
+
+**Behaviour**
+- Pages `/search` 100 at a time from skip 0. Any `jobId` already saved is skipped with no detail call, so a re-run costs about one call per 100 known results and only new jobs cost a detail call. (Reed gives no "posted since" filter we have tested, so skipping known ids is how we avoid re-fetching.)
+- New jobs get one `GET /jobs/{id}` call, then an upsert.
+- Cost of a run = search pages + one call per new job. Logo lookups are website requests, not API calls.
+- **Daily budget:** every HTTP call is counted in table `reed_api_usage (day, calls)` inside the jobs database. The script stops at 950 of 1,000 and exits with code 2. The count only covers calls made since 31 Oct; earlier calls were not counted.
+- **403 with "limit" in the body:** stops cleanly, keeps everything already saved, exits with code 2 and says to retry in an hour. Any other 403 (bad key) raises as a normal error. 429 and 5xx retry 3 times with 1s, 2s backoff.
+- Exit codes: 0 ok, 1 fatal or missing key, 2 stopped early on quota.
+
+**Database key.** Table `jobs` now has `PRIMARY KEY (source, job_id)` (was `job_id` alone, so ids from two sources could overwrite each other). All Totaljobs scripts upsert with `ON CONFLICT(source, job_id)`. Migrated 31 Oct, 199 rows kept, backup at `totaljobs/totaljobs_jobs.sqlite.bak`.
+
+**Stored fields.** As 4.6, plus `raw_record` = `{search, detail, logo_id}`. Dates stored as ISO `YYYY-MM-DD`. `salary` is Reed's own text (`"£30,000 per annum"`) or empty. Company is trimmed.
+
+**Logo.** The logo number is **not** `employerId` and not in any API field (checked 100 of 100 records). It is only in the public job page, in `profileimages/logos/thumbs/Logo_<n>.png`. `reed.py` reads it from one job page per employer per run and stores it as `raw_record.logo_id`. The image URL is `https://resources.reed.co.uk/profileimages/logos/thumbs/Logo_<n>.png?w=384&q=75` and loads from a plain script with no special headers. `reed/backfill_logos.py` fills it for rows saved before this.
+
+**Observed in the first 100-row run (search `graduate finance`)**
+- 97 of 100 were one employer (Enterprise Mobility, one advert per location). 97 had no salary: Reed returned null min/max and an empty `salary` for them.
+- `externalUrl` equalled `jobUrl` in 100 of 100 (confirms the 4.6 warning).
+
+## 4.11 Test plan (budget about 220 calls)
+| # | Command | What it checks |
+|---|---|---|
+| 1 | `python3 reed.py "graduate finance" 40 --graduate --direct` | direct employers only, more than one employer |
+| 2 | `python3 reed.py "policy graduate" 40 --direct` | politics/policy set |
+| 3 | `python3 reed.py "investment banking analyst" 40 --location London --distance 10` | location filter, salary ranges |
+| 4 | `python3 reed.py "interim finance contract" 30` | day rates (`salaryType` not "per annum") |
+| 5 | `python3 reed.py "graduate" 40 --location Dublin` | non-GBP salaries |
+| 6 | repeat #1 | idempotency: should say New 0, cost about 1 call |
+
+Pass: no crash, rows for more than 4 employers, at least one day-rate and one non-£ salary stored sensibly, row count unchanged after #6, `reed_api_usage` shows the expected total.
+
+---
+
+# 5. Adzuna
+
+Evidence base, 31 Oct 2026: Adzuna's public docs pages only (`developer.adzuna.com/docs/search` and `/overview`). **No live call has been made yet** (no keys). Everything below is "documented" unless marked _untested_. Plan priority: last (see Reed 4.1).
+
+## 5.1 Identity
+| | |
+|---|---|
+| Site | https://www.adzuna.co.uk |
+| API base | `https://api.adzuna.com/v1/api/jobs/{country}/search/{page}` (`gb` for the UK) |
+| Type | Official JSON API, an aggregator (indexes other boards, so expect overlap with Reed) |
+| Credentials | Free `app_id` + `app_key` from https://developer.adzuna.com. Stored in `site-scraping-scripts/adzuna/.env` as `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` |
+
+## 5.2 Access
+- Both credentials go in the query string on every call. No other headers needed.
+- Rate limit and quota: **not stated** in the docs. Own cap: 3 pages per run until measured.
+- Terms of service (storage, display, attribution): **not read.** Read before showing Adzuna data to anyone else.
+
+## 5.3 List request
+`GET /v1/api/jobs/gb/search/{page}`, page starts at 1.
+| Parameter | Note |
+|---|---|
+| `what` | keywords. `what_exclude` removes words |
+| `where` | location text (e.g. `london`) |
+| `results_per_page` | docs show 20. Connector asks for 50. Maximum _untested_ |
+| `sort_by` | docs show `salary`; connector default `date` (_untested_) |
+| `salary_min`, `full_time=1`, `permanent=1` | documented filters |
+| `max_days_old`, `category`, `distance` | **not on the docs page** (it points to the interactive reference). _Untested, not used_ |
+
+## 5.4 Response shape
+`{__CLASS__, results[]}`; a `count` total is expected but is not shown in the docs example (_untested_). There is **no detail endpoint** documented, so one call returns up to a page of finished records.
+
+## 5.5 Field map
+| Adzuna | Unified | Note |
+|---|---|---|
+| `id` (string) | job_id | with `source='adzuna'` |
+| `title` | title | can contain tags such as `<strong>`; connector strips tags and decodes entities |
+| `company.display_name` | company | |
+| `location.display_name` | location | `location.area` has country > region > county > town |
+| `salary_min` / `salary_max` | salary | formatted as £ text. **If `salary_is_predicted` is "1" the connector appends "(estimated)"**, because Adzuna guesses salaries for adverts that have none |
+| `created` | posted_date | ISO 8601, stored as `YYYY-MM-DD` |
+| (none) | closing_date | **not provided** |
+| `description` | description | **snippet only** per the docs |
+| `redirect_url` | job_url, apply_url | a redirect through Adzuna, not the employer's page |
+| `category.label`, `contract_type`, `contract_time` | in `raw_record` | |
+
+## 5.6 Quirks and traps
+- Description is a snippet, links are redirects, no closing date: weaker data than Reed.
+- Predicted salaries look like real ones unless flagged.
+- The docs page has internal inconsistencies (example text says salaries over 50k, URL uses 30000; a `:80` in one URL). Trust a live test over the page.
+
+## 5.7 Implementation
+`site-scraping-scripts/adzuna/adzuna.py "<keywords>" [--where X] [--pages N] [--sort date|salary|relevance] [--full-time] [--permanent] [--salary-min N] [--country gb]`. Upserts on `(source, job_id)` into the shared table. Re-runs refresh existing rows (there is no detail call to save). Exit 1 on missing or placeholder keys or a 401/403.
+
+## 5.8 Open items
+- [x] Keys registered, one live call made (31 Oct)
+- [x] `results_per_page=50` works, `count` field exists, `sort_by=date` works (maximum above 50 still untested)
+- [ ] Find the rate limit and daily quota
+- [ ] Read the terms of service
+- [ ] Check overlap with Reed properly (exact title+company match found 0 of 50; wording may differ)
+- [ ] Test `--where`, `--salary-min`, `--full-time`, `--permanent` (only keywords + sort used so far)
+
+## 5.9 Live findings (31 Oct 2026, search `graduate finance`, 1 page)
+- 50 results saved of `count` 90. 1 API call.
+- 19 of 50 had `salary_is_predicted` = "1" (Adzuna's guess, not the advert's).
+- `salary_min` is **0 when only the maximum is known** (shown wrongly as "£0 - £30,937" until fixed). The connector now treats 0 as missing.
+- Some real adverts carry nonsense figures (Asda `1950`, MBDA `60`). The connector appends "(unreliable)" to any figure under £10,000.
+- Salary text can therefore be a plain figure, "(estimated)" or "(unreliable)". The dashboard does not yet separate these.
+
+---
+
+# 6. Jooble
+
+Evidence base, 31 Oct 2026: Jooble's help-centre REST API article (`help.jooble.org`). The marketing page `jooble.org/api/about` has no technical detail. **No live call made yet.**
+
+## 6.1 Identity and access
+| | |
+|---|---|
+| API | `POST https://jooble.org/api/{api_key}`, `Content-Type: application/json`. Key sits in the URL path |
+| Region | **Each regional domain needs its own key; a `jooble.org` key returns US listings only.** Connector defaults to `https://uk.jooble.org/api` (a guess, _untested_); override with `JOOBLE_BASE_URL` |
+| Type | Aggregator (expect overlap with Reed and Adzuna) |
+| Credentials | `site-scraping-scripts/jooble/.env`, `JOOBLE_API_KEY` |
+| **Quota** | **Free plan: 500 requests per key for its whole life** ("absolute lifetime quota, not monthly"). The connector counts every call in table `api_calls` and stops at 450 |
+
+## 6.2 Request body
+`keywords` (required), `location` (required; connector defaults to "United Kingdom"), `radius` (km: 0, 4, 8, 16, 26, 40, 80), `salary` (minimum), `page` (default 1), `ResultOnPage` (maximum not documented; connector asks 50, _untested_), `SearchMode`, `companysearch` (not used).
+
+## 6.3 Response
+`{totalCount, jobs[]}`. Job: `id` (integer), `title`, `location`, `snippet`, `salary` (string `"{min} - {max} {currency}"`), `source`, `type`, `link`, `company`, `updated` (ISO).
+
+## 6.4 Field map
+| Jooble | Unified | Note |
+|---|---|---|
+| `id` | job_id | with `source='jooble'` |
+| `title`, `company`, `location` | same | tags and entities stripped |
+| `salary` | salary | Jooble's own text, passed through |
+| `snippet` | description | snippet only |
+| `updated` | posted_date | **last-updated time, not first-posted** |
+| `link` | job_url, apply_url | a Jooble link |
+| `type`, `source` | in `raw_record` | |
+| (none) | closing_date | not provided |
+
+## 6.7 Live findings (31 Oct 2026, 4 of 500 lifetime calls used)
+- Key (emailed by jooble.org, no region stated) works on `https://jooble.org/api/{key}` only. `uk.jooble.org/api/{key}` returns an HTML **403 error page**.
+- On `jooble.org` the results are Jooble's global feed, not UK graduate jobs: 41 of 50 came from `decentrajobs.com`, 7 from `aitrainer.jobs`; salaries in dollars; only 9 of 50 mention UK or London. The `location` field just echoes the location we sent (`United Kingdom`), so it says nothing about where the job is.
+- 50 test rows deleted. Nothing from Jooble is in the database.
+- Jooble's help article says each regional domain needs its own key. A key issued for `uk.jooble.org` has **not** been tried.
+- A request to `uk.jooble.org` with a browser User-Agent was deliberately **not** tried: if Jooble blocks scripts there, that is not ours to bypass.
+
+- **Update, same day: a new key issued for the UK site works on `https://uk.jooble.org/api/{key}`** (the default in the connector). 50 real UK results, GBP, real UK locations. So the first key was a global one.
+- Quality of the UK results for `graduate finance` (1 call, 5 of 500 used): `totalCount` 31,725, i.e. very loose matching. Results are recent adverts, many not graduate or finance (Sales Insurance Adviser, Credit Controller). 47 of 50 sourced from `ziprecruiter.co.uk`, 3 from Totaljobs. Salary present on only 4 of 50. `location` is a real place here (Southampton, Leeds, Goole...).
+
+## 6.5 Run
+`python3 jooble.py "<keywords>" [--where X] [--radius KM] [--salary N] [--pages N]`. Default 1 page. Exit 2 when the lifetime budget is nearly used.
+
+## 6.6 Open items
+- [x] `jooble.org/api/{key}` works with the current key; `uk.jooble.org` gives 403
+- [x] UK key obtained and works on `uk.jooble.org`
+- [ ] Does `SearchMode` or quoting the keywords tighten the loose matching? (costs calls: 495 left)
+- [ ] Maximum `ResultOnPage`
+- [ ] Salary text format in practice (docs say `{min} - {max} {currency}`)
+- [ ] Is `id` stable across calls?
+- [ ] Terms of service not read
+
+---
+
+# 7. Careerjet
+
+Evidence base, 31 Oct 2026: `careerjet.com/partners/api` (v4). **No live call made yet.**
+
+## 7.1 Identity and access
+| | |
+|---|---|
+| API | `GET https://search.api.careerjet.net/v4/query` |
+| Auth | HTTP Basic, API key as username, empty password. One key per publisher website |
+| Required on every call | `user_ip` (the end user's IP) and `user_agent`. A missing one gives HTTP 403. The connector uses your public IP, looked up through `api.ipify.org`, or `CAREERJET_USER_IP` from `.env` |
+| Credentials | `site-scraping-scripts/careerjet/.env`, `CAREERJET_API_KEY` |
+| **IP restriction (observed 31 Oct)** | First live call: HTTP 403 `Unauthorized access from IP <my public IP>`, even though the key is valid (a wrong key gives 401 `Invalid API key`) and whatever `user_ip` we send. So the **calling machine's IP must be allowed on the key** in the Careerjet publisher account. Not in the public docs. Home IPs change, so this may need repeating |
+| Rate limit | not stated. Calls are counted in `api_calls` for reference |
+| Terms | not read (publisher terms: attribution and storage rules unknown) |
+
+## 7.2 Parameters
+`locale_code` (default `en_GB`), `keywords`, `location` (country-wide if omitted), `contract_type` (p/c/t/i/v), `work_hours` (f/p), `fragment_size` (excerpt length; connector uses 500), `sort` (`relevance`, `date`, `salary`), `page` (1 to 10), `page_size` (1 to 100), `radius`, `offset` (1 to 999). So one query reaches at most 1,000 results.
+An unclear `location` returns `type: "LOCATIONS"` with a list to choose from instead of jobs; the connector prints it and stops.
+
+## 7.3 Response
+`{type: "JOBS", hits, message, pages, response_time, jobs[]}`. Job: `title`, `company`, `date`, `description`, `locations`, `salary`, `salary_currency_code`, `salary_min`, `salary_max`, `salary_type` (Y/M/W/D/H), `url`.
+
+## 7.4 Field map
+| Careerjet | Unified | Note |
+|---|---|---|
+| (none) | job_id | **no id in the API.** Connector uses a hash of `url`. Stability across calls _untested_ |
+| `title`, `company` | same | |
+| `locations` | location | |
+| `salary`, else min/max + type | salary | pay period is explicit, e.g. "GBP 50 - 60 per day" |
+| `description` | description | excerpt only |
+| `date` | posted_date | format _unknown_; parsed as an email-style date, else ISO-looking, else blank |
+| `url` | job_url, apply_url | probably a Careerjet tracking link (_unknown_) |
+
+## 7.7 Live findings (31 Oct 2026, search `graduate finance`)
+- Two account settings are required, neither in the public docs: the calling machine's IP under **Server IP addresses**, and a `Referer` header matching the registered website (`CAREERJET_REFERER`, default `https://testdashboard.com`). Missing either gives HTTP 403 (`Unauthorized access from IP ...`, `Undeclared referrer`).
+- `page_size=100` was ignored: **20 results per page** (hits 1,446 over 73 pages). The 1,000-result ceiling from the docs would then be 50 pages of 20 (_untested_).
+- **`url` is a per-call tracking link** (`jobviewtrack.com/v2/...`) that changes on every request. Hashing it duplicated every row on a re-run. `job_id` is now a hash of title + company + locations + `date`. Re-run test: 40 saved, then 0 new / 40 refreshed.
+- `date` is an email-style string (`Fri, 30 Oct 2026 08:18:15 GMT`), parsed to `YYYY-MM-DD`.
+- Salary is often empty; when present it reads like `£35000 per year`.
+- Only 18 distinct title+company+location among the first 20 results: expect repeated adverts.
+
+## 7.5 Run
+`python3 careerjet.py "<keywords>" [--where X] [--pages N] [--sort date|relevance|salary] [--contract p|c|t|i|v] [--hours f|p]`. Default 2 pages of 100.
+
+## 7.6 Open items
+- [x] `url` stable? No, tracking link; id now hashed from advert details
+- [x] `date` format known
+- [x] `url` is a tracking redirect
+- [ ] Is the title+company+location+date hash stable if an advert is edited or reposted?
+- [ ] Why `page_size` is capped at 20
+- [ ] Rate limits and terms
+
+---
+
+# 8. Findwork
+
+Evidence base, 31 Oct 2026: **thin.** `findwork.dev/developers/` is behind a login (we only saw the sign-in page). Public facts we did see: `GET https://findwork.dev/api/` returns JSON and links to `https://findwork.dev/api/jobs/`; an unauthenticated `GET` or `OPTIONS` on `/api/jobs/` returns HTTP 401 `{"detail":"Authentication credentials were not provided."}`. Everything else below is **from third-party listings and memory, untested.** No key yet, no live call.
+
+## 8.1 Identity and access
+| | |
+|---|---|
+| API | `GET https://findwork.dev/api/jobs/` |
+| Auth | Header `Authorization: Token <key>`. Third-party pages disagree (one says `Bearer`). Connector uses `Token`; set `FINDWORK_AUTH_SCHEME=Bearer` in `.env` to switch |
+| Credentials | Free account at findwork.dev, key from the `/developers/` page. `site-scraping-scripts/findwork/.env`, `FINDWORK_API_KEY` |
+| Coverage | Mostly tech and remote roles (our own longlist note). **Low UK graduate relevance expected** |
+| Rate limit | **60 requests per minute** (from the `/developers/` page, supplied by Alex 31 Oct). Connector waits 1.1 s between calls and stops on a 429. Daily quota: not stated |
+| Terms | unknown |
+
+## 8.2 Request (untested)
+`search`, `location`, `remote=true`, `sort_by` (`date` or `relevance`), `page`. Other filters (`employment_type`, `source`) may exist; not used.
+
+## 8.3 Response (untested guess)
+`{count, next, previous, results[]}`. Job fields we expect: `id`, `role`, `company_name`, `employment_type`, `location`, `remote`, `url`, `text` (HTML), `date_posted`, `keywords`, `logo`, `source`. The connector prints the real field names on the first live run so this can be corrected.
+
+## 8.4 Field map
+| Findwork | Unified | Note |
+|---|---|---|
+| `id` | job_id | with `source='findwork'` |
+| `role` | title | |
+| `company_name` | company | |
+| `location`, `remote` | location | ` (Remote)` appended when remote |
+| (none known) | salary | left empty |
+| `text` | description | HTML stripped |
+| `date_posted` | posted_date | ISO |
+| `url` | job_url, apply_url | |
+
+## 8.7 Live findings (31 Oct 2026, search `graduate finance`, 1 call)
+- `Authorization: Token <key>` works. Response is `{count, results[]}`; fields seen: `company_name`, `company_num_employees`, `date_posted`, `employment_type`, `id`, `keywords`, `location`, `logo`, `remote`, `role`, `source`, `text`, `url`. All match 8.3.
+- **Only 6 results in total (`count: 6`).** Confirms the low relevance expected for UK graduate roles.
+- Not yet known: page size, behaviour of `location`, `remote`, `sort_by`.
+
+## 8.5 Run
+`python3 findwork.py "<keywords>" [--where X] [--remote] [--sort date|relevance] [--pages N]`. Default 2 pages, following the `next` link.
+
+## 8.6 Open items
+- [ ] Sign up, get a key, run one live call
+- [x] Auth scheme is `Token`
+- [x] Field names confirmed
+- [ ] Parameters (`location`, `remote`, `sort_by`) and page size
+- [x] Rate limit: 60 requests per minute
+- [ ] Terms, and whether there is a daily quota (read the `/developers/` page while logged in)
+- [ ] Does it return any UK graduate roles at all? If not, park it
+
+---
+
+# 9. SerpApi (Google Jobs)
+
+Evidence base, 31 Oct 2026: SerpApi's Google Jobs docs page (`serpapi.com/google-jobs-api`) and third-party pricing pages. **No live call yet.**
+
+## 9.1 Identity and access
+| | |
+|---|---|
+| API | `GET https://serpapi.com/search` with `engine=google_jobs`, `q`, `api_key` |
+| What it is | A wrapper around Google's job search, which aggregates adverts from many boards (it reports the board in `via`). Not a job board itself |
+| Credentials | `site-scraping-scripts/serpapi/.env`, `SERPAPI_API_KEY`. The key travels in the URL query, so the connector never prints the request URL or exception text |
+| **Cost** | Free plan: **250 searches a month**, 50 an hour (third-party sources; a few older pages say 100, _check serpapi.com_). Paid from $25 a month for 1,000. Whether Google Jobs searches count against the same quota: _unconfirmed_ |
+| Caching | Identical searches within 1 hour are cached and **free**. `no_cache=true` forces a billed fresh search. The connector counts every call as billed (conservative) and stops at 240 a month, tracked in table `api_calls` |
+
+## 9.2 Request
+`q`, `location` (city level recommended; connector default `United Kingdom`), `gl=uk`, `hl=en`, `google_domain=google.co.uk`, `lrad` (radius km, not strict), `uds` (filter string from a previous response). `chips` and `ltype` are deprecated by Google. **Paging:** `next_page_token` from `serpapi_pagination`; the old `start` offset no longer works. **10 results per page, one search each.**
+
+## 9.3 Response
+`jobs_results[]`: `title`, `company_name`, `location`, `via`, `share_link`, `thumbnail`, `extensions[]`, `detected_extensions` (`posted_at`, `salary`, `schedule_type`, benefit flags), `description` (full text), `job_highlights`, `apply_options[]` (`title`, `link`), `job_id`. Also `filters[]` and `serpapi_pagination`.
+
+## 9.4 Field map
+| SerpApi | Unified | Note |
+|---|---|---|
+| `job_id` | job_id | long opaque string. **Stable across searches: _untested_** |
+| `title`, `company_name`, `location` | same | |
+| `detected_extensions.salary` | salary | only when Google found one |
+| `description` | description | full text, unlike most aggregators |
+| `detected_extensions.posted_at` | posted_date | relative ("3 days ago"); converted to an **approximate** date, month = 30 days |
+| `share_link` | job_url | a Google link |
+| `apply_options[0].link` | apply_url | first option, usually an aggregator or the employer; all options are in `raw_record` |
+| `via` | in `raw_record` | which board it really came from |
+
+## 9.8 Live findings (31 Oct 2026, search `graduate finance`, 1 search, 10 jobs)
+- Worked first time, 10 results. **Quality is the best of the aggregators so far:** real graduate schemes at Sky, Siemens, Asda, SSE, Virgin Media O2, Balfour Beatty, Siemens Energy, with **full descriptions** (2,800 to 8,400 characters).
+- **The response differs from the docs:** no `detected_extensions`. Salary and posted date sit in a plain list `extensions`, e.g. `['4 days ago', '£28k–£36k a year', 'Full–time']`. The connector now reads both forms. Real field names seen: `apply_options`, `company_name`, `description`, `extensions`, `job_id`, `job_title`, `location`, `share_link`, `source_link`, `thumbnail`, `title`, `via`.
+- `source_link` is a clean employer or board URL; `apply_options[].link` carries `utm_*` tracking parameters. `job_url` now uses `source_link`.
+- `via` shows the real origin: ACCA Careers, Bright Network (2), JobLeads, Asda Jobs, SSE Careers, Workday, SimplyHired, LinkedIn. So it reaches employer career sites and graduate boards.
+- Salary present on 3 of 10; posted age on 8 of 10. `location` can be `Renfrew (+1 other)` or `Anywhere` (with a `Work from home` extension).
+- Billing: 1 of 250 searches used.
+
+## 9.5 Run
+`python3 serpapi.py "<keywords>" [--where X] [--pages N] [--no-cache]`. Default 1 page (10 jobs, 1 search). Exit 2 when the monthly budget is nearly used.
+
+## 9.6 Quirks to expect
+- Overlap with Reed, Adzuna and Jooble: Google Jobs lists the same advert from several boards. Cross-source dedupe is a later, project-level job.
+- Results within 1 hour of an identical search come from cache, so the "run twice" idempotency test only means something with `--no-cache` (costs a search).
+
+## 9.7 Open items
+- [x] First live call: fields confirmed (differ from docs), 10 per page, `location` "United Kingdom" works
+- [ ] `job_id` stability (run twice with `--no-cache`, costs a search)
+- [ ] Do Google Jobs searches count against the 250 free quota, and is it really 250?
+- [ ] How good is UK graduate coverage?
+- [ ] Terms of use for storing results
+
+---
+
+# 10. Prospects (Jisc)
+
+Evidence base, 31 Oct 2026: Live probe of `https://www.prospects.ac.uk` and job detail pages. **Connector built and tested.**
+
+## 10.1 Identity and access
+| | |
+|---|---|
+| Site | `https://www.prospects.ac.uk` |
+| Master Index | `https://www.prospects.ac.uk/browse-graduate-jobs/all-sectors/all-locations` |
+| What it is | Largest UK graduate careers site by student traffic, run by Jisc. Dedicated early-careers focus (graduate schemes, internships, trainee roles) |
+| Access | Plain HTTP GET with browser User-Agent returns `200 OK`. **No Cloudflare check, no bot challenge, no cookies needed, no API key required** |
+| Rate Limits | None encountered. Polite crawling with 0.25s delay between detail requests recommended |
+
+## 10.2 Browse Index & Discovery
+- A single server-rendered page (`/browse-graduate-jobs/all-sectors/all-locations`, ~480 KB) contains **all active graduate jobs on the site** (726 roles as of 31 Oct 2026).
+- Each job card in the browse HTML already contains:
+  - `job_id`: extracted from the URL suffix (`/graduate-jobs/{slug}-{job_id}`)
+  - `title`: `card-secondary-title`
+  - `company`: first `li` in `card-secondary-meta`
+  - `location`: second `li` in `card-secondary-meta`
+  - `salary`: third `li` in `card-secondary-meta` (e.g. `from £35,000`, `£30,825`)
+  - `job_url`: relative path `/graduate-jobs/{slug}-{job_id}`
+  - `apply_url`: direct redirect link `https://www.prospects.ac.uk/redirect/job/apply/{job_id}`
+
+## 10.3 Job Detail & Structured Data
+Each detail page carries `<script type="application/ld+json">` with standard `schema.org/JobPosting` markup:
+- `title`
+- `hiringOrganization` (employer)
+- `jobLocation.address` (city / location)
+- `baseSalary`: dictionary with `minValue`, `maxValue`, `currency`
+- `datePosted`: ISO date (`YYYY-MM-DD`)
+- `validThrough`: closing ISO date (`YYYY-MM-DD`)
+- `description`: full HTML / text description
+
+## 10.4 Field Map
+| Prospects Source | Unified Schema | Note |
+|---|---|---|
+| `job_id` | job_id | Numeric string from URL and redirect path |
+| `title` | title | From card title or JSON-LD `title` |
+| `company` | company | From card meta or `hiringOrganization` |
+| `location` | location | From card meta or `jobLocation.address` |
+| `salary` | salary | Formatted from card meta (e.g. `from £35,000`) or JSON-LD `baseSalary` |
+| `description` | description | Cleaned text extracted from JSON-LD `description` |
+| `datePosted` | posted_date | ISO date (`YYYY-MM-DD`) |
+| `validThrough` | closing_date | ISO date (`YYYY-MM-DD`) |
+| `job_url` | job_url | Full URL to the Prospects job page |
+| `apply_url` | apply_url | `https://www.prospects.ac.uk/redirect/job/apply/{job_id}` |
+| Raw JSON-LD | raw_record | Full JSON-LD `JobPosting` payload stored untouched |
+
+## 10.5 Run
+`python prospects.py [keywords] [--max-new N] [--all] [--delay S] [--force]`
+- If run without arguments, fetches all new graduate jobs.
+- If keywords are passed (e.g. `python prospects.py finance`), filters browse cards matching title, company, or location.
+- Because `common.is_known(conn, "prospects", job_id)` is checked against the database, subsequent runs check the master index and only download detail pages for newly posted jobs.
+
+## 10.6 Live findings (31 Oct 2026)
+- Master browse page loaded with 726 active roles.
+- Tested live detail fetches for 5 jobs: Pepsico Sales Account Executive (£35k), North Devon College (£30,825), Dentons Solicitor Apprenticeships (£31k London, £28.5k Milton Keynes), Fladgate Trainee Solicitor (£50k).
+- Full descriptions, closing dates, and apply links extracted and saved cleanly to `totaljobs_jobs.sqlite`.
+
+## 10.7 Current state and verification (1 Nov 2026) — supersedes 10.2, 10.5 and 10.6 where they differ
+- **Inventory source:** `GET https://www.prospects.ac.uk/api/jobs?page=&size=&sortBy=dp` (size up to 1000; `sortBy` `dp` = date posted, `rl` = relevance). Facet params: `careers` (sector), `region`, `advert_top` (type of work), `salary_annual_selection`, `keyword`, all using the site's `tnr` ids, comma-separated to OR. Facet lists from `/api/job_sectors_with_facet_count` and `/api/taxonomy/categories`.
+- **Storage:** own `prospects/prospects_jobs.sqlite` and `.csv`, rows kept in scrape (site) order. Not in the shared DB.
+- **CLI:** `python prospects.py [--all | --limit N | --start N | --page P --page-size S] [--sector/--region/--type/--salary X] [--keyword K] [--sort dp|rl] [--force] [--preview] [--list] [--show-total]`. Dashboard page offers the same options, live progress, stop and clear-all.
+- **Featured jobs:** the first few results are `isFeatured` jobs and the API returns a different selection of them on every request (observed 3 calls, 1 Nov). The site's top 2–3 cards are therefore not reproducible. The rest of the order is stable.
+- **Full-scrape check:** `--all` stored 671 rows (671 distinct ids); the site reported 671. No empty description, posted date, closing date or salary. Rolls-Royce (API position ~235) present.
+- **Filtered check:** Sector "Accountancy, banking and finance" + Region "London" returned 65 jobs via the API, matching the 65 the site shows.
+- **Tags (1 Nov):** `job_tags` table in `prospects_jobs.sqlite` (job_id, facet, tnr, value) holds sector, region, type-of-work and salary membership, filled by one list request per value (64 requests, no detail pages) at the end of every scrape or with `--tag-only`. The stored list reports no region for most jobs (533 of 671 have only a town, e.g. Barnstaple), so membership must come from the API. Dashboard filters on the stored jobs: OR within a facet, AND across. Check: London + Accountancy = 65 (matches site). North West/North East gave 129/76 against the site's 128/75: the API's shuffled featured jobs make list requests differ by about one job between calls, and paged requests (`--page`) can skip or repeat a few jobs, so use `--all` for complete inventories.
+- **Not yet tested:** Stop button ending a run on Windows; other filter combinations.
+
+
+
+---
+
+# 11. StudentJob UK
+
+Evidence base, 1 Nov 2026: live probes of `https://www.studentjob.co.uk/jobs/london/1` and several detail pages. **Connector built and tested** (`site-scraping-scripts/studentjob/studentjob.py`).
+
+## 11.1 Identity and access
+| | |
+|---|---|
+| Site | `https://www.studentjob.co.uk` (part of YoungCapital) |
+| Browse URL | `https://www.studentjob.co.uk/jobs/london/1` (SEO alias) or `https://www.studentjob.co.uk/vacancies?search[zipcode_eq]=London&page=1` |
+| Type | D — readable server-rendered HTML, with a schema.org `JobPosting` block on each detail page |
+| Access | Plain GET with a browser User-Agent returns `200 OK`. **No bot check, no cookies, no key, no login** (**Tested** 1 Nov) |
+| Coverage | UK student, part-time, entry-level and graduate jobs. Also carries imported employer adverts (logistics, care, retail), not only graduate roles |
+| Rate limits | None encountered. Connector uses a 0.4 s delay by default |
+
+## 11.2 List request
+| | |
+|---|---|
+| URL | `https://www.studentjob.co.uk/vacancies` |
+| Query | `search[keywords_scope]` (keyword), `search[zipcode_eq]` (city/postcode), `page` (1-based) |
+| Paging | Fixed **30 cards per page**; `per_page` is ignored. `numberOfResults` and `numberOfPages` are embedded in an inline JS config |
+| Quirk | `numberOfPages` is one too high (240 results → says 9 pages, the 9th is empty). Stop when a page returns 0 cards |
+
+## 11.3 Card structure
+Each card is `<a class="card__body job-opening__item" ...>` with data attributes:
+
+| Attribute / element | Meaning |
+|---|---|
+| `data-job-opening-id` | Numeric job id (stable) |
+| `data-job-opening-title` | Displayed title (the `<h3>` duplicates it) |
+| `data-job-opening-item-brand` | Employer name; often empty, so fall back to the logo `<img alt>` and then the detail page |
+| `data-job-opening-item-category`, `...category2` | Categories |
+| `data-job-opening-employment` | Employment types |
+| `data-job-opening-topjob`, `...mb`, `...variant` | Badge / hours weight / `customer_created` or `imported` |
+| Icon rows (`nyc-icon-location`, `nyc-icon-euro-circle`, `nyc-icon-time`) | Location, salary, hours as visible text |
+| `href` | `/vacancies/{id}-{slug}` or `/vacatures/{id}-{slug}/redirect_to_external` |
+
+`/vacancies/{id}` always resolves to the internal detail page (301 to the slugged URL), including for imported jobs — no need to follow the external redirect.
+
+## 11.4 Detail page
+- `<script type="application/ld+json">` holds a `JobPosting` object: `datePosted`, `validThrough`, `description`, `hiringOrganization.name`, `jobLocation[].address`, `baseSalary`, `employmentType`, `directApply`.
+- **Trap:** the JSON-LD `title` is unreliable — for imported jobs it is the category (e.g. "Logistics jobs"), not the job title. Always use the card title.
+- Apply button: `href="/vacancies/{id}-{slug}/applications/new"`. For imported jobs this serves a small page whose JS sets `window.location.href` to the employer's tracker (`job-openings-importer.youngcapital.nl/...`). Store the stable StudentJob `/applications/new` URL rather than the expiring tracking URL.
+
+## 11.5 Field map
+| Source | Unified field | Note |
+|---|---|---|
+| `data-job-opening-id` | `job_id` | |
+| `data-job-opening-title` / `<h3>` | `title` | JSON-LD title is **not** used |
+| `data-job-opening-item-brand`, logo `alt`, JSON-LD `hiringOrganization.name` | `company` | In that order |
+| icon row / `jobLocation` | `location` | |
+| icon row / `baseSalary` | `salary` | "To be determined" normalised to empty |
+| JSON-LD `description` | `description` | Tags stripped, whitespace collapsed |
+| JSON-LD `datePosted` | `posted_date` | ISO date |
+| JSON-LD `validThrough` | `closing_date` | Usually `null` in 2026 |
+| `https://www.studentjob.co.uk/vacancies/{id}` | `job_url` | |
+| `/vacancies/{id}/applications/new` | `apply_url` | |
+| card attributes + JSON-LD | `raw_record` | JSON object with both |
+
+Live test 1 Nov 2026: London page 1 returned 30 cards (site total 241); first "Earn up to £1500 a month answering surveys" (ProdegeMedia), last "7.5 Tonne Drivers Medway" (Pertemps Royal Mail). 30/30 rows saved with description, company and posted date; `company` was filled from the detail page for cards whose brand and logo were blank.
+
+## 11.6 Storage
+Per-site, not the shared database (per Alex's rule: one DB + CSV per site first, merge later):
+- `site-scraping-scripts/studentjob/studentjob_jobs.sqlite` — table `jobs` via `common.init_db(DB_FILE)`, `source='studentjob'`
+- `site-scraping-scripts/studentjob/studentjob_jobs.csv` — human-readable, UTF-8 BOM so Excel shows `£`; rewritten from the DB at the end of every run (atomic temp-file replace)
+
+CSV columns: `Job ID, Title, Company, Location, Salary, Posted Date, Closing Date, Link`.
+
+Run: `python studentjob.py [keywords] [--location CITY] [--pages N] [--all] [--delay S] [--list-results] [--preview] [--refresh]`
+
+
+# 12. Employer ATS feeds (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Workday)
+
+## 12.1 Identity and access
+| Item | Value |
+|---|---|
+| Code | `site-scraping-scripts/ats/ats.py`; employers in `ats/companies.csv` (`company,platform,slug,notes`) |
+| Auth | None. All public JSON feeds, no key |
+| Storage | `ats/ats.sqlite` (`jobs` source `ats`, plus `employer_runs`) and `ats/ats_jobs.csv` |
+| Job id | `{platform}:{slug}:{id}` |
+| Scope | **All UK jobs** at each listed employer. Graduate narrowing is done in the dashboard ("Graduate / entry only" title filter) |
+| Status | built; 6 platforms tested 1 Nov 2026 |
+
+## 12.2 Endpoints (all tested 1 Nov 2026)
+| Platform | Call | UK filter | Description |
+|---|---|---|---|
+| Greenhouse | `GET boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true` | in code (`is_uk`) | in list |
+| Lever | `GET api.lever.co/v0/postings/{slug}?mode=json` (EU: `api.eu.lever.co`) | in code | in list |
+| Ashby | `GET api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true` | in code | in list |
+| Workable | `GET apply.workable.com/api/v1/widget/accounts/{slug}?details=true` | in code | in list |
+| SmartRecruiters | `GET api.smartrecruiters.com/v1/companies/{slug}/postings?country=gb&limit=100&offset=N` | server | one `GET` per new job |
+| Workday | `POST {tenant}.{wdN}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs` (limit 20), `appliedFacets.locationCountry=[id of "United Kingdom"]`; the id is read from the `locationMainGroup` facet | server | one `GET` per new job (`startDate` = posted date) |
+
+## 12.3 Behaviour
+- `is_uk()` judges each location part (split on `;` and `|`): an explicit UK word (UK, England, Scotland, Wales...) passes; a UK city name passes only if the same part names no other country or US state. The first version let in about 9% non-UK jobs (Cambridge MA, Reading PA, Sydney NSW); 1,800 were removed after the fix. Ceiling: multi-location and worldwide-remote jobs that list the UK among other places are kept (347 rows).
+- Jobs already stored skip their detail call (SmartRecruiters, Workday) and keep their stored description, location and date.
+- A job that has left an employer's feed is deleted (closed). Counts printed per employer: `feed, UK, new, closed`.
+- One failing employer is recorded in `employer_runs.status` and the run continues.
+- Fields the feed lacks are stored as `_unknown_` (Workday has no salary; Greenhouse has no salary in the list).
+- Run: `python ats.py [--company NAME]... [--platform P] [--check] [--force] [--delay S]`. `--check` prints totals and writes nothing.
+
+## 12.4 Verification (1 Nov 2026)
+| Employer | Platform | Feed total | UK jobs stored |
+|---|---|---|---|
+| Qube Research & Technologies | greenhouse | 198 | 72 |
+| FTI Consulting | workday | 246 | 50 (matches the Workday UK facet) |
+| Palantir | lever | 301 | 42 |
+| OpenAI | ashby | 810 | 34 |
+| Wise | smartrecruiters | 203 | 203 (server-filtered) |
+| Huzzle | workable | 2,499 | 105 (`--check` only; not stored, it is a platform not an employer) |
+
+- Second run: 0 new, 0 closed, dates and descriptions kept (found and fixed a bug where a skipped detail call overwrote FTI posted dates with `_unknown_`).
+- Dashboard page ("Employer ATS") loads with no exceptions headless; the graduate filter reduced 198 to 22.
+- **Not yet done:** stored counts were compared with a fresh API fetch, not with each employer's own careers page in a browser; the "closed job removed" path has not been triggered by a real removal; Stop button on Windows and the page in a real browser are unchecked.
+- The test rows in `companies.csv` (Palantir, OpenAI, Wise, Qube, FTI) are placeholders; the real finance and policy employer list is still to be supplied.
+
+## 12.4b Bulk mode (`ats/bulk.py`, 1 Nov 2026)
+- Purpose: build one large pool of UK jobs instead of searching employer by employer. There is no global feed, so it tests employer slugs from an existing list.
+- Source: `C:\Job-Dashboard-Main-Deepseek\companies.db`, table `ats_companies` (18,916 slugs: greenhouse 9,986, lever 4,888, ashby 4,042), opened read-only. Not edited.
+- Run: `python bulk.py [--limit N] [--platform P] [--workers 6] [--retry-errors]`, or "Start bulk scan" on the dashboard page. Re-runs skip slugs already tested.
+- Each slug's outcome is stored in `slug_status` (`uk`, `no_uk`, `empty`, `dead` = HTTP 404, `error`). UK employers are stored with the same code as `ats.py`.
+- Result (1 Nov 2026, ~18,500 slugs, minutes at 6 requests at once): `uk` 1,865 employers, `no_uk` 8,134, `empty` 1,901, `dead` 7,016, `error` 0 after one retry. Stored: about 17,550 UK jobs.
+- Spot-check: 12 random employers re-fetched; stored UK count equalled the fresh feed's UK count for all 12 (e.g. Monzo 50 of 63, Sophos 13 of 84).
+- Mix: mostly tech and start-ups; banks, Big Four and public sector use Workday/Taleo/Oracle and need their slugs supplied (or harvested from apply links).
+- Dashboard filters: company, title text, sector (title keyword groups: Finance, Policy / politics, Consulting / strategy), graduate/entry (title). Finance + graduate/entry shows 158 jobs. These are title matches only, so they over- and under-match.
+
+## 12.4c Workday harvest (`ats/harvest.py`, 1 Nov 2026)
+- Workday has no public employer list, but other connectors store apply links such as `https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays/job/...`. The host and first path part give the slug `tenant/wdN/site`.
+- Run: `python harvest.py [--list] [--retest]`, or "Harvest Workday employers" on the ATS page. It reads every other connector's database read-only (job links, apply links, raw records), so running TARGETjobs, Totaljobs or Reed first finds more employers. Outcomes go in `slug_status` (platform `workday`); re-runs skip tested slugs.
+- Found: 84 sites from stored TARGETjobs (3,000 rows fetched 1 Nov), Totaljobs, Unihub and Reed links. 80 have UK jobs (3,973 jobs, e.g. Barclays 129, Marsh McLennan 160, Forvis Mazars 168, S&P Global 77, JLL 225, Grant Thornton trainee site 34, FCA, LSEG, Baillie Gifford, MUFG, Lloyds). Without UK jobs: Rolls-Royce `Intern_Graduate` (90 jobs, none in UK; US/Germany in sample), Sulzer, Prudential talent site (0 jobs), one 4-job site.
+- Workday sites filter location in different ways. `workday_uk_facets()` builds candidate filters: a "United Kingdom" country value first, then every location/site value whose name reads as UK; the fetcher keeps the first candidate that actually returns jobs. (Found by testing: Barclays has no country filter, only sites; MBDA-UK lists a UK country value that matches nothing, so the site filter is used.) FTI still returns 50 after the change.
+- Company names: the stored company field is sometimes a job board or code ("Talentbrew" for Barclays), so `harvest.py` uses a small tenant to name map and otherwise the tenant name.
+- Not covered: a Workday site with a UK location whose name is not in `is_uk`'s word list would be missed; employers that never appeared in a stored link are not found.
+
+## 12.5 Not covered
+Oracle Cloud, Taleo, iCIMS, SuccessFactors, Tribepad, Oleeo (no uniform feed). Generic JSON-LD parsing of company pages.
+
+# 13. Reed, Adzuna, Jooble: rebuilt to the standard (1 Nov 2026)
+
+These three were rewritten to the same standard as Prospects, Totaljobs and ATS. Sections 4, 5 and 6 above describe the APIs; this section records what the connectors now do and what was tested. Sections 4.10, 5.7 and the old single-run notes are superseded where they differ.
+
+## 13.1 What changed (all three)
+| Item | Before | Now |
+|---|---|---|
+| Storage | shared `totaljobs/totaljobs_jobs.sqlite` | own `{source}/{source}.sqlite` and `{source}_jobs.csv`; the existing rows and API call counts were copied across (the old rows are left in the shared file, unused) |
+| Coverage | one keyword, a few pages | pages until the source runs out (`--pages 0`), with the source's own filters (graduate flag, category, age) |
+| Unknown fields | empty string | `_unknown_` (dates stay empty) |
+| Dashboard | generic "testing mode" page | one shared page: options, Run, progress bar, Stop, Clear all (keeps the API call counter), live quota meter, filters (text, sector, graduate/entry), CSV download |
+| Registry | not listed | listed in `sources.py` |
+
+Keys stay in each connector's own `.env` (`REED_API_KEY`, `ADZUNA_APP_ID` + `ADZUNA_APP_KEY`, `JOOBLE_API_KEY`).
+
+## 13.2 Reed (`reed/reed.py`)
+- Run: `python reed.py --graduate [--keywords K] [--location L] [--direct] [--pages N] [--details N | --details-only N]`.
+- Search returns up to 100 jobs per call with a short description, salary numbers, posted and expiry dates. Paging works deep (tested to a skip of 9,900).
+- Full description, the salary text with its unit ("per day") and the employer's own apply link need one detail call per job, so that step is optional and budgeted (`--details N`). Stored jobs without detail show a salary under £10,000 as "(period not stated; not an annual figure)" because a search result gives no unit.
+- Quota: 1,000 calls a day per key, every HTTP call counted, run stops 50 short. Exit code 2 on quota.
+- Closure: Reed has no closed flag; jobs are deleted once their expiry date has passed (checked at the start of every run).
+- Dropped: the old per-employer logo lookup (it fetched Reed's public job pages, outside the API).
+- Tested 1 Nov 2026: `--graduate` reports 3,551 matches; 36 search calls stored 3,508 new + 43 already held = 3,551. `--details-only 3` filled the full description, apply link and "per day" salary. A repeat search stored 0 new in 1 call.
+
+## 13.3 Adzuna (`adzuna/adzuna.py`)
+- Run: `python adzuna.py --category graduate-jobs [--keywords K] [--where W] [--max-days-old N] [--pages N] [--max-calls N]`; `--list-categories` prints the 30 category tags.
+- 50 jobs a page (100 is silently capped). **Only the first ~5,000 results of any one search are distinct**: `graduate-jobs` reports 5,473 but pages 101 onward repeat earlier jobs. The connector stops at the first page that adds nothing new and says so; reach the rest by narrowing (category, keyword, `--max-days-old`).
+- Descriptions are Adzuna's snippets; `redirect_url` is Adzuna's redirect to the advert. Salaries are flagged "(estimated)" when Adzuna guessed them and "(unreliable)" under £10,000.
+- Adzuna publishes no daily limit; calls are counted and a run stops at `--max-calls` (default 200).
+- Closure: no signal exists; a search never deletes stored jobs.
+- Tested 1 Nov 2026: `graduate-jobs` run stored 4,962 new + 38 held = 5,000 in 110 calls; repeat run refreshed 5,000, 0 new, stopped at page 101; `accounting-finance-jobs --max-days-old 3 --pages 2` stored 100 more.
+
+## 13.4 Jooble (`jooble/jooble.py`)
+- Run: `python jooble.py "graduate" [--where W] [--pages N] [--per-page 100]`.
+- **The free key allows 500 requests in total, ever.** Every request is counted; a run stops with 50 left, so at most about 450 more requests (about 45,000 jobs at 100 a request). The dashboard shows the remaining requests and caps the input.
+- 100 jobs per request works (tested 1 Nov 2026; higher untested). "graduate" matches 101,236 jobs, far more than the budget, so searches need to be narrow.
+- Jooble gives `updated` (last update, not first posted), a snippet, and no closing date. Closure: no signal; a search never deletes stored jobs.
+- Tested 1 Nov 2026: one request (`graduate`, 100 per page) stored 100 new jobs; lifetime count 8 of 500 afterwards.
+
+## 13.5 Not done yet
+- Overlap: these sources repeat jobs that are on employers' own systems (ATS) and on each other. No de-duplication across sources yet.
+- Reed full descriptions for the 3,844 stored jobs are not fetched (about 3,800 calls, four days at the daily cap); run `--details N` in batches.
+- Stop button on Windows and the new page in a real browser are unchecked (headless page loads passed).
+- Careerjet, Findwork and SerpAPI are still the older scripts.

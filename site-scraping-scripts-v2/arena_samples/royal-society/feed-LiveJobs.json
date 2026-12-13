@@ -1,0 +1,23 @@
+{
+ "url": "https://gateway.server.occupop.com/graphql",
+ "method": "POST",
+ "status": 200,
+ "request_body": {
+  "operationName": "LiveJobs",
+  "variables": {
+   "companyKey": "royalsociety",
+   "includeAllBrandsJobs": false,
+   "tags": [],
+   "language": "en-US"
+  },
+  "query": "query LiveJobs($companyKey: String!, $tags: [String!], $includeAllBrandsJobs: Boolean, $language: String) {\n  careersPage {\n    liveJobs(\n      companyKey: $companyKey\n      tags: $tags\n      includeAllBrandsJobs: $includeAllBrandsJobs\n    ) {\n      __typename\n      uuid\n      title\n      description\n      publishedAt\n      companyName\n      location {\n        city\n        country\n        __typename\n      }\n      hiringCompany {\n        name\n        __typename\n      }\n      period\n      subsectors {\n        name\n        translation(language: $language)\n        sector {\n          name\n          translation(language: $language)\n          __typename\n        }\n        __typename\n      }\n    }\n    __typename\n  }\n}"
+ },
+ "response": {
+  "data": {
+   "careersPage": {
+    "liveJobs": [],
+    "__typename": "CareersPageQuery"
+   }
+  }
+ }
+}

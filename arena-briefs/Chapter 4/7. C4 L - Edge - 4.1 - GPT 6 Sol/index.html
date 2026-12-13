@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+PIECE 4.1  -  CHAPTER 4: Applying and tracking
+REQUIREMENT: My form-filling answers, each marked auto / ask / never
+THIS FILE IS ONE STAND-ALONE PIECE. IT IS NOT AN APP.
+Runs alone: open index.html in a browser; use Demo / Run self-test
+Depends on: nothing
+=====================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piece 4.1 | Form answers</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root { color-scheme: light; }
+    body { background: #f7f8f5; color: #20302e; font-family: Arial, Helvetica, sans-serif; }
+    .field-input, .field-select { background: #fff; border: 1px solid #cad4cf; border-radius: 5px; min-height: 40px; padding: 8px 11px; width: 100%; outline: none; }
+    .field-input:focus, .field-select:focus { border-color: #197c65; box-shadow: 0 0 0 3px #d5ede5; }
+    .field-input[aria-invalid="true"] { border-color: #b84b41; }
+    .action { border: 1px solid #b9c9c2; border-radius: 5px; padding: 9px 15px; font-size: 13px; font-weight: 700; transition: background .18s, transform .18s; }
+    .action:hover { background: #e8f0eb; transform: translateY(-1px); }
+    .action-primary { color: white; background: #176c58; border-color: #176c58; }
+    .action-primary:hover { background: #105744; }
+    .section-row { border-bottom: 1px solid #e3e9e5; }
+    .section-row:last-child { border-bottom: 0; }
+    .appear { animation: appear .4s ease-out both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .appear { animation: none; } .action { transition: none; } }
+  </style>
+</head>
+<body>
+  <main class="mx-auto max-w-[1100px] px-5 pb-20 pt-7 md:px-10 md:pt-10">
+    <div class="appear border-l-4 border-[#197c65] bg-[#e7f2ec] px-5 py-4 text-sm leading-6" role="status">
+      <strong class="block tracking-[.04em]">PIECE 4.1 | CHAPTER 4 | My stored answers for forms</strong>
+      <span>Stand-alone piece. It is not the app. It does only this one requirement.</span>
+    </div>
+
+    <details class="mt-3 border-b border-[#dbe3dd] px-1 py-3 text-sm">
+      <summary class="cursor-pointer font-semibold text-[#176c58]">What this piece does / does not do</summary>
+      <div class="max-w-3xl pb-2 pt-3 leading-7 text-[#53635d]">
+        <p>Keep a list of form answers and choose whether each answer may be filled automatically, should be asked, or must never be filled. Download the list as a JSON file, or load one you saved earlier.</p>
+        <p>It does not open application forms, upload documents, submit anything, or store answers on a server. This browser version cannot write a file beside itself automatically.</p>
+      </div>
+    </details>
+
+    <header class="appear mb-8 mt-10 flex flex-col gap-6 border-b border-[#d5dfd8] pb-8 md:flex-row md:items-end md:justify-between">
+      <div>
+        <div class="mb-3 text-xs font-bold uppercase tracking-[.16em] text-[#197c65]">Applying and tracking / 4.1</div>
+        <h1 class="text-4xl font-semibold tracking-[-.045em] md:text-5xl">Form answers<span class="text-[#197c65]">.</span></h1>
+        <p class="mt-3 max-w-xl text-sm leading-6 text-[#53635d]">Review what you have stored before any future form-filling step. An empty answer is never treated as a fact.</p>
+      </div>
+      <div class="flex flex-wrap gap-2 md:justify-end">
+        <button id="demoButton" type="button" class="action">Load fake demo</button>
+        <button id="testButton" type="button" class="action">Run self-test</button>
+        <label class="action cursor-pointer" for="uploadInput">Upload JSON</label>
+        <input id="uploadInput" type="file" accept=".json,application/json" class="hidden">
+        <button id="downloadButton" type="button" class="action action-primary">Download JSON</button>
+      </div>
+    </header>
+
+    <div id="feedback" class="mb-6 hidden border-l-4 px-4 py-3 text-sm leading-6" role="status" aria-live="polite"></div>
+
+    <div class="grid gap-8 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
+      <aside class="text-sm text-[#53635d]">
+        <div class="sticky top-6 border-t-2 border-[#197c65] pt-4">
+          <p class="text-xs font-bold uppercase tracking-[.15em] text-[#20302e]">How to use this</p>
+          <p class="mt-4 leading-6"><strong class="text-[#20302e]">Auto</strong> allows a known answer to be filled later.</p>
+          <p class="mt-3 leading-6"><strong class="text-[#20302e]">Ask</strong> leaves it for you to decide.</p>
+          <p class="mt-3 leading-6"><strong class="text-[#20302e]">Never</strong> means do not fill it.</p>
+          <p class="mt-6 border-t border-[#d5dfd8] pt-5 text-xs leading-5">Your answers stay in this browser tab until you download them. Closing or refreshing the tab loses unsaved edits. Only load files you trust.</p>
+        </div>
+      </aside>
+
+      <div id="sections" class="min-w-0"></div>
+    </div>
+
+    <footer class="mt-12 border-t border-[#d5dfd8] pt-5 text-xs leading-6 text-[#65736d]">
+      PIECE 4.1 only. No passwords, logins, or application submissions.
+    </footer>
+  </main>
+
+  <script>
+    // Every answer is kept in the same small, explicit format.
+    const GROUPS = [
+      { title: "Identity and contact", hint: "Basic details you choose to share.", keys: [
+        ["first_name", "First name"], ["last_name", "Last name"], ["full_name", "Full name"],
+        ["preferred_name", "Preferred name"], ["email", "Email"], ["phone", "Phone"],
+        ["phone_country_code", "Phone country code"], ["town_city", "Town / city"],
+        ["postcode", "Postcode"], ["country", "Country"], ["linkedin_url", "LinkedIn URL"],
+        ["personal_website", "Personal website"], ["github_url", "GitHub URL"]
+      ]},
+      { title: "Education", hint: "Education answers start on Ask, even when filled.", keys: [
+        ["university", "University"], ["degree", "Degree"], ["degree_subject", "Degree subject"],
+        ["grade_expected", "Expected grade"], ["graduation_month_year", "Graduation month and year"],
+        ["a_levels_summary", "A-levels summary"], ["ucas_points", "UCAS points"]
+      ]},
+      { title: "Work and availability", hint: "Availability is not assumed.", keys: [
+        ["earliest_start_date", "Earliest start date"], ["notice_period", "Notice period"],
+        ["willing_to_relocate", "Willing to relocate"], ["preferred_locations", "Preferred locations"]
+      ]},
+      { title: "Documents", hint: "Chosen per job, never stored in this profile.", documents: true },
+      { title: "Common answers", hint: "Only answers you have checked should be automatic.", keys: [
+        ["how_did_you_hear", "How did you hear about this role?"],
+        ["current_employer", "Current employer"], ["current_job_title", "Current job title"]
+      ]},
+      { title: "Sensitive answers", hint: "These always start on Ask. Confirm each field before allowing Auto.", sensitive: true, keys: [
+        ["right_to_work_uk", "Right to work in the UK"], ["requires_sponsorship", "Requires sponsorship"],
+        ["criminal_convictions", "Criminal convictions"], ["disability", "Disability or health"],
+        ["gender", "Gender"], ["ethnicity", "Ethnicity"],
+        ["sexual_orientation", "Sexual orientation"], ["religion", "Religion"],
+        ["age_or_dob", "Age or date of birth"], ["nationality", "Nationality"],
+        ["salary_expectation", "Salary expectation"]
+      ]},
+      { title: "Consent and declarations", hint: "Never automated, even if you have supplied an answer.", consent: true, keys: [
+        ["privacy_policy_agreement", "Privacy policy agreement"],
+        ["marketing_consent", "Marketing consent"],
+        ["terms_and_conditions", "Terms and conditions"],
+        ["confirm_above_is_true", "I confirm the above is true"]
+      ]}
+    ];
+    const ALL_FIELDS = GROUPS.flatMap(group => (group.keys || []).map(([key, label]) => ({ key, label, group })));
+    const SENSITIVE = new Set(ALL_FIELDS.filter(field => field.group.sensitive).map(field => field.key));
+    const CONSENT = new Set(ALL_FIELDS.filter(field => field.group.consent).map(field => field.key));
+    const CONTACT = new Set(GROUPS[0].keys.map(([key]) => key));
+    let profile = [];
+    // Confirmation is session-only: importing a file never silently confirms sensitive Auto policies.
+    let confirmedSensitive = new Set();
+
+    function makeDemoProfile() {
+      const fake = {
+        first_name: "Alex", last_name: "Example", full_name: "Alex Example",
+        email: "alex@example.invalid", town_city: "Exampletown", country: "United Kingdom",
+        university: "Example University", how_did_you_hear: "Job board"
+      };
+      return ALL_FIELDS.map(({ key, label }) => ({
+        key, label, value: fake[key] || "",
+        policy: CONSENT.has(key) ? "never" : CONTACT.has(key) && fake[key] ? "auto" : "ask",
+        note: ""
+      }));
+    }
+
+    function lookup(entries, key) {
+      const entry = entries.find(item => item.key === key);
+      return entry ? [entry.value, entry.policy] : ["", "ask"];
+    }
+
+    function validateApplyProfile(entries) {
+      const errors = [];
+      if (!Array.isArray(entries)) return ["Profile must be a JSON list of entries."];
+      const seen = new Set();
+      for (const entry of entries) {
+        if (!entry || typeof entry !== "object" || Array.isArray(entry)) { errors.push("Each entry must be an object."); continue; }
+        if (typeof entry.key !== "string" || !ALL_FIELDS.some(field => field.key === entry.key)) { errors.push("Unknown profile key."); continue; }
+        if (seen.has(entry.key)) errors.push(`Duplicate key: ${entry.key}.`);
+        seen.add(entry.key);
+        if (typeof entry.label !== "string" || typeof entry.value !== "string" || typeof entry.note !== "string") errors.push(`${entry.key}: label, value and note must be text.`);
+        if (!["auto", "ask", "never"].includes(entry.policy)) errors.push(`${entry.key}: invalid policy.`);
+        if (CONSENT.has(entry.key) && entry.policy !== "never") errors.push(`${entry.key}: consent must stay on never.`);
+        const value = typeof entry.value === "string" ? entry.value.trim() : "";
+        if (entry.key === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) errors.push("email: enter a valid email address.");
+        if (["phone", "phone_country_code"].includes(entry.key) && value && (!/^[+()\d\s-]+$/.test(value) || value.replace(/\D/g, "").length < 2)) errors.push(`${entry.key}: use a phone number with digits.`);
+        if (entry.key === "postcode" && value && !/^(GIR\s?0AA|(?:[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}))$/i.test(value)) errors.push("postcode: enter a UK postcode.");
+        if (entry.key === "graduation_month_year" && value && !/^(0?[1-9]|1[0-2])[/-]\d{4}$/.test(value)) errors.push("graduation_month_year: use MM/YYYY.");
+        if (entry.key === "earliest_start_date" && value && !/^\d{4}-\d{2}-\d{2}$/.test(value)) errors.push("earliest_start_date: use YYYY-MM-DD.");
+      }
+      for (const field of ALL_FIELDS) if (!seen.has(field.key)) errors.push(`Missing key: ${field.key}.`);
+      return errors;
+    }
+
+    function loadApplyProfile(text) {
+      const entries = JSON.parse(text);
+      const errors = validateApplyProfile(entries);
+      if (errors.length) throw new Error(errors.join("\n"));
+      // Ignore imported labels; only the known keys and their local labels are rendered.
+      return ALL_FIELDS.map(field => {
+        const entry = entries.find(item => item.key === field.key);
+        return { key: field.key, label: field.label, value: entry.value, policy: entry.policy, note: entry.note };
+      });
+    }
+
+    function saveApplyProfile(entries) {
+      const errors = validateApplyProfile(entries);
+      if (errors.length) throw new Error(errors.join("\n"));
+      const blob = new Blob([JSON.stringify(entries, null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "apply_profile.json";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+    }
+
+    function render() {
+      const sections = document.getElementById("sections");
+      sections.innerHTML = GROUPS.map((group, index) => `
+        <section class="appear mb-10" style="animation-delay:${Math.min(index * 45, 250)}ms">
+          <div class="mb-4 flex items-baseline justify-between gap-4 border-b border-[#bfcfc4] pb-3">
+            <div><h2 class="text-xl font-semibold tracking-[-.025em]">${escapeHtml(group.title)}</h2><p class="mt-1 text-xs leading-5 text-[#617168]">${escapeHtml(group.hint)}</p></div>
+            <span class="shrink-0 text-xs font-semibold text-[#739084]">${String(index + 1).padStart(2, "0")}</span>
+          </div>
+          ${group.documents ? `<div class="section-row py-4 text-sm leading-7 text-[#53635d]"><strong class="text-[#20302e]">CV path / Cover letter path</strong><br>Chosen per job. Not stored here.</div>` : group.keys.map(([key, label]) => {
+            const entry = profile.find(item => item.key === key);
+            const sensitive = !!group.sensitive;
+            const consent = !!group.consent;
+            const confirmed = confirmedSensitive.has(key);
+            return `<div class="section-row grid gap-2 py-4 md:grid-cols-[175px_minmax(0,1fr)_115px] md:gap-4">
+              <label for="value-${key}" class="pt-2 text-sm font-semibold leading-5">${escapeHtml(label)}</label>
+              <div>
+                <input id="value-${key}" data-key="${key}" data-part="value" class="field-input text-sm" type="text" autocomplete="off" value="${escapeHtml(entry.value)}" ${consent ? "disabled" : ""} placeholder="${consent ? "Not stored" : "Leave empty if unknown"}">
+                ${sensitive ? `<label class="mt-2 flex cursor-pointer items-start gap-2 text-xs leading-5 text-[#8c5033]"><input data-key="${key}" data-part="confirm" type="checkbox" class="mt-1 accent-[#176c58]" ${confirmed ? "checked" : ""}> <span>Setting this to auto means the tool will tick/answer this for you. You are legally responsible for the answer.</span></label>` : ""}
+                ${consent ? `<p class="mt-2 text-xs text-[#617168]">You answer this yourself on each form.</p>` : ""}
+              </div>
+              <div><label for="policy-${key}" class="sr-only">Policy for ${escapeHtml(label)}</label>
+                <select id="policy-${key}" data-key="${key}" data-part="policy" class="field-select text-sm" ${consent ? "disabled" : ""}>
+                  ${["auto", "ask", "never"].map(policy => `<option value="${policy}" ${entry.policy === policy ? "selected" : ""}>${policy[0].toUpperCase() + policy.slice(1)}</option>`).join("")}
+                </select></div>
+            </div>`;
+          }).join("")}
+        </section>`).join("");
+    }
+
+    function showFeedback(message, isError = false) {
+      const el = document.getElementById("feedback");
+      el.className = `mb-6 border-l-4 px-4 py-3 text-sm leading-6 whitespace-pre-line ${isError ? "border-[#b84b41] bg-[#fae9e6] text-[#843a33]" : "border-[#197c65] bg-[#e7f2ec] text-[#185943]"}`;
+      el.textContent = message;
+    }
+
+    document.getElementById("sections").addEventListener("input", event => {
+      const { key, part } = event.target.dataset;
+      if (!key || part !== "value") return;
+      profile.find(item => item.key === key).value = event.target.value;
+      event.target.removeAttribute("aria-invalid");
+    });
+    document.getElementById("sections").addEventListener("change", event => {
+      const { key, part } = event.target.dataset;
+      if (!key) return;
+      const entry = profile.find(item => item.key === key);
+      if (part === "confirm") {
+        if (event.target.checked) confirmedSensitive.add(key);
+        else { confirmedSensitive.delete(key); if (entry.policy === "auto") entry.policy = "ask"; }
+        render();
+      }
+      if (part === "policy") {
+        if (SENSITIVE.has(key) && event.target.value === "auto" && !confirmedSensitive.has(key)) {
+          entry.policy = "ask";
+          render();
+          showFeedback(`Confirm the warning for ${entry.label} before choosing Auto.`, true);
+          return;
+        }
+        entry.policy = event.target.value;
+      }
+    });
+
+    document.getElementById("demoButton").addEventListener("click", () => {
+      profile = makeDemoProfile();
+      confirmedSensitive.clear();
+      render();
+      showFeedback("Fake demo loaded: Alex Example, alex@example.invalid and Example University. No real details were used.");
+    });
+    document.getElementById("downloadButton").addEventListener("click", () => {
+      try {
+        saveApplyProfile(profile);
+        showFeedback("Downloaded apply_profile.json. Keep this file on your own machine; it may contain personal answers.");
+      } catch (error) { showFeedback(`Cannot download yet:\n${error.message}`, true); }
+    });
+    document.getElementById("uploadInput").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const imported = loadApplyProfile(await file.text());
+        profile = imported;
+        confirmedSensitive.clear();
+        // Imported Auto on sensitive answers is downgraded until each field is reconfirmed.
+        for (const entry of profile) if (SENSITIVE.has(entry.key) && entry.policy === "auto") entry.policy = "ask";
+        render();
+        showFeedback("Profile loaded. Sensitive Auto choices were changed to Ask until confirmed again.");
+      } catch (error) { showFeedback(`Could not load file:\n${error.message}`, true); }
+      event.target.value = "";
+    });
+
+    // Plain assertions keep this one file testable without a test framework.
+    function runSelfTest() {
+      let count = 0;
+      function check(condition, message) { if (!condition) throw new Error(message); count++; }
+      const demo = makeDemoProfile();
+      const changed = (key, changes) => demo.map(entry => entry.key === key ? { ...entry, ...changes } : { ...entry });
+      check(validateApplyProfile(demo).length === 0, "demo valid");
+      check(lookup(demo, "email")[0] === "alex@example.invalid", "email lookup");
+      check(lookup(demo, "not_a_key")[1] === "ask", "missing lookup asks");
+      check(lookup(demo, "first_name")[1] === "auto", "filled contact auto");
+      check(lookup(demo, "phone")[1] === "ask", "empty contact asks");
+      check(lookup(demo, "university")[1] === "ask", "education asks");
+      check(lookup(demo, "how_did_you_hear")[0] === "Job board", "common answer");
+      check(lookup(demo, "right_to_work_uk")[1] === "ask", "sensitive asks");
+      check(lookup(demo, "privacy_policy_agreement")[1] === "never", "consent never");
+      check(validateApplyProfile(changed("privacy_policy_agreement", { policy: "auto" })).length > 0, "consent auto rejected");
+      check(validateApplyProfile(changed("email", { value: "wrong" })).length > 0, "bad email rejected");
+      check(validateApplyProfile(changed("email", { value: "alex@example.invalid" })).length === 0, "good email accepted");
+      check(validateApplyProfile(changed("phone", { value: "call me" })).length > 0, "bad phone rejected");
+      check(validateApplyProfile(changed("phone", { value: "+44 7700 900000" })).length === 0, "good phone accepted");
+      check(validateApplyProfile(changed("postcode", { value: "not a postcode" })).length > 0, "bad postcode rejected");
+      check(validateApplyProfile(changed("postcode", { value: "SW1A 1AA" })).length === 0, "good postcode accepted");
+      check(validateApplyProfile(changed("graduation_month_year", { value: "13/2027" })).length > 0, "bad month rejected");
+      check(validateApplyProfile(changed("graduation_month_year", { value: "06/2027" })).length === 0, "good month accepted");
+      check(validateApplyProfile(changed("earliest_start_date", { value: "tomorrow" })).length > 0, "bad date rejected");
+      check(validateApplyProfile(changed("email", { policy: "maybe" })).length > 0, "bad policy rejected");
+      check(validateApplyProfile([...demo, { ...demo[0] }]).length > 0, "duplicate rejected");
+      check(validateApplyProfile(demo.slice(1)).length > 0, "missing key rejected");
+      check(loadApplyProfile(JSON.stringify(demo)).length === ALL_FIELDS.length, "JSON round trip");
+      return count;
+    }
+    document.getElementById("testButton").addEventListener("click", () => {
+      try { showFeedback(`SELFTEST PASSED (${runSelfTest()} checks). Browser download cannot verify an atomic filesystem save.`); }
+      catch (error) { showFeedback(`SELFTEST FAILED: ${error.message}`, true); }
+    });
+
+    profile = makeDemoProfile();
+    render();
+  </script>
+</body>
+</html>

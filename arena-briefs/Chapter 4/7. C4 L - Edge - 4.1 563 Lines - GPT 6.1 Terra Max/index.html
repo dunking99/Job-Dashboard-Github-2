@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+PIECE 4.1  -  CHAPTER 4: Applying and tracking
+REQUIREMENT: my stored answers for forms
+THIS FILE IS ONE STAND-ALONE PIECE. IT IS NOT AN APP.
+Runs alone: open index.html in a browser; use the demo and self-test controls.
+Depends on: nothing
+=====================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piece 4.1 | Application answers</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202d26;
+      --muted: #718078;
+      --deep-green: #254f3b;
+      --green: #356c50;
+      --line: #dde4de;
+      --paper: #f6f7f2;
+      --surface: #fff;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #85b49a; outline-offset: 3px; }
+    .page { width: min(1056px, calc(100% - 56px)); margin: 0 auto; padding: 28px 0 68px; }
+
+    .piece-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 17px 20px;
+      background: #e8f2e9;
+      border: 1px solid #ccdfd0;
+      border-left: 3px solid #638e70;
+      border-radius: 5px;
+      color: #315b3e;
+    }
+    .banner-mark {
+      flex: 0 0 auto;
+      width: 19px;
+      height: 19px;
+      margin-top: 1px;
+      border: 1.5px solid #72947a;
+      border-radius: 50%;
+      text-align: center;
+      font: 700 12px/17px var(--serif);
+    }
+    .piece-banner strong { display: block; font-size: 12px; letter-spacing: .025em; line-height: 1.5; }
+    .piece-banner p { margin: 3px 0 0; font-size: 12px; line-height: 1.55; color: #5c7863; }
+    .about { border-bottom: 1px solid var(--line); }
+    .about > summary, .policy-help > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      cursor: pointer;
+      list-style: none;
+      color: #53655a;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .about > summary { padding: 15px 2px; }
+    .tiny-chevron {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform .2s ease;
+      flex: 0 0 auto;
+    }
+    details[open] > summary .tiny-chevron { transform: rotate(225deg) translate(-2px, -1px); }
+    .about-copy, .policy-copy { padding: 0 2px 17px; font-size: 13px; line-height: 1.7; color: #627168; }
+    .about-copy p, .policy-copy p { margin: 0 0 7px; }
+    .text-button {
+      border: 0;
+      padding: 2px 0;
+      background: none;
+      color: var(--deep-green);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    #selftest-result { display: inline-block; margin-left: 11px; font-size: 12px; color: var(--deep-green); }
+
+    .intro { padding: 58px 2px 29px; animation: enter .55s ease both; }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: #718379;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: #202e25;
+      font: 400 clamp(41px, 5vw, 58px)/1.06 var(--serif);
+      letter-spacing: -.045em;
+    }
+    .intro-text { max-width: 620px; margin: 14px 0 0; color: #6b7a70; font-size: 15px; line-height: 1.65; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+    .button {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 15px;
+      border: 1px solid #d7e0d8;
+      border-radius: 5px;
+      background: #fff;
+      color: #3b5042;
+      font-size: 12px;
+      font-weight: 650;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); border-color: #a8beb0; background: #fbfdfb; }
+    .button.primary { background: var(--deep-green); border-color: var(--deep-green); color: #fff; }
+    .button.primary:hover { background: #32674a; border-color: #32674a; }
+    .button svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    .current-state { display: flex; align-items: flex-start; gap: 8px; margin: 17px 0 0; color: #7a8980; font-size: 12px; line-height: 1.5; }
+    .state-dot { width: 7px; height: 7px; margin-top: 5px; border-radius: 50%; background: #78a786; flex: 0 0 auto; }
+    .feedback {
+      margin: 0 2px 20px;
+      padding: 14px 16px;
+      border: 1px solid #dfcfb4;
+      border-left: 3px solid #b78d4d;
+      border-radius: 4px;
+      background: #fcf7eb;
+      color: #765a31;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .feedback[hidden] { display: none; }
+    .feedback p { margin: 0; font-weight: 650; }
+    .feedback ul { margin: 8px 0 0; padding-left: 19px; }
+    .policy-help { margin: 0 2px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .policy-help > summary { padding: 17px 0; font-size: 13px; color: #526558; }
+    .policy-copy strong { color: #385b43; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 43px 2px 18px; }
+    .section-heading h2 { margin: 0; font-size: 17px; letter-spacing: -.025em; }
+    .section-heading p { margin: 0; color: #91a096; font-size: 12px; text-align: right; }
+    .groups { animation: enter .65s .08s ease both; }
+    .group {
+      margin-bottom: 10px;
+      overflow: hidden;
+      border: 1px solid #e0e7e0;
+      border-radius: 6px;
+      background: var(--surface);
+      transition: border-color .2s ease;
+    }
+    .group:hover, .group[open] { border-color: #bfcfc2; }
+    .group > summary { display: flex; align-items: center; gap: 19px; min-height: 75px; padding: 17px 21px; cursor: pointer; list-style: none; }
+    .group-number { width: 28px; flex: 0 0 auto; color: #9aac9f; font: 400 14px var(--serif); }
+    .group-heading { flex: 1; min-width: 0; }
+    .group-heading strong { display: block; color: #34483a; font-size: 14px; line-height: 1.4; }
+    .group-heading span { display: block; margin-top: 3px; color: #98a69c; font-size: 12px; line-height: 1.45; }
+    .group > summary .tiny-chevron { margin-right: 3px; color: #829688; }
+    .group-body { padding: 27px 25px 30px 68px; border-top: 1px solid #edf1ed; }
+    .fields-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 25px; }
+    .field { min-width: 0; }
+    .field-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .field-label-row label { color: #405346; font-size: 12px; font-weight: 700; line-height: 1.4; }
+    .policy-label { color: #a0ada4; font-size: 10px; }
+    .answer-row { display: flex; gap: 7px; }
+    .answer-input, .policy-select, .note-input {
+      min-width: 0;
+      height: 40px;
+      border: 1px solid #dfe7e0;
+      border-radius: 4px;
+      background: #fff;
+      color: #35473b;
+      font-size: 13px;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .answer-input, .note-input { padding: 0 11px; }
+    .answer-input { width: 100%; flex: 1 1 auto; }
+    .answer-input::placeholder, .note-input::placeholder { color: #b2bdb5; }
+    .answer-input:focus, .policy-select:focus, .note-input:focus { border-color: #85ac90; outline: none; box-shadow: 0 0 0 3px #e4f0e6; }
+    .policy-select { width: 93px; flex: 0 0 93px; padding: 0 8px; color: #4f6656; background: #f8faf8; }
+    .policy-select:disabled { color: #859188; background: #f3f5f3; opacity: 1; }
+    .field-hint { margin: 7px 0 0; color: #97a49a; font-size: 11px; line-height: 1.5; }
+    .note-detail { margin-top: 8px; }
+    .note-detail > summary { width: fit-content; cursor: pointer; list-style: none; color: #98a79c; font-size: 11px; }
+    .note-detail > summary::before { content: "+"; margin-right: 5px; color: #6f9278; font-size: 13px; }
+    .note-detail[open] > summary::before { content: "-"; }
+    .note-input { width: 100%; margin-top: 8px; }
+    .sensitive-warning { margin: 0 0 9px; padding: 10px 11px; border-left: 2px solid #d7b478; background: #faf7ee; color: #806c47; font-size: 11px; line-height: 1.55; }
+    .confirm-label { display: flex; gap: 7px; align-items: flex-start; margin: 0 0 11px; color: #6d746a; font-size: 11px; line-height: 1.45; cursor: pointer; }
+    .confirm-label input { accent-color: var(--green); margin: 1px 0 0; flex: 0 0 auto; }
+    .document-row { display: flex; justify-content: space-between; gap: 15px; padding: 12px 0; border-bottom: 1px solid #eef2ee; color: #465b4b; font-size: 13px; }
+    .document-row:first-child { padding-top: 0; }
+    .document-row:last-child { padding-bottom: 0; border-bottom: 0; }
+    .document-row span:last-child { color: #92a096; font-size: 12px; text-align: right; }
+    .footer-note { display: flex; gap: 9px; align-items: flex-start; margin: 25px 2px 0; color: #93a097; font-size: 11px; line-height: 1.6; }
+    .footer-note svg { width: 14px; height: 14px; margin-top: 1px; flex: 0 0 auto; }
+    @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 680px) {
+      .page { width: min(100% - 32px, 1056px); padding-top: 16px; }
+      .intro { padding-top: 42px; }
+      .actions { gap: 8px; }
+      .button { padding: 0 12px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 5px; padding-top: 34px; }
+      .section-heading p { text-align: left; }
+      .group > summary { gap: 10px; padding: 15px; }
+      .group-number { width: 23px; }
+      .group-body { padding: 23px 15px; }
+      .fields-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="piece-banner">
+      <span class="banner-mark" aria-hidden="true">i</span>
+      <div>
+        <strong>PIECE 4.1 | CHAPTER 4 | My stored answers for forms</strong>
+        <p>Stand-alone piece. It is not the app. It does only this one requirement.</p>
+      </div>
+    </div>
+
+    <details class="about">
+      <summary>What this piece does / does not do <span class="tiny-chevron" aria-hidden="true"></span></summary>
+      <div class="about-copy">
+        <p>Keep the answers you choose to reuse and choose whether each one is automatic, asks you, or is never filled.</p>
+        <p>It does not open application forms, apply for jobs, submit anything, or ask for passwords.</p>
+        <button class="text-button" type="button" id="selftest-button">Run browser self-test</button><output id="selftest-result" aria-live="polite"></output>
+      </div>
+    </details>
+
+    <main>
+      <header class="intro">
+        <p class="eyebrow">Chapter 04 / Applying and tracking</p>
+        <h1>Application answers<span style="color:#81a88a">.</span></h1>
+        <p class="intro-text">Keep your reusable details in one place, with a clear choice about who answers each field.</p>
+        <div class="actions">
+          <button class="button" type="button" id="blank-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            Start blank
+          </button>
+          <button class="button" type="button" id="demo-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7 7 0 1 1-2-5l3 2"></path></svg>
+            Load fake demo
+          </button>
+          <button class="button" type="button" id="upload-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4"></path><path d="M5 15v4h14v-4"></path></svg>
+            Upload JSON
+          </button>
+          <input id="upload-input" type="file" accept=".json,application/json" hidden>
+          <button class="button primary" type="button" id="download-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4"></path><path d="M5 16v3h14v-3"></path></svg>
+            Download JSON
+          </button>
+        </div>
+        <p class="current-state"><span class="state-dot" aria-hidden="true"></span><span id="current-state" aria-live="polite">Showing fake demo data. Start blank for your own answers.</span></p>
+      </header>
+
+      <div id="feedback" class="feedback" role="alert" hidden></div>
+
+      <details class="policy-help">
+        <summary>What auto / ask / never mean <span class="tiny-chevron" aria-hidden="true"></span></summary>
+        <div class="policy-copy">
+          <p><strong>Auto:</strong> the exact saved answer may be filled by a later piece.</p>
+          <p><strong>Ask:</strong> you decide or answer yourself. <strong>Never:</strong> do not fill it automatically.</p>
+          <p>Sensitive answers need your confirmation before auto. Consent is always never; documents are chosen per job.</p>
+        </div>
+      </details>
+
+      <div class="section-heading">
+        <h2>Your profile details</h2>
+        <p>Open a section to review or change its answers.</p>
+      </div>
+      <div class="groups" id="groups"></div>
+
+      <p class="footer-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+        This browser page does not save or send your answers automatically. Your browser chooses where to put a downloaded file.
+      </p>
+      <noscript>Enable JavaScript to edit and download the profile.</noscript>
+    </main>
+  </div>
+
+  <script>
+    // This browser version uses the same simple JSON format as the stand-alone Python piece.
+    const UNKNOWN = "_unknown_";
+    const GROUPS = [
+      { title: "Identity and contact", description: "Basic details you may want to reuse.", kind: "identity", fields: [
+        ["first_name", "First name"], ["last_name", "Last name"], ["full_name", "Full name"],
+        ["preferred_name", "Preferred name"], ["email", "Email"], ["phone", "Phone"],
+        ["phone_country_code", "Phone country code"], ["town_city", "Town / city"], ["postcode", "Postcode"],
+        ["country", "Country"], ["linkedin_url", "LinkedIn URL"], ["personal_website", "Personal website"], ["github_url", "GitHub URL"]
+      ]},
+      { title: "Education", description: "Your education and qualifications.", fields: [
+        ["university", "University"], ["degree", "Degree"], ["degree_subject", "Degree subject"],
+        ["grade_expected", "Expected grade"], ["graduation_month_year", "Graduation month and year"],
+        ["a_levels_summary", "A-levels summary"], ["ucas_points", "UCAS points"]
+      ]},
+      { title: "Work and availability", description: "When and where you are available.", fields: [
+        ["earliest_start_date", "Earliest start date"], ["notice_period", "Notice period"],
+        ["willing_to_relocate", "Willing to relocate"], ["preferred_locations", "Preferred locations"]
+      ]},
+      { title: "Documents", description: "CV and cover letter are chosen for each job.", kind: "documents", fields: [] },
+      { title: "Common answers", description: "Other answers that may come up.", fields: [
+        ["how_did_you_hear", "How did you hear about this job?"],
+        ["current_employer", "Current employer"], ["current_job_title", "Current job title"]
+      ]},
+      { title: "Sensitive answers", description: "These are yours to control and default to ask.", kind: "sensitive", fields: [
+        ["right_to_work_uk", "Right to work in the UK"], ["requires_sponsorship", "Requires sponsorship"],
+        ["criminal_convictions", "Criminal convictions"], ["disability", "Disability"], ["gender", "Gender"],
+        ["ethnicity", "Ethnicity"], ["sexual_orientation", "Sexual orientation"], ["religion", "Religion"],
+        ["age_or_dob", "Age or date of birth"], ["nationality", "Nationality"], ["salary_expectation", "Salary expectation"]
+      ]},
+      { title: "Consent and declarations", description: "Always left for you to decide yourself.", kind: "consent", fields: [
+        ["privacy_policy_agreement", "Privacy policy agreement"], ["marketing_consent", "Marketing consent"],
+        ["terms_and_conditions", "Terms and conditions"], ["confirm_above_true", "I confirm the above is true"]
+      ]}
+    ];
+    const LABELS = new Map(GROUPS.flatMap(group => group.fields));
+    const IDENTITY = new Set(GROUPS.find(group => group.kind === "identity").fields.map(field => field[0]));
+    const SENSITIVE = new Set(GROUPS.find(group => group.kind === "sensitive").fields.map(field => field[0]));
+    const CONSENT = new Set(GROUPS.find(group => group.kind === "consent").fields.map(field => field[0]));
+    const DATES = new Set(["earliest_start_date", "graduation_month_year"]);
+    const WARNING = "Setting this to auto means the tool will tick/answer this for you. You are legally responsible for the answer.";
+
+    const groupsElement = document.getElementById("groups");
+    const stateElement = document.getElementById("current-state");
+    const feedbackElement = document.getElementById("feedback");
+    const uploadInput = document.getElementById("upload-input");
+    let profile = newProfile(true);
+    let source = "demo";
+    let dirty = false;
+    let manualPolicy = new Set();
+    let confirmedSensitive = new Set();
+
+    function known(value) {
+      return typeof value === "string" && value.trim() !== "" && value.trim() !== UNKNOWN;
+    }
+
+    function isIsoDate(value) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+      if (!match) return false;
+      const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
+      const date = new Date(0);
+      date.setUTCFullYear(year, month - 1, day);
+      return year > 0 && date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+    }
+
+    function newProfile(demo) {
+      const examples = demo ? {
+        first_name: "Alex", last_name: "Example", full_name: "Alex Example",
+        email: "alex@example.invalid", university: "Example University"
+      } : {};
+      return { answers: Array.from(LABELS, ([key, label]) => {
+        let value = Object.prototype.hasOwnProperty.call(examples, key) ? examples[key] : (DATES.has(key) ? "" : UNKNOWN);
+        if (key === "how_did_you_hear") value = "Job board";
+        let policy = IDENTITY.has(key) && known(value) ? "auto" : "ask";
+        if (CONSENT.has(key)) policy = "never";
+        return { key, label, value, policy, note: "" };
+      }) };
+    }
+
+    function lookup(data, key) {
+      const entry = data && Array.isArray(data.answers) ? data.answers.find(answer => answer && answer.key === key) : null;
+      if (!entry || typeof entry.value !== "string" || !["auto", "ask", "never"].includes(entry.policy)) {
+        return [DATES.has(key) ? "" : UNKNOWN, "ask"];
+      }
+      return [entry.value, CONSENT.has(key) ? "never" : entry.policy];
+    }
+
+    // Validation checks the shape and the supplied answer, but never invents a value.
+    function validateProfile(data) {
+      if (!data || typeof data !== "object" || Array.isArray(data) || !Array.isArray(data.answers)) {
+        return ["The profile must be a JSON object with an answers list."];
+      }
+      if (Object.keys(data).length !== 1) return ["The profile can only contain the answers list; no extra data is discarded."];
+      const problems = [];
+      const seen = new Set();
+      for (const entry of data.answers) {
+        if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+          problems.push("Each answer must be an object.");
+          continue;
+        }
+        const expected = ["key", "label", "value", "policy", "note"];
+        if (Object.keys(entry).length !== expected.length || !expected.every(name => Object.prototype.hasOwnProperty.call(entry, name))) {
+          problems.push("Each answer must contain only key, label, value, policy and note.");
+        }
+        const key = entry.key;
+        if (typeof key !== "string" || !LABELS.has(key)) {
+          problems.push("An answer has an unknown key; documents are chosen per job.");
+          continue;
+        }
+        const label = LABELS.get(key);
+        if (seen.has(key)) { problems.push(label + " appears more than once."); continue; }
+        seen.add(key);
+        if (entry.label !== label) problems.push(label + ": the label does not match the key.");
+        if (typeof entry.value !== "string") { problems.push(label + ": the value must be text."); continue; }
+        if (typeof entry.note !== "string") problems.push(label + ": the note must be text.");
+        if (!["auto", "ask", "never"].includes(entry.policy)) problems.push(label + ": policy must be auto, ask or never.");
+        if (CONSENT.has(key) && entry.policy !== "never") problems.push(label + ": consent and declarations must always be never.");
+        if (entry.policy === "auto" && !known(entry.value)) problems.push(label + ": an automatic answer cannot be empty.");
+        if (DATES.has(key) && !known(entry.value) && entry.value !== "") problems.push(label + ": an unknown date must be empty.");
+        if (!DATES.has(key) && !known(entry.value) && entry.value !== UNKNOWN) problems.push(label + ": unknown text must be " + UNKNOWN + ".");
+        if (!known(entry.value)) continue;
+        const value = entry.value;
+        if (key === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) problems.push("Email: enter an address in the form name@example.invalid.");
+        if (key === "phone") {
+          const digits = value.replace(/\D/g, "");
+          if (!/^\+?[0-9 ()-]+$/.test(value) || digits.length < 7 || digits.length > 15) problems.push("Phone: use 7 to 15 digits, with optional spaces or punctuation.");
+        }
+        if (key === "phone_country_code" && !/^\+?[0-9]{1,4}$/.test(value)) problems.push("Phone country code: use 1 to 4 digits, optionally starting with +.");
+        if (key === "postcode" && !/^(?:GIR\s*0AA|[A-Z]{1,2}[0-9][A-Z0-9]?\s*[0-9][A-Z]{2})$/i.test(value)) problems.push("Postcode: enter a UK postcode-shaped value, such as ZZ1 1ZZ.");
+        if (key === "graduation_month_year" && (!/^[0-9]{4}-(?:0[1-9]|1[0-2])$/.test(value) || value.startsWith("0000-"))) problems.push("Graduation month and year: use YYYY-MM.");
+        if (key === "earliest_start_date" && !isIsoDate(value)) problems.push("Earliest start date: use a real date in YYYY-MM-DD form.");
+        if (key === "age_or_dob" && /[0-9]/.test(value)) {
+          const age = /^[0-9]{1,3}(?:\s*-\s*[0-9]{1,3}|\+)?(?:\s+years?)?$/i.test(value);
+          if (!age && !isIsoDate(value)) problems.push("Age or date of birth: use an age, an age range, or a real YYYY-MM-DD date.");
+        }
+      }
+      for (const [key, label] of LABELS) if (!seen.has(key)) problems.push(label + " is missing from the profile.");
+      return problems;
+    }
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function markEdited() {
+      dirty = true;
+      if (source === "demo") {
+        stateElement.textContent = "Demo profile edited. Download saves a demo file; start blank for your own answers.";
+      } else {
+        source = "edited";
+        stateElement.textContent = "Edited in this browser. Download the JSON to keep these changes.";
+      }
+      feedbackElement.hidden = true;
+    }
+
+    function setManualPolicies() {
+      manualPolicy = new Set();
+      for (const entry of profile.answers) {
+        const defaultPolicy = IDENTITY.has(entry.key) && known(entry.value) ? "auto" : "ask";
+        if (entry.policy !== defaultPolicy) manualPolicy.add(entry.key);
+      }
+    }
+
+    function showProblems(title, problems) {
+      feedbackElement.replaceChildren(element("p", "", title));
+      if (problems.length) {
+        const list = element("ul");
+        for (const problem of problems) list.append(element("li", "", problem));
+        feedbackElement.append(list);
+      }
+      feedbackElement.hidden = false;
+      feedbackElement.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // Only the user can confirm sensitive auto; changing the answer removes that confirmation.
+    function makeField(key, label) {
+      const entry = profile.answers.find(answer => answer.key === key);
+      const field = element("div", "field");
+      const labelRow = element("div", "field-label-row");
+      const fieldLabel = element("label", "", label);
+      fieldLabel.htmlFor = "answer-" + key;
+      labelRow.append(fieldLabel, element("span", "policy-label", "Policy"));
+      field.append(labelRow);
+
+      let confirmation = null;
+      let pendingConfirmation = null;
+      if (SENSITIVE.has(key)) {
+        field.append(element("p", "sensitive-warning", WARNING));
+        const confirmationLabel = element("label", "confirm-label");
+        confirmation = element("input");
+        confirmation.type = "checkbox";
+        confirmation.setAttribute("aria-label", "Confirm " + label + " may be filled automatically");
+        confirmation.checked = confirmedSensitive.has(key);
+        confirmationLabel.append(confirmation, element("span", "", "I confirm this exact answer may be filled automatically."));
+        field.append(confirmationLabel);
+        pendingConfirmation = element("p", "field-hint", "This saved auto answer needs confirmation before downloading.");
+        field.append(pendingConfirmation);
+      }
+
+      const row = element("div", "answer-row");
+      const input = element("input", "answer-input");
+      input.id = "answer-" + key;
+      input.type = key === "email" ? "email" : "text";
+      input.autocomplete = "off";
+      input.placeholder = key === "graduation_month_year" ? "YYYY-MM" : key === "earliest_start_date" ? "YYYY-MM-DD" : "Add an answer";
+      input.value = entry.value === UNKNOWN ? "" : entry.value;
+      if (key === "phone" || key === "phone_country_code") input.inputMode = "tel";
+
+      const select = element("select", "policy-select");
+      select.setAttribute("aria-label", "Policy for " + label);
+      for (const policy of ["auto", "ask", "never"]) {
+        const option = element("option", "", policy.charAt(0).toUpperCase() + policy.slice(1));
+        option.value = policy;
+        select.append(option);
+      }
+      const autoOption = select.options[0];
+      function updateAutoOption() {
+        autoOption.disabled = !known(entry.value) || (confirmation !== null && !confirmation.checked);
+        select.value = entry.policy;
+        if (pendingConfirmation) pendingConfirmation.hidden = entry.policy !== "auto" || confirmation.checked;
+      }
+      select.disabled = CONSENT.has(key);
+      updateAutoOption();
+      row.append(input, select);
+      field.append(row);
+
+      if (key === "graduation_month_year") field.append(element("p", "field-hint", "Use YYYY-MM; leave blank if unknown."));
+      if (key === "earliest_start_date") field.append(element("p", "field-hint", "Use YYYY-MM-DD; leave blank if unknown."));
+      if (key === "age_or_dob") field.append(element("p", "field-hint", "Use an age, range, text-only choice, or YYYY-MM-DD date."));
+
+      const noteDetails = element("details", "note-detail");
+      const noteSummary = element("summary", "", entry.note ? "Note added" : "Add an optional note");
+      const noteInput = element("input", "note-input");
+      noteInput.type = "text";
+      noteInput.placeholder = "Optional note";
+      noteInput.value = entry.note;
+      noteInput.setAttribute("aria-label", "Note for " + label);
+      noteInput.addEventListener("input", () => {
+        entry.note = noteInput.value;
+        noteSummary.textContent = entry.note ? "Note added" : "Add an optional note";
+        markEdited();
+      });
+      noteDetails.append(noteSummary, noteInput);
+      field.append(noteDetails);
+
+      input.addEventListener("input", () => {
+        const value = input.value;
+        const nextValue = value.trim() ? value : (DATES.has(key) ? "" : UNKNOWN);
+        const changed = nextValue !== entry.value;
+        entry.value = nextValue;
+        if (changed && confirmation) {
+          confirmation.checked = false;
+          confirmedSensitive.delete(key);
+          if (entry.policy === "auto") entry.policy = "ask";
+        } else if (IDENTITY.has(key) && !manualPolicy.has(key)) {
+          entry.policy = known(entry.value) ? "auto" : "ask";
+        }
+        if (!known(entry.value) && entry.policy === "auto") entry.policy = "ask";
+        updateAutoOption();
+        markEdited();
+      });
+      select.addEventListener("change", () => {
+        entry.policy = select.value;
+        manualPolicy.add(key);
+        updateAutoOption();
+        markEdited();
+      });
+      if (confirmation) confirmation.addEventListener("change", () => {
+        if (confirmation.checked) confirmedSensitive.add(key);
+        else confirmedSensitive.delete(key);
+        if (!confirmation.checked && entry.policy === "auto") entry.policy = "ask";
+        updateAutoOption();
+        markEdited();
+      });
+      return field;
+    }
+
+    function renderProfile() {
+      groupsElement.replaceChildren();
+      GROUPS.forEach((group, index) => {
+        const section = element("details", "group");
+        section.open = index === 0;
+        const summary = element("summary");
+        const number = element("span", "group-number", String(index + 1).padStart(2, "0"));
+        number.setAttribute("aria-hidden", "true");
+        const heading = element("span", "group-heading");
+        heading.append(element("strong", "", group.title), element("span", "", group.description));
+        const chevron = element("span", "tiny-chevron");
+        chevron.setAttribute("aria-hidden", "true");
+        summary.append(number, heading, chevron);
+        section.append(summary);
+        const body = element("div", "group-body");
+        if (group.kind === "documents") {
+          for (const label of ["CV", "Cover letter"]) {
+            const row = element("div", "document-row");
+            row.append(element("span", "", label), element("span", "", "Chosen per job, not stored here"));
+            body.append(row);
+          }
+        } else {
+          const grid = element("div", "fields-grid");
+          for (const [key, label] of group.fields) grid.append(makeField(key, label));
+          body.append(grid);
+        }
+        section.append(body);
+        groupsElement.append(section);
+      });
+    }
+
+    document.getElementById("blank-button").addEventListener("click", () => {
+      if (dirty && !window.confirm("Replace your unsaved answers with a blank profile?")) return;
+      profile = newProfile(false);
+      source = "blank";
+      dirty = false;
+      confirmedSensitive.clear();
+      setManualPolicies();
+      feedbackElement.hidden = true;
+      stateElement.textContent = "Blank profile loaded. The Job board default still asks you. Nothing has been saved.";
+      renderProfile();
+    });
+
+    document.getElementById("demo-button").addEventListener("click", () => {
+      if (dirty && !window.confirm("Replace your unsaved answers with fake demo data?")) return;
+      profile = newProfile(true);
+      source = "demo";
+      dirty = false;
+      confirmedSensitive.clear();
+      setManualPolicies();
+      feedbackElement.hidden = true;
+      stateElement.textContent = "Showing fake demo data. Start blank for your own answers.";
+      renderProfile();
+    });
+
+    document.getElementById("upload-button").addEventListener("click", () => {
+      if (dirty && !window.confirm("Replace your unsaved answers with a profile from a file?")) return;
+      uploadInput.value = "";
+      uploadInput.click();
+    });
+
+    uploadInput.addEventListener("change", async () => {
+      if (!uploadInput.files.length) return;
+      try {
+        const imported = JSON.parse(await uploadInput.files[0].text());
+        const problems = validateProfile(imported);
+        if (problems.length) { showProblems("This profile was not loaded:", problems); return; }
+        profile = imported;
+        source = "upload";
+        dirty = false;
+        confirmedSensitive.clear();
+        setManualPolicies();
+        feedbackElement.hidden = true;
+        const pending = profile.answers.filter(entry => SENSITIVE.has(entry.key) && entry.policy === "auto").length;
+        stateElement.textContent = pending
+          ? "Profile loaded. Reconfirm each saved sensitive auto answer before downloading."
+          : "Profile loaded from your chosen file. Nothing has been saved.";
+        renderProfile();
+      } catch (error) {
+        showProblems("This file could not be read as a JSON profile. Nothing was changed.", []);
+      }
+    });
+
+    document.getElementById("download-button").addEventListener("click", () => {
+      const problems = validateProfile(profile);
+      for (const entry of profile.answers) {
+        if (SENSITIVE.has(entry.key) && entry.policy === "auto" && !confirmedSensitive.has(entry.key)) {
+          problems.push(entry.label + ": confirm this exact automatic answer before downloading.");
+        }
+      }
+      if (problems.length) { showProblems("Please correct these fields before downloading:", problems); return; }
+      const filename = source === "demo" ? "apply_profile_demo.json" : "apply_profile.json";
+      const blob = new Blob([JSON.stringify(profile, null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = element("a");
+      link.href = url;
+      link.download = filename;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      dirty = false;
+      feedbackElement.hidden = true;
+      stateElement.textContent = "Download started: " + filename + ". Your browser chooses the save location.";
+    });
+
+    document.getElementById("selftest-button").addEventListener("click", () => {
+      const result = document.getElementById("selftest-result");
+      try {
+        const test = (condition, message) => { if (!condition) throw new Error(message); };
+        const demo = newProfile(true);
+        const blank = newProfile(false);
+        const changed = (key, value, policy) => {
+          const copy = JSON.parse(JSON.stringify(demo));
+          const entry = copy.answers.find(answer => answer.key === key);
+          if (value !== null) entry.value = value;
+          if (policy !== null) entry.policy = policy;
+          return copy;
+        };
+        test(validateProfile(blank).length === 0, "blank profile");
+        test(validateProfile(demo).length === 0, "demo profile");
+        test(lookup(blank, "first_name")[1] === "ask", "empty identity");
+        test(lookup(demo, "first_name")[1] === "auto", "filled identity");
+        test(lookup(demo, "university")[1] === "ask", "education policy");
+        test(lookup(blank, "how_did_you_hear")[0] === "Job board", "default answer");
+        test(Array.from(SENSITIVE).every(key => lookup(demo, key)[1] === "ask"), "sensitive defaults");
+        test(Array.from(CONSENT).every(key => lookup(demo, key)[1] === "never"), "consent defaults");
+        test(lookup(demo, "missing")[1] === "ask", "missing lookup");
+        test(lookup(demo, "cv_path")[1] === "ask", "documents are per job");
+        test(validateProfile(changed("privacy_policy_agreement", "Yes", "auto")).length > 0, "consent cannot be auto");
+        test(validateProfile(changed("marketing_consent", "Yes", "ask")).length > 0, "consent must be never");
+        test(validateProfile(changed("email", "bad", null)).length > 0, "bad email");
+        test(validateProfile(changed("email", "alex@example.invalid", null)).length === 0, "valid email");
+        test(validateProfile(changed("phone", "12x45", null)).length > 0, "bad phone");
+        test(validateProfile(changed("phone", "+44 7700 900123", null)).length === 0, "valid phone");
+        test(validateProfile(changed("postcode", "bad", null)).length > 0, "bad postcode");
+        test(validateProfile(changed("postcode", "ZZ1 1ZZ", null)).length === 0, "valid postcode shape");
+        test(validateProfile(changed("graduation_month_year", "2027-13", null)).length > 0, "bad month");
+        test(validateProfile(changed("graduation_month_year", "2027-06", null)).length === 0, "valid month");
+        test(validateProfile(changed("earliest_start_date", "2027-02-29", null)).length > 0, "bad date");
+        test(validateProfile(changed("earliest_start_date", "2028-02-29", null)).length === 0, "leap date");
+        test(validateProfile(changed("email", UNKNOWN, "auto")).length > 0, "auto needs a value");
+        test(validateProfile(changed("graduation_month_year", UNKNOWN, null)).length > 0, "unknown date is empty");
+        test(validateProfile(changed("phone", "   ", null)).length > 0, "unknown text uses its marker");
+        test(validateProfile(changed("earliest_start_date", "   ", null)).length > 0, "unknown dates are empty");
+        test(validateProfile(changed("age_or_dob", "25-34", null)).length === 0, "age range");
+        test(validateProfile(changed("age_or_dob", "2000-02-29", null)).length === 0, "date of birth");
+        test(validateProfile(changed("age_or_dob", "29/02/2000", null)).length > 0, "date of birth must be ISO");
+        const extra = JSON.parse(JSON.stringify(demo));
+        extra.unexpected = "not discarded";
+        test(validateProfile(extra).length > 0, "unexpected profile data is not silently discarded");
+        result.textContent = "SELFTEST PASSED";
+      } catch (error) {
+        result.textContent = "SELFTEST FAILED: " + error.message;
+      }
+    });
+
+    setManualPolicies();
+    renderProfile();
+  </script>
+</body>
+</html>
