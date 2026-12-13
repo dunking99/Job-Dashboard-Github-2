@@ -23,12 +23,13 @@
 .jd .a{display:flex;align-items:center;gap:10px;color:#e4e1ff;font-weight:500;white-space:nowrap}
 .jd .a select{font:600 14px system-ui,sans-serif;color:#1d1a4d;background:#fff;border:1px solid #cfcaf7;border-radius:999px;padding:8px 34px 8px 14px}
 </style>
-<div class="jd"><div class="b"><span class="k"><i></i><i></i><i></i></span><a class="n" href="http://127.0.0.1:7600/">Job Dashboard</a></div><div class="ts"><a class="t on" href="http://127.0.0.1:7600/">Home</a><a class="t" href="http://127.0.0.1:7600/open/jobs">Jobs</a><a class="t" href="http://127.0.0.1:7600/open/graduate-radar">Graduate Radar</a><span class="t">Application Tracker</span><span class="t">CV Lab</span><a class="t" href="http://127.0.0.1:7600/open/interview">Interview</a><a class="t" href="http://127.0.0.1:7600/open/companies">Companies</a><span class="t">Control Panel</span></div><label class="a">AI account <select id="account" disabled><option value="">Automatic</option></select><span id="account-note" role="status"></span></label></div>
+<div class="jd"><div class="b"><span class="k"><i></i><i></i><i></i></span><a class="n" href="http://127.0.0.1:7600/">Job Dashboard</a></div><div class="ts"><a class="t on" href="http://127.0.0.1:7600/">Home</a><a class="t" href="http://127.0.0.1:7600/open/jobs">Jobs</a><a class="t" href="http://127.0.0.1:7600/open/jobs-in">Jobs In</a><a class="t" href="http://127.0.0.1:7600/open/graduate-radar">Graduate Radar</a><span class="t">Application Tracker</span><span class="t">CV Lab</span><a class="t" href="http://127.0.0.1:7600/open/interview">Interview</a><a class="t" href="http://127.0.0.1:7600/open/companies">Companies</a><span class="t">Control Panel</span></div><label class="a">AI account <select id="account" disabled><option value="">Automatic</option></select><span id="account-note" role="status"></span></label></div>
 <div class="app">
   <aside class="rail">
     <nav class="opts" aria-label="Sections">
       <div class="opt on" style="--h:75" aria-current="page"><span class="dot"></span>Home</div>
       <a class="opt" style="--h:20" href="open/jobs"><span class="dot"></span>Jobs</a>
+      <a class="opt" style="--h:95" href="open/jobs-in"><span class="dot"></span>Jobs In</a>
       <a class="opt" style="--h:150" href="open/graduate-radar"><span class="dot"></span>Graduate Radar</a>
       <div class="opt" style="--h:290"><span class="dot"></span>Application Tracker</div>
       <div class="opt" style="--h:190"><span class="dot"></span>CV Lab</div>
@@ -59,6 +60,7 @@
         <div class="row"><span class="tick"></span><span class="name">Site name</span><span class="meta">job count · last updated</span><span class="mini">Update</span></div>
       </section>
       <div class="stack">
+        <section class="card box" aria-labelledby="jobs-in-card"><h3 id="jobs-in-card">Jobs In</h3><p>See every job site, update some or all, pause and resume, and find out what is wrong.</p><p><a class="button primary" href="open/jobs-in">Open Jobs In</a></p></section>
         <section class="card box"><h3>Needs you</h3><p>For example: open a Chrome window, or paste a script</p></section>
         <section class="card box tall"><h3>Progress</h3><p>What is running, finished or failed</p></section>
         <div class="later">

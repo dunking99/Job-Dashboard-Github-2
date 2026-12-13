@@ -25,6 +25,7 @@ PORT = 7600
 # Sidebar buttons that open another app: name -> (folder or launcher next to this one, port).
 APPS = {
     "jobs": ("finders/all_sites", 7507),
+    "jobs-in": ("jobs_in", 7640),
     "interview": ("gym", 7610),
     "graduate-radar": ("radar", 7620),
     "companies": ("dossiers", 7630),
