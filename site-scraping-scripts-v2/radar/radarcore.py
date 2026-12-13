@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 APP_KEY = "radar"
-DEFAULT_PORT = 8620
+DEFAULT_PORT = 7620
 DB_TIMEOUT = 5.0            # seconds to wait for a locked job database
 FULL_RESCAN_DAYS = 7        # a full re-read of each database at least this often
 

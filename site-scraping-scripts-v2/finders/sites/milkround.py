@@ -1,7 +1,7 @@
 # Job Finder for Milkround: the same local web app as ../finder (Bright Network) and ../finder_unihub, showing the
 # Milkround jobs.
 #
-# Run:  python ../server.py milkround        (then open http://127.0.0.1:8510)
+# Run:  python ../server.py milkround        (then open http://127.0.0.1:7510)
 # The page needs nothing installed (Python's standard library only) and reads milkround/milkround.sqlite read-only.
 # The "Update jobs" button runs milkround/milkround_full.py (a copy of milkround.py, which is unchanged) in Milkround's own
 # Chrome (port 9223), which this server opens by itself if it is not open. It needs playwright (in venv-mac / venv).
@@ -14,7 +14,7 @@
 # =============================================================== SITE: Milkround
 LABEL = "Milkround"
 SOURCE = "milkround"
-PORT = int(os.environ.get("FINDER_PORT", "8510"))
+PORT = int(os.environ.get("FINDER_PORT", "7510"))
 SITE_DIR = ROOT / "milkround"
 DB_PATH = Path(os.environ.get("MILKROUND_DB") or SITE_DIR / "milkround.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_milkround.sqlite")   # your ratings, kept apart from the other finders'

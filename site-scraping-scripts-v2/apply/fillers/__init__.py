@@ -20,11 +20,46 @@ MODULES = {
     "NHS Jobs": "nhsjobs", "Trac": "trac", "Eploy": "eploy", "iTrent": "itrent", "EPSO": "epso", "UN Inspira": "inspira",
     "JobTrain": "jobtrain", "Jobs Go Public": "jobsgopublic", "Eightfold": "eightfold",
     "Greenhouse": "greenhouse",
+    "Jobvite": "jobvite",
+    "Tribepad": "tribepad",
+    "JazzHR": "jazzhr",
+    "Breezy": "breezy",
+    "Personio": "personio",
+    "Dayforce": "dayforce",
+    "UKG": "ukg",
+    "BrassRing": "brassring",
+    "Cornerstone": "cornerstone",
+    "HiBob": "hibob",
+    "TalentLink": "talentlink",
+    "PageUp": "pageup",
+    "Zoho Recruit": "zoho",
+    "Phenom": "phenom",
+    "HireHive": "hirehive",
+    "Rippling": "rippling",
+    "Cezanne": "cezanne",
+    "Webrecruit": "webrecruit",
+    "Kallidus": "kallidus",
+    "TARGETconnect": "targetconnect",
+    "HireRoad": "hireroad",
+    "People HR": "peoplehr",
+    "ContactHR": "contacthr",
+    "JOIN": "join",
+    "Avature": "avature",
+    "BambooHR": "bamboohr", "Recruitee": "recruitee", "Employer link": "employer", "Taleo": "oracle",
 }
+
+# Platform names from portals.sqlite that are NOT an application system but a board / unknown link: the employer module
+# presses Apply, follows the link and hands over to the right filler (or fills a plain form).
+BOARD_PREFIXES = ("Unknown (", "Employer site", "Board link", "On the board:")
 
 
 def name_for(platform):
-    return MODULES.get(platform or "")
+    platform = platform or ""
+    if platform in MODULES:
+        return MODULES[platform]
+    if platform == "" or platform.startswith(BOARD_PREFIXES):
+        return "employer"
+    return None
 
 
 def get(platform):
@@ -34,3 +69,11 @@ def get(platform):
 
 def supported():
     return sorted(set(MODULES))
+
+
+def modules():
+    """{module file name: [platform names that use it]} (Oracle and Taleo share a module, so do the Milkround names)."""
+    out = {}
+    for plat, m in MODULES.items():
+        out.setdefault(m, []).append(plat)
+    return out

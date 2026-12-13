@@ -19,7 +19,7 @@ You cannot see my computer, my files or any web page of mine. What you need to c
 
 - Python **standard library only** (no pip, no build step). Python 3.10 to 3.15, macOS (main) and Windows.
 - A local web server bound to `127.0.0.1`. HTML, CSS and JavaScript served by you. No CDN, web fonts or any outside request at runtime.
-- AI Job Reader on port **8640**, Employer Dossiers on port **8630** (`FEATURE_PORT` overrides).
+- AI Job Reader on port **7640**, Employer Dossiers on port **7630** (`FEATURE_PORT` overrides).
 - **My disk has only about 10 GB free.** Everything you create must stay **under 200 MB**.
 - Text from adverts and files comes from outside. Escape it, and only make `http`/`https` links clickable.
 - Actions that change data use POST and reject requests from other websites (check `Host` and `Origin`).
@@ -172,19 +172,19 @@ All AI goes through `SCRIPTS/ai/ai_client.py`, printed in full at the end of thi
 
 ## Plugging into "Mission Control"
 
-Mission Control is the home screen of my dashboard, built separately, at `http://127.0.0.1:8600`. Follow this exactly. Your app must also work on its own when Mission Control is absent.
+Mission Control is the home screen of my dashboard, built separately, at `http://127.0.0.1:7600`. Follow this exactly. Your app must also work on its own when Mission Control is absent.
 
 Your folder is `SCRIPTS/<name>/` and contains `feature.json`:
 
 `job_reader/feature.json` and `dossiers/feature.json`:
 
 ```json
-{"key": "job_reader", "label": "AI Job Reader", "port": 8640, "start": "server.py", "order": 40,
+{"key": "job_reader", "label": "AI Job Reader", "port": 7640, "start": "server.py", "order": 40,
  "job_action": {"label": "Read with AI", "path": "/job"}}
 ```
 
 ```json
-{"key": "dossiers", "label": "Employer Dossiers", "port": 8630, "start": "server.py", "order": 50,
+{"key": "dossiers", "label": "Employer Dossiers", "port": 7630, "start": "server.py", "order": 50,
  "company_action": {"label": "Employer dossier", "path": "/company"}}
 ```
 

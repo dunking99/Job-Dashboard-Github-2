@@ -57,8 +57,8 @@ def test_csrf_origin_check_on_posts(tmp_path):
     with patch.object(desk, "DESK_DB", Path(dsk_db)), \
          patch.object(apply, "db", side_effect=lambda: sqlite3.connect(app_db)):
         # Allowed origins
-        assert desk.is_origin_allowed("http://127.0.0.1:8513") is True
-        assert desk.is_origin_allowed("http://localhost:8500") is True
+        assert desk.is_origin_allowed("http://127.0.0.1:7513") is True
+        assert desk.is_origin_allowed("http://localhost:7500") is True
         assert desk.is_origin_allowed("https://8513-sandbox123.e2b.app") is False
 
         # Untrusted origins

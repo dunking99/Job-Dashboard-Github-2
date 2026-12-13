@@ -1,0 +1,9 @@
+<!doctype html><html><head><title>Fake Recruitee form</title></head><body><h1>Finance Assistant</h1>
+<form method="post" action="/submit">
+<label for="n">Full name *</label><input id="n" name="candidate.name" required>
+<label for="e">Email *</label><input id="e" type="email" name="candidate.email" required>
+<label for="p">Phone</label><input id="p" name="candidate.phone">
+<label for="c">CV *</label><input id="c" type="file" name="candidate.cv" required>
+<fieldset><legend>Do you have the right to work in the UK? *</legend>
+<label><input type="radio" name="rtw" value="Yes" required> Yes</label><label><input type="radio" name="rtw" value="No"> No</label></fieldset>
+<button type="submit">Send application</button></form></body></html>

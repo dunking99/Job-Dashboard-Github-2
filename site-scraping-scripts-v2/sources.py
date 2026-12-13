@@ -112,7 +112,7 @@ SOURCES = {
         "label": "CV-Library", "icon": "📄", "dir": os.path.join(BASE_DIR, "cvlibrary"), "script": "cvlibrary.py",
         "db": "cvlibrary.sqlite", "csv": "cvlibrary_jobs.csv", "status": "built 2026-11-06, tested on small runs (list + details); no full run yet. Needs open_chrome.bat first",
     },
-    # Government / public sector, added 2026-11-25 (finders on ports 8520-8523; jobsgopublic/jobsgopublic_full.py is the bulk copy of the Arena script)
+    # Government / public sector, added 2026-11-25 (finders on ports 7520-7523; jobsgopublic/jobsgopublic_full.py is the bulk copy of the Arena script)
     "nhsjobs": {
         "label": "NHS Jobs", "icon": "🏥", "dir": os.path.join(BASE_DIR, "nhsjobs"), "script": "nhsjobs.py",
         "db": "nhsjobs.sqlite", "csv": "nhsjobs_jobs.csv", "status": "built 2026-11-25: full list 11,884 = site's 11,884 (XML API); full descriptions only for jobs opened with --details",
@@ -125,7 +125,7 @@ SOURCES = {
         "label": "Public bodies", "icon": "🏛️", "dir": os.path.join(BASE_DIR, "public_bodies"), "script": "public_bodies.py",
         "db": "public_bodies.sqlite", "csv": "public_bodies_jobs.csv", "status": "built 2026-11-25: one script, employers in public_bodies/employers.json (BoE, FCA, Ofcom, ICO, National Archives, British Council, BBC, Scottish Government, NI Assembly)",
     },
-    # Added 9 Dec 2026: finders on ports 8525-8527 (finder_gradfind, finder_giveagradago, finder_prosple). Status is set by the scrapers' own notes.
+    # Added 9 Dec 2026: finders on ports 7525-7527 (finder_gradfind, finder_giveagradago, finder_prosple). Status is set by the scrapers' own notes.
     "prosple": {
         "label": "Prosple", "icon": "🎓", "dir": os.path.join(BASE_DIR, "prosple"), "script": "prosple.py",
         "db": "prosple.sqlite", "csv": "prosple_jobs.csv", "status": "full run 9 Dec 2026: 3,579 live jobs listed; 3,835 stored; 34 min",
@@ -138,7 +138,7 @@ SOURCES = {
         "label": "GradFind", "icon": "🎓", "dir": os.path.join(BASE_DIR, "gradfind"), "script": "gradfind.py",
         "db": "gradfind.sqlite", "csv": "gradfind_jobs.csv", "status": "built 9 Dec 2026; full run not yet done (site counter 1,333; number sweep in the script)",
     },
-    # Added to the dashboard 10 Dec 2026 (finders on ports 8528-8530, with w4mp and civilservice above)
+    # Added to the dashboard 10 Dec 2026 (finders on ports 7528-7530, with w4mp and civilservice above)
     "policy_orgs": {
         "label": "Policy organisations", "icon": "🏛️", "dir": os.path.join(BASE_DIR, "policy_orgs"), "script": "policy_orgs.py",
         "db": "policy_orgs.sqlite", "csv": "policy_orgs_jobs.csv", "status": "full run 25 Nov 2026: 130 listed by 92 organisations (9 failed, 2 blocked)",

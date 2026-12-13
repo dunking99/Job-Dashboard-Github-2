@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Interview and Test Gym: a local web app. Standard library only. Binds to 127.0.0.1 only.
 
-    python server.py                  start (port 8610, or FEATURE_PORT)
+    python server.py                  start (port 7610, or FEATURE_PORT)
     python server.py --root PATH      use PATH/site-scraping-scripts instead of this folder's parent
     python server.py --selftest       run the built-in checks (temporary data, no network)
 """
@@ -33,11 +33,11 @@ import banks  # noqa: E402
 import generators as gen  # noqa: E402
 
 KEY = "gym"
-DEFAULT_PORT = 8610
+DEFAULT_PORT = 7610
 CLOCK = time.time                      # tests replace this to move time
 CFG = {"scripts": os.path.dirname(HERE), "data": os.path.join(HERE, "data"), "port": DEFAULT_PORT}
 DB = None
-MISSION_CONTROL = ("http://127.0.0.1:8600", "http://localhost:8600")
+MISSION_CONTROL = ("http://127.0.0.1:7600", "http://localhost:7600")
 
 # Extra job databases. Easy to edit: (key, label, path under SCRIPTS). Skipped if the key or path is already listed.
 EXTRA_SOURCES = [

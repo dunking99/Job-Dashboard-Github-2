@@ -1,7 +1,7 @@
 #!/bin/bash
 # Double-click to open Mission Control. If it is already running it just opens the page.
 SCRIPTS="$(cd "$(dirname "$0")/.." && pwd)"
-PORT=8600
+PORT=7600
 if lsof -ti tcp:$PORT >/dev/null 2>&1; then
   echo "Mission Control is already running: opening it."
   open "http://127.0.0.1:$PORT"

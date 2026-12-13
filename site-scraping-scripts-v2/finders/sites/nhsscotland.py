@@ -1,13 +1,13 @@
 # Job Finder for NHS Scotland Jobs: a copy of ../finder_prospects (same page and code; only the SITE block differs), made 25 Nov 2026.
 #
-# Run:  python ../server.py nhsscotland        (then open http://127.0.0.1:8521)
+# Run:  python ../server.py nhsscotland        (then open http://127.0.0.1:7521)
 # Reads nhsscotland/nhsscotland.sqlite read-only. The "Update jobs" button runs nhsscotland/nhsscotland.py.
 # Run by ../server.py, which executes this file inside itself (so ROOT, UNK, clean, JOBS etc. are available).
 
 # =============================================================== SITE: NHS Scotland Jobs
 LABEL = "NHS Scotland Jobs"
 SOURCE = "nhsscotland"
-PORT = int(os.environ.get("FINDER_PORT", "8521"))
+PORT = int(os.environ.get("FINDER_PORT", "7521"))
 SITE_DIR = ROOT / "nhsscotland"
 DB_PATH = Path(os.environ.get("FINDER_DB") or SITE_DIR / "nhsscotland.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_nhsscotland.sqlite")   # your ratings, kept apart from the other finders'

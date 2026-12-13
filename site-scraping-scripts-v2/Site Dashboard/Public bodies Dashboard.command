@@ -1,7 +1,7 @@
 #!/bin/bash
 # Double-click to open the Public bodies dashboard. Starts what it needs; if it is already running it just opens the page.
 SCRIPTS="$(cd "$(dirname "$0")/.." && pwd)"
-PORT=8523
+PORT=7523
 if lsof -ti tcp:$PORT >/dev/null 2>&1; then
   echo "Public bodies dashboard is already running: opening it."
   open "http://127.0.0.1:$PORT"

@@ -1,6 +1,6 @@
 # Job Finder for Prosple: a copy of ../finder_nhsjobs (same page and code; only the SITE block differs).
 #
-# Run:  python ../server.py prosple        (then open http://127.0.0.1:8527)
+# Run:  python ../server.py prosple        (then open http://127.0.0.1:7527)
 # Reads prosple/prosple.sqlite read-only. The "Update jobs" button runs prosple/prosple.py.
 # uk.prosple.com (Prosple UK): the UK graduate and internship jobs
 # Run by ../server.py, which executes this file inside itself (so ROOT, UNK, clean, JOBS etc. are available).
@@ -8,7 +8,7 @@
 # =============================================================== SITE: Prosple
 LABEL = "Prosple"
 SOURCE = "prosple"
-PORT = int(os.environ.get("FINDER_PORT", "8527"))
+PORT = int(os.environ.get("FINDER_PORT", "7527"))
 SITE_DIR = ROOT / "prosple"
 DB_PATH = Path(os.environ.get("FINDER_DB") or SITE_DIR / "prosple.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_prosple.sqlite")   # your ratings, kept apart from the other finders'

@@ -2,7 +2,7 @@
 # Double-click to open the eFinancialCareers dashboard. Starts what it needs; if it is already running it just opens the page.
 # Loading 70,000 jobs takes about 10 seconds, so the page opens after 15.
 SCRIPTS="$(cd "$(dirname "$0")/.." && pwd)"
-PORT=8511
+PORT=7511
 if lsof -ti tcp:$PORT >/dev/null 2>&1; then
   echo "eFinancialCareers dashboard is already running: opening it."
   open "http://127.0.0.1:$PORT"

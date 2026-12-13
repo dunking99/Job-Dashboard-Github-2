@@ -1,7 +1,7 @@
 """Graduate jobs page: the same jobs as browse.py (jobs_browse.sqlite), but only those whose TITLE has a graduate word.
 Rule (whole words, lower-case title):  grad, grads, graduat*  (= graduate, graduates, graduation, graduating ...), PLUS every job from INCLUDE_SITES (Bright Network, UniHub).
 Not matched on purpose: postgraduate / undergraduate (shown as a count at the top).  Edit GRAD_TERMS to change the rule.
-Run:  python -m streamlit run graduate.py --server.port 8503     (or run_graduate.bat)"""
+Run:  python -m streamlit run graduate.py --server.port 7503     (or run_graduate.bat)"""
 import os
 import re
 import sqlite3

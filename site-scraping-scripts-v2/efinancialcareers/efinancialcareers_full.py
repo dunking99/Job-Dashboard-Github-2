@@ -1,7 +1,7 @@
 """Fetch eFinancialCareers jobs into efinancialcareers.sqlite (+ two CSVs).
 
 efinancialcareers_full.py is a COPY of efinancialcareers.py (which stays unchanged), run by the Job Finder
-(finder_efinancialcareers, port 8511). The only change: EFC_DB can point at a test copy of the database; the two
+(finder_efinancialcareers, port 7511). The only change: EFC_DB can point at a test copy of the database; the two
 CSVs are then written next to that copy, so a test never overwrites the real CSVs.
 No job-page fetch is needed: the search service already returns the whole advert (checked 24 Nov on 3 jobs: the
 stored text starts and ends exactly like the JobPosting text on the job page).

@@ -1,6 +1,6 @@
 """Graduate Scheme Radar - local web server (127.0.0.1 only, standard library only).
 
-    python server.py                 start on port 8620 (FEATURE_PORT overrides)
+    python server.py                 start on port 7620 (FEATURE_PORT overrides)
     python server.py --root PATH     use PATH/site-scraping-scripts (testing with fake data)
     python server.py --selftest      run the built-in tests on temporary data
 """
@@ -22,10 +22,10 @@ import radarcore as rc  # noqa: E402
 
 STATIC = os.path.join(HERE, "static")
 MAX_BODY = 6 * 1024 * 1024
-MISSION_CONTROL = ("http://127.0.0.1:8600", "http://localhost:8600")
+MISSION_CONTROL = ("http://127.0.0.1:7600", "http://localhost:7600")
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
        "connect-src 'self'; base-uri 'none'; form-action 'self'; "
-       "frame-ancestors 'self' http://127.0.0.1:8600 http://localhost:8600")
+       "frame-ancestors 'self' http://127.0.0.1:7600 http://localhost:7600")
 PAGES = {"/": "index.html", "/index.html": "index.html", "/job": "index.html", "/company": "index.html",
          "/app.js": "app.js", "/app.css": "app.css"}
 FONT_FILES = {"/fonts/bricolage-grotesque.woff2", "/fonts/figtree.woff2"}

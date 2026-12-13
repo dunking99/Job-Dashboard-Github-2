@@ -721,9 +721,26 @@ def write_report(c):
     print(f"Report: {REPORT}")
 
 
+def reclassify(c):
+    """Offline, no requests: re-read the stored links of jobs with no system (blank / employer site / needs browser) with the
+    current patterns (apply.PLATFORMS + EXTRA) and set the platform where one is now recognised. Prints what changed."""
+    n = 0
+    rows = c.execute("select site, job_id, board_url, final_url, platform from portals where platform in "
+                     "('', ?, ?)", (EMPLOYER, NEEDS_BROWSER)).fetchall()
+    for site, jid, board, final, plat in rows:
+        new = platform(final or "", board or "")
+        if new and new != plat:
+            c.execute("update portals set platform=?, how=how || ' + reclassified offline (new patterns)', checked_at=? where site=? and job_id=?",
+                      (new, now(), site, jid))
+            n += 1
+            print(f"  {site}:{jid}  {plat or '(blank)'} -> {new}")
+    c.commit()
+    print(f"{n} of {len(rows)} jobs with no known system now have one.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", nargs="?", default="run", choices=["run", "report"])
+    ap.add_argument("cmd", nargs="?", default="run", choices=["run", "report", "reclassify"])
     ap.add_argument("--band", action="append", help="band to resolve (repeatable, default: Strong)")
     ap.add_argument("--site", action="append", help="only this site (repeatable); 'employer' = employer career pages")
     ap.add_argument("--limit", type=int, default=0, help="at most N network look-ups per site")
@@ -734,6 +751,8 @@ def main():
     a = ap.parse_args()
     if a.cmd == "report":
         write_report(db())
+    elif a.cmd == "reclassify":
+        reclassify(db())
     else:
         run(a)
 

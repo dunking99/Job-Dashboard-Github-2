@@ -14,7 +14,7 @@ Python: `venv-mac/bin/python`. beautifulsoup4 was installed into venv-mac today 
 
 ## Half-built
 - `intl_orgs/intl_orgs.py` (written, uses policy_orgs/runner+feeds): UN Careers **tested: 434 listed** (3 saved in test). Not yet tested: UNDP (Oracle, 120 jobs seen by probe), UNICEF (HTML), World Bank (headless; probe saw 88), IMF (Workday, 19), EBRD (sfrmk, 43), Council of Europe (Avature, 8), ECB (Avature, 13), OSCE (headless), NATO (headless Taleo, selectors guessed), EPSO tables + traineeship pages, EP Gestmax (0 traineeships open). OECD, EIB, Council of the EU = chrome_only.
-- Not built: finder dashboards (ports 8530-8539), `sources.py` entries, launchers, CONNECTOR_SPECS sections, `apply/NEW_SOURCE_PLATFORMS.md` rows.
+- Not built: finder dashboards (ports 7530-7539), `sources.py` entries, launchers, CONNECTOR_SPECS sections, `apply/NEW_SOURCE_PLATFORMS.md` rows.
 - Not built (probed): EuroBrussels (country pages `/jobs/<country>` list all jobs, plain HTML - easy), 80,000 Hours board (1,005 roles, Algolia; read via headless page), EURAXESS (plain HTML, not probed further). Blocked by Cloudflare (need real Chrome): Impactpool, UNjobs, Devex, Third Sector, PRWeek. Guardian Jobs closed (redirects to a Sept 2026 notice). Civil Society jobs / Dods: no answer. PoliticsHome /jobs 404. Idealist, Escape the City: reachable, not probed.
 
 ## Next steps (in order)
@@ -22,7 +22,7 @@ Python: `venv-mac/bin/python`. beautifulsoup4 was installed into venv-mac today 
 2. Full run: `../../venv-mac/bin/python -u intl_orgs.py` (estimate: ~900 jobs, one detail request each at 1 s = ~15-20 min; not measured).
 3. Alex, optional: open a Chrome on port 9235, then `python policy_orgs.py --chrome` and `python intl_orgs.py --chrome` for the Cloudflare sites.
 4. CharityJob full run (Alex): `cd site-scraping-scripts/charityjob && ../../venv-mac/bin/python -u charityjob.py` (~1 h, not measured).
-5. Build EuroBrussels, 80,000 Hours, EURAXESS; then one finder per group (copy finder_prospects, ports 8530+), sources.py, launchers, spec sections, platform rows.
+5. Build EuroBrussels, 80,000 Hours, EURAXESS; then one finder per group (copy finder_prospects, ports 7530+), sources.py, launchers, spec sections, platform rows.
 - Probe scripts (detect.py, guess.py, netcap.py) were in the session scratchpad and may be gone.
 
 ## Update (resumed, then stopped again)

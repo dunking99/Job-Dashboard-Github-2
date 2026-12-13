@@ -15,7 +15,7 @@ NHS Jobs descriptions: only 57 adverts opened so far (`--details`, 0.75 s per jo
 
 ## Registered
 - `sources.py`: nhsjobs, nhsscotland, public_bodies (jobsgopublic entry left as it was).
-- Finders (copies of finder_prospects, headless-checked NHS Jobs only): `finder_nhsjobs` 8520, `finder_nhsscotland` 8521, `finder_jobsgopublic` 8522, `finder_public_bodies` 8523; launchers in `Site Dashboard/`; added to `finder_all/server.py` and `verify/verify_site.py`.
+- Finders (copies of finder_prospects, headless-checked NHS Jobs only): `finder_nhsjobs` 7520, `finder_nhsscotland` 7521, `finder_jobsgopublic` 7522, `finder_public_bodies` 7523; launchers in `Site Dashboard/`; added to `finder_all/server.py` and `verify/verify_site.py`.
 - `apply/NEW_SOURCE_PLATFORMS.md` written.
 
 ## Not done yet

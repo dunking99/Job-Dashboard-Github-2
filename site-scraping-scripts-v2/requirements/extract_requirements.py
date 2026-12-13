@@ -364,7 +364,7 @@ def get_rated():
     labels = dict(c.execute("select id,label from ratings"))
     import json, urllib.request
     try:      # same order the rating page showed
-        d = json.load(urllib.request.urlopen("http://127.0.0.1:8505/api/jobs?rate=1", timeout=5))
+        d = json.load(urllib.request.urlopen("http://127.0.0.1:7505/api/jobs?rate=1", timeout=5))
         ids = [j["id"] for j in d["jobs"] if j["id"] in labels]
     except Exception:
         pass

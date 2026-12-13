@@ -28,7 +28,7 @@ def test_queue_list_shows_a_next_link_and_later_pages(tmp_path):
 
 def test_origin_check_only_allows_this_computer():
     ok = desk.is_origin_allowed
-    for good in ("http://127.0.0.1:8513", "http://localhost:8513/job?key=x"):
+    for good in ("http://127.0.0.1:7513", "http://localhost:7513/job?key=x"):
         assert ok(good) is True, good
     for bad in ("null", "http://evil.test", "http://127.0.0.1.evil.test", "https://8513-abc.e2b.app",
                 "https://x.arena.ai", "", None):

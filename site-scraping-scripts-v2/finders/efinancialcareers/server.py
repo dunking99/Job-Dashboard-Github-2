@@ -1,7 +1,7 @@
 """Job Finder for eFinancialCareers: the same local web app as ../finder_prospects (copied from it 24 Nov), showing the
 eFinancialCareers jobs.
 
-Run:  python server.py        (then open http://127.0.0.1:8511)
+Run:  python server.py        (then open http://127.0.0.1:7511)
 The page needs nothing installed (Python's standard library only) and reads efinancialcareers/efinancialcareers.sqlite
 read-only. The "Update jobs" button runs efinancialcareers/efinancialcareers_full.py (a copy of efinancialcareers.py, which
 is unchanged), which needs the `requests` package (in venv-mac / venv).
@@ -41,7 +41,7 @@ RATE_SIZE = 50
 # =============================================================== SITE: eFinancialCareers
 LABEL = "eFinancialCareers"
 SOURCE = "efinancialcareers"
-PORT = int(os.environ.get("FINDER_PORT", "8511"))
+PORT = int(os.environ.get("FINDER_PORT", "7511"))
 SITE_DIR = ROOT / "efinancialcareers"
 DB_PATH = Path(os.environ.get("EFC_DB") or SITE_DIR / "efinancialcareers.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_efinancialcareers.sqlite")   # your ratings, kept apart from the other finders'

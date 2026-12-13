@@ -1,7 +1,7 @@
 # Interview and Test Gym
 
 A private practice app for the things that come after you apply: online tests, interviews and assessment centres.
-It runs only on your computer (`http://127.0.0.1:8610`) and uses only Python's standard library.
+It runs only on your computer (`http://127.0.0.1:7610`) and uses only Python's standard library.
 
 ## Start it
 
@@ -47,5 +47,5 @@ The self-test uses temporary data and no network. `fixtures/ai_client.py` is a c
 * In your job databases the `source` column may hold either the key or the label, so lookups try both, then fall back to the job id alone.
 * Shortlist `site` is a label and application desk keys are `<source key>:<job id>` (split at the first colon). A shortlist label that matches nothing in `sources.py` still shows, but its advert cannot be read.
 * If a database is busy or unreadable the app skips it and says so. Searching is capped at about 3 seconds per database.
-* Mission Control (`http://127.0.0.1:8600`) may read `/api/health` and `/api/summary` from the browser, so those two answer that one origin.
+* Mission Control (`http://127.0.0.1:7600`) may read `/api/health` and `/api/summary` from the browser, so those two answer that one origin.
 * To add "Prepare for this employer" to Mission Control, add `"company_action": {"label": "Prepare for this employer", "path": "/company"}` to `feature.json`. The `/company?name=` page already exists.

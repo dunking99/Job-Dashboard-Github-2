@@ -464,7 +464,7 @@ MIME = {".woff2": "font/woff2", ".html": "text/html; charset=utf-8", ".js": "tex
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
        "connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'")
 CORS_PATHS = ("/api/health", "/api/summary")
-CORS_ORIGINS = ("http://127.0.0.1:8600", "http://localhost:8600")
+CORS_ORIGINS = ("http://127.0.0.1:7600", "http://localhost:7600")
 
 
 def make_server(port, routes, static_dir, pages):

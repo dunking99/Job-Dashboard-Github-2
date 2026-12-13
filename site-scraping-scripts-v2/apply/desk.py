@@ -1,7 +1,7 @@
 """Apply Desk: one local page to work through the good jobs and apply.
 
 Run:  venv-mac/bin/python site-scraping-scripts/apply/desk.py      (or double-click "Apply Desk.command")
-Open: http://127.0.0.1:8513
+Open: http://127.0.0.1:7513
 
 Pages
   /          Queue: open, non-duplicate Strong jobs (Possible too if ticked), soonest deadline first
@@ -37,9 +37,10 @@ sys.path.insert(0, str(ROOT))
 import apply                                    # noqa: E402  (db, norm, candidate_jobs, platform_of, load_me, answer_for, profile_key, best_option)
 import cv_render                                # noqa: E402
 import cover_letter                              # noqa: E402
+import systems                                   # noqa: E402  (the /systems page: all its logic lives in systems.py)
 from cover_letter import cover_need, write_letter, letter_pdf, is_letter_approved, approve_letter, unapprove_letter  # noqa: E402
 
-PORT = int(os.environ.get("DESK_PORT", "8513"))
+PORT = int(os.environ.get("DESK_PORT", "7513"))
 DESK_DB = Path(os.environ.get("DESK_DB") or HERE / "desk.sqlite")
 DRAFTS = Path(os.environ.get("DESK_DRAFTS") or HERE / "drafts")
 PORTALS = HERE / "portals.sqlite"
@@ -1019,6 +1020,7 @@ def page(title, body, on=""):
         ("/?tab=needs_you", f"Needs you ({c_needs_you})", "needs_you"),
         ("/?tab=applications", f"Applications ({c_apps})", "applications"),
         ("/?tab=archive", f"Archive ({c_arch})", "archive"),
+        ("/systems", "Systems", "Systems"),
         ("/about-me", "About me", "About me"),
     ]
     nav = "".join(f"<a href='{h}' class='{'on' if on == tag else ''}'>{label}</a>" for h, label, tag in nav_items)
@@ -1880,6 +1882,10 @@ class H(BaseHTTPRequestHandler):
                 f = FONTS / Path(u.path).name
                 if f.exists():
                     return self.send(200, f.read_bytes(), "font/woff2", {"Cache-Control": "max-age=86400"})
+            if u.path.startswith("/systems"):
+                r = systems.handle_get(u.path, q)
+                if r:
+                    return self.send(*r)
             if u.path == "/health":
                 return self.send(200, json.dumps({"rows": len(STATE["rows"]), "building": STATE["building"], "built_at": STATE["built_at"]}), "application/json")
             self.send(404, "not found", "text/plain")
@@ -1895,6 +1901,10 @@ class H(BaseHTTPRequestHandler):
 
             u = urllib.parse.urlparse(self.path)
             f = self.form()
+            if u.path.startswith("/systems"):                 # after the same origin check as every other POST
+                to = systems.handle_post(u.path, f)
+                if to:
+                    return self.redirect(to)
             key = f.get("key", "")
             back = "/job?key=" + urllib.parse.quote(key, safe="")
 
@@ -2066,6 +2076,7 @@ class H(BaseHTTPRequestHandler):
 def main():
     ddb().close()
     init_auto_fill_queue()
+    systems.install(sys.modules[__name__])        # shares the one-Chrome lock with Auto-Fill and "Open form and fill"
     AutoFillWorker.start()
     n, kept, bad = import_drafts()
     print(f"Drafts imported: {n} new/updated, {kept} kept (edited by you){', bad files: ' + str(bad) if bad else ''}")

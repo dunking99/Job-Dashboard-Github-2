@@ -2,7 +2,7 @@
 
 One page to work through the good jobs and apply. Nothing on it ever presses Submit.
 
-**Start:** double-click `Apply Desk.command` (in this folder). It opens http://127.0.0.1:8513. Close the Terminal window to stop it.
+**Start:** double-click `Apply Desk.command` (in this folder). It opens http://127.0.0.1:7513. Close the Terminal window to stop it.
 Or: `venv-mac/bin/python site-scraping-scripts/apply/desk.py`
 
 | Page | What it does |

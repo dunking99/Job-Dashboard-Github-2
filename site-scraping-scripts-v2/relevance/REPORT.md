@@ -1,6 +1,6 @@
 # Relevance scoring: first version (24 Nov 2026)
 
-**What it is.** `score.py` scores every stored job 0-100 against `profile.json`, with a band (Strong / Possible / Weak / No), a confidence (high = full advert read, low = title only) and plain reasons. All preferences live in the profile; level words come from `../level_rules.json`. Jobs failing a hard filter (not UK, clearly senior) go to "No" with the reason; nothing is dropped. Run: `venv-mac/bin/python score.py` (about 2 min, source DBs read-only). One job in detail: `score.py --explain SITE JOB_ID`. Viewer: `python view.py` -> http://127.0.0.1:8512.
+**What it is.** `score.py` scores every stored job 0-100 against `profile.json`, with a band (Strong / Possible / Weak / No), a confidence (high = full advert read, low = title only) and plain reasons. All preferences live in the profile; level words come from `../level_rules.json`. Jobs failing a hard filter (not UK, clearly senior) go to "No" with the reason; nothing is dropped. Run: `venv-mac/bin/python score.py` (about 2 min, source DBs read-only). One job in detail: `score.py --explain SITE JOB_ID`. Viewer: `python view.py` -> http://127.0.0.1:7512.
 
 **Results (203,533 jobs after hiding copies on other sites; 228,116 rows scored):**
 

@@ -287,7 +287,7 @@ async function select(id, scroll) {
       <h1>${esc(j.title)}</h1>
       <div class="tags">${[j.type, j.sector].filter(Boolean).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       ${state.rate ? `<div class="rate-row"><span>How do you feel about this job?</span><button class="rbtn love" data-r="love" aria-pressed="${j.rating === "love"}">Love <kbd>L</kbd></button><button class="rbtn okay" data-r="okay" aria-pressed="${j.rating === "okay"}">Okay <kbd>O</kbd></button><button class="rbtn no" data-r="no" aria-pressed="${j.rating === "no"}">No <kbd>N</kbd></button></div>` : ""}
-      <div class="cta">${link ? `<a class="btn primary" href="${esc(link)}" target="_blank" rel="noopener">Open on ${esc(j.site)}<svg><use href="#i-out"/></svg></a>` : ""}<a class="btn apply-desk" href="http://${location.hostname}:8513/job?key=${encodeURIComponent("brightnetwork:" + j.id.slice(j.id.indexOf("|") + 1))}" target="_blank" rel="noopener">Apply</a></div>
+      <div class="cta">${link ? `<a class="btn primary" href="${esc(link)}" target="_blank" rel="noopener">Open on ${esc(j.site)}<svg><use href="#i-out"/></svg></a>` : ""}<a class="btn apply-desk" href="http://${location.hostname}:7513/job?key=${encodeURIComponent("brightnetwork:" + j.id.slice(j.id.indexOf("|") + 1))}" target="_blank" rel="noopener">Apply</a></div>
     </div>
     <dl class="facts" style="margin:0">
       ${fact("pin", "Location", j.location)}${fact("clock", "Closes", closes)}

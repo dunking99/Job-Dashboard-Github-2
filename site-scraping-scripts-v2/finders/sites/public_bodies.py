@@ -1,13 +1,13 @@
 # Job Finder for Public bodies: a copy of ../finder_prospects (same page and code; only the SITE block differs), made 25 Nov 2026.
 #
-# Run:  python ../server.py public_bodies        (then open http://127.0.0.1:8523)
+# Run:  python ../server.py public_bodies        (then open http://127.0.0.1:7523)
 # Reads public_bodies/public_bodies.sqlite read-only. The "Update jobs" button runs public_bodies/public_bodies.py.
 # Run by ../server.py, which executes this file inside itself (so ROOT, UNK, clean, JOBS etc. are available).
 
 # =============================================================== SITE: Public bodies
 LABEL = "Public bodies"
 SOURCE = "public_bodies"
-PORT = int(os.environ.get("FINDER_PORT", "8523"))
+PORT = int(os.environ.get("FINDER_PORT", "7523"))
 SITE_DIR = ROOT / "public_bodies"
 DB_PATH = Path(os.environ.get("FINDER_DB") or SITE_DIR / "public_bodies.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_public_bodies.sqlite")   # your ratings, kept apart from the other finders'

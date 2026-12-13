@@ -1,4 +1,4 @@
-"""Employer Dossiers  -  http://127.0.0.1:8630
+"""Employer Dossiers  -  http://127.0.0.1:7630
 
 One page that tells you everything known about an employer. Run:  python server.py
 Test:  python server.py --selftest   (add --root PATH to use a fake project made by make_fake_data.py)
@@ -21,7 +21,7 @@ import jobcore as jc  # noqa: E402
 import matching as mt  # noqa: E402
 from jobcore import HttpError  # noqa: E402
 
-KEY, PORT = "dossiers", 8630
+KEY, PORT = "dossiers", 7630
 STATIC = os.path.join(HERE, "static")
 PAGES = ("/", "/company", "/compare")
 SCHEMA = """
@@ -456,7 +456,7 @@ def build_dossier(name, light=False):
          "mine": {"saved": sum(1 for a in ads if a["saved"]), "tracked": Counter(a["status"] for a in ads if a["status"]),
                   "notes": note["notes"] or "", "questions": note["questions"] or "", "pinned": bool(note["pinned"])},
          "company": company, "reader": reader_section(keys), "ai": ai_status(),
-         "reader_port": jc.peer_port("job_reader", 8640)}
+         "reader_port": jc.peer_port("job_reader", 7640)}
     d["mine"]["tracked"] = dict(d["mine"]["tracked"])
     d["questions_to_ask"] = smart_questions(d)
     if not light:
@@ -873,7 +873,7 @@ def api_home(req):
     return {"pinned": pinned, "recent": recent, "index": index_info(), "ai": ai_status(),
             "choices": sql("SELECT COUNT(*) n FROM choice")[0]["n"],
             "sources": [{"key": k, "label": s["label"], "found": s["exists"]} for k, s in jc.sources().items()],
-            "ch_found": os.path.isfile(jc.spath(*jc.TOOLS["ch"])), "reader_port": jc.peer_port("job_reader", 8640)}
+            "ch_found": os.path.isfile(jc.spath(*jc.TOOLS["ch"])), "reader_port": jc.peer_port("job_reader", 7640)}
 
 
 def summary_cards():

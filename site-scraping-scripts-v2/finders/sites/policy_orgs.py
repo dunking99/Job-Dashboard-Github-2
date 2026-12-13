@@ -1,13 +1,13 @@
 # Job Finder for Policy organisations (think tanks and policy institutes), added 10 Dec 2026.
 #
-# Run:  python ../server.py policy_orgs        (then open http://127.0.0.1:8530)
+# Run:  python ../server.py policy_orgs        (then open http://127.0.0.1:7530)
 # Reads policy_orgs/policy_orgs.sqlite read-only. The "Update jobs" button runs policy_orgs/policy_orgs.py.
 # Run by ../server.py, which executes this file inside itself (so ROOT, UNK, clean, JOBS etc. are available).
 
 # =============================================================== SITE: Policy organisations
 LABEL = "Policy organisations"
 SOURCE = "policy_orgs"
-PORT = int(os.environ.get("FINDER_PORT", "8530"))
+PORT = int(os.environ.get("FINDER_PORT", "7530"))
 SITE_DIR = ROOT / "policy_orgs"
 DB_PATH = Path(os.environ.get("FINDER_DB") or SITE_DIR / "policy_orgs.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_policy_orgs.sqlite")

@@ -1,6 +1,6 @@
 """Small viewer for relevance/scores.sqlite.  Standard library only (no Streamlit).
 
-Run:   venv-mac/bin/python site-scraping-scripts/relevance/view.py        then open http://127.0.0.1:8512
+Run:   venv-mac/bin/python site-scraping-scripts/relevance/view.py        then open http://127.0.0.1:7512
        (--port N to use another port).  Read-only: it never changes scores.sqlite.  After a new score.py run,
        just reload the page."""
 import argparse
@@ -218,7 +218,7 @@ class H(BaseHTTPRequestHandler):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, default=8512)
+    ap.add_argument("--port", type=int, default=7512)
     args = ap.parse_args()
     if not os.path.exists(DB):
         sys.exit(f"{DB} not found: run score.py first")

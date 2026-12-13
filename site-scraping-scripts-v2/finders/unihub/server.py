@@ -1,6 +1,6 @@
 """Job Finder for UniHub: the same local web app as ../finder (Bright Network), showing the UniHub jobs.
 
-Run:  python server.py        (then open http://127.0.0.1:8506)
+Run:  python server.py        (then open http://127.0.0.1:7506)
 Needs nothing installed: Python's standard library only. Reads unihub/unihub_jobs.sqlite read-only.
 
 The "Update jobs" button is different from Bright Network's. UniHub needs the student's login, so the reading
@@ -30,7 +30,7 @@ if str(ROOT) not in sys.path:
 STATIC = HERE / "static"
 sys.path.insert(0, str(ROOT))
 import live_reload
-PORT = int(os.environ.get("FINDER_PORT", "8506"))
+PORT = int(os.environ.get("FINDER_PORT", "7506"))
 UNK = "_unknown_"
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_unihub.sqlite")   # your own data (ratings), kept apart from the Bright Network finder's
 RATE_SIZE = 50

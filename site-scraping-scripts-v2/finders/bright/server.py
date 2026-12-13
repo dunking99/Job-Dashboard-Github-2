@@ -1,6 +1,6 @@
 """Job Finder: a small local web app for browsing the collected job list.
 
-Run:  python server.py        (then open http://127.0.0.1:8504)
+Run:  python server.py        (then open http://127.0.0.1:7504)
 Needs nothing installed: Python's standard library only. Reads the per-source
 sqlite files read-only. To add a site later: add it to SITES and, if it keeps
 sector / job type / deadline text in a different place, add a reader to
@@ -27,7 +27,7 @@ ROOT = HERE.parent.parent
 STATIC = HERE / "static"
 sys.path.insert(0, str(ROOT))
 import live_reload
-PORT = int(__import__("os").environ.get("FINDER_PORT", "8505"))
+PORT = int(__import__("os").environ.get("FINDER_PORT", "7505"))
 UNK = "_unknown_"
 USER_DB = Path(__import__("os").environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user.sqlite")   # your own data (ratings). Never rebuilt from the job data.
 RATE_SIZE = 50

@@ -1,7 +1,7 @@
 # Job Finder for TARGETjobs: the same local web app as ../finder (Bright Network) and ../finder_unihub, showing the
 # TARGETjobs jobs.
 #
-# Run:  python ../server.py targetjobs        (then open http://127.0.0.1:8509)
+# Run:  python ../server.py targetjobs        (then open http://127.0.0.1:7509)
 # The page needs nothing installed (Python's standard library only) and reads targetjobs/targetjobs.sqlite read-only.
 # The "Update jobs" button runs targetjobs/targetjobs.py (unchanged), which needs the `requests` package (in venv-mac / venv).
 #
@@ -12,7 +12,7 @@
 # =============================================================== SITE: TARGETjobs
 LABEL = "TARGETjobs"
 SOURCE = "targetjobs"
-PORT = int(os.environ.get("FINDER_PORT", "8509"))
+PORT = int(os.environ.get("FINDER_PORT", "7509"))
 SITE_DIR = ROOT / "targetjobs"
 DB_PATH = Path(os.environ.get("TARGETJOBS_DB") or SITE_DIR / "targetjobs.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_targetjobs.sqlite")   # your ratings, kept apart from the other finders'

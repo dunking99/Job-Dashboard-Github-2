@@ -1,7 +1,7 @@
 #!/bin/bash
 # Double-click to open the TARGETjobs dashboard. Starts what it needs; if it is already running it just opens the page.
 SCRIPTS="$(cd "$(dirname "$0")/.." && pwd)"
-PORT=8509
+PORT=7509
 if lsof -ti tcp:$PORT >/dev/null 2>&1; then
   echo "TARGETjobs dashboard is already running: opening it."
   open "http://127.0.0.1:$PORT"

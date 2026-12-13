@@ -8,7 +8,7 @@ It reads your job databases but **never changes them**. It writes only inside th
 
 * **Mac:** double-click `Start Radar.command`. The first time, macOS may refuse. Right-click it and choose Open, or run `chmod +x "Start Radar.command"` once in Terminal. It uses `../../venv-mac/bin/python` if that exists, otherwise `python3`.
 * **Windows:** double-click `Start Radar.bat`.
-* Or by hand: `python server.py`, then open http://127.0.0.1:8620 (set `FEATURE_PORT` to use another port).
+* Or by hand: `python server.py`, then open http://127.0.0.1:7620 (set `FEATURE_PORT` to use another port).
 
 It also works as part of Mission Control: `feature.json` is included, `/api/health` and `/api/summary` are answered, and the "Add to radar" and "Watch this employer" links open the right page without changing anything by themselves.
 

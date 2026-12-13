@@ -48,7 +48,7 @@ SITES = {
     "unihub": {
         "label": "UniHub", "db": UH / "unihub_jobs.sqlite", "finder": SCRIPTS / "finders" / "unihub", "db_env": "UNIHUB_DB",
         "logs": [UH / "last_scrape_from_finder.log"], "total_re": r"The site's list had ([\d,]+) jobs",
-        "done_re": r"The job list was reloaded", "host": "unihub.bath.ac.uk", "real_port": 8506, "update_test": "unihub",
+        "done_re": r"The job list was reloaded", "host": "unihub.bath.ac.uk", "real_port": 7506, "update_test": "unihub",
         "required": {"job_id": 100, "title": 100, "job_url": 100, "company": 98, "description": 95},
         "spec": "UniHub", "coverage_band": 0.03, "launcher": "UniHub Dashboard",
         "apply_note": None,
@@ -57,7 +57,7 @@ SITES = {
         "label": "Bright Network", "db": BN / "brightnetwork.sqlite", "finder": SCRIPTS / "finders" / "bright", "db_env": None,
         "logs": [BN / "last_scrape_from_finder.log", BN / "last_run.log"],
         "total_re": r"Site reports ([\d,]+) jobs|read of ([\d,]+) on the site", "done_re": r"Summary: (?:list|details) done",
-        "host": "brightnetwork.co.uk", "real_port": 8505, "update_test": None,
+        "host": "brightnetwork.co.uk", "real_port": 7505, "update_test": None,
         "required": {"job_id": 100, "title": 100, "job_url": 100, "company": 98, "description": 95},
         "spec": "Bright Network", "coverage_band": 0.03, "launcher": "Bright Network Dashboard",
         "apply_note": None,   # not decided: the employer link sits behind Bright Network's own apply button (see the spec)
@@ -65,7 +65,7 @@ SITES = {
     "prospects": {
         "label": "Prospects", "db": PR / "prospects_jobs.sqlite", "finder": SCRIPTS / "finders", "site_arg": "prospects", "db_env": "PROSPECTS_DB",
         "logs": [PR / "last_scrape_from_finder.log"], "total_re": r"^(\d+) matching jobs on Prospects",
-        "done_re": r"Update finished: Finished\.", "host": "prospects.ac.uk", "real_port": 8508, "update_test": "stop",
+        "done_re": r"Update finished: Finished\.", "host": "prospects.ac.uk", "real_port": 7508, "update_test": "stop",
         "required": {"job_id": 100, "title": 100, "job_url": 100, "company": 98, "description": 95},
         "spec": "Prospects", "coverage_band": 0.03, "full_run": PR / "last_full_run.json", "gone": "job_order",
         "launcher": "Prospects Dashboard",
@@ -73,7 +73,7 @@ SITES = {
     "targetjobs": {
         "label": "TARGETjobs", "db": TJ / "targetjobs.sqlite", "finder": SCRIPTS / "finders", "site_arg": "targetjobs", "db_env": "TARGETJOBS_DB",
         "logs": [TJ / "last_scrape_from_finder.log"], "total_re": r"read of (\d+) reported by the site",
-        "done_re": r"Update finished: Finished\.", "host": "targetjobs.co.uk", "real_port": 8509, "update_test": "log",
+        "done_re": r"Update finished: Finished\.", "host": "targetjobs.co.uk", "real_port": 7509, "update_test": "log",
         "required": {"job_id": 100, "title": 100, "job_url": 100, "company": 98, "description": 95},
         "spec": "TARGETjobs", "coverage_band": 0.03, "full_run": TJ / "last_full_run.json", "gone": "last_seen",
         "launcher": "TARGETjobs Dashboard",
@@ -82,7 +82,7 @@ SITES = {
     "milkround": {
         "label": "Milkround", "db": MR / "milkround.sqlite", "finder": SCRIPTS / "finders", "site_arg": "milkround", "db_env": "MILKROUND_DB",
         "logs": [MR / "last_scrape_from_finder.log"], "total_re": r"site reports (\d+)\)",
-        "done_re": r"Update finished: Finished\.", "host": "milkround.com", "real_port": 8510, "update_test": "log",
+        "done_re": r"Update finished: Finished\.", "host": "milkround.com", "real_port": 7510, "update_test": "log",
         "required": {"job_id": 100, "title": 100, "job_url": 100, "company": 98, "description": 95},
         "spec": "Milkround", "coverage_band": 0.03, "full_run": MR / "last_full_run.json", "gone": "last_seen+detail",
         "launcher": "Milkround Dashboard",
@@ -91,7 +91,7 @@ SITES = {
     "efinancialcareers": {
         "label": "eFinancialCareers", "db": EF / "efinancialcareers.sqlite", "finder": SCRIPTS / "finders" / "efinancialcareers", "db_env": "EFC_DB",
         "logs": [EF / "last_scrape_from_finder.log"], "total_re": r"== All jobs: the site reports (\d+)",
-        "done_re": r"Update finished: Finished\.", "host": "efinancialcareers.co.uk", "real_port": 8511,
+        "done_re": r"Update finished: Finished\.", "host": "efinancialcareers.co.uk", "real_port": 7511,
         "update_test": "log",   # not "stop": that copies the database (987 MB) and the disk has no room
         "required": {"job_id": 100, "title": 100, "job_url": 100, "company": 98, "description": 95},
         "spec": "eFinancialCareers", "coverage_band": 0.03, "full_run": EF / "last_full_run.json", "gone": "job_seen",
@@ -104,7 +104,7 @@ SITES = {
         "label": "NHS Jobs", "db": SCRIPTS / "nhsjobs" / "nhsjobs.sqlite", "finder": SCRIPTS / "finders", "site_arg": "nhsjobs", "db_env": "FINDER_DB",
         "logs": [SCRIPTS / "nhsjobs" / "last_scrape_from_finder.log", SCRIPTS / "nhsjobs" / "last_run.log"],
         "total_re": r"^(\d+) matching jobs on NHS Jobs", "done_re": r"Update finished: Finished\.|^Summary:", "host": "jobs.nhs.uk",
-        "real_port": 8520, "update_test": "log",
+        "real_port": 7520, "update_test": "log",
         "required": {"job_id": 100, "title": 100, "job_url": 100, "company": 98, "description": 95},
         "spec": "NHS Jobs", "coverage_band": 0.03, "full_run": SCRIPTS / "nhsjobs" / "last_full_run.json", "gone": "job_order",
         "launcher": "NHS Jobs Dashboard",
@@ -114,7 +114,7 @@ SITES = {
         "label": "NHS Scotland Jobs", "db": SCRIPTS / "nhsscotland" / "nhsscotland.sqlite", "finder": SCRIPTS / "finders", "site_arg": "nhsscotland", "db_env": "FINDER_DB",
         "logs": [SCRIPTS / "nhsscotland" / "last_scrape_from_finder.log", SCRIPTS / "nhsscotland" / "last_run.log"],
         "total_re": r"^(\d+) matching jobs on NHS Scotland", "done_re": r"Update finished: Finished\.|^Summary:", "host": "apply.jobs.scot.nhs.uk",
-        "real_port": 8521, "update_test": "log",
+        "real_port": 7521, "update_test": "log",
         "required": {"job_id": 100, "title": 100, "job_url": 100, "company": 98, "description": 95},
         "spec": "NHS Scotland Jobs", "coverage_band": 0.03, "full_run": SCRIPTS / "nhsscotland" / "last_full_run.json", "gone": "job_order",
         "launcher": "NHS Scotland Jobs Dashboard",
@@ -124,7 +124,7 @@ SITES = {
         "label": "Jobs Go Public", "db": SCRIPTS / "jobsgopublic" / "jobsgopublic.sqlite", "finder": SCRIPTS / "finders", "site_arg": "jobsgopublic", "db_env": "FINDER_DB",
         "logs": [SCRIPTS / "jobsgopublic" / "last_scrape_from_finder.log", SCRIPTS / "jobsgopublic" / "last_run_full.log"],
         "total_re": r"^(\d+) matching jobs on Jobs Go Public", "done_re": r"Update finished: Finished\.|^Summary:", "host": "jobsgopublic.com",
-        "real_port": 8522, "update_test": "log",
+        "real_port": 7522, "update_test": "log",
         "required": {"job_id": 100, "title": 100, "job_url": 100, "company": 98, "description": 95},
         "spec": "Jobs Go Public", "coverage_band": 0.03, "full_run": SCRIPTS / "jobsgopublic" / "last_full_run.json", "gone": "job_order",
         "launcher": "Jobs Go Public Dashboard",
@@ -134,7 +134,7 @@ SITES = {
         "label": "Public bodies", "db": SCRIPTS / "public_bodies" / "public_bodies.sqlite", "finder": SCRIPTS / "finders", "site_arg": "public_bodies", "db_env": "FINDER_DB",
         "logs": [SCRIPTS / "public_bodies" / "last_scrape_from_finder.log", SCRIPTS / "public_bodies" / "last_run.log"],
         "total_re": r"^(\d+) matching jobs on Public bodies", "done_re": r"Update finished: Finished\.|^Summary:", "host": "several (see employers.json)",
-        "real_port": 8523, "update_test": "log",
+        "real_port": 7523, "update_test": "log",
         "required": {"job_id": 100, "title": 100, "job_url": 100, "company": 100, "description": 90},
         "spec": "Public bodies", "coverage_band": 0.03, "full_run": SCRIPTS / "public_bodies" / "last_full_run.json", "gone": "job_order",
         "launcher": "Public bodies Dashboard",
@@ -611,15 +611,15 @@ def check_integration(site, key, shown):
     src = (SCRIPTS / "finders" / "all_sites" / "server.py").read_text(encoding="utf-8", errors="replace")
     out.append(R("E1", "Combined", "Registered in the combined app", "PASS" if re.search(rf'"key":\s*"{key}"', src) else "FAIL",
                  "has an entry in finders/all_sites/server.py SITES" if re.search(rf'"key":\s*"{key}"', src) else "no entry: add one to SITES in finders/all_sites/server.py"))
-    if port_up(8507) and port_up(site["real_port"]):
+    if port_up(7507) and port_up(site["real_port"]):
         try:
-            tab = next(s for s in jget(8507, "/api/sites") if s["key"] == key)
+            tab = next(s for s in jget(7507, "/api/sites") if s["key"] == key)
             now = jget(site["real_port"], "/api/jobs?limit=1")["total"]
             out.append(R("E2", "Combined", "Tab count equals the site's own finder", "PASS" if tab["open"] == now else "FAIL", f"tab {tab['open']:,}; finder on port {site['real_port']} {now:,}"))
         except Exception as e:
             out.append(R("E2", "Combined", "Tab count equals the site's own finder", "FAIL", f"{type(e).__name__}: {e}"))
     else:
-        out.append(R("E2", "Combined", "Tab count equals the site's own finder", "SKIP", "the combined app (8507) or this site's finder is not running. Do: double-click run_finder_all.command"))
+        out.append(R("E2", "Combined", "Tab count equals the site's own finder", "SKIP", "the combined app (7507) or this site's finder is not running. Do: double-click run_finder_all.command"))
     spec = REPO / "CONNECTOR_SPECS.md"
     has = spec.exists() and re.search(rf"^#+\s.*{re.escape(site['spec'])}", spec.read_text(encoding="utf-8", errors="replace"), re.M | re.I)
     out.append(R("F1", "Docs", "Has a section in CONNECTOR_SPECS.md", "PASS" if has else "FAIL", "section found" if has else "no section for this site yet (CLAUDE.md rule: update the spec when a connector is built or tested)"))

@@ -1,6 +1,6 @@
 """Job Finder (all sites): one page with a tab per site, one step up from the per-site finders.
 
-Run:  python server.py        (then open http://127.0.0.1:8507)
+Run:  python server.py        (then open http://127.0.0.1:7507)
 Needs nothing installed: Python's standard library only.
 
 This app keeps NO job data and NO copy of any site's code. Every tab is that site's own finder
@@ -32,28 +32,28 @@ STATIC = HERE / "static"
 sys.path.insert(0, str(ROOT))
 import live_reload
 LOGS = HERE / "logs"
-PORT = int(os.environ.get("FINDER_ALL_PORT", "8507"))
+PORT = int(os.environ.get("FINDER_ALL_PORT", "7507"))
 
 # One entry per site. "dir" = the folder of that site's finder (it must have a server.py that reads FINDER_PORT).
 SITES = [
     # the combined page: every site's open jobs in one list (it reads the other finders' databases)
-    {"key": "all", "label": "All Jobs", "dir": ROOT / "finders" / "jobs", "port": 8524},
-    {"key": "bright", "label": "Bright Network", "dir": ROOT / "finders" / "bright", "port": 8505},
-    {"key": "unihub", "label": "UniHub", "dir": ROOT / "finders" / "unihub", "port": 8506},
-    {"key": "prospects", "label": "Prospects", "dir": ROOT / "finders", "args": ["prospects"], "port": 8508},
-    {"key": "targetjobs", "label": "TARGETjobs", "dir": ROOT / "finders", "args": ["targetjobs"], "port": 8509},
-    {"key": "milkround", "label": "Milkround", "dir": ROOT / "finders", "args": ["milkround"], "port": 8510},
-    {"key": "efinancialcareers", "label": "eFinancialCareers", "dir": ROOT / "finders" / "efinancialcareers", "port": 8511},
-    {"key": "nhsjobs", "label": "NHS Jobs", "dir": ROOT / "finders", "args": ["nhsjobs"], "port": 8520},
-    {"key": "nhsscotland", "label": "NHS Scotland Jobs", "dir": ROOT / "finders", "args": ["nhsscotland"], "port": 8521},
-    {"key": "jobsgopublic", "label": "Jobs Go Public", "dir": ROOT / "finders", "args": ["jobsgopublic"], "port": 8522},
-    {"key": "public_bodies", "label": "Public bodies", "dir": ROOT / "finders", "args": ["public_bodies"], "port": 8523},
-    {"key": "prosple", "label": "Prosple", "dir": ROOT / "finders", "args": ["prosple"], "port": 8527},
-    {"key": "giveagradago", "label": "Give a Grad a Go", "dir": ROOT / "finders", "args": ["giveagradago"], "port": 8526},
-    {"key": "gradfind", "label": "GradFind", "dir": ROOT / "finders", "args": ["gradfind"], "port": 8525},
-    {"key": "w4mp", "label": "W4MP", "dir": ROOT / "finders", "args": ["w4mp"], "port": 8528},
-    {"key": "civilservice", "label": "Civil Service Jobs", "dir": ROOT / "finders", "args": ["civilservice"], "port": 8529},
-    {"key": "policy_orgs", "label": "Policy organisations", "dir": ROOT / "finders", "args": ["policy_orgs"], "port": 8530},
+    {"key": "all", "label": "All Jobs", "dir": ROOT / "finders" / "jobs", "port": 7524},
+    {"key": "bright", "label": "Bright Network", "dir": ROOT / "finders" / "bright", "port": 7505},
+    {"key": "unihub", "label": "UniHub", "dir": ROOT / "finders" / "unihub", "port": 7506},
+    {"key": "prospects", "label": "Prospects", "dir": ROOT / "finders", "args": ["prospects"], "port": 7508},
+    {"key": "targetjobs", "label": "TARGETjobs", "dir": ROOT / "finders", "args": ["targetjobs"], "port": 7509},
+    {"key": "milkround", "label": "Milkround", "dir": ROOT / "finders", "args": ["milkround"], "port": 7510},
+    {"key": "efinancialcareers", "label": "eFinancialCareers", "dir": ROOT / "finders" / "efinancialcareers", "port": 7511},
+    {"key": "nhsjobs", "label": "NHS Jobs", "dir": ROOT / "finders", "args": ["nhsjobs"], "port": 7520},
+    {"key": "nhsscotland", "label": "NHS Scotland Jobs", "dir": ROOT / "finders", "args": ["nhsscotland"], "port": 7521},
+    {"key": "jobsgopublic", "label": "Jobs Go Public", "dir": ROOT / "finders", "args": ["jobsgopublic"], "port": 7522},
+    {"key": "public_bodies", "label": "Public bodies", "dir": ROOT / "finders", "args": ["public_bodies"], "port": 7523},
+    {"key": "prosple", "label": "Prosple", "dir": ROOT / "finders", "args": ["prosple"], "port": 7527},
+    {"key": "giveagradago", "label": "Give a Grad a Go", "dir": ROOT / "finders", "args": ["giveagradago"], "port": 7526},
+    {"key": "gradfind", "label": "GradFind", "dir": ROOT / "finders", "args": ["gradfind"], "port": 7525},
+    {"key": "w4mp", "label": "W4MP", "dir": ROOT / "finders", "args": ["w4mp"], "port": 7528},
+    {"key": "civilservice", "label": "Civil Service Jobs", "dir": ROOT / "finders", "args": ["civilservice"], "port": 7529},
+    {"key": "policy_orgs", "label": "Policy organisations", "dir": ROOT / "finders", "args": ["policy_orgs"], "port": 7530},
 ]
 for _o in filter(None, os.environ.get("FINDER_ALL_PORTS", "").split(",")):   # test hook, e.g. "bright=8595,unihub=8596"
     _k, _, _p = _o.partition("=")
@@ -62,7 +62,7 @@ for _o in filter(None, os.environ.get("FINDER_ALL_PORTS", "").split(",")):   # t
             _s["port"] = int(_p)
 BY_KEY = {s["key"]: s for s in SITES}
 # Not a tab: every job's Apply button opens here, so it is started along with the finders.
-APPLY_DESK = {"key": "applydesk", "dir": ROOT / "apply", "port": 8513, "script": "desk.py"}
+APPLY_DESK = {"key": "applydesk", "dir": ROOT / "apply", "port": 7513, "script": "desk.py"}
 
 CHILDREN = {}          # key -> Popen of the finders THIS server started
 LOCK = threading.Lock()

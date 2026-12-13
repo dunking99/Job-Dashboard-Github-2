@@ -307,7 +307,7 @@ def _main(root, tmp):
     check("GET /api/summary is fast and shaped as cards", s == 200 and time.time() - t0 < 1.0 and len(j["cards"]) >= 3 and all({"title", "value", "detail", "path"} <= set(c) for c in j["cards"]))
     with open(os.path.join(here, "feature.json"), encoding="utf-8") as f:
         fj = json.load(f)
-    check("feature.json matches the brief", fj == {"key": "gym", "label": "Interview and Test Gym", "port": 8610, "start": "server.py", "order": 20, "job_action": {"label": "Practise for this job", "path": "/job"}})
+    check("feature.json matches the brief", fj == {"key": "gym", "label": "Interview and Test Gym", "port": 7610, "start": "server.py", "order": 20, "job_action": {"label": "Practise for this job", "path": "/job"}})
     s, page = GET("/job?site=adzuna&job_id=x")
     check("job link arrives as an ordinary page visit (HTML, nothing changed)", s == 200 and "Interview and Test Gym" in page)
     st = [f for f in os.listdir(os.path.join(here, "static")) if f.endswith((".html", ".js", ".css"))]

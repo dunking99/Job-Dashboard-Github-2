@@ -56,7 +56,16 @@ PLATFORMS = [("greenhouse", "Greenhouse"), ("grnh.se", "Greenhouse"), ("myworkda
              ("jobs.nhs.uk", "NHS Jobs"), ("trac.jobs", "Trac"), ("eploy.net", "Eploy"), ("webitrent", "iTrent"),
              ("eu-careers.europa.eu", "EPSO"), ("epso.europa.eu", "EPSO"), ("careers.un.org", "UN Inspira"), ("inspira.un.org", "UN Inspira"),
              ("jobs.scot.nhs.uk", "JobTrain"), ("jobtrain", "JobTrain"), ("jobsgopublic", "Jobs Go Public"),
-             ("eightfold", "Eightfold"), ("careers.britishcouncil.org", "Eightfold")]
+             ("eightfold", "Eightfold"), ("careers.britishcouncil.org", "Eightfold"),
+             # added: systems that had no module before (names match resolve_portals.EXTRA)
+             ("bamboohr", "BambooHR"), ("recruitee", "Recruitee"), ("jobvite", "Jobvite"), ("tribepad", "Tribepad"),
+             ("applytojob", "JazzHR"), ("breezy.hr", "Breezy"), ("personio", "Personio"), ("dayforcehcm", "Dayforce"),
+             ("ultipro", "UKG"), ("brassring", "BrassRing"), ("kenexa", "BrassRing"), ("csod.com", "Cornerstone"),
+             ("cornerstoneondemand", "Cornerstone"), ("hibob", "HiBob"), ("talentlink", "TalentLink"),
+             ("pageuppeople", "PageUp"), ("zohorecruit", "Zoho Recruit"), ("phenompeople", "Phenom"), ("hirehive", "HireHive"),
+             ("rippling", "Rippling"), ("cezanneondemand", "Cezanne"), ("intervieweb", "Cezanne"), ("webrecruit", "Webrecruit"),
+             ("kallidusrecruit", "Kallidus"), ("targetconnect", "TARGETconnect"), ("hireroad", "HireRoad"),
+             ("peoplehr.net", "People HR"), ("contacthr", "ContactHR"), ("//join.com/", "JOIN"), ("smartrecruiters.com", "SmartRecruiters")]
 
 
 def platform_of(*urls):
@@ -1292,11 +1301,11 @@ def fill_job(
         })
         return res
 
-    # 1. Tailored CV resolution
+    # 1. Tailored CV resolution (not in test mode: a test never builds the real person's CV)
     tailored_cv = me.get("cv_file", "")
     cv_pages = 1
     cv_err = ""
-    if key:
+    if key and not test:
         try:
             import desk
             cv_res = desk.cv_build(key, pdf=True)
@@ -1312,7 +1321,7 @@ def fill_job(
     cov_approved = False
     cov_text = ""
     cov_pdf = None
-    if key:
+    if key and not test:
         try:
             import cover_letter
             import desk
@@ -1373,11 +1382,15 @@ def fill_job(
         "left_items": [],
     }
 
-    if not key:
+    if not key or test:
+        # A link run, and EVERY test run, works on a scratch copy in memory: nothing it records (fill_runs, fills,
+        # questions, jobs.state) reaches apply.sqlite, so a test can never look like a real run.
         c = ctx["c"] = sqlite3.connect(":memory:")
         c.executescript(
             "CREATE TABLE questions(key, pos, field, label, kind, required, options, word_limit, PRIMARY KEY(key, field));"
-            "CREATE TABLE jobs(key, read_at, state); CREATE TABLE answers(scope, qtext, answer, saved_at);"
+            "CREATE TABLE jobs(key, site, job_id, platform, form_url, title, company, score, band, deadline, state, read_at);"
+            "CREATE TABLE answers(scope, qtext, answer, saved_at);"
+            "CREATE TABLE fact_links(qtext TEXT PRIMARY KEY, fact_key TEXT, label TEXT, saved_at TEXT);"
             "CREATE TABLE fills(id INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT, run_at TEXT, page INTEGER, "
             "field TEXT, question TEXT, value TEXT, source TEXT, required INTEGER, why_blank TEXT);"
             "CREATE TABLE fill_runs(id INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT, run_at TEXT, status TEXT, "
@@ -1386,6 +1399,14 @@ def fill_job(
         real = db()
         for r in real.execute("select scope, qtext, answer, saved_at from answers"):
             c.execute("insert into answers values(?,?,?,?)", r)
+        for r in real.execute("select qtext, fact_key, label, saved_at from fact_links"):
+            c.execute("insert into fact_links values(?,?,?,?)", r)
+        if key:
+            for r in real.execute("select * from jobs where key=?", (key,)):
+                c.execute("insert into jobs values(%s)" % ",".join("?" * len(r)), r)
+            for r in real.execute("select * from questions where key=?", (key,)):
+                c.execute("insert into questions values(?,?,?,?,?,?,?,?)", r)
+        real.close()
 
     def _execute_run(p_page):
         ctx["page"] = p_page
@@ -1393,7 +1414,13 @@ def fill_job(
         if hasattr(mod, "start") and not cont:
             mod.start(p_page, ctx)
         curr_page = ctx.get("page", p_page)
-        return engine.run(curr_page, mod, ctx)
+        res = engine.run(curr_page, mod, ctx)
+        try:
+            res["url"] = ctx.get("page", curr_page).url       # the page the run ended on (for the fix report)
+        except Exception:
+            res["url"] = form_url
+        res["test"] = bool(test)
+        return res
 
     if key and c:
         try:
@@ -1461,6 +1488,23 @@ def fill_job(
         return res
 
 
+def write_result_json(res, path):
+    """Machine-readable result for the Systems page. Question wording and reasons only: NO typed values."""
+    scrub = lambda t: re.sub(r"\((?:[^()]*)\)$", "(value hidden)", t) if str(t).startswith("Could not fill answer") else t
+    out = {
+        "status": res.get("status"), "reason": res.get("reason"), "page": res.get("page"), "test": bool(res.get("test")),
+        "stats": res.get("stats") or {}, "screenshot": res.get("screenshot") or "", "url": res.get("url") or "",
+        "left": [{"question": i.get("question", ""), "field": i.get("field", ""), "req": int(bool(i.get("req"))),
+                  "why": scrub(i.get("why", "")), "page": i.get("page", 1)} for i in (res.get("left") or [])],
+        "filled": [{"question": i.get("question", ""), "page": i.get("page", 1), "source": i.get("source", "")}
+                   for i in (res.get("filled") or [])],
+    }
+    try:
+        Path(path).write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    except OSError as ex:
+        print(f"  !  could not write {path}: {ex}")
+
+
 def cmd_fill(a):
     key = a.job
     if not key and not a.url:
@@ -1483,6 +1527,8 @@ def cmd_fill(a):
         me=me,
     )
     print(res)
+    if getattr(a, "result_json", None):
+        write_result_json(res, a.result_json)
     print("NOT submitted: check every page and press Submit yourself when it is right.")
     if a.screenshot and res.get("screenshot"):
         print(f"Screenshot: {res['screenshot']}")
@@ -1727,6 +1773,7 @@ def main():
     f = sub.add_parser("fill")
     f.add_argument("job", nargs="?")
     f.add_argument("--test", action="store_true", help="use the fake applicant.test.json; never signs in, never presses Next")
+    f.add_argument("--result-json", help="write a machine-readable result (no typed values) to this file")
     f.add_argument("--screenshot")
     f.add_argument("--cdp", default=CDP, help="Chrome to fill in (default: the apply Chrome on port 9224)")
     f.add_argument("--continue", dest="cont", action="store_true", help="carry on in the tab already open for this site")

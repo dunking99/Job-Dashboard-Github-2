@@ -1,6 +1,6 @@
 # Job Finder for GradFind: a copy of ../finder_nhsjobs (same page and code; only the SITE block differs).
 #
-# Run:  python ../server.py gradfind        (then open http://127.0.0.1:8525)
+# Run:  python ../server.py gradfind        (then open http://127.0.0.1:7525)
 # Reads gradfind/gradfind.sqlite read-only. The "Update jobs" button runs gradfind/gradfind.py.
 # gradfind.co.uk: UK graduate jobs (the site lists by number; the scraper also sweeps job numbers)
 # Run by ../server.py, which executes this file inside itself (so ROOT, UNK, clean, JOBS etc. are available).
@@ -8,7 +8,7 @@
 # =============================================================== SITE: GradFind
 LABEL = "GradFind"
 SOURCE = "gradfind"
-PORT = int(os.environ.get("FINDER_PORT", "8525"))
+PORT = int(os.environ.get("FINDER_PORT", "7525"))
 SITE_DIR = ROOT / "gradfind"
 DB_PATH = Path(os.environ.get("FINDER_DB") or SITE_DIR / "gradfind.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_gradfind.sqlite")   # your ratings, kept apart from the other finders'

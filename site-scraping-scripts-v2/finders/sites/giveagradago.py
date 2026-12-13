@@ -1,6 +1,6 @@
 # Job Finder for Give a Grad a Go: a copy of ../finder_nhsjobs (same page and code; only the SITE block differs).
 #
-# Run:  python ../server.py giveagradago        (then open http://127.0.0.1:8526)
+# Run:  python ../server.py giveagradago        (then open http://127.0.0.1:7526)
 # Reads giveagradago/giveagradago.sqlite read-only. The "Update jobs" button runs giveagradago/giveagradago.py.
 # Give a Grad a Go: graduate jobs from its public jobs feed
 # Run by ../server.py, which executes this file inside itself (so ROOT, UNK, clean, JOBS etc. are available).
@@ -8,7 +8,7 @@
 # =============================================================== SITE: Give a Grad a Go
 LABEL = "Give a Grad a Go"
 SOURCE = "giveagradago"
-PORT = int(os.environ.get("FINDER_PORT", "8526"))
+PORT = int(os.environ.get("FINDER_PORT", "7526"))
 SITE_DIR = ROOT / "giveagradago"
 DB_PATH = Path(os.environ.get("FINDER_DB") or SITE_DIR / "giveagradago.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_giveagradago.sqlite")   # your ratings, kept apart from the other finders'

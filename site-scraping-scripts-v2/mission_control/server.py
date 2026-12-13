@@ -1,6 +1,6 @@
 """Mission Control: a blank page in the Job Finder design, to build on.
 
-Run:  python server.py        (then open http://127.0.0.1:8600)
+Run:  python server.py        (then open http://127.0.0.1:7600)
 Needs nothing installed: Python's standard library only. Reads and writes no job data.
 The AI account dropdown reads account names (never keys) from OmniRoute and saves the choice in ../ai/account.json.
 /open/<name> (see APPS) starts that app if needed, then sends the browser to it.
@@ -21,17 +21,17 @@ from urllib.parse import urlparse
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
 FONTS = HERE.parent / "finders" / "bright" / "static" / "fonts"
-PORT = 8600
+PORT = 7600
 # Sidebar buttons that open another app: name -> (folder or launcher next to this one, port).
 APPS = {
-    "jobs": ("finders/all_sites", 8507),
-    "interview": ("gym", 8610),
-    "graduate-radar": ("radar", 8620),
-    "companies": ("dossiers", 8630),
+    "jobs": ("finders/all_sites", 7507),
+    "interview": ("gym", 7610),
+    "graduate-radar": ("radar", 7620),
+    "companies": ("dossiers", 7630),
 }
 # Helpers that must be up whenever an app is opened: app -> (folder, port, script). Checked on every open, so one
 # that has been closed comes back the next time Start All or the sidebar button is used.
-ALSO = {"jobs": ("apply", 8513, "desk.py")}
+ALSO = {"jobs": ("apply", 7513, "desk.py")}
 START_LOCK = threading.Lock()
 ACCOUNT_FILE = HERE.parent / "ai" / "account.json"
 OMNIROUTE_DB = Path.home() / ".omniroute" / "storage.sqlite"

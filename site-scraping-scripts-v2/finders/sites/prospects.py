@@ -1,7 +1,7 @@
 # Job Finder for Prospects: the same local web app as ../finder (Bright Network) and ../finder_unihub, showing the
 # Prospects jobs.
 #
-# Run:  python ../server.py prospects        (then open http://127.0.0.1:8508)
+# Run:  python ../server.py prospects        (then open http://127.0.0.1:7508)
 # The page needs nothing installed (Python's standard library only) and reads prospects/prospects_jobs.sqlite read-only.
 # The "Update jobs" button runs prospects/prospects_full.py (a copy of prospects.py, which is unchanged), which needs the `requests` package (in venv-mac / venv).
 #
@@ -12,7 +12,7 @@
 # =============================================================== SITE: Prospects
 LABEL = "Prospects"
 SOURCE = "prospects"
-PORT = int(os.environ.get("FINDER_PORT", "8508"))
+PORT = int(os.environ.get("FINDER_PORT", "7508"))
 SITE_DIR = ROOT / "prospects"
 DB_PATH = Path(os.environ.get("PROSPECTS_DB") or SITE_DIR / "prospects_jobs.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_prospects.sqlite")   # your ratings, kept apart from the other finders'

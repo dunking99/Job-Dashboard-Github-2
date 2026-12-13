@@ -1,13 +1,13 @@
 # Job Finder for Jobs Go Public: a copy of ../finder_prospects (same page and code; only the SITE block differs), made 25 Nov 2026.
 #
-# Run:  python ../server.py jobsgopublic        (then open http://127.0.0.1:8522)
+# Run:  python ../server.py jobsgopublic        (then open http://127.0.0.1:7522)
 # Reads jobsgopublic/jobsgopublic.sqlite read-only. The "Update jobs" button runs jobsgopublic/jobsgopublic_full.py.
 # Run by ../server.py, which executes this file inside itself (so ROOT, UNK, clean, JOBS etc. are available).
 
 # =============================================================== SITE: Jobs Go Public
 LABEL = "Jobs Go Public"
 SOURCE = "jobsgopublic"
-PORT = int(os.environ.get("FINDER_PORT", "8522"))
+PORT = int(os.environ.get("FINDER_PORT", "7522"))
 SITE_DIR = ROOT / "jobsgopublic"
 DB_PATH = Path(os.environ.get("FINDER_DB") or SITE_DIR / "jobsgopublic.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_jobsgopublic.sqlite")   # your ratings, kept apart from the other finders'

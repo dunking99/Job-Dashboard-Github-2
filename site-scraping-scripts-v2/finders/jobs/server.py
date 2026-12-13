@@ -1,6 +1,6 @@
 """All Jobs: every open job from the All Sites sites on one page, filtered by the categories in categories.py.
 
-Run:  python server.py        (then open http://127.0.0.1:8524; All Sites starts it and shows it as its first tab)
+Run:  python server.py        (then open http://127.0.0.1:7524; All Sites starts it and shows it as its first tab)
 Needs nothing installed. It keeps NO copy of the data: it loads each site finder's own server.py and uses that
 finder's own rules for reading its database (read-only) and for deciding which jobs are still open. A job's
 description is asked from the site's finder when you open the job. It re-reads a site after that site is updated.
@@ -29,7 +29,7 @@ ROOT = HERE.parent.parent
 STATIC = HERE / "static"
 sys.path.insert(0, str(ROOT))
 import live_reload
-PORT = int(os.environ.get("FINDER_PORT", "8524"))
+PORT = int(os.environ.get("FINDER_PORT", "7524"))
 sys.path.append(str(ROOT))
 import uk_filter                                   # the location rules the browse dashboard uses
 sys.path.append(str(ROOT / "relevance"))
@@ -67,13 +67,13 @@ def where(key, j):
     return uk_filter.classify(j["location"], PLACES)
 
 # source key (also what the Apply Desk uses), folder in finders/ (or the site name for finders/server.py), finder port
-SITES = [("bright", "bright", 8505), ("unihub", "unihub", 8506), ("prospects", "prospects", 8508),
-         ("targetjobs", "targetjobs", 8509), ("milkround", "milkround", 8510),
-         ("efinancialcareers", "efinancialcareers", 8511), ("nhsjobs", "nhsjobs", 8520),
-         ("nhsscotland", "nhsscotland", 8521), ("jobsgopublic", "jobsgopublic", 8522),
-         ("public_bodies", "public_bodies", 8523),
-         ("prosple", "prosple", 8527), ("giveagradago", "giveagradago", 8526), ("gradfind", "gradfind", 8525),
-         ("w4mp", "w4mp", 8528), ("civilservice", "civilservice", 8529), ("policy_orgs", "policy_orgs", 8530)]
+SITES = [("bright", "bright", 7505), ("unihub", "unihub", 7506), ("prospects", "prospects", 7508),
+         ("targetjobs", "targetjobs", 7509), ("milkround", "milkround", 7510),
+         ("efinancialcareers", "efinancialcareers", 7511), ("nhsjobs", "nhsjobs", 7520),
+         ("nhsscotland", "nhsscotland", 7521), ("jobsgopublic", "jobsgopublic", 7522),
+         ("public_bodies", "public_bodies", 7523),
+         ("prosple", "prosple", 7527), ("giveagradago", "giveagradago", 7526), ("gradfind", "gradfind", 7525),
+         ("w4mp", "w4mp", 7528), ("civilservice", "civilservice", 7529), ("policy_orgs", "policy_orgs", 7530)]
 DESK_KEY = {"bright": "brightnetwork"}          # the Apply Desk's name for a source, where it differs
 LABEL = {"bright": "Bright Network", "unihub": "UniHub", "prospects": "Prospects", "targetjobs": "TARGETjobs",
          "milkround": "Milkround", "efinancialcareers": "eFinancialCareers", "nhsjobs": "NHS Jobs",

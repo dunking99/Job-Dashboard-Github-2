@@ -1,6 +1,6 @@
 # Job Finder for Civil Service Jobs, added 10 Dec 2026.
 #
-# Run:  python ../server.py civilservice        (then open http://127.0.0.1:8529)
+# Run:  python ../server.py civilservice        (then open http://127.0.0.1:7529)
 # Reads civilservice/civilservice.sqlite read-only. The "Update jobs" button runs civilservice/civilservice.py,
 # ALWAYS with --pages: it reads every list page but never counts as a full run (a full run DELETES closed jobs).
 # Not --new-only: that stops at the first page with nothing new, so an interrupted update could never catch up.
@@ -9,7 +9,7 @@
 # =============================================================== SITE: Civil Service Jobs
 LABEL = "Civil Service Jobs"
 SOURCE = "civilservice"
-PORT = int(os.environ.get("FINDER_PORT", "8529"))
+PORT = int(os.environ.get("FINDER_PORT", "7529"))
 SITE_DIR = ROOT / "civilservice"
 DB_PATH = Path(os.environ.get("FINDER_DB") or SITE_DIR / "civilservice.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_civilservice.sqlite")

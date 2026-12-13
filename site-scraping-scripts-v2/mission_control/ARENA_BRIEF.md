@@ -15,7 +15,7 @@ You cannot see my computer, my files or the web pages. Everything you need to co
 ## 2. Technical limits
 
 - Python **standard library only** (no pip, no build step). Must run on Python 3.10 to 3.15, on macOS (main) and Windows.
-- A local web server bound to `127.0.0.1`, **port 8600** (environment variable `MC_PORT` overrides). HTML, CSS and JavaScript served by you. No CDN, web fonts or any outside request at runtime.
+- A local web server bound to `127.0.0.1`, **port 7600** (environment variable `MC_PORT` overrides). HTML, CSS and JavaScript served by you. No CDN, web fonts or any outside request at runtime.
 - **My disk has only about 10 GB free.** Anything you create (indexes, caches, backups) must stay **under 600 MB** altogether.
 - Job text comes from the internet. Escape everything, and only make `http`/`https` links clickable.
 - Pages that change data use POST and must reject requests from other websites (check `Host` and `Origin`).
@@ -122,9 +122,9 @@ Link to these and, if useful, start them when not running (use `sys.executable`;
 
 | Tool | Command (from SCRIPTS) | Address |
 |---|---|---|
-| Per-site dashboards, in one tabbed page | `finder_all/server.py` | `http://127.0.0.1:8507` |
-| Score viewer | `relevance/view.py --port 8512` | `http://127.0.0.1:8512` |
-| Application desk (CVs, forms) | `apply/desk.py` (env `DESK_PORT`) | `http://127.0.0.1:8513`, one job at `/job?key=<KEY>:<job_id>` (URL-encoded) |
+| Per-site dashboards, in one tabbed page | `finder_all/server.py` | `http://127.0.0.1:7507` |
+| Score viewer | `relevance/view.py --port 7512` | `http://127.0.0.1:7512` |
+| Application desk (CVs, forms) | `apply/desk.py` (env `DESK_PORT`) | `http://127.0.0.1:7513`, one job at `/job?key=<KEY>:<job_id>` (URL-encoded) |
 | Re-score all jobs (a few minutes) | `relevance/score.py` | command only |
 | Recompute open/closed | `lifecycle.py update` | command only |
 
@@ -137,7 +137,7 @@ Other features (an interview and test trainer, a graduate scheme radar, employer
 - Each is a folder `SCRIPTS/<name>/` containing `feature.json`:
 
 ```json
-{"key": "radar", "label": "Graduate Scheme Radar", "port": 8620, "start": "server.py", "order": 30,
+{"key": "radar", "label": "Graduate Scheme Radar", "port": 7620, "start": "server.py", "order": 30,
  "job_action": {"label": "Check scheme dates", "path": "/job"},
  "company_action": {"label": "Employer dossier", "path": "/company"}}
 ```

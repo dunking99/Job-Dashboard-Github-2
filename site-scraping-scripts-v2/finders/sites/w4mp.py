@@ -1,13 +1,13 @@
 # Job Finder for W4MP (Westminster and political jobs), added 10 Dec 2026.
 #
-# Run:  python ../server.py w4mp        (then open http://127.0.0.1:8528)
+# Run:  python ../server.py w4mp        (then open http://127.0.0.1:7528)
 # Reads w4mp/w4mp.sqlite read-only. The "Update jobs" button runs w4mp/w4mp.py.
 # Run by ../server.py, which executes this file inside itself (so ROOT, UNK, clean, JOBS etc. are available).
 
 # =============================================================== SITE: W4MP
 LABEL = "W4MP"
 SOURCE = "w4mp"
-PORT = int(os.environ.get("FINDER_PORT", "8528"))
+PORT = int(os.environ.get("FINDER_PORT", "7528"))
 SITE_DIR = ROOT / "w4mp"
 DB_PATH = Path(os.environ.get("FINDER_DB") or SITE_DIR / "w4mp.sqlite")
 USER_DB = Path(os.environ.get("FINDER_USER_DB") or ROOT.parent / "user_data" / "user_w4mp.sqlite")

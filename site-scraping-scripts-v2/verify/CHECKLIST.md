@@ -26,10 +26,10 @@ Key: ✅ pass · ❌ fail · 🟡 works, look at it · 👤 needs Alex · ⏭️
 | ✅ | D1 | Update button has no Windows-only commands | none found |
 | ✅ | D2 | Update flow works end to end (simulated browser, on a copy) | 15 of 15 steps pass |
 | ✅ | E1 | Registered in the combined app | has an entry in finder_all/server.py SITES |
-| ✅ | E2 | Tab count equals the site's own finder | tab 586; finder on port 8506 586 |
+| ✅ | E2 | Tab count equals the site's own finder | tab 586; finder on port 7506 586 |
 | ✅ | F1 | Has a section in CONNECTOR_SPECS.md | section found |
 | ✅ | G1 | Built from the template finder (same page, same code) | 15 of 15 core page parts present; app.js 100% the same lines as finder_unihub's (bar 90%) |
-| ✅ | G2 | Has a double-click launcher in Site Dashboard | UniHub Dashboard.command and UniHub Dashboard.bat start finder_unihub on port 8506 |
+| ✅ | G2 | Has a double-click launcher in Site Dashboard | UniHub Dashboard.command and UniHub Dashboard.bat start finder_unihub on port 7506 |
 | ✅ | G3 | Open jobs have their full description | median 2,783 characters over 560 open jobs; 2 under 300 |
 | ✅ | G4 | Apply link is the real one (or the reason is recorded) | separate apply link on 99% of jobs |
 | ✅ | H2 | The finder page shows no errors in a real browser | checked by Claude (headless Chrome) on 2026-11-23 (manual): Page loaded in headless Chrome, a job opened, the Update panel opened: no script errors; no file failed to load; the only console error is the browser's own favicon request (404), which the rule allows. |
@@ -118,10 +118,10 @@ A description stored at one fixed length is a preview, not the advert. Short one
 | ✅ | D1 | Update button has no Windows-only commands | none found |
 | 👤 | D2 | Update flow works end to end | this update drives a real Chrome and the site's browser check, which no script can simulate. Do: press Update jobs, pass any check in the Chrome window, confirm it finishes |
 | ✅ | E1 | Registered in the combined app | has an entry in finder_all/server.py SITES |
-| ✅ | E2 | Tab count equals the site's own finder | tab 3,525; finder on port 8505 3,525 |
+| ✅ | E2 | Tab count equals the site's own finder | tab 3,525; finder on port 7505 3,525 |
 | ✅ | F1 | Has a section in CONNECTOR_SPECS.md | section found |
 | ✅ | G1 | Built from the template finder (same page, same code) | 15 of 15 core page parts present; app.js 99% the same lines as finder_unihub's (bar 90%) |
-| ✅ | G2 | Has a double-click launcher in Site Dashboard | Bright Network Dashboard.command and Bright Network Dashboard.bat start finder on port 8505 |
+| ✅ | G2 | Has a double-click launcher in Site Dashboard | Bright Network Dashboard.command and Bright Network Dashboard.bat start finder on port 7505 |
 | ✅ | G3 | Open jobs have their full description | median 4,205 characters over 3,487 open jobs; 13 under 300 |
 | 🟡 | G4 | Apply link is the real one (or the reason is recorded) | apply link = listing on 100% and no reason is recorded (decide: chase the employer link, or record why not) |
 | ✅ | H1 | A sample of 10 job links opens the right job | checked by Claude (script, in Bright Network's Chrome) on 2026-11-23 (manual): 10 of 10 random open jobs: the job link opened the same job and employer (tab title matched). |
@@ -196,10 +196,10 @@ A description stored at one fixed length is a preview, not the advert. Short one
 | ✅ | D2 | A real update ran end to end from the dashboard | last_scrape_from_finder.log (23 Nov 22:12): finished; 35 per-job lines; site count 674 |
 | ✅ | D3 | Stop button stops a running update (on a copy) | started: True; running after 6 s: True; after Stop: running=False, result 'Stopped.' |
 | ✅ | E1 | Registered in the combined app | has an entry in finder_all/server.py SITES |
-| ✅ | E2 | Tab count equals the site's own finder | tab 674; finder on port 8508 674 |
+| ✅ | E2 | Tab count equals the site's own finder | tab 674; finder on port 7508 674 |
 | ✅ | F1 | Has a section in CONNECTOR_SPECS.md | section found |
 | ✅ | G1 | Built from the template finder (same page, same code) | 15 of 15 core page parts present; app.js 99% the same lines as finder_unihub's (bar 90%) |
-| ✅ | G2 | Has a double-click launcher in Site Dashboard | Prospects Dashboard.command and Prospects Dashboard.bat start finder_prospects on port 8508 |
+| ✅ | G2 | Has a double-click launcher in Site Dashboard | Prospects Dashboard.command and Prospects Dashboard.bat start finder_prospects on port 7508 |
 | ✅ | G3 | Open jobs have their full description | median 2,872 characters over 656 open jobs; 0 under 300 |
 | ✅ | G4 | Apply link is the real one (or the reason is recorded) | separate apply link on 100% of jobs |
 | ✅ | H1 | A sample of 10 job links opens the right job | checked by Claude (script, h1.py) on 2026-11-23 (manual): 10 of 10 random open jobs: the View link opened the same job (title on the page matched). |
@@ -290,10 +290,10 @@ A description stored at one fixed length is a preview, not the advert. Short one
 | ✅ | D2 | A real update ran end to end from the dashboard | last_scrape_from_finder.log (23 Nov 22:49): finished; 3,767 per-job lines; site count 3767 |
 | ✅ | D3 | Stop button stops a running update | checked by Claude (through the page's API) on 2026-11-23 (manual): Started a full update, pressed Stop after 2.5 s: the run ended, the panel result was 'Stopped.', open count and last_full_run.json unchanged. |
 | ✅ | E1 | Registered in the combined app | has an entry in finder_all/server.py SITES |
-| ✅ | E2 | Tab count equals the site's own finder | tab 3,767; finder on port 8509 3,767 |
+| ✅ | E2 | Tab count equals the site's own finder | tab 3,767; finder on port 7509 3,767 |
 | ✅ | F1 | Has a section in CONNECTOR_SPECS.md | section found |
 | ✅ | G1 | Built from the template finder (same page, same code) | 15 of 15 core page parts present; app.js 99% the same lines as finder_unihub's (bar 90%) |
-| ✅ | G2 | Has a double-click launcher in Site Dashboard | TARGETjobs Dashboard.command and TARGETjobs Dashboard.bat start finder_targetjobs on port 8509 |
+| ✅ | G2 | Has a double-click launcher in Site Dashboard | TARGETjobs Dashboard.command and TARGETjobs Dashboard.bat start finder_targetjobs on port 7509 |
 | ✅ | G3 | Open jobs have their full description | median 4,216 characters over 3,736 open jobs; 7 under 300 |
 | ✅ | G4 | Apply link is the real one (or the reason is recorded) | separate apply link on 99% of jobs |
 | ✅ | H1 | A sample of 10 job links opens the right job | checked by Claude (script, h1.py) on 2026-11-23 (manual): 10 of 10 random open jobs: the View link opened the same job (title on the page matched). |
@@ -383,10 +383,10 @@ A description stored at one fixed length is a preview, not the advert. Short one
 | ✅ | D2 | A real update ran end to end from the dashboard | last_scrape_from_finder.log (24 Nov 00:09): finished; 4,427 per-job lines; site count missing |
 | ✅ | D3 | Stop button stops a running update | checked by Claude (through the page's API) on 2026-11-23 (manual): Pressed Stop on the full run at 22:2x while it was retrying page 5: process ended, result 'Stopped.', the 99 jobs read were kept. |
 | ✅ | E1 | Registered in the combined app | has an entry in finder_all/server.py SITES |
-| ✅ | E2 | Tab count equals the site's own finder | tab 3,152; finder on port 8510 3,152 |
+| ✅ | E2 | Tab count equals the site's own finder | tab 3,152; finder on port 7510 3,152 |
 | ✅ | F1 | Has a section in CONNECTOR_SPECS.md | section found |
 | ✅ | G1 | Built from the template finder (same page, same code) | 15 of 15 core page parts present; app.js 99% the same lines as finder_unihub's (bar 90%) |
-| ✅ | G2 | Has a double-click launcher in Site Dashboard | Milkround Dashboard.command and Milkround Dashboard.bat start finder_milkround on port 8510 |
+| ✅ | G2 | Has a double-click launcher in Site Dashboard | Milkround Dashboard.command and Milkround Dashboard.bat start finder_milkround on port 7510 |
 | ✅ | G3 | Open jobs have their full description | median 3,953 characters over 3,152 open jobs; 2 under 300 |
 | ✅ | G4 | Apply link is the real one (or the reason is recorded) | apply link = listing on 100%, by design: Milkround jobs are applied for on Milkround itself (Easy apply / I'm interested; directApply in the page data, checked 23 Nov). The page has no employer link, so the job page is the apply page. |
 | ✅ | H1 | A sample of 10 job links opens the right job | checked by Claude (script, h1.py) on 2026-11-23 (manual): 10 of 10 random open jobs: the link is the same job (page title matched); 2 of the 10 pages now answer 410 Gone (taken down since; the job-page run marks those as gone). |
@@ -470,10 +470,10 @@ A description stored at one fixed length is a preview, not the advert. Short one
 | 👤 | D2 | A real update ran end to end from the dashboard | no log yet. Do: press Update jobs and let it finish |
 | 👤 | D3 | Stop button stops a running update | this site's scraper always writes to the real database, so the script does not test Stop on it. Do: start an update, press Stop, the panel must say 'Stopped.' |
 | ✅ | E1 | Registered in the combined app | has an entry in finder_all/server.py SITES |
-| ⏭️ | E2 | Tab count equals the site's own finder | the combined app (8507) or this site's finder is not running. Do: double-click run_finder_all.command |
+| ⏭️ | E2 | Tab count equals the site's own finder | the combined app (7507) or this site's finder is not running. Do: double-click run_finder_all.command |
 | ✅ | F1 | Has a section in CONNECTOR_SPECS.md | section found |
 | ✅ | G1 | Built from the template finder (same page, same code) | 15 of 15 core page parts present; app.js 95% the same lines as finder_unihub's (bar 90%) |
-| ✅ | G2 | Has a double-click launcher in Site Dashboard | eFinancialCareers Dashboard.command and eFinancialCareers Dashboard.bat start finder_efinancialcareers on port 8511 |
+| ✅ | G2 | Has a double-click launcher in Site Dashboard | eFinancialCareers Dashboard.command and eFinancialCareers Dashboard.bat start finder_efinancialcareers on port 7511 |
 | ✅ | G3 | Open jobs have their full description | median 4,551 characters over 69,702 open jobs; 45 under 300 |
 | ✅ | G4 | Apply link is the real one (or the reason is recorded) | apply link = listing on 100%, by design: The search service gives no employer link (isExternalApplication is only a yes/no), so the eFinancialCareers job page, which has the Apply button, is the apply page (checked 24 Nov). |
 | 👤 | H1 | A sample of 10 job links opens the right job | not recorded. Do: open 10 random jobs from the finder's 'Open' buttons; each must be the job you clicked |
