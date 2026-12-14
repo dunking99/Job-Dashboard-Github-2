@@ -33,6 +33,14 @@ function params(offset) {
   p.set("sort", state.sort);
   if (state.minScore) p.set("min_score", state.minScore);
   p.set("uk", state.uk ? "1" : "0");
+  const nr = state.narrow || {};
+  if (nr.field) p.append("field", nr.field);
+  if (nr.london) p.set("london", "1");
+  if (nr.remote) p.set("remote", "1");
+  p.set("hide_unpaid", nr.unpaid === false ? "0" : "1");
+  if (nr.advert) p.set("has_advert", "1");
+  if (nr.applied) p.set("not_applied", "1");
+  p.set("collapse", nr.collapse === false ? "0" : "1");
   p.set("offset", offset); p.set("limit", PAGE);
   state.sectors.forEach((v) => p.append("sector", v));
   state.types.forEach((v) => p.append("type", v));
@@ -242,6 +250,17 @@ function renderHead(res) {
   $("#count").textContent = res.total.toLocaleString();
   $("#countLabel").textContent = res.total === 1 ? "job" : "jobs";
   $("#hiddenNote").textContent = res.loading.length ? ` open · still loading ${res.loading.join(", ")}` : res.uk_hidden ? ` open · ${res.uk_hidden.toLocaleString()} outside the UK hidden` : " open";
+  const nn = res.narrow || {}, bits = [];
+  if (nn.unpaid_removed) bits.push(`${nn.unpaid_removed.toLocaleString()} unpaid hidden (<a href="#" id="showUnpaid">show them</a>)`);
+  if (nn.copies_folded) bits.push(`${nn.copies_folded.toLocaleString()} copies folded into other rows`);
+  if (nn.field_removed) bits.push(`${nn.field_removed.toLocaleString()} outside this field`);
+  if (nn.london_removed) bits.push(`${nn.london_removed.toLocaleString()} not in London`);
+  if (nn.remote_removed) bits.push(`${nn.remote_removed.toLocaleString()} not remote`);
+  if (nn.no_advert_removed) bits.push(`${nn.no_advert_removed.toLocaleString()} without a full advert`);
+  if (nn.applied_removed) bits.push(`${nn.applied_removed.toLocaleString()} already applied to`);
+  if (nn.unknown_location_kept && (state.narrow || {}).london) bits.push(`${nn.unknown_location_kept.toLocaleString()} with no place given are still shown`);
+  $("#hiddenNote").innerHTML = $("#hiddenNote").innerHTML + (bits.length ? " · " + bits.join(" · ") : "");
+  const su = $("#showUnpaid"); if (su) su.onclick = (ev) => { ev.preventDefault(); $("#nUnpaid").checked = false; $("#nUnpaid").onchange(); };
   clearTimeout(waiting);
   if (res.loading.length) waiting = setTimeout(() => load(true), 4000);   // sites appear as the server reads them
   const chips = $("#activeChips"); chips.innerHTML = "";
@@ -525,3 +544,14 @@ document.addEventListener("keydown", (e) => {
   show(localStorage.getItem("oldRail") === "1");
   b.onclick = () => { const old = !document.body.classList.contains("old-rail"); localStorage.setItem("oldRail", old ? "1" : "0"); show(old); };
 }
+
+/* ---------- narrowing (CV lab) ---------- */
+state.narrow = { unpaid: true, collapse: true };
+const narrowSet = (k, v) => { state.narrow[k] = v; load(true); };
+$("#fieldSel").onchange = (e) => narrowSet("field", e.target.value);
+$("#nLondon").onchange = (e) => narrowSet("london", e.target.checked);
+$("#nRemote").onchange = (e) => narrowSet("remote", e.target.checked);
+$("#nUnpaid").onchange = (e) => narrowSet("unpaid", e.target.checked);
+$("#nAdvert").onchange = (e) => narrowSet("advert", e.target.checked);
+$("#nApplied").onchange = (e) => narrowSet("applied", e.target.checked);
+$("#nCollapse").onchange = (e) => narrowSet("collapse", e.target.checked);

@@ -534,6 +534,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     print(f"Loaded {len(JOBS):,} jobs from {LABEL}")
     live_reload.watch(busy=lambda: SC["running"], extra=[SITE_FILE])
+    import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../apply")); from cvlab import security as _lab_security; _lab_security.install(Handler)   # Host and Origin checks
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print(f"Job Finder ({LABEL}) running at http://127.0.0.1:{PORT}  (Ctrl+C to stop)")
     try:

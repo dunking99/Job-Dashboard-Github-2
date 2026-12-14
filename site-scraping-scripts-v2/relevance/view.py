@@ -222,6 +222,7 @@ def main():
     args = ap.parse_args()
     if not os.path.exists(DB):
         sys.exit(f"{DB} not found: run score.py first")
+    import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../apply")); from cvlab import security as _lab_security; _lab_security.install(H)   # Host and Origin checks
     srv = ThreadingHTTPServer(("127.0.0.1", args.port), H)
     print(f"Job relevance viewer: http://127.0.0.1:{args.port}", flush=True)
     srv.serve_forever()

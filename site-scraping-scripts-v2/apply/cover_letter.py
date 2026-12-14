@@ -276,6 +276,9 @@ def cover_need(key, apply_con=None, advert_text=None):
 
 # ---------------------------------------------------------------- 2. Write
 def load_profile(path=None):
+    if path is None and not os.environ.get("DESK_PROFILE"):
+        from cvlab import statements as _s
+        return _s.confirmed_text()                  # master_profile.md is no longer a source of truth
     p = Path(path or DEFAULT_PROFILE)
     if p.exists():
         return p.read_text(encoding="utf-8")
@@ -283,6 +286,9 @@ def load_profile(path=None):
 
 
 def load_cv_data(path=None):
+    if path is None and not os.environ.get("DESK_CV"):
+        from cvlab import statements as _s
+        return _s.confirmed_cv_json()               # only confirmed statements; never the whole CV file
     p = Path(path or DEFAULT_CV)
     if p.exists():
         try:
@@ -592,6 +598,19 @@ def approve_letter(c, key, text):
         raise ValueError("Cannot approve an empty cover letter.")
     if "[ALEX:" in text or "[alex:" in text.lower():
         raise ValueError("Cannot approve cover letter while '[ALEX:' placeholders remain.")
+
+    try:                                   # CV lab: every claim must be backed by a confirmed statement; one employer only
+        from cvlab import letters as _l, service as _svc
+        info = _svc.job_info(key)
+        if info["known"]:                          # a job that is in no database has no advert or employer to check against
+            advert, _, _ = _svc.advert_for(key, info)
+            problems = _l.check(text, info["title"], info["company"], advert, "")
+        else:
+            problems = []
+    except (ImportError, AttributeError, KeyError, sqlite3.Error):
+        problems = []
+    if problems:
+        raise ValueError("Not backed by anything you confirmed: " + " | ".join((p["sentence"][:50] + ": " if p["sentence"] else "") + p["reason"] for p in problems[:4]))
 
     h = letter_hash(text)
     data = json.dumps({"hash": h, "at": datetime.now().strftime("%Y-%m-%d %H:%M")})

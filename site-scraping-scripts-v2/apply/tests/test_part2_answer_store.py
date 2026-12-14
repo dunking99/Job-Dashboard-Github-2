@@ -182,7 +182,9 @@ def test_suggest_closest_known_fact():
     assert apply.suggest_fact("What is your mobile telephone number?") == "phone"
     assert apply.suggest_fact("Current company or employer") == "current_employer"
     assert apply.suggest_fact("When can you start working?") == "available_from"
-    assert apply.suggest_fact("Degree classification or GPA") == "grade"
+    # CHANGED (area 1): "GPA" is a US 4.0-scale number and the grade fact is a UK classification, so a question that mixes
+    # the two is no longer suggested. A blank is better than a wrong answer.
+    assert apply.suggest_fact("Degree classification or GPA") is None
     assert apply.suggest_fact("Completely unrelated gibberish xyz123") is None
 
 

@@ -68,6 +68,9 @@ class Matcher:
 
 
 def load_cv(path=None):
+    if path is None and not os.environ.get("DESK_CV"):
+        from cvlab import statements
+        return statements.confirmed_cv_json()       # confirmed statements only
     p = Path(path or CV_JSON)
     if not p.exists():
         raise FileNotFoundError(f"No CV file yet: {p}")

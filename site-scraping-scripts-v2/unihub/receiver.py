@@ -130,4 +130,5 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"UniHub receiver on http://127.0.0.1:{PORT}  (Ctrl+C to stop)\nSaving to {DB_FILE}\nCSV: {CSV_FILE} ({export_csv()} rows)")
+    import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../apply")); from cvlab import security as _lab_security; _lab_security.install(H)   # Host and Origin checks
     HTTPServer(("127.0.0.1", PORT), H).serve_forever()

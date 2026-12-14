@@ -287,9 +287,13 @@ def get_fact_link(c, label):
         return None
 
 
-def set_fact_link(c, label, fact_key):
+def set_fact_link(c, label, fact_key, kind="", options=None):
     if not c or not label or not fact_key:
         return
+    from cvlab import facts as _f
+    ok, why = _f.link_check(label, fact_key, kind, options)
+    if not ok:
+        raise ValueError(why)
     c.execute("insert or replace into fact_links values(?,?,?,?)",
               (norm(label), fact_key, label.strip(), datetime.now().isoformat(timespec="seconds")))
     c.commit()
@@ -315,6 +319,12 @@ STOP_WORDS = {"what", "is", "your", "the", "in", "for", "to", "or", "and", "of",
 
 
 def suggest_fact(label):
+    """Only when the wording plainly asks for one fact (cvlab/facts.py). Fewer suggestions, none of them wrong."""
+    try:
+        from cvlab import facts as _f
+        return _f.suggest(label)
+    except ImportError:
+        pass
     if not label:
         return None
     pk = profile_key(label)
@@ -1052,7 +1062,8 @@ def answer_for(c, me, key, company, field, label, kind):
     # 10. Check manual fact links (fact_links table)
     fk = get_fact_link(c, label)
     if fk:
-        val = resolve_fact_value(me, fk, label)
+        from cvlab import facts as _f
+        val = _f.resolve(me, fk, label, kind)          # re-checks the link: an old bad link answers nothing
         if val is not None:
             return val, f"applicant.json ({fk})"
 
@@ -1107,7 +1118,7 @@ def answer_for(c, me, key, company, field, label, kind):
 
 
 def load_me(test=False):
-    p = HERE / ("applicant.test.json" if test else "applicant.json")
+    p = HERE / "applicant.test.json" if test else Path(os.environ.get("APPLICANT_JSON") or HERE / "applicant.json")
     if not p.exists():
         return {}
     data = {k: v for k, v in json.load(open(p)).items() if not k.startswith("_")}
@@ -1121,13 +1132,14 @@ def load_me(test=False):
 
 
 def save_me(data, test=False):
-    p = HERE / ("applicant.test.json" if test else "applicant.json")
-    cur = json.load(open(p)) if p.exists() else {}
+    from cvlab import core as _c
+    p = HERE / "applicant.test.json" if test else Path(os.environ.get("APPLICANT_JSON") or HERE / "applicant.json")
+    cur = _c.read_json(p, {}) or {}
     for k, v in data.items():
         if not k.startswith("_"):
             cur[k] = v
-    with open(p, "w", encoding="utf-8") as f:
-        json.dump(cur, f, indent=2, ensure_ascii=False)
+    _c.backup_file(p)
+    _c.atomic_write(p, json.dumps(cur, indent=2, ensure_ascii=False))
 
 
 def cmd_todo(a):
@@ -1312,7 +1324,8 @@ def fill_job(
             tailored_cv = cv_res["pdf_path"]
             cv_pages = cv_res.get("pages", 1)
         except Exception as ex:
-            cv_err = f"Failed to build tailored CV: {ex}"
+            cv_err = f"No CV was uploaded: {ex}"
+            tailored_cv = ""                      # never fall back to an old file
             print(f"  !  {cv_err}")
 
     # 2. Cover letter resolution

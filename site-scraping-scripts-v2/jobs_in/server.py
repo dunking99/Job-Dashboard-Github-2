@@ -169,6 +169,7 @@ def make_handler(engine):
                     return self.json(200, engine.start_finder(key))
             self.json(404, {"error": "not found"})
 
+    import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../apply")); from cvlab import security as _lab_security; _lab_security.install(Handler)   # Host and Origin checks
     return Handler
 
 

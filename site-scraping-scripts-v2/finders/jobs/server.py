@@ -21,7 +21,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
 
+sys.path.append(str(Path(__file__).resolve().parent.parent.parent / "apply"))
 import categories
+from cvlab import dupes as lab_dupes, narrow as lab_narrow, security as lab_security, settings as lab_settings  # noqa: E402
 from description_tags import description_tags
 
 HERE = Path(__file__).resolve().parent
@@ -196,7 +198,7 @@ def slim(key, mod, rows):
         row = facts | {
             "id": j["id"], "key": key, "loc": j.get("loc") or j["location"], "salary": j["salary"],
             "posted": j["posted"], "closing": j["closing"], "deadline_text": j.get("deadline_text", ""),
-            "first_seen": j.get("first_seen", ""), "terms": terms + [t for t in extra if t not in terms],
+            "first_seen": j.get("first_seen", ""), "_dl": (len(j["description"]) if isinstance(j.get("description"), str) else None), "terms": terms + [t for t in extra if t not in terms],
             "url": j.get("url", ""), "apply_url": j.get("apply_url", ""),
             "_search": " ".join([j["title"], j["company"], j["location"], site]).lower(),
             "_sort_date": j["posted"] or j.get("first_seen", ""),
@@ -252,6 +254,7 @@ def refresh():
         publish()                                          # sites appear as they load
         relearn()
     print(f"Ready: {len(JOBS):,} open jobs")
+    threading.Thread(target=refresh_marks, daemon=True).start()
     while True:
         time.sleep(3)
         load_scores()
@@ -276,12 +279,29 @@ def counts(rows, key, order=None):
     return sorted(out.items(), key=lambda kv: (-kv[1], kv[0]))
 
 
+def desk_key_of(j):
+    return f"{DESK_KEY.get(j['key'], j['key'])}:{j['id'].split('|', 1)[1]}"
+
+
+def refresh_marks():
+    """Marks (never deletes) the same job on several sites. Runs in the background after the sites load."""
+    try:
+        rows = [{"key": desk_key_of(j), "site": j["key"], "company": j["company"], "title": j["title"], "location": j["location"],
+                 "job_url": j.get("url", ""), "apply_url": j.get("apply_url", "")} for j in list(JOBS)]
+        g = lab_dupes.compute(rows, lab_dupes.splits())
+        lab_dupes.save_marks(g)
+        print(f"  Copies: {len(g):,} groups marked ({sum(len(v) for v in g.values()):,} jobs)")
+    except Exception as e:
+        print(f"  Copies not marked ({type(e).__name__}: {e})")
+
+
 def summary(j):
     state = LEARNED
     mine = state["ratings"].get(j["id"])
     return {k: j[k] for k in ("id", "site", "title", "company", "location", "salary", "posted", "closing",
                               "deadline_text", "types", "first_seen")} | {
         "sector": j["site"], "type": j["types"][0], "logo": "", "gone": False, "has_desc": True,
+        "field": lab_narrow.field_of(j["title"]), "copies": j.get("copies", 1),
         "rating": mine["label"] if mine else "", "reasons": mine["reasons"] if mine else [],
         "match": state["model"].score(j["_f"]) if state["model"] else None,
         "score": score_of(j)[0], "band": score_of(j)[1]}
@@ -312,6 +332,13 @@ def query(params):
     g = lambda k, d="": (params.get(k) or [d])[0]
     sort, offset, limit = g("sort", "newest"), int(g("offset", "0") or 0), min(int(g("limit", "80") or 80), 200)
     rows, pool, hidden, (has_type, has_site, has_loc) = filtered(params)
+    t_narrow = time.time()
+    rows, narrow_report = lab_narrow.apply_filters(rows, params, desk_key_of, lambda r: r.get("_dl"))
+    if g("collapse", "1" if lab_settings.get()["collapse_copies"] else "0") == "1":
+        before = len(rows)
+        rows = lab_narrow.collapse(rows, desk_key_of)
+        narrow_report["copies_folded"] = before - len(rows)
+    narrow_report["ms"] = round((time.time() - t_narrow) * 1000)
     model = LEARNED["model"]
     if sort == "match" and model:                  # ties stay newest first
         rows = sorted(rows, key=lambda j: -model.points(j["_f"]))
@@ -331,7 +358,8 @@ def query(params):
         "types": counts([j for j in pool if has_site(j) and has_loc(j)], "types", categories.ORDER),
         "sites": counts([j for j in pool if has_type(j) and has_loc(j)], "site"),
         "locations": counts([j for j in pool if has_type(j) and has_site(j)], "loc"),
-        "sectors": [], "today": TODAY, "loading": loading, "uk_hidden": hidden,
+        "sectors": [], "today": TODAY, "loading": loading, "uk_hidden": hidden, "narrow": narrow_report,
+        "fields": [(f, n) for f, n in sorted(__import__("collections").Counter(lab_narrow.derived(j)[0] for j in pool).items(), key=lambda kv: -kv[1])],
     }
 
 
@@ -479,6 +507,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     live_reload.watch(busy=lambda: False)
+    lab_security.install(Handler)                         # Host and Origin are checked on every request
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     threading.Thread(target=refresh, daemon=True).start()
     print(f"Job Finder (all jobs) running at http://127.0.0.1:{PORT}  (Ctrl+C to stop)")

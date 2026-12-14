@@ -16,3 +16,11 @@ chrome_profile*/
 /site-scraping-scripts/
 /Backups/
 /Transcripts/
+
+# CV lab (personal data, never committed)
+apply/cvlab.sqlite*
+apply/cvlab_data/
+apply/cvlab_settings.json
+apply/cvlab_settings.json.broken-*
+apply/applicant.json.broken-*
+apply/backups/

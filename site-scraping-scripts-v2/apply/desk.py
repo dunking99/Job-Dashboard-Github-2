@@ -37,6 +37,7 @@ sys.path.insert(0, str(ROOT))
 import apply                                    # noqa: E402  (db, norm, candidate_jobs, platform_of, load_me, answer_for, profile_key, best_option)
 import cv_render                                # noqa: E402
 import cover_letter                              # noqa: E402
+from cvlab import router as lab_router, security as lab_security, service as lab_service, web as lab_web, facts as lab_facts  # noqa: E402
 import systems                                   # noqa: E402  (the /systems page: all its logic lives in systems.py)
 from cover_letter import cover_need, write_letter, letter_pdf, is_letter_approved, approve_letter, unapprove_letter  # noqa: E402
 
@@ -468,6 +469,10 @@ def record_submission(key):
         _record_submission(c_desk, key)
     finally:
         c_desk.close()
+    try:                                   # also keep the exact CV, letter, statements and advert (CV lab: What I sent)
+        lab_service.mark_sent(key, lab_service.desk_fields_for(key))
+    except Exception as ex:
+        print(f"  (the CV lab copy was not kept: {type(ex).__name__}: {ex})")
 
 
 def _record_submission(c_desk, key):
@@ -1021,7 +1026,8 @@ def page(title, body, on=""):
         ("/?tab=applications", f"Applications ({c_apps})", "applications"),
         ("/?tab=archive", f"Archive ({c_arch})", "archive"),
         ("/systems", "Systems", "Systems"),
-        ("/about-me", "About me", "About me"),
+        ("/lab", "CV lab", "lab"),
+        ("/lab/about", "About me", "About me"),
     ]
     nav = "".join(f"<a href='{h}' class='{'on' if on == tag else ''}'>{label}</a>" for h, label, tag in nav_items)
     return (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>{e(title)} · Apply Desk</title>"
@@ -1322,19 +1328,14 @@ def job_page(key, msg="", fill_out=None):
     # CV
     summ = d["cv_summary"]
     focus = ", ".join(json.loads(d["cv_focus"]["text"])) if d["cv_focus"] else ""
-    if cv_render.CV_JSON.exists():
-        cvbox = (f"<iframe class='cv' src='/cv?key={k}'></iframe>"
+    if True:
+        cvbox = (lab_web.desk_banner(key) + f"<iframe class='cv' src='/cv?key={k}'></iframe>"
                  f"<div class='row' style='margin-top:10px'><a class='btn' href='/cv.pdf?key={k}'>Download PDF</a>"
-                 "<span class='small muted'>Made from apply/me/cv.json by rules: best-matching wording per bullet, nothing new written. Takes a few seconds.</span></div>")
+                 "<span class='small muted'>Made only from statements you confirmed. This is the same file the lab shows and the filler uploads.</span></div>")
     else:
         cvbox = f"<div class='banner'>No CV file yet ({e(str(cv_render.CV_JSON))}). The preview appears once it exists.</div>"
     body.append(f"<div class='card'><h2>Tailored CV</h2>{cvbox}"
-                f"<form method='post' action='/save-cv' style='margin-top:12px'><input type='hidden' name='key' value='{e(key)}'>"
-                f"<label class='small muted'>Summary for this job (blank = pick the best of your summaries){' · draft by Claude' if summ and summ['source'] == 'claude' else ''}</label>"
-                f"<textarea name='summary' rows='4'>{e(summ['text'] if summ else '')}</textarea>"
-                f"<label class='small muted'>Focus words (comma separated: wording with these is preferred)</label>"
-                f"<input type='text' class='wide' name='focus' value='{e(focus)}'>"
-                "<div class='row' style='margin-top:8px;justify-content:flex-end'><button class='ghost'>Save and refresh CV</button></div></form></div>")
+                "<p class='small muted' style='margin-top:10px'>The CV is built only from statements you have confirmed. Choose its field, force statements in or out, and read what was left out on the CV lab page.</p></div>")
     # questions
     body.append(questions_html(key, r, me, d))
     body.append("</div></div>")
@@ -1668,8 +1669,8 @@ def about_me_page(msg=""):
 
 # ---------------------------------------------------------------- CV
 def cv_build(key, pdf):
-    j = job_text_for(key)
-    return cv_render.build(key, j["text"], j["summary"], j["focus"], pdf=pdf)
+    """The one CV path: confirmed statements only, one page, the same bytes for preview, download, upload and the kept copy."""
+    return lab_service.desk_cv_build(key, pdf)
 
 
 # ---------------------------------------------------------------- At a glance (fill record)
@@ -1823,9 +1824,12 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
 
     def form(self):
-        n = int(self.headers.get("Content-Length") or 0)
-        raw = self.rfile.read(n).decode("utf-8") if n else ""
-        return {k: v[0] for k, v in urllib.parse.parse_qs(raw, keep_blank_values=True).items()}
+        n = min(int(self.headers.get("Content-Length") or 0), 2_000_000)
+        raw = self.rfile.read(n).decode("utf-8", "replace") if n else ""
+        multi = urllib.parse.parse_qs(raw, keep_blank_values=True)
+        out = {k: v[0] for k, v in multi.items()}
+        out["_ids"], out["_fields"] = multi.get("ids", []), multi.get("fields", [])
+        return out
 
     def do_GET(self):
         try:
@@ -1833,6 +1837,10 @@ class H(BaseHTTPRequestHandler):
             q = urllib.parse.parse_qs(u.query)
             key = (q.get("key") or [""])[0]
             msg = (q.get("msg") or [""])[0]
+            if u.path.startswith("/lab"):
+                r = lab_router.get(u.path, q)
+                if r:
+                    return self.send(r[0], r[1], r[2], r[3] if len(r) > 3 else None)
             if u.path in ("/", "/to-apply", "/needs-you", "/applications", "/archive"):
                 if u.path == "/to-apply":
                     q.setdefault("tab", ["to_apply"])
@@ -1890,7 +1898,7 @@ class H(BaseHTTPRequestHandler):
                 return self.send(200, json.dumps({"rows": len(STATE["rows"]), "building": STATE["building"], "built_at": STATE["built_at"]}), "application/json")
             self.send(404, "not found", "text/plain")
         except Exception:
-            self.send(500, page("Error", f"<h1>Something broke</h1><pre class='out'>{e(traceback.format_exc())}</pre>"))
+            (traceback.print_exc(), self.send(500, page("Error", "<h1>Something broke</h1><p>The details are in the terminal window, not on this page.</p>")))
 
     def do_POST(self):
         try:
@@ -1903,6 +1911,10 @@ class H(BaseHTTPRequestHandler):
             f = self.form()
             if u.path.startswith("/systems"):                 # after the same origin check as every other POST
                 to = systems.handle_post(u.path, f)
+                if to:
+                    return self.redirect(to)
+            if u.path.startswith("/lab"):
+                to = lab_router.post(u.path, f)
                 if to:
                     return self.redirect(to)
             key = f.get("key", "")
@@ -1945,13 +1957,17 @@ class H(BaseHTTPRequestHandler):
                 return self.redirect(back + "&msg=" + urllib.parse.quote(m))
 
             if u.path == "/save-profile":
-                data = {k: v.strip() for k, v in f.items() if k not in ("key",)}
-                apply.save_me(data)
-                return self.redirect("/about-me?msg=" + urllib.parse.quote("Facts saved in applicant.json."))
+                data = {k: v.strip() for k, v in f.items() if k not in ("key",) and not k.startswith("_")}
+                good, errs = lab_facts.save(data)
+                m = "Facts saved." if not errs else "Some values were not saved: " + "; ".join(f"{k}: {v}" for k, v in errs.items())
+                return self.redirect("/about-me?msg=" + urllib.parse.quote(m))
             if u.path == "/link-fact":
                 lbl = f.get("label", "").strip()
                 fkey = f.get("fact_key", "").strip()
                 if lbl and fkey:
+                    ok, why = lab_facts.link_check(lbl, fkey)
+                    if not ok:
+                        return self.redirect("/about-me?msg=" + urllib.parse.quote(f"Not linked: {why}"))
                     A = apply.db()
                     apply.set_fact_link(A, lbl, fkey)
                     A.close()
@@ -2070,7 +2086,11 @@ class H(BaseHTTPRequestHandler):
                                                                    "copy your answers from this page. Do not forget to press Submit yourself when it is right.")))
             self.send(404, "not found", "text/plain")
         except Exception:
-            self.send(500, page("Error", f"<h1>Something broke</h1><pre class='out'>{e(traceback.format_exc())}</pre>"))
+            (traceback.print_exc(), self.send(500, page("Error", "<h1>Something broke</h1><p>The details are in the terminal window, not on this page.</p>")))
+
+
+lab_service.bind(sys.modules[__name__])
+lab_security.install(H)
 
 
 def main():

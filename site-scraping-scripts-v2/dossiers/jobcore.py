@@ -552,6 +552,7 @@ def make_server(port, routes, static_dir, pages):
             self._dispatch("POST")
 
     ThreadingHTTPServer.daemon_threads = True
+    import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../apply")); from cvlab import security as _lab_security; _lab_security.install(H)   # Host and Origin checks
     return ThreadingHTTPServer(("127.0.0.1", port), H)
 
 

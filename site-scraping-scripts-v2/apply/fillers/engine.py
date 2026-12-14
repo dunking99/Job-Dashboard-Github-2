@@ -770,9 +770,12 @@ def fill_page(page, ctx, fields=None, step=1):
 
         # 2. Tailored CV upload
         if is_cv_field(f):
-            cv_file = ctx.get("tailored_cv") or me.get("cv_file", "")
+            cv_file = "" if ctx.get("cv_error") else (ctx.get("tailored_cv") or me.get("cv_file", ""))
             cv_pages = ctx.get("cv_pages", 1)
             import os
+            if cv_file and cv_pages > 1:                   # never upload a CV that runs past one page
+                record_box(ctx, step, f["field"], label, "", "blank", f["req"], f"CV not uploaded: it is {cv_pages} pages")
+                cv_file = ""
             if cv_file and os.path.exists(cv_file):
                 try:
                     el(f).first.set_input_files(cv_file)

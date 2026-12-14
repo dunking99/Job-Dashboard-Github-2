@@ -174,6 +174,7 @@ def main():
     atexit.register(stop_children)
     signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))   # so a plain `kill` also stops the finders we started
     live_reload.watch(busy=lambda: False)
+    import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../../apply")); from cvlab import security as _lab_security; _lab_security.install(Handler)   # Host and Origin checks
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print(f"Job Finder (all sites) running at http://127.0.0.1:{PORT}  (Ctrl+C to stop)")
     try:

@@ -314,6 +314,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def make_server(app, port):
+    import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../apply")); from cvlab import security as _lab_security; _lab_security.install(Handler)   # Host and Origin checks
     srv = RadarServer(("127.0.0.1", port), Handler)
     srv.app = app
     p = srv.server_address[1]

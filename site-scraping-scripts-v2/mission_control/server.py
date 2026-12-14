@@ -29,6 +29,7 @@ APPS = {
     "interview": ("gym", 7610),
     "graduate-radar": ("radar", 7620),
     "companies": ("dossiers", 7630),
+    "cv-lab": ("apply", int(os.environ.get("DESK_PORT", "7513"))),
 }
 # Helpers that must be up whenever an app is opened: app -> (folder, port, script). Checked on every open, so one
 # that has been closed comes back the next time Start All or the sidebar button is used.
@@ -135,12 +136,12 @@ class Handler(BaseHTTPRequestHandler):
         if rel.startswith("open/") and rel[len("open/"):] in APPS:
             name = rel[len("open/"):]
             folder, port = APPS[name]
-            if not start_app(folder, port):
+            if not start_app(folder, port, "desk.py" if name == "cv-lab" else "server.py"):
                 return self.send(500, f"It did not start. Try the launcher in the {folder} folder.".encode(), "text/plain")
             if name in ALSO:
                 start_app(*ALSO[name])   # if it fails, the app itself still opens
             self.send_response(302)
-            self.send_header("Location", f"http://127.0.0.1:{port}/")
+            self.send_header("Location", f"http://127.0.0.1:{port}/{'lab' if name == 'cv-lab' else ''}")
             self.send_header("Content-Length", "0")
             return self.end_headers()
         base = STATIC
@@ -153,6 +154,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    import os as _os, sys as _sys; _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../apply")); from cvlab import security as _lab_security; _lab_security.install(Handler)   # Host and Origin checks
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print(f"Mission Control running at http://127.0.0.1:{PORT}  (Ctrl+C to stop)")
     try:
