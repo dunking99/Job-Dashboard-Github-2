@@ -85,7 +85,7 @@ def before_page(page, ctx):
         if b["value"]:
             print(f"  =  already chosen: {label[:60]} = {b['value']!r}")
             continue
-        ans, src = engine.answer(c, me, key, comp, engine.norm(label)[:60], label, "choice")
+        ans, src = engine.answer(c, me, key, comp, engine.norm(label)[:60], label, "choice", ["Yes", "No"])
         yn = engine.norm(str(ans or ""))
         if yn not in ("yes", "no"):
             print(f"  -  left for you: {label[:80]} (Yes / No)")

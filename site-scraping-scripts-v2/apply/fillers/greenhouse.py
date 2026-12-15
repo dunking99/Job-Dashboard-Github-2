@@ -126,7 +126,7 @@ def fill_hook(page, f, ctx):
             is_react = False
 
         if is_react:
-            ans, src = engine.answer(c, me, key, comp, field, f["label"], "choice")
+            ans, src = engine.answer(c, me, key, comp, field, f["label"], "choice", f.get("opts"))
             if not ans:
                 return False
 
@@ -155,6 +155,8 @@ def fill_hook(page, f, ctx):
                     pass
 
             opt, exact = engine.pick_option(ans, opts) if opts else (ans, True)
+            if not opt and len(opts) == 1 and apply.is_agreement(f["label"], "choice", opts):
+                opt, exact = opts[0], True   # a consent dropdown whose only choice is its own wording
             if not opt:
                 print(f"  !  {ans!r} is not one of the choices: {opts[:8]}")
                 try:
@@ -225,7 +227,7 @@ def fill_hook(page, f, ctx):
 
     # 3. Multichoice tick boxes with name=field
     if kind == "multichoice" and f.get("opts"):
-        ans, src = engine.answer(c, me, key, comp, field, f["label"], "multichoice")
+        ans, src = engine.answer(c, me, key, comp, field, f["label"], "multichoice", f["opts"])
         if not ans:
             return False
         boxes = page.locator(f"input[type=checkbox][name='{field}']")
