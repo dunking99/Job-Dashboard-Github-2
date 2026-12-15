@@ -1,5 +1,5 @@
 {
-  "_note": "Hugo's answers to the question topics in apply/wordings (25 topics). Facts that already live in applicant.json (name, pronouns, gender, ethnicity, disability, sexual orientation, right to work, visa, city, degree, heard_about) are not repeated here. null = leave blank and ask me each time.",
+  "_note": "Alex's answers to the question topics in apply/wordings (25 topics). Facts that already live in applicant.json (name, pronouns, gender, ethnicity, disability, sexual orientation, right to work, visa, city, degree, heard_about) are not repeated here. null = leave blank and ask me each time.",
   "Age, religion and marital": {
     "age": "22",
     "religion": "No religion (atheist)",

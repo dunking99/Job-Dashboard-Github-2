@@ -27,7 +27,7 @@ SYSTEM = (
     "If the facts do not answer it, reply null. Never invent a fact, and never guess. "
     'Reply as {"answer": "<choice or short answer>" or null}.'
 )
-# Questions Hugo has said to leave blank (14 Dec). The model is not asked; the rules have no stored answer for them.
+# Questions Alex has said to leave blank (14 Dec). The model is not asked; the rules have no stored answer for them.
 LEAVE_BLANK = ("most recent employer", "current or most recent employer", "most recent job title")
 _facts = None
 

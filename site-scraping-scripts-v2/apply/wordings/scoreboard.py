@@ -8,7 +8,7 @@
 Half A is for writing rules. Half B is the check, so its questions are not listed by default.
 Each gold row has `expected`: BLANK, =text (a typed box), or the right choice(s):
 " || " separates acceptable alternatives, " && " joins ticks that must all be made.
-Where no country is named and no job location is known, Hugo's choice is to assume UK/EU.
+Where no country is named and no job location is known, Alex's choice is to assume UK/EU.
 """
 import argparse
 import collections

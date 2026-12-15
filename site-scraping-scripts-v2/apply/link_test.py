@@ -76,7 +76,7 @@ KEYS = {"Enter", "Tab", "Shift+Tab", "Backspace", "Delete", "Escape", "ArrowUp",
 
 
 def act(page, ev):
-    """Do in the real tab what Hugo did on the picture. x and y are fractions of the picture."""
+    """Do in the real tab what Alex did on the picture. x and y are fractions of the picture."""
     if ev["t"] in ("click", "scroll"):
         w, h = page.evaluate("[innerWidth, innerHeight]")
         x, y = min(max(ev["x"], 0), 1) * w, min(max(ev["y"], 0), 1) * h
@@ -116,7 +116,7 @@ def screencast(run, page):
 
 def watch_chrome(s, cdp=apply.CDP):
     """Its own connection to the apply Chrome. While the fill runs it shows the newest tab; afterwards it stays on that
-    tab, passes on Hugo's clicks and keys, and ends when another test starts or the tab is closed."""
+    tab, passes on Alex's clicks and keys, and ends when another test starts or the tab is closed."""
     from playwright.sync_api import sync_playwright
 
     def newest(browser):
@@ -146,7 +146,7 @@ def watch_chrome(s, cdp=apply.CDP):
                         if filled:
                             if not page:
                                 return
-                            s["live"] = True                  # from here Hugo can click in it
+                            s["live"] = True                  # from here Alex can click in it
                             s["pinned"].set()
                     elif page.is_closed() or not browser.is_connected():
                         return
@@ -184,7 +184,7 @@ def next_frame(tid, after):
 
 
 def live_session(tid):
-    """The session Hugo can click in: this run's, after the fill has finished and while its tab is open."""
+    """The session Alex can click in: this run's, after the fill has finished and while its tab is open."""
     return REMOTE if str(REMOTE.get("run")) == str(tid) and REMOTE.get("live") else None
 
 
