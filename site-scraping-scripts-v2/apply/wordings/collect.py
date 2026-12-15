@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse, parse_qs, urlunparse
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
+from export import export
 
 UA = {"User-Agent": "PersonalJobFinder/1.0"}
 TIMEOUT = 30
@@ -492,5 +493,6 @@ def main(argv=None):
                 time.sleep(max(delay,5.0) if portal=='Workable' else delay)
     print(f'Summary: attempted={attempted}, forms_read={forms}, dropdowns_found={questions}, gone={gone}, skipped_stored={skipped}, errors={errors}, blocked={blocked}')
     con.close()
+    export(args.db)
     return 2 if blocked else (1 if errors else 0)
 if __name__=='__main__': sys.exit(main())

@@ -22,7 +22,8 @@ def _run(cdp, alive_answers, wait=5):
     with patch.object(apply, "cdp_alive", side_effect=lambda c=None: next(answers, alive_answers[-1])), \
          patch.object(apply.subprocess, "Popen", _Popen), \
          patch.object(apply.sys, "platform", "darwin"), \
-         patch.object(apply.time, "sleep", lambda s: None):
+         patch.object(apply.time, "sleep", lambda s: None), \
+         patch.object(apply, "ensure_window", lambda c: True):
         return apply.ensure_apply_chrome(cdp, wait=wait), list(_Popen.calls)
 
 

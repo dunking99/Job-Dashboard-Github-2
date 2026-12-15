@@ -1,0 +1,71 @@
+{
+  "_note": "Hugo's answers to the question topics in apply/wordings (25 topics). Facts that already live in applicant.json (name, pronouns, gender, ethnicity, disability, sexual orientation, right to work, visa, city, degree, heard_about) are not repeated here. null = leave blank and ask me each time.",
+  "Age, religion and marital": {
+    "age": "22",
+    "religion": "No religion (atheist)",
+    "marital_status": "Single"
+  },
+  "Ethnicity": {
+    "accepted_identities": [
+      "White – British",
+      "White – English"
+    ]
+  },
+  "Veteran and military": {
+    "veteran": "No"
+  },
+  "Languages": {
+    "languages": [
+      "English",
+      "French"
+    ]
+  },
+  "Social background and caring": {
+    "school_type_11_to_16": "Independent / fee-paying school (no bursary)",
+    "free_school_meals": "No",
+    "main_household_earner_occupation": "Senior, middle or junior managers or administrators",
+    "caring_responsibilities": "No",
+    "parental_status": "No children"
+  },
+  "Diversity (general)": {
+    "diversity_groups": "None of the above"
+  },
+  "Security, criminal and checks": {
+    "criminal_record": "No"
+  },
+  "Employer history and conflicts": {
+    "conflicts_of_interest": "No"
+  },
+  "Salary and pay": {
+    "salary_expectation": null
+  },
+  "Start date, notice and hours": {
+    "notice_period": "None",
+    "hours": "Full-time"
+  },
+  "Contact preferences": {
+    "preferred_contact": "Email"
+  },
+  "Future jobs and talent pool": {
+    "talent_pool": "Yes"
+  },
+  "AI and recording": {
+    "recording_and_ai_consent": "Yes"
+  },
+  "non_compete": "No",
+  "neurodivergent": "No",
+  "transgender": "No",
+  "reasonable_adjustments": "No",
+  "english_level": "Native",
+  "nationalities": [
+    "British",
+    "French"
+  ],
+  "eu_sponsorship": "No (French passport)",
+  "unnamed_country_work": "Right to work Yes, sponsorship No",
+  "agree_boxes": "Yes",
+  "office_days": "Yes, any number of days",
+  "relocation": "No (I change it by hand if I would)",
+  "travel_for_work": "Yes",
+  "first_in_family_at_university": "No"
+}

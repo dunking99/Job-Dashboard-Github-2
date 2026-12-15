@@ -637,8 +637,8 @@ def test_page_that_wont_advance(browser, tmp_path):
     con.close()
 
 
-def test_declarations_and_signatures_never_ticked(browser, tmp_path):
-    """Hard rule: Declarations and signatures are never ticked or filled automatically."""
+def test_declarations_ticked_and_listed_signatures_never(browser, tmp_path):
+    """Declarations are ticked and listed to be read (decided 14 Dec); typed signatures stay blank."""
     page = browser.new_page()
     page.set_content("""
     <html><body>
@@ -681,17 +681,13 @@ def test_declarations_and_signatures_never_ticked(browser, tmp_path):
     res = engine.run(page, ctx["mod"], ctx)
     assert res["status"] == "needs_you"
 
-    # Both must remain completely empty in the DOM
-    assert page.locator("#dec").is_checked() is False
+    assert page.locator("#dec").is_checked() is True
     assert page.locator("#sig").input_value() == ""
 
-    # Both must be recorded as blank in the fills table
     rows = con.execute("SELECT question, value, source, why_blank FROM fills WHERE key=?", ("test:decl_job",)).fetchall()
-    assert len(rows) >= 2
-    for r in rows:
-        assert r[1] == ""
-        assert r[2] == "blank"
-        assert "Declaration" in r[3]
+    by_source = {r[2]: r for r in rows}
+    assert "read it before you press Submit" in by_source["guess"][3]
+    assert by_source["blank"][1] == ""
 
     page.close()
     con.close()

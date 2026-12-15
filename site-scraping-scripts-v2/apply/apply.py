@@ -24,6 +24,7 @@ question, so "Why QRT?" is never pasted into a Citadel form.
 import argparse
 import csv
 import difflib
+import functools
 import json
 import os
 import re
@@ -36,6 +37,9 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 from dropdowns import same_meaning
+import answer_types
+import places
+import wording_ai
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
