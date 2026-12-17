@@ -1,0 +1,1318 @@
+[
+ {
+  "label": "International jobs only",
+  "name": "abroad_only",
+  "options": [
+   {
+    "label": "International jobs only",
+    "name": "abroad_only"
+   }
+  ]
+ },
+ {
+  "label": "candidacy_type",
+  "name": "candidacy_type",
+  "options": [
+   {
+    "label": "Simplified application",
+    "name": "INTERNAL"
+   }
+  ]
+ },
+ {
+  "label": "Business type",
+  "name": "company_business_type",
+  "options": [
+   {
+    "label": "Large company",
+    "name": "large"
+   },
+   {
+    "label": "Start-up",
+    "name": "startup"
+   },
+   {
+    "label": "SME",
+    "name": "sme"
+   },
+   {
+    "label": "Government/ Charity/ Public Institution/ Other",
+    "name": "ngo_public_lab"
+   },
+   {
+    "label": "Collective",
+    "name": "collective"
+   }
+  ]
+ },
+ {
+  "label": "Industry",
+  "name": "company_sectors",
+  "options": [
+   {
+    "children": [
+     {
+      "label": "Audit",
+      "name": "audit"
+     },
+     {
+      "label": "Consulting",
+      "name": "consultancy"
+     },
+     {
+      "label": "Legal",
+      "name": "law"
+     },
+     {
+      "label": "Management Consulting",
+      "name": "management_consultancy"
+     },
+     {
+      "label": "Accounting Services",
+      "name": "accounting_services"
+     }
+    ],
+    "label": "Audit / Consulting / Legal",
+    "name": "audit_consultancy_legal"
+   },
+   {
+    "children": [
+     {
+      "label": "Banking / Finance",
+      "name": "banking_finance"
+     },
+     {
+      "label": "Insurance",
+      "name": "insurance"
+     },
+     {
+      "label": "Mergers & Acquisitions (M&A)\n",
+      "name": "mergers_acquisitions"
+     }
+    ],
+    "label": "Banking / Finance / Insurance",
+    "name": "banking_finance_insurance"
+   },
+   {
+    "children": [
+     {
+      "label": "Real Estate",
+      "name": "real_estate"
+     },
+     {
+      "label": "Building / Planning",
+      "name": "building_planning"
+     },
+     {
+      "label": "Architecture / Design",
+      "name": "architecture"
+     }
+    ],
+    "label": "Construction / Real Estate / Planning / Design",
+    "name": "construction_real_estate_planning"
+   },
+   {
+    "children": [
+     {
+      "label": "Luxury / Fashion",
+      "name": "luxury"
+     },
+     {
+      "label": "Retail",
+      "name": "retail"
+     },
+     {
+      "label": "Consumer Goods",
+      "name": "consumer_goods"
+     }
+    ],
+    "label": "Retail / Consumer Goods / Luxury",
+    "name": "retail_consumer_goods_luxury"
+   },
+   {
+    "children": [
+     {
+      "label": "Energy / Utilities / Oil & Gas",
+      "name": "energy_utilities"
+     },
+     {
+      "label": "Environment",
+      "name": "environment"
+     }
+    ],
+    "label": "Energy / Environment / Utilities",
+    "name": "energy_environment_utilities"
+   },
+   {
+    "children": [
+     {
+      "label": "Food & Beverage",
+      "name": "agribusiness"
+     },
+     {
+      "label": "Aerospace",
+      "name": "aerospace"
+     },
+     {
+      "label": "Automotive",
+      "name": "automotive"
+     },
+     {
+      "label": "Chemistry",
+      "name": "chemistry"
+     },
+     {
+      "label": "Defense",
+      "name": "defense"
+     },
+     {
+      "label": "Electronics",
+      "name": "electronics"
+     },
+     {
+      "label": "Materials",
+      "name": "materials"
+     },
+     {
+      "label": "Other Industries",
+      "name": "other_industries"
+     },
+     {
+      "label": "Agriculture / Forest industry",
+      "name": "agriculture"
+     },
+     {
+      "label": "Maritime / Railway",
+      "name": "maritime"
+     },
+     {
+      "label": "Mechanical Engineering",
+      "name": "mechanical_engineering"
+     }
+    ],
+    "label": "Industrial /  Food Industry / Chemistry",
+    "name": "industrial_agribusiness_chemistry"
+   },
+   {
+    "children": [
+     {
+      "label": "IT / IT Consulting / Software",
+      "name": "it_consultancy_it"
+     },
+     {
+      "label": "Telecoms",
+      "name": "telecoms"
+     }
+    ],
+    "label": "IT / Telecoms",
+    "name": "it_telecoms"
+   },
+   {
+    "children": [
+     {
+      "label": "Cosmetics",
+      "name": "cosmetics"
+     },
+     {
+      "label": "Medicine / Pharmaceuticals / Health",
+      "name": "medicine_pharmaceuticals_health"
+     }
+    ],
+    "label": "Medicine / Pharmaceuticals / Healthcare / Cosmetics",
+    "name": "medicine_pharmaceuticals_health_cosmetics"
+   },
+   {
+    "children": [
+     {
+      "label": "Recruitment / Training",
+      "name": "recruitment_training"
+     },
+     {
+      "label": "Catering",
+      "name": "catering"
+     },
+     {
+      "label": "Transport / Logistics",
+      "name": "transport_logistics"
+     },
+     {
+      "label": "Other services to individuals and businesses",
+      "name": "other_services_to_individuals_and_businesses"
+     }
+    ],
+    "label": "Services / Transport",
+    "name": "services_transport"
+   },
+   {
+    "children": [
+     {
+      "label": "R&D / Design",
+      "name": "r_d"
+     },
+     {
+      "label": "Engineering",
+      "name": "engineering"
+     }
+    ],
+    "label": "Engineering / R&D / Design",
+    "name": "engineering_r_d"
+   },
+   {
+    "children": [
+     {
+      "label": "Digital / E-commerce",
+      "name": "digital_e_commerce"
+     },
+     {
+      "label": "Media / Publishing",
+      "name": "media_publishing"
+     },
+     {
+      "label": "Communication / Advertising",
+      "name": "communication_advertising"
+     }
+    ],
+    "label": "Media / Digital / Publishing",
+    "name": "media_digital_publishing"
+   },
+   {
+    "children": [
+     {
+      "label": "Public / Government / Education / Armed Forces\n",
+      "name": "public_education"
+     },
+     {
+      "label": "Social / NGO / Charity",
+      "name": "social_ngo"
+     }
+    ],
+    "label": "Public / Social / NGO / Education",
+    "name": "public_social_ngo_education"
+   },
+   {
+    "children": [
+     {
+      "label": "Events / Tourism / Hospitality ",
+      "name": "tourism_hospitality"
+     },
+     {
+      "label": "Leisure / Culture / Sports",
+      "name": "leisure_culture_sports"
+     }
+    ],
+    "label": "Events / Tourism / Hospitality / Culture",
+    "name": "tourism_leisure_culture"
+   },
+   {
+    "children": [
+     {
+      "label": "Other",
+      "name": "other_category"
+     }
+    ],
+    "label": "Other",
+    "name": "other_category_group"
+   }
+  ]
+ },
+ {
+  "label": "Duration",
+  "name": "contract_duration",
+  "options": [
+   {
+    "label": "1 - 3 months",
+    "name": "3"
+   },
+   {
+    "label": "4 - 6 months",
+    "name": "6"
+   },
+   {
+    "label": "7 - 9 months",
+    "name": "9"
+   },
+   {
+    "label": "10 - 12 months",
+    "name": "12"
+   },
+   {
+    "label": "13 - 18 months",
+    "name": "18"
+   },
+   {
+    "label": "19 - 24 months",
+    "name": "24"
+   },
+   {
+    "label": "25 - 48+ months",
+    "name": "36"
+   }
+  ]
+ },
+ {
+  "label": "Contract",
+  "name": "contract",
+  "options": [
+   {
+    "children": [
+     {
+      "label": "Internship",
+      "name": "internship"
+     },
+     {
+      "label": "Apprenticeship",
+      "name": "alternating"
+     },
+     {
+      "label": "Fixed-term Position",
+      "name": "cdd"
+     },
+     {
+      "label": "Full time Position",
+      "name": "cdi"
+     },
+     {
+      "label": "Graduate Programme / Job Rotation Programme",
+      "name": "graduate_program"
+     },
+     {
+      "label": "International Graduate Business Placements (VIE)",
+      "name": "vie"
+     },
+     {
+      "label": "Part-time / Student job",
+      "name": "part_time"
+     },
+     {
+      "label": "Research / Doctorate",
+      "name": "thesis"
+     },
+     {
+      "label": "Freelance/Independent",
+      "name": "freelance"
+     },
+     {
+      "label": "Bachelor or Master Thesis",
+      "name": "master_thesis"
+     },
+     {
+      "label": "Industry Master Job (Erhvervskandidat)",
+      "name": "industry_master_job"
+     }
+    ],
+    "label": "Job",
+    "name": "job"
+   }
+  ]
+ },
+ {
+  "label": "Language",
+  "name": "locale",
+  "options": [
+   {
+    "label": "French",
+    "name": "fr"
+   },
+   {
+    "label": "English",
+    "name": "en"
+   },
+   {
+    "label": "Spanish",
+    "name": "es"
+   },
+   {
+    "label": "German",
+    "name": "de"
+   },
+   {
+    "label": "Danish",
+    "name": "da"
+   },
+   {
+    "label": "Swedish",
+    "name": "sv"
+   },
+   {
+    "label": "Catalan",
+    "name": "ca"
+   },
+   {
+    "label": "Czech",
+    "name": "cs"
+   },
+   {
+    "label": "Finnish",
+    "name": "fi"
+   },
+   {
+    "label": "Galician",
+    "name": "gl"
+   },
+   {
+    "label": "Italian",
+    "name": "it"
+   },
+   {
+    "label": "Norwegian",
+    "name": "no"
+   },
+   {
+    "label": "Dutch",
+    "name": "nl"
+   },
+   {
+    "label": "Polish",
+    "name": "pl"
+   },
+   {
+    "label": "Portuguese",
+    "name": "pt"
+   }
+  ]
+ },
+ {
+  "label": "Job Category",
+  "name": "job_category_uuids",
+  "options": [
+   {
+    "children": [
+     {
+      "label": "Architecture & Urban Planning",
+      "name": "50eea788-e140-4e67-85c0-e814d487fd29"
+     },
+     {
+      "label": "Civil Engineering & Structures",
+      "name": "9038a994-dce5-47f2-8d53-73d1c59c2a3c"
+     },
+     {
+      "label": "Energy, Materials & Mechanical engineering",
+      "name": "0f2bf26f-0dde-4f11-aed9-d877d6c43a16"
+     },
+     {
+      "label": "Engineering",
+      "name": "88210e98-4cc1-42bf-b4cb-bd39599abab5"
+     },
+     {
+      "label": "Industrial Design & Engineering",
+      "name": "d9f9bb40-c077-4a13-91f7-ff7092aaee4a"
+     },
+     {
+      "label": "Occupational Safety",
+      "name": "026b1c2d-c829-421d-b10d-16b4076abd83"
+     },
+     {
+      "label": "Safety Engineering",
+      "name": "c4807704-6e5d-4ab8-bea4-63b5c22995e6"
+     },
+     {
+      "label": "Technology",
+      "name": "a33fd4ee-ec99-4251-be78-69f0a7401961"
+     }
+    ],
+    "label": "Engineering",
+    "name": "d8f51c58-e37d-4718-abde-684fb5250f7a"
+   },
+   {
+    "children": [
+     {
+      "label": "Communication, PR & Events",
+      "name": "952999f4-a27f-40d7-8cd0-793bebfef325"
+     },
+     {
+      "label": "Customer service",
+      "name": "8535ca80-ed9a-4d0b-9c96-d5c141203367"
+     },
+     {
+      "label": "Management, Consulting & Strategy",
+      "name": "014d3e7d-30c3-47e9-ace6-78c2ed9932fb"
+     },
+     {
+      "label": "Marketing & Webmarketing",
+      "name": "5b32bd97-8d4f-4d30-97a4-46fcc76d8339"
+     },
+     {
+      "label": "Purchasing",
+      "name": "202e4df7-1b2c-4283-bf2f-7d945943b42a"
+     },
+     {
+      "label": "Retail",
+      "name": "c6a8d71a-1a9c-46a1-bf98-5b98581d5e03"
+     },
+     {
+      "label": "Sales & Business Development",
+      "name": "b013338e-9d5e-4784-8196-02618df3d865"
+     }
+    ],
+    "label": "Business & Management",
+    "name": "1af1ca55-32c3-4856-a2e0-77c34e26e8a4"
+   },
+   {
+    "children": [
+     {
+      "label": "Actuarial ",
+      "name": "ce24ca92-05a7-4aea-9895-aa0b5d36c6eb"
+     },
+     {
+      "label": "Asset Management",
+      "name": "0b6eeb48-4834-42d1-ab11-4f59bfa11cc3"
+     },
+     {
+      "label": "Audit",
+      "name": "f3ac4374-73f6-4378-bc00-c9c1ba998194"
+     },
+     {
+      "label": "Corporate Finance",
+      "name": "bebf2262-4c78-4232-9f83-813bb749a847"
+     },
+     {
+      "label": "Economics",
+      "name": "7d0f2f62-abfa-49d9-a1a5-2722d683e68a"
+     },
+     {
+      "label": "Financial Services",
+      "name": "10803721-d7e6-4f1a-a7b4-85f078c6e457"
+     },
+     {
+      "label": "Insurance",
+      "name": "6a11c400-eb69-4fc4-94c7-d2f6f06b0dc9"
+     },
+     {
+      "label": "Management Control and Accounting",
+      "name": "a493d781-1113-4e97-9718-ab2f5a40d698"
+     }
+    ],
+    "label": "Finance",
+    "name": "ef2e56e9-908a-45bd-8942-730d978ba258"
+   },
+   {
+    "children": [
+     {
+      "label": "Admin",
+      "name": "441233a0-a478-4762-9bd5-56232fd55c29"
+     },
+     {
+      "label": "Corporate law",
+      "name": "a945e39a-c5e5-4274-b24b-bcd5e0284fb1"
+     },
+     {
+      "label": "Human Resources",
+      "name": "746c77de-5ea9-4999-946c-f4c5a44eee83"
+     },
+     {
+      "label": "Security & Politics",
+      "name": "d5da6eaf-2b72-4c6e-893b-46f6aac3e6b4"
+     },
+     {
+      "label": "Social Law",
+      "name": "ec7dd50d-c522-4df5-b7e9-ec70b11981d4"
+     },
+     {
+      "label": "Tax law",
+      "name": "e82539cb-36db-48d0-b69e-02ca522ee98e"
+     }
+    ],
+    "label": "Admin, HR & Legal",
+    "name": "fceeaf77-ebab-4fc6-a30b-291d883fb865"
+   },
+   {
+    "children": [
+     {
+      "label": "Electronics & Signal Processing",
+      "name": "0cbb015a-04c0-4d65-b636-003f24b9d4c4"
+     },
+     {
+      "label": "IT Project, Data & Product Management",
+      "name": "fbab2736-0eea-4d61-899c-161eea6a2b45"
+     },
+     {
+      "label": "Infrastructures, Networks & Telecom",
+      "name": "f3f9d2a0-1b7b-4cca-89b7-5b68af828c40"
+     },
+     {
+      "label": "Programming",
+      "name": "ddc0460c-ce0b-4d98-bc5d-d8829ff9cf11"
+     },
+     {
+      "label": "Web Design & Usability",
+      "name": "93dcc7d4-b32e-44e1-8346-3a804067d3d0"
+     }
+    ],
+    "label": "IT & Digital",
+    "name": "4d07fc3c-a3ab-45c9-9d2a-9768a28e2c0a"
+   },
+   {
+    "children": [
+     {
+      "label": "Agronomy & Biology",
+      "name": "f149fdec-c5db-4252-9b82-a3bbb29eaf36"
+     },
+     {
+      "label": "Biochemistry & Molecular Biology",
+      "name": "66296ed0-721c-4d79-bc46-07cc2337d021"
+     },
+     {
+      "label": "Biomedical Sciences",
+      "name": "054bf094-faad-496e-a824-5526998131a6"
+     },
+     {
+      "label": "Chemistry & Processes",
+      "name": "8b524315-b6f0-4ef2-9f68-6ed99a9178e2"
+     },
+     {
+      "label": "Environment & Sustainable Development",
+      "name": "5d30a267-7f04-4346-9995-18cf972bc865"
+     },
+     {
+      "label": "Geography",
+      "name": "89ccb83a-3b09-41d8-9a07-b7434124ad41"
+     },
+     {
+      "label": "Healthcare and Medicine",
+      "name": "06c99647-15b4-4fc3-8665-b7523bb1cea3"
+     },
+     {
+      "label": "Laboratory / Analytics",
+      "name": "f6c41f37-b272-4cd6-9941-9d9a357cdf35"
+     },
+     {
+      "label": "Pharmaceutical Research & Biotechnology",
+      "name": "777cb4c7-d89c-4773-b261-183334a3ce03"
+     },
+     {
+      "label": "Research & Development",
+      "name": "25454d86-6cb7-4946-814c-1b1a1f5cf0b7"
+     },
+     {
+      "label": "Statistics, Data Analytics & Applied Maths",
+      "name": "39c2620b-4dde-47a1-a87c-bda3c2488705"
+     },
+     {
+      "label": "Technology",
+      "name": "141a2494-80c5-4bae-8865-1ee0f702f441"
+     }
+    ],
+    "label": "Sciences & R&D",
+    "name": "6926e0e4-00ab-477d-b61a-cd2f6d294dcf"
+   },
+   {
+    "children": [
+     {
+      "label": "Construction",
+      "name": "48ebd9d0-78d7-4b93-9632-7262a28f1ec2"
+     },
+     {
+      "label": "Logistics & Supply Chain",
+      "name": "6e15e854-666e-4224-ab3f-7c04766c55ee"
+     },
+     {
+      "label": "Production & Operations",
+      "name": "7efc44a1-fdf2-4ebc-b7df-d05159d8c3a2"
+     },
+     {
+      "label": "Quality & Maintenance",
+      "name": "b746aa6d-39c0-4a67-ba4f-4d240db60e2f"
+     }
+    ],
+    "label": "Production & Operations",
+    "name": "463133db-2588-4e4d-aa73-7a44521f2d69"
+   },
+   {
+    "children": [
+     {
+      "label": "Culture and the arts",
+      "name": "0ba0e1f7-0e19-4f45-91a3-0a77e8b462bb"
+     },
+     {
+      "label": "Design & Creative",
+      "name": "395aefbe-1ea1-48ba-8455-6dc4010cb9eb"
+     },
+     {
+      "label": "History / Heritage",
+      "name": "a0378680-6964-4949-ad7f-2d1a046be7a1"
+     },
+     {
+      "label": "Media",
+      "name": "74c916b7-aff6-4d72-9592-a754b7d5b34f"
+     },
+     {
+      "label": "Tourism, Hospitality & Food services",
+      "name": "ec10e43c-5d82-46d4-b835-f77f33b2a528"
+     }
+    ],
+    "label": "Arts, Culture, Tourism & Hospitality",
+    "name": "dd5b3dd4-3afd-4173-8873-5b63a1fada75"
+   },
+   {
+    "children": [
+     {
+      "label": "Medicine",
+      "name": "10b3006e-a23b-4b45-9752-2fb93db7b13b"
+     },
+     {
+      "label": "Odontologist",
+      "name": "c2905a50-937d-4387-9b97-836f0c24e709"
+     },
+     {
+      "label": "Paramedical & Care",
+      "name": "096b42ff-8137-4d31-8f45-bccca136ade3"
+     },
+     {
+      "label": "Pharmacy",
+      "name": "0c5639f3-aba0-44f1-b42a-78703cd9cbf7"
+     },
+     {
+      "label": "Social / Personal & Child care",
+      "name": "194a1d04-9560-4cd1-82a9-8dfa217feb2c"
+     },
+     {
+      "label": "Sports",
+      "name": "86d59a72-1ae1-49c3-90f1-2e3caead621c"
+     }
+    ],
+    "label": "Health, Social care & Sports",
+    "name": "a936325f-8dd4-4c5a-84dd-458538939411"
+   },
+   {
+    "children": [
+     {
+      "label": "Education & Training",
+      "name": "cf7ecb56-14f1-4700-90ea-5646d9377f73"
+     },
+     {
+      "label": "Journalism & Publishing",
+      "name": "ca2ca8dc-6802-49f1-888f-e6f887ae15c7"
+     }
+    ],
+    "label": "Literature & Social Sciences",
+    "name": "f352bbee-16d4-4a91-beb7-a27c2e1a3dcd"
+   }
+  ]
+ },
+ {
+  "label": "Job Category",
+  "name": "position_category_uuid",
+  "options": [
+   {
+    "children": [
+     {
+      "label": "Architecture & Urban Planning",
+      "name": "50eea788-e140-4e67-85c0-e814d487fd29"
+     },
+     {
+      "label": "Civil Engineering & Structures",
+      "name": "9038a994-dce5-47f2-8d53-73d1c59c2a3c"
+     },
+     {
+      "label": "Energy, Materials & Mechanical engineering",
+      "name": "0f2bf26f-0dde-4f11-aed9-d877d6c43a16"
+     },
+     {
+      "label": "Engineering",
+      "name": "88210e98-4cc1-42bf-b4cb-bd39599abab5"
+     },
+     {
+      "label": "Industrial Design & Engineering",
+      "name": "d9f9bb40-c077-4a13-91f7-ff7092aaee4a"
+     },
+     {
+      "label": "Occupational Safety",
+      "name": "026b1c2d-c829-421d-b10d-16b4076abd83"
+     },
+     {
+      "label": "Safety Engineering",
+      "name": "c4807704-6e5d-4ab8-bea4-63b5c22995e6"
+     },
+     {
+      "label": "Technology",
+      "name": "a33fd4ee-ec99-4251-be78-69f0a7401961"
+     }
+    ],
+    "label": "Engineering",
+    "name": "d8f51c58-e37d-4718-abde-684fb5250f7a"
+   },
+   {
+    "children": [
+     {
+      "label": "Communication, PR & Events",
+      "name": "952999f4-a27f-40d7-8cd0-793bebfef325"
+     },
+     {
+      "label": "Customer service",
+      "name": "8535ca80-ed9a-4d0b-9c96-d5c141203367"
+     },
+     {
+      "label": "Management, Consulting & Strategy",
+      "name": "014d3e7d-30c3-47e9-ace6-78c2ed9932fb"
+     },
+     {
+      "label": "Marketing & Webmarketing",
+      "name": "5b32bd97-8d4f-4d30-97a4-46fcc76d8339"
+     },
+     {
+      "label": "Purchasing",
+      "name": "202e4df7-1b2c-4283-bf2f-7d945943b42a"
+     },
+     {
+      "label": "Retail",
+      "name": "c6a8d71a-1a9c-46a1-bf98-5b98581d5e03"
+     },
+     {
+      "label": "Sales & Business Development",
+      "name": "b013338e-9d5e-4784-8196-02618df3d865"
+     }
+    ],
+    "label": "Business & Management",
+    "name": "1af1ca55-32c3-4856-a2e0-77c34e26e8a4"
+   },
+   {
+    "children": [
+     {
+      "label": "Actuarial ",
+      "name": "ce24ca92-05a7-4aea-9895-aa0b5d36c6eb"
+     },
+     {
+      "label": "Asset Management",
+      "name": "0b6eeb48-4834-42d1-ab11-4f59bfa11cc3"
+     },
+     {
+      "label": "Audit",
+      "name": "f3ac4374-73f6-4378-bc00-c9c1ba998194"
+     },
+     {
+      "label": "Corporate Finance",
+      "name": "bebf2262-4c78-4232-9f83-813bb749a847"
+     },
+     {
+      "label": "Economics",
+      "name": "7d0f2f62-abfa-49d9-a1a5-2722d683e68a"
+     },
+     {
+      "label": "Financial Services",
+      "name": "10803721-d7e6-4f1a-a7b4-85f078c6e457"
+     },
+     {
+      "label": "Insurance",
+      "name": "6a11c400-eb69-4fc4-94c7-d2f6f06b0dc9"
+     },
+     {
+      "label": "Management Control and Accounting",
+      "name": "a493d781-1113-4e97-9718-ab2f5a40d698"
+     }
+    ],
+    "label": "Finance",
+    "name": "ef2e56e9-908a-45bd-8942-730d978ba258"
+   },
+   {
+    "children": [
+     {
+      "label": "Admin",
+      "name": "441233a0-a478-4762-9bd5-56232fd55c29"
+     },
+     {
+      "label": "Corporate law",
+      "name": "a945e39a-c5e5-4274-b24b-bcd5e0284fb1"
+     },
+     {
+      "label": "Human Resources",
+      "name": "746c77de-5ea9-4999-946c-f4c5a44eee83"
+     },
+     {
+      "label": "Security & Politics",
+      "name": "d5da6eaf-2b72-4c6e-893b-46f6aac3e6b4"
+     },
+     {
+      "label": "Social Law",
+      "name": "ec7dd50d-c522-4df5-b7e9-ec70b11981d4"
+     },
+     {
+      "label": "Tax law",
+      "name": "e82539cb-36db-48d0-b69e-02ca522ee98e"
+     }
+    ],
+    "label": "Admin, HR & Legal",
+    "name": "fceeaf77-ebab-4fc6-a30b-291d883fb865"
+   },
+   {
+    "children": [
+     {
+      "label": "Electronics & Signal Processing",
+      "name": "0cbb015a-04c0-4d65-b636-003f24b9d4c4"
+     },
+     {
+      "label": "IT Project, Data & Product Management",
+      "name": "fbab2736-0eea-4d61-899c-161eea6a2b45"
+     },
+     {
+      "label": "Infrastructures, Networks & Telecom",
+      "name": "f3f9d2a0-1b7b-4cca-89b7-5b68af828c40"
+     },
+     {
+      "label": "Programming",
+      "name": "ddc0460c-ce0b-4d98-bc5d-d8829ff9cf11"
+     },
+     {
+      "label": "Web Design & Usability",
+      "name": "93dcc7d4-b32e-44e1-8346-3a804067d3d0"
+     }
+    ],
+    "label": "IT & Digital",
+    "name": "4d07fc3c-a3ab-45c9-9d2a-9768a28e2c0a"
+   },
+   {
+    "children": [
+     {
+      "label": "Agronomy & Biology",
+      "name": "f149fdec-c5db-4252-9b82-a3bbb29eaf36"
+     },
+     {
+      "label": "Biochemistry & Molecular Biology",
+      "name": "66296ed0-721c-4d79-bc46-07cc2337d021"
+     },
+     {
+      "label": "Biomedical Sciences",
+      "name": "054bf094-faad-496e-a824-5526998131a6"
+     },
+     {
+      "label": "Chemistry & Processes",
+      "name": "8b524315-b6f0-4ef2-9f68-6ed99a9178e2"
+     },
+     {
+      "label": "Environment & Sustainable Development",
+      "name": "5d30a267-7f04-4346-9995-18cf972bc865"
+     },
+     {
+      "label": "Geography",
+      "name": "89ccb83a-3b09-41d8-9a07-b7434124ad41"
+     },
+     {
+      "label": "Healthcare and Medicine",
+      "name": "06c99647-15b4-4fc3-8665-b7523bb1cea3"
+     },
+     {
+      "label": "Laboratory / Analytics",
+      "name": "f6c41f37-b272-4cd6-9941-9d9a357cdf35"
+     },
+     {
+      "label": "Pharmaceutical Research & Biotechnology",
+      "name": "777cb4c7-d89c-4773-b261-183334a3ce03"
+     },
+     {
+      "label": "Research & Development",
+      "name": "25454d86-6cb7-4946-814c-1b1a1f5cf0b7"
+     },
+     {
+      "label": "Statistics, Data Analytics & Applied Maths",
+      "name": "39c2620b-4dde-47a1-a87c-bda3c2488705"
+     },
+     {
+      "label": "Technology",
+      "name": "141a2494-80c5-4bae-8865-1ee0f702f441"
+     }
+    ],
+    "label": "Sciences & R&D",
+    "name": "6926e0e4-00ab-477d-b61a-cd2f6d294dcf"
+   },
+   {
+    "children": [
+     {
+      "label": "Construction",
+      "name": "48ebd9d0-78d7-4b93-9632-7262a28f1ec2"
+     },
+     {
+      "label": "Logistics & Supply Chain",
+      "name": "6e15e854-666e-4224-ab3f-7c04766c55ee"
+     },
+     {
+      "label": "Production & Operations",
+      "name": "7efc44a1-fdf2-4ebc-b7df-d05159d8c3a2"
+     },
+     {
+      "label": "Quality & Maintenance",
+      "name": "b746aa6d-39c0-4a67-ba4f-4d240db60e2f"
+     }
+    ],
+    "label": "Production & Operations",
+    "name": "463133db-2588-4e4d-aa73-7a44521f2d69"
+   },
+   {
+    "children": [
+     {
+      "label": "Culture and the arts",
+      "name": "0ba0e1f7-0e19-4f45-91a3-0a77e8b462bb"
+     },
+     {
+      "label": "Design & Creative",
+      "name": "395aefbe-1ea1-48ba-8455-6dc4010cb9eb"
+     },
+     {
+      "label": "History / Heritage",
+      "name": "a0378680-6964-4949-ad7f-2d1a046be7a1"
+     },
+     {
+      "label": "Media",
+      "name": "74c916b7-aff6-4d72-9592-a754b7d5b34f"
+     },
+     {
+      "label": "Tourism, Hospitality & Food services",
+      "name": "ec10e43c-5d82-46d4-b835-f77f33b2a528"
+     }
+    ],
+    "label": "Arts, Culture, Tourism & Hospitality",
+    "name": "dd5b3dd4-3afd-4173-8873-5b63a1fada75"
+   },
+   {
+    "children": [
+     {
+      "label": "Medicine",
+      "name": "10b3006e-a23b-4b45-9752-2fb93db7b13b"
+     },
+     {
+      "label": "Odontologist",
+      "name": "c2905a50-937d-4387-9b97-836f0c24e709"
+     },
+     {
+      "label": "Paramedical & Care",
+      "name": "096b42ff-8137-4d31-8f45-bccca136ade3"
+     },
+     {
+      "label": "Pharmacy",
+      "name": "0c5639f3-aba0-44f1-b42a-78703cd9cbf7"
+     },
+     {
+      "label": "Social / Personal & Child care",
+      "name": "194a1d04-9560-4cd1-82a9-8dfa217feb2c"
+     },
+     {
+      "label": "Sports",
+      "name": "86d59a72-1ae1-49c3-90f1-2e3caead621c"
+     }
+    ],
+    "label": "Health, Social care & Sports",
+    "name": "a936325f-8dd4-4c5a-84dd-458538939411"
+   },
+   {
+    "children": [
+     {
+      "label": "Education & Training",
+      "name": "cf7ecb56-14f1-4700-90ea-5646d9377f73"
+     },
+     {
+      "label": "Journalism & Publishing",
+      "name": "ca2ca8dc-6802-49f1-888f-e6f887ae15c7"
+     }
+    ],
+    "label": "Literature & Social Sciences",
+    "name": "f352bbee-16d4-4a91-beb7-a27c2e1a3dcd"
+   }
+  ]
+ },
+ {
+  "label": "Start date",
+  "name": "start_date",
+  "options": [
+   {
+    "label": "As soon as possible",
+    "name": "0"
+   },
+   {
+    "label": "December 2026",
+    "name": "2026_12"
+   },
+   {
+    "label": "January 2027",
+    "name": "2027_01"
+   },
+   {
+    "label": "February 2027",
+    "name": "2027_02"
+   },
+   {
+    "label": "March 2027",
+    "name": "2027_03"
+   },
+   {
+    "label": "April 2027",
+    "name": "2027_04"
+   },
+   {
+    "label": "May 2027",
+    "name": "2027_05"
+   },
+   {
+    "label": "June 2027",
+    "name": "2027_06"
+   },
+   {
+    "label": "July 2027",
+    "name": "2027_07"
+   },
+   {
+    "label": "August 2027",
+    "name": "2027_08"
+   },
+   {
+    "label": "September 2027",
+    "name": "2027_09"
+   },
+   {
+    "label": "October 2027",
+    "name": "2027_10"
+   },
+   {
+    "label": "November 2027",
+    "name": "2027_11"
+   },
+   {
+    "label": "December 2027",
+    "name": "2027_12"
+   },
+   {
+    "label": "January 2028",
+    "name": "2028_01"
+   },
+   {
+    "label": "February 2028",
+    "name": "2028_02"
+   },
+   {
+    "label": "March 2028",
+    "name": "2028_03"
+   },
+   {
+    "label": "April 2028",
+    "name": "2028_04"
+   },
+   {
+    "label": "May 2028",
+    "name": "2028_05"
+   },
+   {
+    "label": "June 2028",
+    "name": "2028_06"
+   },
+   {
+    "label": "July 2028",
+    "name": "2028_07"
+   },
+   {
+    "label": "August 2028",
+    "name": "2028_08"
+   },
+   {
+    "label": "September 2028",
+    "name": "2028_09"
+   },
+   {
+    "label": "October 2028",
+    "name": "2028_10"
+   },
+   {
+    "label": "November 2028",
+    "name": "2028_11"
+   }
+  ]
+ },
+ {
+  "label": "Tag",
+  "name": "persistent_tags"
+ },
+ {
+  "label": "Experience",
+  "name": "work_experience",
+  "options": [
+   {
+    "label": "Student / Recent Graduate",
+    "name": "3"
+   },
+   {
+    "label": "3 to 5 years",
+    "name": "5"
+   },
+   {
+    "label": "6 to 10 years",
+    "name": "10"
+   },
+   {
+    "label": "More than 10 years",
+    "name": "100"
+   }
+  ]
+ },
+ {
+  "label": "Experience",
+  "name": "work_experience_code",
+  "options": [
+   {
+    "label": "Student / Recent Graduate",
+    "name": "young_graduate"
+   },
+   {
+    "label": "3 to 5 years",
+    "name": "three_to_five_years"
+   },
+   {
+    "label": "6 to 10 years",
+    "name": "six_to_ten_years"
+   },
+   {
+    "label": "More than 10 years",
+    "name": "more_than_ten_years"
+   }
+  ]
+ },
+ {
+  "label": "Remote work",
+  "name": "remote_types",
+  "options": [
+   {
+    "label": "Remote work occasionally allowed",
+    "name": "remote_partial"
+   },
+   {
+    "label": "Full remote work allowed",
+    "name": "remote_full"
+   }
+  ]
+ },
+ {
+  "label": "Level of study",
+  "name": "study_levels",
+  "options": [
+   {
+    "label": "No level prerequired",
+    "name": "1"
+   },
+   {
+    "label": "Secondary education, High school level",
+    "name": "6"
+   },
+   {
+    "label": "Vocational, Under-bachelor, Short-cycle higher education level",
+    "name": "2"
+   },
+   {
+    "label": "Bachelor level or equivalent",
+    "name": "3"
+   },
+   {
+    "label": "Master level or equivalent",
+    "name": "4"
+   },
+   {
+    "label": "Doctorate",
+    "name": "5"
+   }
+  ]
+ },
+ {
+  "label": "Companies with impact",
+  "name": "job_with_impact",
+  "options": [
+   {
+    "label": "Companies with impact",
+    "name": "job_with_impact"
+   }
+  ]
+ }
+]

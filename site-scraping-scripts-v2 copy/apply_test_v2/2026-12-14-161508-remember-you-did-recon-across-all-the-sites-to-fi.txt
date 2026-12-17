@@ -1,0 +1,3232 @@
+▗ ▗   ▖ ▖  Claude Code v2.1.346
+           Sonnet 5.5 · Claude Pro
+ ▘▘   ▝▝   ~/Job-Dashboard-Claude-Main/site-scraping-scripts/apply
+
+
+❯ remember you did recon across all the sites to find as many different         
+  terms/dropdowns across sites for the same thing (e.g. every type of entry for 
+  gender, disability, ethnicity, sexual orientation/sexuality ?                 
+
+  Listed 1 directory, called plugin:claude-mem:mcp-search, ran 4 shell commands · 1 failed (ctrl+o to expand)
+
+⏺ I was checking what the recon saved and whether the filler uses it. I have
+  enough to answer.
+
+  Yes, it's saved in wordings/wordings.sqlite: 6,312 dropdown and tick-box
+  questions from 1,209 adverts at 1,206 companies (Greenhouse, Ashby, Lever and
+  Workable).
+
+  A rough keyword count for the four you named:
+
+  ┌──────────────────────┬─────────────┬─────────────────┬────────────────┐
+  │                      │ Companies   │   Different     │   Different    │
+  │        Topic         │   asking    │    question     │ answer options │
+  │                      │             │    wordings     │                │
+  ├──────────────────────┼─────────────┼─────────────────┼────────────────┤
+  │ Gender (including    │ 450         │ 124             │ 212            │
+  │ trans and pronouns)  │             │                 │                │
+  ├──────────────────────┼─────────────┼─────────────────┼────────────────┤
+  │ Ethnicity / race     │ 351         │ 103             │ 685            │
+  ├──────────────────────┼─────────────┼─────────────────┼────────────────┤
+  │ Disability           │ 126         │ 86              │ 133            │
+  ├──────────────────────┼─────────────┼─────────────────┼────────────────┤
+  │ Sexual orientation   │ 123         │ 41              │ 87             │
+  └──────────────────────┴─────────────┴─────────────────┴────────────────┘
+
+  - Not covered: Workday and SmartRecruiters have no questions in there, and
+    Workable has only 12 adverts.
+  - Matching: apply.py has a best_option function that picks the closest option
+    to your answer (for example "Male" → "Man"), and is meant to leave it blank
+    when unsure. I didn't run its tests just now.
+  - Not grouped: I found no finished list of "all these wordings mean the same
+    thing". The only script that names wordings.sqlite is the collector itself.
+
+  If it helps, I can list every answer option for one topic, grouped by meaning.
+
+✻ Brewed for 24s · done 13:33
+
+❯ Do you think all 6312 can be grouped into categories? if so, what categories? 
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Yes, all 6,312 can be grouped, as long as there's a last group for
+  employer-specific questions. A quick keyword sort already placed 5,768 (91%)
+  and left 544.
+
+  ┌──────────────────────────┬──────────────────────────────────┬───────────┐
+  │          Group           │             Category             │ Questions │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │ Diversity (1,763)        │ Gender and pronouns              │ 601       │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Ethnicity and race               │ 391       │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Veteran / military               │ 230       │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Disability and adjustments       │ 183       │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Age, religion, other diversity   │ 159       │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Sexual orientation               │ 129       │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Social background (school,       │ 70        │
+  │                          │ parents, caring)                 │           │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │ Eligibility and          │ Right to work and visa           │ 1,260     │
+  │ logistics (2,338)        │                                  │           │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Location, relocation, office     │ 862       │
+  │                          │ days                             │           │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Start date, notice, hours        │ 170       │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Salary                           │ 46        │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │ Background (522)         │ Experience and skills            │ 277       │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Languages                        │ 97        │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Education and qualifications     │ 82        │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Criminal, driving, clearance     │ 66        │
+  │                          │ checks                           │           │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │ Admin (1,145)            │ Consent and declarations         │ 668       │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ How you heard / referral         │ 271       │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │                          │ Previous link to the employer,   │ 206       │
+  │                          │ conflicts                        │           │
+  ├──────────────────────────┼──────────────────────────────────┼───────────┤
+  │ Not yet placed (544)     │ Mostly employer- or              │ 544       │
+  │                          │ role-specific                    │           │
+  └──────────────────────────┴──────────────────────────────────┴───────────┘
+
+  These counts are estimates. Each question went to the first keyword that
+  matched, and I haven't checked the matches by eye, so some will be in the
+  wrong group. Some of the 544 clearly belong above, such as "How old are you?"
+  and "Which of the following communities do you belong to?".
+
+  I'd use these categories, and also tag each one by how it gets answered:
+
+  1. Answer once and reuse: diversity, right to work, education, languages.
+     Diversity answers are never guessed.
+  2. Depends on the job: location, start date, salary, experience, how you
+     heard.
+  3. Read before ticking: consent and declarations.
+  4. Answer by hand: anything employer-specific.
+
+✻ Crunched for 18s · done 13:35
+
+❯ [Image #1] Can you turn this into a synced csv/xlsx. I just want Field,       
+  Label, Kind, and options.json (use the name "Options"). 6312 rows             
+  ⎿  [Image #1]
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Write(wordings/export.py)
+  ⎿  Wrote 26 lines to wordings/export.py
+      1 """Write dropdowns.csv from wordings.sqlite. collect.py runs this
+         after each collection."""
+      2 import csv, os, sqlite3, sys
+      3 from pathlib import Path
+      4 
+      5 
+      6 def cell(value):
+      7     # Text comes from job sites: stop a spreadsheet running it as
+         a formula.
+      8     return "'" + value if value.startswith(('=', '+', '-', '@'))
+     … +19 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ I made a CSV with your four columns and all 6,312 rows:
+
+  /Users/alextaylor/Job-Dashboard-Claude-Main/site-scraping-scripts/apply/wording
+  s/dropdowns.csv
+
+  How it stays synced: collect.py now rewrites the CSV each time it finishes a
+  run. If you edit the database yourself in DB Browser, run python3 export.py
+  from the wordings folder. It only goes one way, so changes you make in the CSV
+  don't go back into the database and are overwritten at the next export.
+
+  Opening it in Excel: 4 rows have an Options list too long for one Excel cell,
+  so Excel will cut or spill those. The CSV file itself is complete. Don't save
+  over it from Excel.
+
+  I did the CSV rather than .xlsx because it needs nothing installed. I added
+  export.py and two lines in collect.py, and its 13 tests pass. I didn't do a
+  live collection run to see the automatic export happen.
+
+✻ Cogitated for 23s · done 13:38
+
+❯ In the csv, add a page 2, a duplicate of the 6,312 rows. Then, in page 3,     
+  call it "Gender", and start by copying all rows from page 2 that are named    
+  "gender" in the field column only (so if gender is mentioned in the other     
+  columns, but not in the field column, it is not copied). The rows that are    
+  copied and added to page 3 are then deleted from page 2                       
+
+⏺ A CSV can't hold pages, so this has to be an .xlsx. I'll check what "gender"
+  matches in the field column and what can write the file.
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ I made the Excel file with three pages, since a CSV can't have more than one:
+
+  /Users/alextaylor/Job-Dashboard-Claude-Main/site-scraping-scripts/apply/wording
+  s/dropdowns.xlsx
+
+  ┌────────┬────────────────────────────────────────┬───────┐
+  │  Page  │              What's on it              │ Rows  │
+  ├────────┼────────────────────────────────────────┼───────┤
+  │ Page 1 │ All the rows                           │ 6,312 │
+  ├────────┼────────────────────────────────────────┼───────┤
+  │ Page 2 │ The copy, with the gender rows removed │ 6,204 │
+  ├────────┼────────────────────────────────────────┼───────┤
+  │ Gender │ Rows whose field is exactly gender     │ 108   │
+  └────────┴────────────────────────────────────────┴───────┘
+
+  Not moved yet: 69 rows have "gender" inside a longer field name, and they're
+  still on Page 2. These are eeo[gender] (44) and _systemfield_eeoc_gender (25).
+  I took "named gender" to mean exactly that, but I can move these across too.
+
+  Some gender questions also have numbered field names such as question_…, so
+  filtering on the field column won't catch them.
+
+  - Long lists: 4 rows have Options too long for one Excel cell, so they
+    continue in "Options 2" to "Options 4". Nothing is cut off.
+  - Your edits: the next export overwrites this file, including any changes you
+    make by hand. Save a copy under another name before editing.
+  - Checks: the row counts add up and match the database, and the Mac preview
+    opens the file. I haven't opened it in Excel itself.
+
+  The CSV is still there, and both files are rewritten after each collection
+  run.
+
+✻ Sautéed for 35s · done 13:42
+
+❯ Now, every row with "gender" in the label column. Add to page 3 (but leave a  
+  gap below the first batch from earlier - about 5-10 rows empty). Then delete  
+  those rows from page 2                                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ Done. I moved the 407 rows with "gender" in the label to the Gender page,
+  leaving 7 empty rows below the first batch.
+
+  ┌────────────────────────────────────────────────┬───────────────────┐
+  │                      Page                      │       Rows        │
+  ├────────────────────────────────────────────────┼───────────────────┤
+  │ Page 1                                         │ 6,312 (unchanged) │
+  ├────────────────────────────────────────────────┼───────────────────┤
+  │ Page 2                                         │ 5,797             │
+  ├────────────────────────────────────────────────┼───────────────────┤
+  │ Gender, first batch (field is gender)          │ 108               │
+  ├────────────────────────────────────────────────┼───────────────────┤
+  │ Gender, second batch (label mentions "gender") │ 407               │
+  └────────────────────────────────────────────────┴───────────────────┘
+
+  The counts add up to 6,312, and Page 2 now has no "gender" in either the field
+  or label column, including the 69 longer field names from before.
+
+  - Transgender: 61 of the second batch mention "transgender", because that word
+    contains "gender". Tell me if you want them on their own page.
+  - Still on Page 2: questions that are about gender without using the word,
+    such as pronouns or "Sex", haven't been moved.
+
+  The file is the same dropdowns.xlsx. Close it and reopen it if you already
+  have it open.
+
+✻ Churned for 12s · done 13:44
+
+❯ Now, do it for column 4 - options. all with "gender"                          
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ I moved the 6 rows with "gender" in the Options column to the Gender page, as
+  a third batch with 7 empty rows above it.
+
+  ┌─────────────────────────┬──────┐
+  │    Gender page batch    │ Rows │
+  ├─────────────────────────┼──────┤
+  │ Field is gender         │ 108  │
+  ├─────────────────────────┼──────┤
+  │ "gender" in the label   │ 407  │
+  ├─────────────────────────┼──────┤
+  │ "gender" in the options │ 6    │
+  ├─────────────────────────┼──────┤
+  │ Total                   │ 521  │
+  └─────────────────────────┴──────┘
+
+  Page 2 now has 5,791 rows, with no "gender" in its field, label or options
+  columns. Page 1 still has all 6,312.
+
+  The 6 new rows are mostly broad identity questions, such as "I identify myself
+  as" and "Which option(s) best describes you". One asks about sexual identity,
+  so you may want to move that one when you do sexual orientation.
+
+✻ Brewed for 10s · done 13:45
+
+❯ So do you understand what we're doing here ?                                  
+
+⏺ Yes, I think so. We're sorting all 6,312 questions into topics, one topic at a
+  time:
+
+  1. Page 1 stays as the full, untouched list.
+  2. Page 2 is the "still to sort" pile.
+  3. For each topic, we pull matching rows off Page 2 into the topic's own page:
+     first by field, then label, then options. Gender is done, with 521 rows.
+  4. We repeat until Page 2 only holds the leftovers, mostly employer-specific
+     questions.
+
+  My guess at the end goal is that each topic page shows every way sites ask the
+  same thing and every answer they offer. You then give your answer once, and
+  the form filler picks the matching option on each site. Is that right?
+
+  A keyword match also misses things. Pronouns and "Sex" questions are still on
+  Page 2, so it's worth a quick second pass on each topic before moving on.
+
+✻ Cogitated for 3s · done 13:47
+
+❯ So, what would page 4, page 5, page 6, etc be?                                
+
+⏺ This is the order I'd use: the personal topics first, because they're the ones
+  you listed and the easiest to match cleanly.
+
+  ┌────────┬─────────────────────────────────────────────┬────────────┐
+  │  Page  │                    Topic                    │ Rough size │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 3      │ Gender (done)                               │ 521        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 4      │ Sexual orientation                          │ 130        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 5      │ Ethnicity and race                          │ 390        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 6      │ Disability and adjustments                  │ 180        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 7      │ Veteran / military                          │ 230        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 8      │ Age, religion, other diversity              │ 160        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 9      │ Social background (school, parents, caring) │ 70         │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 10     │ Right to work and visa                      │ 1,260      │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 11     │ Location, relocation, office days           │ 860        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 12     │ Start date, notice, hours, salary           │ 220        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 13     │ Education and languages                     │ 180        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 14     │ Experience and skills                       │ 280        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 15     │ Criminal, driving, clearance checks         │ 70         │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 16     │ Consent and declarations                    │ 670        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 17     │ How you heard about the job                 │ 270        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ 18     │ Previous link to the employer               │ 210        │
+  ├────────┼─────────────────────────────────────────────┼────────────┤
+  │ Page 2 │ Whatever is left (mostly employer-specific) │ 500 or so  │
+  └────────┴─────────────────────────────────────────────┴────────────┘
+
+  The sizes come from my earlier keyword sort of the labels only, so they'll
+  shift once field and options are searched too.
+
+  I'd also add pronouns and "Sex" to the Gender page before starting page 4.
+  Next would then be sexual orientation: do you want me to do both?
+
+✻ Brewed for 4s · done 13:47
+
+❯ How would you sort sexual orientation/sexuality ?                             
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ I'd sort it twice: first pull the questions onto their own page, then group
+  their answers.
+
+  1. Questions → a "Sexual orientation" page
+
+  ┌─────────┬───────────────────────────────┬─────────────────────────────┐
+  │ Search  │             Words             │         Rows found          │
+  ├─────────┼───────────────────────────────┼─────────────────────────────┤
+  │ Field   │ orientation / sexuality words │ 0                           │
+  ├─────────┼───────────────────────────────┼─────────────────────────────┤
+  │ Label   │ same, plus LGBT               │ 114                         │
+  ├─────────┼───────────────────────────────┼─────────────────────────────┤
+  │ Options │ same                          │ 8, to be checked one by one │
+  └─────────┴───────────────────────────────┴─────────────────────────────┘
+
+  The options matches need care, because some are false. "Admissions,
+  Orientation" and "Lesbians Who Tech" turn up in lists about extracurricular
+  activities or how you heard about the job. Those should stay on Page 2.
+
+  Another 18 rows that mention these words are already on the Gender page. I'd
+  leave them there, and copy across only the ones that really ask about
+  sexuality.
+
+  2. Answers → one meaning each
+
+  ┌───────────────────┬─────────────────────────────────────────────────────┐
+  │      Meaning      │                 Wordings sites use                  │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Heterosexual /    │ Heterosexual, Straight, Heterosexual/straight,      │
+  │ straight          │ "Hetrosexual" (a site's typo)                       │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Gay or lesbian    │ Gay, Lesbian, Gay/Lesbian, Gay man, Gay woman,      │
+  │                   │ Homosexual                                          │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Bisexual          │ Bi, Bisexual, Bisexual and/or pansexual             │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Pansexual         │ Pansexual                                           │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Asexual           │ Asexual                                             │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Queer             │ Queer                                               │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Questioning /     │ Questioning, Fluid                                  │
+  │ fluid             │                                                     │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Another term      │ Other, Self-describe, I use another term            │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Prefer not to say │ I don't wish to answer, I prefer not to answer,     │
+  │                   │ Prefer not to disclose                              │
+  ├───────────────────┼─────────────────────────────────────────────────────┤
+  │ Yes / No          │ Only for "Are you LGBTQ+?" questions                │
+  └───────────────────┴─────────────────────────────────────────────────────┘
+
+  The Yes/No ones are a different question, so the filler shouldn't work out
+  that answer from your orientation. You'd answer it separately.
+
+  Want me to build the Sexual orientation page this way?
+
+✻ Crunched for 14s · done 13:48
+
+❯ Yes, build page 4 like gender page. grouped by columns, with 7 row gap        
+  between, etc                                                                  
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ I built the "Sexual orientation" page as page 4, with 7 empty rows between
+  batches.
+
+  ┌───────┬─────────────────────────────┬──────┐
+  │ Batch │      How it was found       │ Rows │
+  ├───────┼─────────────────────────────┼──────┤
+  │ 1     │ Field                       │ none │
+  ├───────┼─────────────────────────────┼──────┤
+  │ 2     │ Label                       │ 113  │
+  ├───────┼─────────────────────────────┼──────┤
+  │ 3     │ Options                     │ 1    │
+  ├───────┼─────────────────────────────┼──────┤
+  │ 4     │ Copied from the Gender page │ 10   │
+  └───────┴─────────────────────────────┴──────┘
+
+  - Page 2: now 5,677 rows, after 114 moved off it. The counts still add up to
+    6,312.
+  - No field batch: no field names mention sexual orientation, so the page
+    starts with the label matches.
+  - The 1 options row: it's "Which of the following communities do you belong
+    to?", which lists LGBTQIA+. The "Lesbians Who Tech" entries in
+    how-did-you-hear lists stayed on Page 2.
+  - The 10 copies: these ask about sexuality but also sit on the Gender page, so
+    they appear twice. I copied only the direct questions, not
+    equal-opportunity statements or general "minority group" ones.
+  - Yes/No questions: "Are you LGBTQ+?" style questions are on this page too.
+    The form filler should treat them separately from "What is your sexual
+    orientation?".
+
+  The file is the same dropdowns.xlsx, so close it and reopen it to see the new
+  page. Ethnicity and race would be next, as page 5.
+
+✻ Cooked for 40s · done 13:50
+
+❯ [Image #2] Can you actually add all of these top page 1 in the xlsx ?         
+  ⎿  [Image #2]
+
+⏺ I'm reading that as "add these four columns to Page 1": Portal, Company,
+  Advert URL and Section.
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ I added Portal, Company, Advert URL and Section to Page 1, to the left of your
+  existing columns. All 6,312 rows match the database.
+
+  The columns now run: Portal, Company, Advert URL, Section, Field, Label, Kind,
+  Options (with the long lists continuing to the right).
+
+  I only changed Page 1. Page 2, Gender, Sexual orientation and the CSV still
+  have just your four columns. Close and reopen dropdowns.xlsx to see it.
+
+  If you meant all the pages, so you can see which company asked each question,
+  I can add the same columns to the others.
+
+✻ Brewed for 17s · done 13:51
+
+❯ then, add them to the remaining ones in page 2, and the ones in page 3 -      
+  gender and page 4 - sexual orientation                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ All four pages now have the same columns: Portal, Company, Advert URL, 
+  Section, Field, Label, Kind, Options.
+
+  I checked that the rows kept their correct company and link after being moved,
+  and the row counts haven't changed. The CSV still has just your original four
+  columns.
+
+  Close and reopen dropdowns.xlsx to see it.
+
+✻ Sautéed for 14s · done 13:52
+
+❯ Ok so I'll be happy when all of page 2 is sorted into pages, and page 2 has   
+  nothing left. Whatever can;'t be sorted in page 2 just goes in "Other" or     
+  "More". Can you start by doing recon, accurately, to find the accurate sizes  
+  and topics/categories                                                         
+
+⏺ Before counting, I'll check how many different questions are behind the 5,677
+  rows, so I can read them rather than rely on keywords.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The 5,677 rows collapse into 3,810 distinct questions, so I'll run rule-based
+  sorting first and then check and correct the results by reading them, which is
+  the slow, usage-heavy step. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+  ⎿  Referenced file export.py
+  ⎿  Referenced file collect.py
+
+⏺ The first pass leaves only 166 rows in Other, but rules misfile things. I'm
+  now reading all 3,810 wordings to correct them.
+
+  Read 11 files (ctrl+o to expand)
+
+⏺ Rules misfiled many wordings, such as office-attendance and privacy-consent
+  text under "Right to work". I'm checking the current rules, then rewriting
+  them from what I read. · summary
+
+  Made 4 scratchpad edits +4 -4, ran 18 shell commands · 4 failed (ctrl+o to expand)
+  ⎿  Referenced file site-scraping-scripts/apply/wordings/export.py
+  ⎿  Referenced file site-scraping-scripts/apply/wordings/collect.py
+
+⏺ Recon is done. Page 2 has 5,677 rows and 3,810 distinct wordings. Every row
+  sorts into one topic, and every wording lands in exactly one topic, so no
+  wording is split across pages.
+
+  ┌────────────────────────────────┬───────┬───────────────────┐
+  │             Topic              │ Rows  │ Distinct wordings │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Right to work and visa         │ 1,261 │               939 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Location and office            │   887 │               609 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Ethnicity                      │   392 │                96 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Experience and skills          │   345 │               333 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Employer history and conflicts │   310 │               268 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ How you heard                  │   285 │               142 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Consent and declarations       │   285 │               223 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Veteran and military           │   231 │                32 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Future jobs and talent pool    │   209 │               109 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Start date, notice and hours   │   198 │               165 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Age, religion and marital      │   186 │                67 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Disability and adjustments     │   178 │               107 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Other                          │   166 │               156 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Education and qualifications   │   144 │               122 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Pronouns and sex               │   109 │                26 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Languages                      │   105 │                95 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Role and team preference       │    73 │                71 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Security, criminal and checks  │    71 │                66 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ AI and recording               │    65 │                51 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Salary and pay                 │    57 │                53 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Social background and caring   │    41 │                37 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Diversity (general)            │    40 │                 6 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Contact preferences            │    39 │                37 │
+  ├────────────────────────────────┼───────┼───────────────────┤
+  │ Total                          │ 5,677 │             3,810 │
+  └────────────────────────────────┴───────┴───────────────────┘
+
+  Both totals add up. 3,409 of the 3,810 wordings appear only once.
+
+  How it was sorted: by the label text, with the first matching topic winning. I
+  rewrote the first-pass rules because they had misfiled a lot.
+  Office-attendance questions were under Right to work, and privacy text was
+  under Disability. The new rules also check for specific phrases before general
+  ones, so consent wording doesn't swallow salary or location questions.
+
+  What's still rough:
+  - I read all 3,810 wordings by eye before rewriting the rules. After the
+    rewrite I only checked the top labels in each topic, not all of them again.
+  - 28 rows have placeholder labels like "field: field_4". Their topic comes
+    from the field and options, and 15 of them still fell into Other.
+  - Other holds 166 rows, mostly one-off questions such as "linkedin url",
+    "resume data - required" and "what is your ideal work situation?". Some are
+    misfiled but would be hard to place without reading each one.
+
+  My recommendation: build the topic pages from this list, using Other as the
+  catch-all for what doesn't fit. Keep Right to work as one page, even though it
+  is the biggest, because splitting visa questions from right-to-work questions
+  would be a judgement call that adds little.
+
+  The rules are in /private/tmp/claude-501/s/490914715089/scratchpad/rules2.py
+  and the counts come from
+  /private/tmp/claude-501/s/490914715089/scratchpad/stats2.py. No project files
+  were changed, and I haven't built any pages yet.
+
+✻ Crunched for 4m 29s · done 14:00
+
+❯ Ok, create page 5 for Ethnicity, page 6 for disability and adjusgements, page 
+  7 for pronouns and sex, page 8 for languages. just for those 4                
+  Read 2 files, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Four topic pages, built the same way as Gender and Sexual orientation (field,
+  then label, then options, with 7-row gaps). I'm moving the topic rules from
+  the scratch file into export.py, since that's where the page-building lives.
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 37 lines
+      13  ORIENTATION_ANSWER = re.compile(r'(heterosexual|straight|gay|le
+          sbian|bi|bisexual|homosexual)\b', re.I)
+      14  ASKS_ORIENTATION = re.compile(r'how would you describe your sex
+          ual|'
+      15                                r'do you (identify|consider yours
+          elf)( as)?( a member of the)? (lgbt|lesbian)', re.I)
+      16 +ETHNIC_OPTION = re.compile(r'\bwhite\b|\bblack\b|\basian\b|mixe
+         +d race|middle.eastern', re.I)                                  
+      17 
+      18 +# Topic of a question, from its label. First rule that matches 
+         +wins; no match means Other.                                    
+      19 +# Recording questions come before the consent rule so "intervie
+         +w recording consent" is AI.                                    
+      20 +TOPIC_LABEL_RULES = [                                          
+      21 +    ('Pronouns and sex', r'pronoun|\bsex\b|assigned at birth|tr
+         +ansgender|\btrans\b|intersex|^title$'),                        
+      22 +    ('Ethnicity', r'ethnic|\brace\b|racial|hispanic|latin[oax]\
+         +b|skin colou?r|^white\b|\bblack\b|\basian\b|african|caribbean|m
+         +ixed (ethnic|race)'),                                          
+      23 +    ('Disability and adjustments', r'disab|neurodiver|neurotyp|
+         +health condition|medical condition|long.term (health|condition)
+         +|illness|chronic|impairment|mental health|reasonable (adjustmen
+         +t|accommodation)|accommodation|accessib|essential (job )?functi
+         +ons'),                                                         
+      24 +    ('Veteran and military', r'veteran|military|armed (forces|s
+         +ervices)|national guard|uniformed service|reserve forces'),    
+      25 +    ('Age, religion and marital', r'how old|\bage\b|at least 18
+         +|over (the age of )?18|\b18\b|religio|\bfaith\b|marital|married
+         +|church|attend (church|mosque|temple|synagogue)|civil partner|d
+         +ate of birth|\bdob\b|community background'),                   
+      26 +    ('Right to work and visa', r'right to work|rights? to (live
+         + and )?work|work (authori[sz]ation|permit|eligib|rights?|visa)|
+         +authori[sz]ed to work|eligib\w* to work|eligible to be employed
+         +|legally (entitled|allowed|permitted|able|authori)|entitled to 
+         +work|\bvisa\b|sponsor|\brtw\b|citizen|nationalit|immigration|se
+         +ttled status|u\.s\. person|us person|export control|working rig
+         +hts|full working|passport|employment eligibility|work pass|resi
+         +den(t|cy) status|permission to work'),                         
+      27 +    ('Social background and caring', r'type of school|school (d
+         +id|were) you|secondary school|state school|independent school|f
+         +ree school meals|parent.{0,40}(degree|university|occupation|edu
+         +cat|job|work)|occupation of your|socio.?economic|first.generati
+         +on|first in (your )?family|caring|carer|caregiv|care leaver|in 
+         +care\b|refugee|asylum|household|dependants?\b|dependents?\b|par
+         +ental status|children|child ?care'),                           
+      28 +    ('Diversity (general)', r'divers|demographic|under.?represe
+         +nted|equal opportunit|self.identif|minority|national identity|b
+         +elong to'),                                                    
+      29 +    ('Security, criminal and checks', r'clearance|criminal|conv
+         +ict|offen[cs]e|background (check|screen)|drug (test|screen)|\bd
+         +bs\b|credit check|sanction|driv(ing|er)s?.{0,15}licen|licen[cs]
+         +e.{0,15}driv|felony|legal name|politically exposed'),          
+      30 +    ('How you heard', r'hear (about|of)|heard (about|of)|find o
+         +ut about|how did you (first )?(find|come|learn|discover|get|hea
+         +r)|get to know|where did you (find|see|learn)|\breferr|refer yo
+         +u|source of|channel|job board|found (us|this|the)|learn about (
+         +us|this)|influenc|prompted'),                                  
+      31 +    ('Contact preferences', r'\bsms\b|text messag|\btexts?\b|wh
+         +atsapp|phone|email (me|us|you)|contact (me|us|you) (by|via|thro
+         +ugh)|contact preference|communication (method|preference)|how w
+         +ould you like|receive (updates|communication|marketing|news|tex
+         +ts|emails|information)|newsletter|opt.?in|marketing (emails?|co
+         +mmunications?|messages?|updates?)|mailing|how should we communi
+         +cate|communicate with you'),                                   
+      32 +    ('Future jobs and talent pool', r'future|other roles|consid
+         +ered for|talent (pool|community|network|bank)|on file|keep (you
+         +r|my|me)? ?(details|information|application)|can contact me'), 
+      33 +    ('Salary and pay', r'salary|compensation|remuneration|\bpay
+         +\b|expected (rate|package)|day rate|\bote\b|per hour|\bband\b|c
+         +ost to company|\bbonus\b|£|base \+'),                          
+      34 +    ('Start date, notice and hours', r'notice period|start date
+         +|when (can|could|are|would).{0,30}(start|available|join)|availa
+         +b|earliest|full.?time|part.?time|shift|weekend|overtime|on.?cal
+         +l|hours|fixed.term|time.?zone|travel|transport|working pattern|
+         +desired employment|contract type|timeline|start(ing)? (work|dat
+         +e)'),                                                          
+      35 +    ('Location and office', r'locat|relocat|office|hybrid|remot
+         +e|commut|on.?site|onsite|based in|\bbased\b|do you (currently )
+         +?(live|reside)|currently (in|living|based|reside)|residence|\br
+         +esid|country|\bcity\b|region|in.person|days (a|per) week|\bstat
+         +e\b|province|address|postcode|\bzip\b|\bwhere\b'),             
+      36 +    ('Languages', r'(?<!programming )(?<!coding )language|fluen
+         +|speak|english|german|french|spanish|mandarin|dutch|portuguese|
+         +italian|japanese|welsh|gaelic'),                               
+      37 +    ('Education and qualifications', r'degree|universit|graduat
+         +|education|qualif|\bgpa\b|grades?\b|a.level|gcse|\bstud(y|ies|e
+         +nt|ying)\b|college|school|major\b|accounta|certif|\bacca\b|\bac
+         +a\b|\bcfa\b|bar admi|admitted|\bphd\b|master|licen[cs]e to|\brb
+         +t\b|bcba|board.certified|personal training'),                  
+      38 +    ('Employer history and conflicts', r'(previously|formerly|e
+         +ver|currently|in the past|before).{0,60}(work|employ|appli|inte
+         +rview|intern|contract)|former (employee|colleague)|previous(ly)
+         +? (employ|work|appli|interview)|past employ|employment (gap|sta
+         +tus|history)|\bgap\b|relative|family member|related to|know (an
+         +yone|someone)|personal relationship|conflict of interest|non.?c
+         +ompete|non.?solicit|restrictive|post.employment|government|publ
+         +ic official|current .{0,40}employee|history with|non.?compet\w*
+         +|interviewed (with|at)|applied (to|for|with|before)|current emp
+         +loyer|employed by'),                                           
+      39 +    ('AI and recording', r'record(ing|ed)?|transcri|note.?tak|b
+         +righthire|metaview'),                                          
+      40 +    ('Consent and declarations', r'consent|privacy|gdpr|persona
+         +l (data|information)|data (protection|processing|retention|shar
+         +ing|transfer|policy|notice)|acknowledg|i agree|agree to|do you 
+         +agree|i certify|certif(y|ies) (that|the)|i confirm|confirm (tha
+         +t|you|your|the)|declar|i understand|please read|have you read|i
+         + have read|attest|affirm|accurate|truthful|\bterms\b|i hereby|h
+         +ereby|by (clicking|submitting|checking|ticking|signing|continui
+         +ng|applying)|authori[sz]e (mthree|us|the|company)|i authori[sz]
+         +e|notice|statement|background'),                               
+      41 +    ('AI and recording', r'\bai\b|artificial intelligence|chatg
+         +pt|\bllms?\b|generative|claude|machine learning|\bbots?\b|captc
+         +ha|are you human|record(ing|ed)?|transcri|note.?tak|brighthire|
+         +metaview'),                                                    
+      42 +    ('Role and team preference', r'which (role|team|position|de
+         +partment|office|area|discipline|opportunit|track|programme|prog
+         +ram|of the following)|interested in|preference|prefer to (work|
+         +join)|looking for|why (do|are) you|primary area|speciali[sz]ati
+         +on|discipline|department|best describes|team matching|career pa
+         +th|seniority'),                                                
+      43 +    ('Experience and skills', r'experience|budget|years|profici
+         +en|familiar|skill|have you|are you comfortable|comfortable|know
+         +ledge|expertise|rate your|are you able|able to|do you have|how 
+         +(many|much|often)|what (tools|technolog|type|kind|level)|select
+         + all|managed|built|sold|quota|portfolio|programming|coding|soft
+         +ware|tools?\b|claude|microsoft|excel|sql|python|java'),        
+      44 +]                                                              
+      45 
+      46 +# Topic pages, in sheet order: (sheet name, field column patter
+         +n, options test for Other-labelled rows).                      
+      47 +TOPIC_PAGES = [                                                
+      48 +    ('Ethnicity', r'race|eeo\[race\]|_systemfield_eeoc_race', l
+         +ambda r: sum(bool(ETHNIC_OPTION.search(str(o))) for o in json.l
+         +oads(r[-1])) >= 2),                                            
+      49 +    ('Disability and adjustments', r'eeo\[disability\]|disabili
+         +ty_status', None),                                             
+      50 +    ('Pronouns and sex', r'pronouns', None),                   
+      51 +    ('Languages', None, None),                                 
+      52 +]                                                              
+      53 +                                                               
+      54 +                                                               
+      55  def cell(value):
+      56      # Text comes from job sites: stop a spreadsheet running it 
+          as a formula.
+      57      return "'" + value if value.startswith(('=', '+', '-', '@')
+          ) else value
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 14 lines
+       81              or any(re.search(r'lgbt|sexual orientation', o, re
+           .I) for o in options))
+       82 
+       83 
+       84 +def topic_of(label):                                          
+       85 +    label = re.sub(r'\s+', ' ', label.replace('*', '')).strip(
+          +).lower()                                                     
+       86 +    return next((name for name, pattern in TOPIC_LABEL_RULES i
+          +f re.search(pattern, label)), 'Other')                        
+       87 +                                                              
+       88 +                                                              
+       89 +def topic_page(rows, name, field, options):                   
+       90 +    """One topic's batches, in the same order as Gender: field
+          +, then label, then options."""                                
+       91 +    matches = [lambda r: field and re.fullmatch(field, r[-4].l
+          +ower()),                                                      
+       92 +               lambda r: topic_of(r[-3]) == name]             
+       93 +    if options:                                               
+       94 +        matches.append(lambda r: topic_of(r[-3]) == 'Other' an
+          +d options(r))                                                 
+       95 +    return take(rows, *matches)                               
+       96 +                                                              
+       97 +                                                              
+       98  def write_xlsx(path, sheets):
+       99      """Plain-text workbook using only the standard library.
+      100      sheets: [(name, header, rows)]; the last column of each is
+            Options."""
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 8 lines, removed 1 line
+      161                               orientation_options)
+      162      # Sexuality questions that landed on Gender (their answers
+            say "Transgender") are copied, not moved.
+      163      orientation.append([r for batch in gender for r in batch i
+           f ASKS_ORIENTATION.match(r[-3])])
+      164 +    topics = []                                               
+      165 +    for name, field, options in TOPIC_PAGES:                  
+      166 +        batches, rest = topic_page(rest, name, field, options)
+      167 +        topics.append((name, batches))                        
+      168      write_xlsx(tmp, [('Page 1', HEADER, rows), ('Page 2', HEAD
+           ER, rest),
+      165 -                     ('Gender', HEADER, spaced(gender)), ('Sex
+          -ual orientation', HEADER, spaced(orientation))])              
+      169 +                     ('Gender', HEADER, spaced(gender)), ('Sex
+          +ual orientation', HEADER, spaced(orientation))]               
+      170 +               + [(name, HEADER, spaced(batches)) for name, ba
+          +tches in topics])                                             
+      171      os.replace(tmp, out.with_suffix('.xlsx'))
+      172      print(f'Exported {len(rows)} rows to {out} and {out.with_s
+           uffix(".xlsx")} (Page 2: {len(rest)}, '
+      173            f'Gender by field/label/options: {"/".join(str(len(x
+           )) for x in gender)}, '
+      174            f'Sexual orientation by field/label/options/copied: 
+           {"/".join(str(len(x)) for x in orientation)})')
+      175 +    for name, batches in topics:                              
+      176 +        print(f'{name} by field/label/options: {"/".join(str(l
+          +en(x)) for x in batches)}')                                   
+      177 
+      178 
+      179  if __name__ == '__main__':
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Counts match the recon: Ethnicity 176 + 216 + 2 = 394, Disability 178,
+  Pronouns and sex 109, Languages 105. Page 2 drops from 5,677 to 4,891 (5,677 −
+  786). Next I'll check the workbook itself and confirm none of these topics
+  are left on Page 2.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ The only difference from the recon is two rows whose label is a UUID
+  placeholder ("Field: e44c…"). The page builder reads labels only, so those two
+  stay on Page 2. Now I'll check the four pages' contents by eye.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Most of the four pages look right. Languages has some misfiles:
+  legal-admission and degree-in-English questions, AI notetaker and "language
+  models" consent text, and a "development language" question. I'll test moving
+  the Languages rule later in the order and see how many rows change before
+  deciding.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Moving Languages after Education, Consent and AI changes six rows, and all six
+  are corrections. I'll make that change in export.py.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Pages 5 to 8 are in dropdowns.xlsx, and I took those rows off Page 2. Nothing
+  else on the workbook changed.
+
+  ┌──────────────────────────┬──────┬───────────┬───────────┬─────────────┐
+  │          Sheet           │ Rows │ Taken by  │ Taken by  │  Taken by   │
+  │                          │      │   field   │   label   │   options   │
+  ├──────────────────────────┼──────┼───────────┼───────────┼─────────────┤
+  │ Ethnicity (page 5)       │  394 │       176 │       216 │           2 │
+  ├──────────────────────────┼──────┼───────────┼───────────┼─────────────┤
+  │ Disability and           │  178 │        18 │       160 │           0 │
+  │ adjustments (page 6)     │      │           │           │             │
+  ├──────────────────────────┼──────┼───────────┼───────────┼─────────────┤
+  │ Pronouns and sex (page   │  109 │        59 │        50 │           0 │
+  │ 7)                       │      │           │           │             │
+  ├──────────────────────────┼──────┼───────────┼───────────┼─────────────┤
+  │ Languages (page 8)       │   99 │         0 │        99 │           0 │
+  └──────────────────────────┴──────┴───────────┴───────────┴─────────────┘
+
+  Page 2 is now 4,897 rows, down from 5,677. Gender and Sexual orientation are
+  unchanged. Each new page has 7 blank rows between batches.
+
+  Two changes were needed to make this work:
+  - Topic rules moved into export.py. The recon rules were in a scratch file.
+    They now live in the export script, so the pages rebuild on every collection
+    run. Only these four topics are built into pages.
+  - Languages moved later in the order. Six rows that matched "language" were
+    really about degrees, legal admission, AI notetakers, or consent. They now
+    sit in Education (3), Consent (2) and AI (1) on Page 2. That moves Education
+    to 147, Consent to 287 and AI to 66 on Page 2.
+
+  Known leftovers:
+  - Two rows labelled "Field: <uuid>" stay on Page 2 under Other. The page
+    builder reads labels only, so it can't place them.
+  - The Languages page still has a few misfiles, such as "Are you able to work
+    in Germany?" and "What is your main development language?". I left them
+    rather than tune the rules further.
+  - I checked the sheets by reading the file's contents, not by opening it in
+    Excel.
+
+  Checks that passed: the 13 unit tests, no row appears on two pages, nothing
+  from these four topics is left on Page 2, and the header is the same 8 columns
+  on every sheet.
+
+✻ Worked for 2m 22s · done 14:04
+
+❯ Ok whats left from the table ?                                                
+
+⏺ Four topics are done, so 19 topics and the Other bucket are still on Page 2,
+  which has 4,897 rows.
+
+  ┌────────────────────────────────┬───────────┐
+  │             Topic              │ Rows left │
+  ├────────────────────────────────┼───────────┤
+  │ Right to work and visa         │     1,261 │
+  ├────────────────────────────────┼───────────┤
+  │ Location and office            │       886 │
+  ├────────────────────────────────┼───────────┤
+  │ Experience and skills          │       345 │
+  ├────────────────────────────────┼───────────┤
+  │ Employer history and conflicts │       310 │
+  ├────────────────────────────────┼───────────┤
+  │ Consent and declarations       │       287 │
+  ├────────────────────────────────┼───────────┤
+  │ How you heard                  │       285 │
+  ├────────────────────────────────┼───────────┤
+  │ Veteran and military           │       231 │
+  ├────────────────────────────────┼───────────┤
+  │ Future jobs and talent pool    │       209 │
+  ├────────────────────────────────┼───────────┤
+  │ Start date, notice and hours   │       198 │
+  ├────────────────────────────────┼───────────┤
+  │ Age, religion and marital      │       186 │
+  ├────────────────────────────────┼───────────┤
+  │ Other                          │       166 │
+  ├────────────────────────────────┼───────────┤
+  │ Education and qualifications   │       147 │
+  ├────────────────────────────────┼───────────┤
+  │ Role and team preference       │        73 │
+  ├────────────────────────────────┼───────────┤
+  │ Security, criminal and checks  │        71 │
+  ├────────────────────────────────┼───────────┤
+  │ AI and recording               │        66 │
+  ├────────────────────────────────┼───────────┤
+  │ Salary and pay                 │        57 │
+  ├────────────────────────────────┼───────────┤
+  │ Social background and caring   │        41 │
+  ├────────────────────────────────┼───────────┤
+  │ Diversity (general)            │        40 │
+  ├────────────────────────────────┼───────────┤
+  │ Contact preferences            │        38 │
+  ├────────────────────────────────┼───────────┤
+  │ Total                          │     4,897 │
+  └────────────────────────────────┴───────────┘
+
+  These counts are from the last export, after the Languages change. Other is
+  the catch-all for anything no topic claims, so it still needs its own page at
+  the end. Page 2 will only be empty once all 19 topics and Other have been
+  built.
+
+✻ Crunched for 5s · done 14:05
+
+❯ What do you objectively suggest to ensur ethe most accurate results:          
+  - do right to work and visa, then location and office, then experience and    
+  skills + employer history + consent + how you heard, then the next set that   
+  add up to around 800-900, and so on.                                          
+  - Start with the least (Contact preferences, [Image #3] doing all of these in 
+  one go, then all of these [Image #4], then all of these [Image #5], then      
+  location and office, then right to work and visa                              
+                                                                                
+  Which is most likely to have double-negatives/incorrect atributions?          
+  ⎿  [Image #3]
+  ⎿  [Image #4]
+  ⎿  [Image #5]
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ Most likely to be wrong: Employer history and conflicts. Its patterns are the
+  widest: "ever / currently / before" followed by any of about 60 characters and
+  words like "work", "employ" or "appli". It also matches "government" and
+  "relative". In the label check, 67% of its labels also match another topic's
+  rule. When I read the labels, "have you worked for a WPP agency in the past 10
+  years?" landed in Experience instead. Second is Experience and skills, the
+  catch-all for words like "have you", "years" and "able to". Third is Consent,
+  where words like "background", "notice" and "statement" pull in unrelated
+  questions. These are judgements from the labels, not measured error rates.
+
+  Order: I'd not use either of your two orders as they stand. The order does not
+  change which label goes to which topic. Each label gets exactly one topic,
+  using the rule order, so the build order can't move rows between topics.
+  Accuracy comes from the rules and from checking each batch before it moves.
+  The build order only changes what you're reviewing at each step. So I'd go
+  from the most precise topics to the broadest, so the hard ones are left for
+  last with the easy ones already gone:
+
+  ┌───────────┬─────────────────────────────────────────────────────┬───────┐
+  │   Step    │                       Topics                        │ Rows  │
+  ├───────────┼─────────────────────────────────────────────────────┼───────┤
+  │ 1.        │ Veteran, Salary, Social background, Diversity,      │   513 │
+  │ Precise   │ Security, Role                                      │       │
+  ├───────────┼─────────────────────────────────────────────────────┼───────┤
+  │ 2. Medium │ Age/religion, Education, Start date, Future jobs,   │   844 │
+  │           │ AI, Contact                                         │       │
+  ├───────────┼─────────────────────────────────────────────────────┼───────┤
+  │ 3. Broad  │ Consent, How you heard, Experience, Employer        │ 1,227 │
+  │           │ history                                             │       │
+  ├───────────┼─────────────────────────────────────────────────────┼───────┤
+  │ 4.        │ Location, Right to work                             │ 2,147 │
+  │ Largest   │                                                     │       │
+  ├───────────┼─────────────────────────────────────────────────────┼───────┤
+  │ Last      │ Other                                               │   166 │
+  └───────────┴─────────────────────────────────────────────────────┴───────┘
+
+  Before each step, check the field column against the label topic, as I did for
+  the four done pages. Then read the distinct labels in that batch and rebuild
+  and recount.
+
+  Your first order (largest first) starts with the least precise rules on the
+  most rows. Your second order starts with Contact, which is one of the least
+  precise small topics. Its groups also mix precise and broad topics.
+
+  On the double negatives: sorting by topic doesn't read yes or no, so "not"
+  wording can't move a row to another topic. Where negatives matter is later,
+  when an answer is matched to a dropdown option. Questions like "are you not a
+  current employee?" can flip the meaning of the answer, so the answer step
+  needs a check by eye.
+
+✻ Baked for 42s · done 14:08
+
+❯ I just need you to be efficient, yet accurate. Do you believe you can do that 
+  ?                                                                             
+
+⏺ Yes. I'll do it in fewer steps: build each batch, run the checks in one
+  command, and report only the counts and any labels that look wrong.
+
+  Accurate has a limit. I can check that every row lands in exactly one place
+  and that nothing is lost or duplicated. Whether each label belongs in its
+  topic is a judgement I make by reading, and some misfiles will slip through.
+  I'll list the ones I'm unsure of rather than hide them.
+
+  Next step: I'll build the precise group (Veteran, Salary, Social background,
+  Diversity, Security, Role) as one step and check it.
+
+✻ Cooked for 3s · done 14:09
+
+❯ yes. Do you suggest one page for all in precise, or a page for each ?         
+
+⏺ One page per topic. That's the convention already in the workbook: Gender,
+  Sexual orientation, Ethnicity, Disability, Pronouns and Languages each have
+  their own sheet. The precise group was only my build order, not a page
+  grouping.
+
+  So this step adds six sheets: Veteran and military, Salary and pay, Social
+  background and caring, Diversity (general), Security, criminal and checks, and
+  Role and team preference. Before building, I'll check each topic's field
+  column against its label topic, as I did for the earlier pages.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 6 lines
+      49      ('Disability and adjustments', r'eeo\[disability\]|disabili
+          ty_status', None),
+      50      ('Pronouns and sex', r'pronouns', None),
+      51      ('Languages', None, None),
+      52 +    ('Veteran and military', r'veteran_status|eeo\[veteran\]|_s
+         +ystemfield_eeoc_veteran_status', None),                        
+      53 +    ('Salary and pay', None, None),                            
+      54 +    ('Social background and caring', None, None),              
+      55 +    ('Diversity (general)', None, None),                       
+      56 +    ('Security, criminal and checks', None, None),             
+      57 +    ('Role and team preference', None, None),                  
+      58  ]
+      59 
+      60 
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ The six topics each have their own sheet. Veteran is the only one with a field
+  batch (176 rows, all of which match the label topic), so it has a gap. The
+  other five are single batches.
+
+  ┌───────────────────────────────┬─────────────────────────────────┐
+  │             Sheet             │              Rows               │
+  ├───────────────────────────────┼─────────────────────────────────┤
+  │ Veteran and military          │ 231 (176 by field, 55 by label) │
+  ├───────────────────────────────┼─────────────────────────────────┤
+  │ Salary and pay                │                              57 │
+  ├───────────────────────────────┼─────────────────────────────────┤
+  │ Social background and caring  │                              41 │
+  ├───────────────────────────────┼─────────────────────────────────┤
+  │ Diversity (general)           │                              40 │
+  ├───────────────────────────────┼─────────────────────────────────┤
+  │ Security, criminal and checks │                              71 │
+  ├───────────────────────────────┼─────────────────────────────────┤
+  │ Role and team preference      │                              73 │
+  └───────────────────────────────┴─────────────────────────────────┘
+
+  Page 2 is now 4,384 rows, down from 4,897. The checks pass: the 13 unit tests,
+  no duplicates across pages, no topic left on Page 2, and 7-row gaps between
+  batches. I checked these pages by counts and rules, not by re-reading every
+  label.
+
+  Next is the medium group (Age/religion, Education, Start date, Future jobs,
+  AI, Contact), which is 844 rows.
+
+✻ Cogitated for 28s · done 14:10
+
+❯ Why was that so much quicker than the previous round ?                        
+
+⏺ The earlier rounds were slow because they were doing different work:
+
+  - Rule-writing. Each new topic needed its rules written, then tested against
+    the labels. The first rounds went through several passes: regex matches
+    inside other words ("preferred" matched "referr"), broad patterns pulling in
+    the wrong rows, and rule order mattering.
+  - Judgement on each label. I read the labels and decided where the misfiles
+    were, then reworked the rules to fix them.
+  - Rebuilding and re-checking the whole workbook after each change.
+
+  This round skipped most of that. The rules were already settled, so the only
+  real work was a field check and one edit to add six sheets. The checks were
+  counts, field agreement, gaps and duplicates. I did not re-read the labels on
+  these six pages, so the speed partly reflects doing less checking. If you
+  want, I can read through those 513 rows' distinct labels before we go on.
+
+✻ Cogitated for 3s · done 14:10
+
+❯ so in the previous round you wrote the rules for every topic, despite only    
+  doing ethnicity, disablity, pronouns/sex, and langauges ?                     
+
+⏺ Yes. The rules for all 23 topics were written during the recon, before any
+  pages were built. When I moved the four pages into export.py, I copied that
+  full rule list across too.
+
+  I needed the full list because each label gets exactly one topic, using the
+  first rule that matches in order. Without the other topics' rules, a label
+  like "fluent in English and willing to relocate" could land on the wrong page,
+  or on none. So the rules decide where every row belongs, but only the topics
+  in TOPIC_PAGES get a sheet.
+
+  That was a choice I made without asking you. It's easy to change if you'd
+  rather export.py hold only the built topics' rules. Do you want that?
+
+✻ Cogitated for 4s · done 14:10
+
+❯ ok got you. Now do medium.                                                    
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Future jobs has a problem: its field column takes in 14 rows whose labels
+  belong to other topics, so that page will use label matching only. AI has a
+  clean field match (all 10 rows), so it gets a field batch. The other four have
+  no matching field.
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 6 lines
+      55      ('Diversity (general)', None, None),
+      56      ('Security, criminal and checks', None, None),
+      57      ('Role and team preference', None, None),
+      58 +    ('Age, religion and marital', None, None),                 
+      59 +    ('Education and qualifications', None, None),              
+      60 +    ('Start date, notice and hours', None, None),              
+      61 +    ('Future jobs and talent pool', None, None),  # no field ba
+         +tch: its consent fields hold 14 rows of other topics           
+      62 +    ('AI and recording', r'_systemfield_recording_consent', Non
+         +e),                                                            
+      63 +    ('Contact preferences', None, None),                       
+      64  ]
+      65 
+      66 
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ The medium group is done: six sheets, 844 rows.
+
+  ┌──────────────────────────────┬───────────────────────────────┐
+  │            Sheet             │             Rows              │
+  ├──────────────────────────────┼───────────────────────────────┤
+  │ Age, religion and marital    │                           186 │
+  ├──────────────────────────────┼───────────────────────────────┤
+  │ Education and qualifications │                           147 │
+  ├──────────────────────────────┼───────────────────────────────┤
+  │ Start date, notice and hours │                           198 │
+  ├──────────────────────────────┼───────────────────────────────┤
+  │ Future jobs and talent pool  │                           209 │
+  ├──────────────────────────────┼───────────────────────────────┤
+  │ AI and recording             │ 66 (10 by field, 56 by label) │
+  ├──────────────────────────────┼───────────────────────────────┤
+  │ Contact preferences          │                            38 │
+  └──────────────────────────────┴───────────────────────────────┘
+
+  Page 2 is now 3,540 rows, down from 4,384.
+
+  - Future jobs has no field batch. Its field column would have pulled in 14
+    rows that belong to other topics, so it is matched on label only.
+  - Education has an extra column. One of its options is longer than Excel's
+    cell limit, so it is split into "Options 2" and "Options 3". The workbook
+    already handles this case the same way.
+
+  The checks pass: 13 unit tests, no duplicates, nothing from these topics left
+  on Page 2, and 7-row gaps where there are two batches. As before, these were
+  checked by counts and rules, not by re-reading every label.
+
+  What's left on Page 2 is 1,227 rows in the broad group (Consent, How you
+  heard, Experience, Employer history), then the largest two (Location, Right to
+  work), then Other.
+
+✻ Cooked for 45s · done 14:11
+
+❯ I should mention. Its all up to you - what I mean is that if you find that a  
+  row would fit better as a new page not previously listed, you should do that. 
+  But be objective, donly do it if its really better, not just to add more      
+  pages, otherwise we'll end up with hundreds of pages...                       
+                                                                                
+  So now, do broad.                                                             
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Two findings. The consent[...] field is generic, so it can't be used for the
+  Consent batch. And about 28 Experience rows are really past-employer questions
+  ("Have you worked at Accenture before?"). That's an Employer history problem,
+  not a new topic, so I'll tighten the Employer rule instead of adding a page.
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 1 line, removed 1 line
+      34      ('Start date, notice and hours', r'notice period|start date
+          |when (can|could|are|would).{0,30}(start|available|join)|availa
+          b|earliest|full.?time|part.?time|shift|weekend|overtime|on.?cal
+          l|hours|fixed.term|time.?zone|travel|transport|working pattern|
+          desired employment|contract type|timeline|start(ing)? (work|dat
+          e)'),
+      35      ('Location and office', r'locat|relocat|office|hybrid|remot
+          e|commut|on.?site|onsite|based in|\bbased\b|do you (currently )
+          ?(live|reside)|currently (in|living|based|reside)|residence|\br
+          esid|country|\bcity\b|region|in.person|days (a|per) week|\bstat
+          e\b|province|address|postcode|\bzip\b|\bwhere\b'),
+      36      ('Education and qualifications', r'degree|universit|graduat
+          |education|qualif|\bgpa\b|grades?\b|a.level|gcse|\bstud(y|ies|e
+          nt|ying)\b|college|school|major\b|accounta|certif|\bacca\b|\bac
+          a\b|\bcfa\b|bar admi|admitted|\bphd\b|master|licen[cs]e to|\brb
+          t\b|bcba|board.certified|personal training'),
+      37 -    ('Employer history and conflicts', r'(previously|formerly|e
+         -ver|currently|in the past|before).{0,60}(work|employ|appli|inte
+         -rview|intern|contract)|former (employee|colleague)|previous(ly)
+         -? (employ|work|appli|interview)|past employ|employment (gap|sta
+         -tus|history)|\bgap\b|relative|family member|related to|know (an
+         -yone|someone)|personal relationship|conflict of interest|non.?c
+         -ompete|non.?solicit|restrictive|post.employment|government|publ
+         -ic official|current .{0,40}employee|history with|non.?compet\w*
+         -|interviewed (with|at)|applied (to|for|with|before)|current emp
+         -loyer|employed by'),                                           
+      37 +    ('Employer history and conflicts', r'(previously|formerly|e
+         +ver|currently|in the past|before).{0,60}(work|employ|appli|inte
+         +rview|intern|contract)|former (employee|colleague)|previous(ly)
+         +? (employ|work|appli|interview)|past employ|employment (gap|sta
+         +tus|history)|\bgap\b|relative|family member|related to|know (an
+         +yone|someone)|personal relationship|conflict of interest|non.?c
+         +ompete|non.?solicit|restrictive|post.employment|government|publ
+         +ic official|current .{0,40}employee|history with|non.?compet\w*
+         +|interviewed (with|at)|applied (to|for|with|before)|current emp
+         +loyer|employed by|have you (ever )?worked (at|for) '),         
+      38      ('AI and recording', r'record(ing|ed)?|transcri|note.?tak|b
+          righthire|metaview'),
+      39      ('Consent and declarations', r'consent|privacy|gdpr|persona
+          l (data|information)|data (protection|processing|retention|shar
+          ing|transfer|policy|notice)|acknowledg|i agree|agree to|do you 
+          agree|i certify|certif(y|ies) (that|the)|i confirm|confirm (tha
+          t|you|your|the)|declar|i understand|please read|have you read|i
+           have read|attest|affirm|accurate|truthful|\bterms\b|i hereby|h
+          ereby|by (clicking|submitting|checking|ticking|signing|continui
+          ng|applying)|authori[sz]e (mthree|us|the|company)|i authori[sz]
+          e|notice|statement|background'),
+      40      ('AI and recording', r'\bai\b|artificial intelligence|chatg
+          pt|\bllms?\b|generative|claude|machine learning|\bbots?\b|captc
+          ha|are you human|record(ing|ed)?|transcri|note.?tak|brighthire|
+          metaview'),
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 4 lines
+      61      ('Future jobs and talent pool', None, None),  # no field ba
+          tch: its consent fields hold 14 rows of other topics
+      62      ('AI and recording', r'_systemfield_recording_consent', Non
+          e),
+      63      ('Contact preferences', None, None),
+      64 +    ('Consent and declarations', None, None),                  
+      65 +    ('How you heard', None, None),                             
+      66 +    ('Experience and skills', None, None),                     
+      67 +    ('Employer history and conflicts', None, None),            
+      68  ]
+      69 
+      70 
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The broad sheets are in. Before reporting, I'll check the 20 rows the new
+  Employer rule moved, to make sure each really is past-employer.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The broad group is done. Page 2 is now 2,313 rows: Right to work and visa
+  (1,261), Location and office (886) and Other (166).
+
+  ┌────────────────────────────────┬──────┐
+  │             Sheet              │ Rows │
+  ├────────────────────────────────┼──────┤
+  │ Consent and declarations       │  287 │
+  ├────────────────────────────────┼──────┤
+  │ How you heard                  │  285 │
+  ├────────────────────────────────┼──────┤
+  │ Experience and skills          │  325 │
+  ├────────────────────────────────┼──────┤
+  │ Employer history and conflicts │  330 │
+  └────────────────────────────────┴──────┘
+
+  I tightened one rule. About 20 Experience rows were past-employer questions
+  such as "Have you worked at Accenture in the past?", so they moved to Employer
+  history (310 → 330, Experience 345 → 325). I checked the 32 labels that now
+  match this rule. All are past-employer questions, so the change is accurate.
+
+  I considered one new page, for sales-screening questions (quota, ACV, closing
+  deals). It's only a handful of role-specific questions, so I kept them in
+  Experience. The consent[...] fields are generic and cover many topics, so the
+  Consent batch is label-only.
+
+  Next is Location and office and Right to work and visa, which is 2,147 rows,
+  then Other.
+
+✻ Churned for 1m 7s · done 14:16
+
+❯ do it.                                                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The sub-groups show a clear split. About 694 rows are visa-sponsorship
+  questions, and their answers are the reverse of right-to-work questions ("Will
+  you require sponsorship?" is answered Yes or No the opposite way round). That
+  is the double-negative risk you raised, so a separate Visa sponsorship page
+  is clearly better. Location's sub-groups have different answers, but they all
+  stay within one topic, so I'll keep it as one page. Before changing the rules,
+  I'll check what a sponsorship rule would move and whether the Location field
+  batch is reliable.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The visa rule moves only labels from Right to work, and the Location field
+  batch agrees with its labels on all 222 rows. Making the change now: a Visa
+  sponsorship rule, Right to work renamed to "Right to work and citizenship" (it
+  now covers right-to-work and citizenship questions only), and a field batch
+  for Location.
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 2 lines, removed 1 line
+      23      ('Disability and adjustments', r'disab|neurodiver|neurotyp|
+          health condition|medical condition|long.term (health|condition)
+          |illness|chronic|impairment|mental health|reasonable (adjustmen
+          t|accommodation)|accommodation|accessib|essential (job )?functi
+          ons'),
+      24      ('Veteran and military', r'veteran|military|armed (forces|s
+          ervices)|national guard|uniformed service|reserve forces'),
+      25      ('Age, religion and marital', r'how old|\bage\b|at least 18
+          |over (the age of )?18|\b18\b|religio|\bfaith\b|marital|married
+          |church|attend (church|mosque|temple|synagogue)|civil partner|d
+          ate of birth|\bdob\b|community background'),
+      26 -    ('Right to work and visa', r'right to work|rights? to (live
+         - and )?work|work (authori[sz]ation|permit|eligib|rights?|visa)|
+         -authori[sz]ed to work|eligib\w* to work|eligible to be employed
+         -|legally (entitled|allowed|permitted|able|authori)|entitled to 
+         -work|\bvisa\b|sponsor|\brtw\b|citizen|nationalit|immigration|se
+         -ttled status|u\.s\. person|us person|export control|working rig
+         -hts|full working|passport|employment eligibility|work pass|resi
+         -den(t|cy) status|permission to work'),                         
+      26 +    ('Visa sponsorship', r'sponsor|\bvisa\b'),  # answers are i
+         +nverted (Yes = needs sponsorship), so kept apart               
+      27 +    ('Right to work and citizenship', r'right to work|rights? t
+         +o (live and )?work|work (authori[sz]ation|permit|eligib|rights?
+         +|visa)|authori[sz]ed to work|eligib\w* to work|eligible to be e
+         +mployed|legally (entitled|allowed|permitted|able|authori)|entit
+         +led to work|\bvisa\b|sponsor|\brtw\b|citizen|nationalit|immigra
+         +tion|settled status|u\.s\. person|us person|export control|work
+         +ing rights|full working|passport|employment eligibility|work pa
+         +ss|residen(t|cy) status|permission to work'),                  
+      28      ('Social background and caring', r'type of school|school (d
+          id|were) you|secondary school|state school|independent school|f
+          ree school meals|parent.{0,40}(degree|university|occupation|edu
+          cat|job|work)|occupation of your|socio.?economic|first.generati
+          on|first in (your )?family|caring|carer|caregiv|care leaver|in 
+          care\b|refugee|asylum|household|dependants?\b|dependents?\b|par
+          ental status|children|child ?care'),
+      29      ('Diversity (general)', r'divers|demographic|under.?represe
+          nted|equal opportunit|self.identif|minority|national identity|b
+          elong to'),
+      30      ('Security, criminal and checks', r'clearance|criminal|conv
+          ict|offen[cs]e|background (check|screen)|drug (test|screen)|\bd
+          bs\b|credit check|sanction|driv(ing|er)s?.{0,15}licen|licen[cs]
+          e.{0,15}driv|felony|legal name|politically exposed'),
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 3 lines
+      66      ('How you heard', None, None),
+      67      ('Experience and skills', None, None),
+      68      ('Employer history and conflicts', None, None),
+      69 +    ('Visa sponsorship', None, None),                          
+      70 +    ('Right to work and citizenship', None, None),             
+      71 +    ('Location and office', r'_systemfield_location|opportunity
+         +locationid', None),                                            
+      72  ]
+      73 
+      74 
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Location and Right to work are done, and Page 2 now holds only the 166 Other
+  rows.
+
+  ┌────────────────────────────────────────────────┬────────────────────────┐
+  │                     Sheet                      │          Rows          │
+  ├────────────────────────────────────────────────┼────────────────────────┤
+  │ Visa sponsorship (new page)                    │                    692 │
+  ├────────────────────────────────────────────────┼────────────────────────┤
+  │ Right to work and citizenship (renamed from    │                    569 │
+  │ "Right to work and visa")                      │                        │
+  ├────────────────────────────────────────────────┼────────────────────────┤
+  │ Location and office                            │ 886 (222 by field, 664 │
+  │                                                │              by label) │
+  └────────────────────────────────────────────────┴────────────────────────┘
+
+  Visa sponsorship is the new page. Those questions get the reverse answer from
+  right-to-work questions (Yes means "I need sponsorship"), so they should be
+  reviewed together. Nothing moved between topics except the sponsorship and
+  right-to-work labels, and the Location field batch agrees with its labels on
+  all 222 rows.
+
+  I kept Location as one page. It has four sub-groups (current residence, office
+  attendance, applying location, relocation), but they're all location
+  questions, so splitting them would add pages without much gain. The sheets are
+  8 columns, except Location has 10 because one option is longer than Excel's
+  cell limit. That's the same handling as Education.
+
+  The unit tests pass, there are no duplicates across pages, and the 7-row gaps
+  are in place.
+
+  Next is Other (166 rows). I'll check whether any of them fit an existing page
+  before creating an Other sheet.
+
+✻ Brewed for 1m 2s · done 14:18
+❯ go ahead                                                                      
+  ⎿  Referenced file export.py
+  ⎿  Referenced file ../../../../../../private/tmp/claude-501/s/490914715089/scr
+     atchpad/rules2.py
+  ⎿  Referenced file collect.py
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Most of Other fits existing topics once a few phrases are added to their rules
+  (for example "current or former employee", "special arrangements to
+  accommodate you" and "right-to-work status"). A few rows are genuinely
+  unclear, so I'll check their answer options before deciding where they go.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The unclear rows are mostly resolved by their options: "What do you identify
+  as?" and "Are you male or female?" have gender options, "Do you identify with
+  any of the following?" has veteran options, and "Currency" has currency codes.
+  The "Field: field_N" rows hold country lists with no question text, so I'll
+  leave those in Other rather than guess.
+
+  Each new phrase is tested alone first. A phrase is kept only if it moves rows
+  out of Other and nothing else.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Most of the 166 rows fit existing topics. Five phrases would have moved rows
+  already placed in other topics. To avoid that, I'll apply the new phrases only
+  to labels that no existing rule catches. First I'll check the current code.
+
+  Read 1 file, listed 1 directory (ctrl+o to expand)
+
+⏺ The new phrases can go in a fallback list that is checked only after the
+  existing rules. Labels that already have a topic keep it, so no rows already
+  placed can move. Before changing anything, I'll record the current per-topic
+  counts so I can diff them afterwards.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Once the fallback is in, the 166 rows that are left will go on a new "Other"
+  sheet, and Page 2 will be empty. I'll check how spaced works before writing
+  that.
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 21 lines
+      44      ('Experience and skills', r'experience|budget|years|profici
+          en|familiar|skill|have you|are you comfortable|comfortable|know
+          ledge|expertise|rate your|are you able|able to|do you have|how 
+          (many|much|often)|what (tools|technolog|type|kind|level)|select
+           all|managed|built|sold|quota|portfolio|programming|coding|soft
+          ware|tools?\b|claude|microsoft|excel|sql|python|java'),
+      45  ]
+      46 
+      47 +# Checked only after TOPIC_LABEL_RULES, so a label that already
+         + has a topic never changes topic.                              
+      48 +TOPIC_FALLBACK_RULES = [                                       
+      49 +    ('Right to work and citizenship', r'right.to.work|authori[s
+         +z]ation to work|working authori[sz]ation|employment eligibility
+         +'),                                                            
+      50 +    ('Disability and adjustments', r'accommodate'),            
+      51 +    ('Age, religion and marital', r'community (to which|you bel
+         +ong)'),                                                        
+      52 +    ('Pronouns and sex', r'male or female|what do you identify 
+         +as'),                                                          
+      53 +    ('Veteran and military', r'identify with any of the followi
+         +ng'),                                                          
+      54 +    ('Start date, notice and hours', r'how soon|employment type
+         +|type of employment|annual leave|time off|working from \d|9:00 
+         +am|commit to working|\bftc\b|staying with us|status of your job
+         + search'),                                                     
+      55 +    ('Location and office', r'moving to|move there|work format|
+         +working model|onboarded in'),                                  
+      56 +    ('Employer history and conflicts', r'\b(current|former|prev
+         +ious|past)\b.{0,25}\b(employee|staff|contractor|associate)|empl
+         +oyee of|affiliate|subsidiary|staff members|work at |directorshi
+         +p|outside work|restrict your ability|outstanding offers|same po
+         +sition|layoff|own, operate|network partner|current wpp|recent/c
+         +urrent employment|previous eqt'),                              
+      57 +    ('Education and qualifications', r'academ|class level|board
+         + eligible|registered with|extracurricular|univeristy'),        
+      58 +    ('Security, criminal and checks', r'security licen'),      
+      59 +    ('Contact preferences', r'contacted|contact method|connecti
+         +ng with'),                                                     
+      60 +    ('Consent and declarations', r'non.disclosure|confidential 
+         +information|double.check|reference check|data is safe|your data
+         +|keeping your data|^authori[sz]ation$'),                       
+      61 +    ('AI and recording', r'automated script|spoofing|verify you
+         + are a human'),                                                
+      62 +    ('Salary and pay', r'paid in|part payment|^currency$'),    
+      63 +    ('How you heard', r'brought you|found out about|applied thr
+         +ough|organisation source|^source$'),                           
+      64 +    ('Role and team preference', r'area of interest|agency of i
+         +nterest|area of the agency|business area|speciali[sz]|specialty
+         +|area of focus|domain|value proposition|sector|motivat|encourag
+         +|tangible factors|ideal work|culture|team wins|account executiv
+         +e|account type|team within'),                                  
+      65 +    ('Experience and skills', r'confident in|competent in|under
+         +standing of|contract value|scale of|facing|enabled a|suite of|t
+         +ype\(s\) of service|direct reports|job level|core strengths|att
+         +ended|asset class|current user of|traded'),                    
+      66 +]                                                              
+      67 +                                                               
+      68  # Topic pages, in sheet order: (sheet name, field column patter
+          n, options test for Other-labelled rows).
+      69  TOPIC_PAGES = [
+      70      ('Ethnicity', r'race|eeo\[race\]|_systemfield_eeoc_race', l
+          ambda r: sum(bool(ETHNIC_OPTION.search(str(o))) for o in json.l
+          oads(r[-1])) >= 2),
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 1 line, removed 1 line
+      124 
+      125  def topic_of(label):
+      126      label = re.sub(r'\s+', ' ', label.replace('*', '')).strip(
+           ).lower()
+      127 -    return next((name for name, pattern in TOPIC_LABEL_RULES i
+          -f re.search(pattern, label)), 'Other')                        
+      127 +    return next((name for name, pattern in TOPIC_LABEL_RULES +
+          + TOPIC_FALLBACK_RULES if re.search(pattern, label)), 'Other') 
+      128 
+      129 
+      130  def topic_page(rows, name, field, options):
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 4 lines, removed 3 lines
+      206      for name, field, options in TOPIC_PAGES:
+      207          batches, rest = topic_page(rest, name, field, options)
+      208          topics.append((name, batches))
+      209 -    write_xlsx(tmp, [('Page 1', HEADER, rows), ('Page 2', HEAD
+          -ER, rest),                                                    
+      209 +    write_xlsx(tmp, [('Page 1', HEADER, rows), ('Page 2', HEAD
+          +ER, []),                                                      
+      210                       ('Gender', HEADER, spaced(gender)), ('Sex
+           ual orientation', HEADER, spaced(orientation))]
+      211 -               + [(name, HEADER, spaced(batches)) for name, ba
+          -tches in topics])                                             
+      211 +               + [(name, HEADER, spaced(batches)) for name, ba
+          +tches in topics]                                              
+      212 +               + [('Other', HEADER, spaced([rest]))])         
+      213      os.replace(tmp, out.with_suffix('.xlsx'))
+      213 -    print(f'Exported {len(rows)} rows to {out} and {out.with_s
+          -uffix(".xlsx")} (Page 2: {len(rest)}, '                       
+      214 +    print(f'Exported {len(rows)} rows to {out} and {out.with_s
+          +uffix(".xlsx")} (Other: {len(rest)}, '                        
+      215            f'Gender by field/label/options: {"/".join(str(len(x
+           )) for x in gender)}, '
+      216            f'Sexual orientation by field/label/options/copied: 
+           {"/".join(str(len(x)) for x in orientation)})')
+      217      for name, batches in topics:
+
+⏺ Next I'll run the export, compare the new per-topic counts with the baseline,
+  and run the unit tests.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The diff shows that only fallback labels moved: 114 rows left Other (166 →
+  52), and the topic totals grew by exactly that amount. Next I'll list what is
+  left in Other and spot-check what moved into Role and Employer, since those
+  two grew the most.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The 531 figure is wrong because my check script counted labels across all
+  6,312 rows, not just the rows left after the topic pages. I'll get the real
+  leftover count from the workbook and run the verify script.
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ Page 2 is now empty, and the Other sheet holds the remaining 52 rows. The gaps
+  are all 7 rows, the duplicate check is clean, and the unit tests pass. I'll
+  list the 52 leftover rows so Alex can see what is there.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Most of the 52 remaining rows are either truly unclear or are placeholders. A
+  few clearly belong on an existing page, such as "If yes… affiliation", "Are
+  you an active patient of…", "What is your speciality?" (the current rule
+  misses "speciality"), and "Please include the word 'purple'", which is an AI
+  check. There are also 17 "Field: field_N" rows whose options look like country
+  lists. I'll check those options before deciding.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The 15 "Field: field_N" rows (plus 2 more with a generic label) have 250
+  options each, which is a country list. The question text itself was never
+  captured, so I can't tell whether it asks for residence, phone code or
+  nationality. I'll leave those in Other and flag them rather than guess. The
+  other clear misses go into the fallback list.
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 1 line, removed 1 line
+      53      ('Veteran and military', r'identify with any of the followi
+          ng'),
+      54      ('Start date, notice and hours', r'how soon|employment type
+          |type of employment|annual leave|time off|working from \d|9:00 
+          am|commit to working|\bftc\b|staying with us|status of your job
+           search'),
+      55      ('Location and office', r'moving to|move there|work format|
+          working model|onboarded in'),
+      56 -    ('Employer history and conflicts', r'\b(current|former|prev
+         -ious|past)\b.{0,25}\b(employee|staff|contractor|associate)|empl
+         -oyee of|affiliate|subsidiary|staff members|work at |directorshi
+         -p|outside work|restrict your ability|outstanding offers|same po
+         -sition|layoff|own, operate|network partner|current wpp|recent/c
+         -urrent employment|previous eqt'),                              
+      56 +    ('Employer history and conflicts', r'\b(current|former|prev
+         +ious|past)\b.{0,25}\b(employee|staff|contractor|associate)|empl
+         +oyee of|affiliate|subsidiary|staff members|work at |directorshi
+         +p|outside work|restrict your ability|outstanding offers|same po
+         +sition|layoff|own, operate|network partner|current wpp|recent/c
+         +urrent employment|previous eqt|affiliat|associated with|relatio
+         +nship to|former or current|team member|active patient'),       
+      57      ('Education and qualifications', r'academ|class level|board
+           eligible|registered with|extracurricular|univeristy'),
+      58      ('Security, criminal and checks', r'security licen'),
+      59      ('Contact preferences', r'contacted|contact method|connecti
+          ng with'),
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 1 line, removed 1 line
+      54      ('Start date, notice and hours', r'how soon|employment type
+          |type of employment|annual leave|time off|working from \d|9:00 
+          am|commit to working|\bftc\b|staying with us|status of your job
+           search'),
+      55      ('Location and office', r'moving to|move there|work format|
+          working model|onboarded in'),
+      56      ('Employer history and conflicts', r'\b(current|former|prev
+          ious|past)\b.{0,25}\b(employee|staff|contractor|associate)|empl
+          oyee of|affiliate|subsidiary|staff members|work at |directorshi
+          p|outside work|restrict your ability|outstanding offers|same po
+          sition|layoff|own, operate|network partner|current wpp|recent/c
+          urrent employment|previous eqt|affiliat|associated with|relatio
+          nship to|former or current|team member|active patient'),
+      57 -    ('Education and qualifications', r'academ|class level|board
+         - eligible|registered with|extracurricular|univeristy'),        
+      57 +    ('Education and qualifications', r'academ|class level|board
+         + eligible|registered with|extracurricular|univeristy|registrati
+         +on'),                                                          
+      58      ('Security, criminal and checks', r'security licen'),
+      59      ('Contact preferences', r'contacted|contact method|connecti
+          ng with'),
+      60      ('Consent and declarations', r'non.disclosure|confidential 
+          information|double.check|reference check|data is safe|your data
+          |keeping your data|^authori[sz]ation$'),
+
+⏺ Update(wordings/export.py)
+  ⎿  Couldn't edit file
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 1 line, removed 1 line
+      58      ('Security, criminal and checks', r'security licen'),
+      59      ('Contact preferences', r'contacted|contact method|connecti
+          ng with'),
+      60      ('Consent and declarations', r'non.disclosure|confidential 
+          information|double.check|reference check|data is safe|your data
+          |keeping your data|^authori[sz]ation$'),
+      61 -    ('AI and recording', r'automated script|spoofing|verify you
+         - are a human'),                                                
+      61 +    ('AI and recording', r'automated script|spoofing|verify you
+         + are a human|include the word|recogni[sz]e the dropdown'),     
+      62      ('Salary and pay', r'paid in|part payment|^currency$'),
+      63      ('How you heard', r'brought you|found out about|applied thr
+          ough|organisation source|^source$'),
+      64      ('Role and team preference', r'area of interest|agency of i
+          nterest|area of the agency|business area|speciali[sz]|specialty
+          |area of focus|domain|value proposition|sector|motivat|encourag
+          |tangible factors|ideal work|culture|team wins|account executiv
+          e|account type|team within'),
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 1 line, removed 1 line
+      61      ('AI and recording', r'automated script|spoofing|verify you
+           are a human|include the word|recogni[sz]e the dropdown'),
+      62      ('Salary and pay', r'paid in|part payment|^currency$'),
+      63      ('How you heard', r'brought you|found out about|applied thr
+          ough|organisation source|^source$'),
+      64 -    ('Role and team preference', r'area of interest|agency of i
+         -nterest|area of the agency|business area|speciali[sz]|specialty
+         -|area of focus|domain|value proposition|sector|motivat|encourag
+         -|tangible factors|ideal work|culture|team wins|account executiv
+         -e|account type|team within'),                                  
+      64 +    ('Role and team preference', r'area of interest|agency of i
+         +nterest|area of the agency|business area|speciali|area of focus
+         +|domain|value proposition|sector|motivat|encourag|tangible fact
+         +ors|ideal work|culture|team wins|account executive|account type
+         +|team within'),                                                
+      65      ('Experience and skills', r'confident in|competent in|under
+          standing of|contract value|scale of|facing|enabled a|suite of|t
+          ype\(s\) of service|direct reports|job level|core strengths|att
+          ended|asset class|current user of|traded'),
+      66  ]
+      67 
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ One miss is left: "What is your specialty of interest?" uses "specialty",
+  which the "speciali" pattern does not match. I'll add it and re-run
+  everything.
+
+⏺ Update(wordings/export.py)
+  ⎿  Added 1 line, removed 1 line
+      61      ('AI and recording', r'automated script|spoofing|verify you
+           are a human|include the word|recogni[sz]e the dropdown'),
+      62      ('Salary and pay', r'paid in|part payment|^currency$'),
+      63      ('How you heard', r'brought you|found out about|applied thr
+          ough|organisation source|^source$'),
+      64 -    ('Role and team preference', r'area of interest|agency of i
+         -nterest|area of the agency|business area|speciali|area of focus
+         -|domain|value proposition|sector|motivat|encourag|tangible fact
+         -ors|ideal work|culture|team wins|account executive|account type
+         -|team within'),                                                
+      64 +    ('Role and team preference', r'area of interest|agency of i
+         +nterest|area of the agency|business area|speciali|specialty|are
+         +a of focus|domain|value proposition|sector|motivat|encourag|tan
+         +gible factors|ideal work|culture|team wins|account executive|ac
+         +count type|team within'),                                      
+      65      ('Experience and skills', r'confident in|competent in|under
+          standing of|contract value|scale of|facing|enabled a|suite of|t
+          ype\(s\) of service|direct reports|job level|core strengths|att
+          ended|asset class|current user of|traded'),
+      66  ]
+      67 
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The Other sheet now has 42 rows: 25 real questions and 17 unlabelled "Field:"
+  rows. Before I report, I'll confirm directly in the workbook that Page 2 has
+  only its header.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Page 2 is empty and the "Other" sheet is built. The workbook has 42 rows on
+  Other, and Page 2 has no rows left.
+
+  What changed
+  - 124 rows moved from Other to existing topic pages. No new pages were
+    created, because none of these rows needed one.
+  - The moves come from a new fallback list in export.py. It is checked only for
+    labels that no existing rule catches, so no row that already had a topic
+    changed topic.
+  - Other topic totals grew by exactly the rows that moved out of Other, and no
+    batch gaps or duplicate rows appeared.
+  - The unit tests pass (13 of 13).
+
+  What is on Other (42 rows)
+  - 17 unlabelled "Field:" rows. The scraper never saved their question text.
+    Fourteen of them have a 250-country list as their options. I left them on
+    Other rather than guess: they could be a residence question (Location and
+    office) or something else. Fixing this means re-scraping those 14 Lever
+    adverts, which I have not done.
+  - 25 rows with a clear question that fits no page, such as "Are you a
+    collector?", "Are you a US tax payer?", "Will you be submitting a cover
+    letter?" and "Single select".
+
+  Judgement calls to check
+  - "Are you currently registered with FINRA?" and the DEA-registration question
+    went to Education and qualifications.
+  - "Are you an active patient of Alternaleaf?" and "Current WPP Agency" went to
+    Employer history and conflicts.
+  - "What motivated you to apply" and similar motivation questions went to Role
+    and team preference.
+  - "Please include the word 'purple'" and "Please recognize the dropdown" went
+    to AI and recording, as bot or AI checks.
+
+  I have not opened the workbook in Excel. I checked it by reading the file's
+  XML. Nothing has been committed.
+
+  Files are in /Users/alextaylor/Job-Dashboard-Claude-Main/site-scraping-scripts/
+  apply/wordings/: dropdowns.xlsx and export.py.
+
+✻ Brewed for 5m 31s · done 14:25
+
+※ recap: Goal: sort the 6,312 application questions into topic pages in dropdowns.xlsx, so Page 2 is empty. That is done, with 42 leftovers on an Other sheet. Next action: you decide whether the 14 Lever "Field" rows with country lists belong on Location and office, which needs re-scraping their question text. (turn off recaps in /config)
+
+❯ So here's the idea:                                                           
+  - As you've seen, many sites have many many different wordings for what is    
+  essentially the same question.                                                
+  - In About Me (or a database about me), I would add the answers for me, once. 
+  For example:                                                                  
+  - Ethnicity: White / White British                                            
+  - Gender: Male                                                                
+  - Sexual Orientation: Male                                                    
+  - Pronouns: He/him, Him/he, he, him, he-him, him-he                           
+  - Languages: English, French, England, France                                 
+  - Veteran and Military: No, Decline, etc                                      
+  - Age: 22                                                                     
+  - Religion: No Religion, Atheist, etc                                         
+                                                                                
+  Alternatively, we would go through all 6,312 and select an answer out of the  
+  options.                                                                      
+  - In doing so: let's use Greenhouse as an example; whenever the auto-fill on  
+  apply desk needs an answer, it gets the database, looks for Greenhouse        
+  entries, looks for that specific question in that exact wording, sees if the  
+  options match word for word, then uses the pre-selected answer.               
+                                                                                
+  What do you think about these two ideas? Are they good? Is there a simpler    
+  way to do it?                                                                 
+
+⏺ I think your first idea is the right one, with one change: store the answer
+  once per topic, not once per question. Your second idea is safe but would take
+  as long as the manual pass you're trying to avoid.
+
+  Why not idea 2 (one answer per exact question)
+  - The 6,312 rows are about 30 topics with different wording. Answering each
+    one is the full manual load.
+  - Any site that rewords a question ("Are you over 18?" → "Are you 18 or
+    older?") gets no answer, so you'd be back to answering it by hand.
+  - It is safe. Exact matching never fills the wrong thing. But that safety is
+    the only thing it gets right.
+
+  Why idea 1, with care
+  - Your profile would hold about 30 answers, one per topic. That is the real
+    size of the job.
+  - The hard part is that the options differ by company. Ethnicity alone has
+    dozens of phrasings ("White – British", "White (British/Irish)", "White
+    English/Welsh/Scottish/Northern Irish/British"). So each answer needs a
+    short list of accepted phrasings. If no option matches, the filler leaves
+    the question blank and shows it to you. It should never pick the nearest
+    option.
+  - Some questions are reversed. "Do you require visa sponsorship?" is the
+    opposite of "Are you eligible to work in the UK?". Each question needs a
+    flag for whether it's asked positively or negatively.
+  - Ranges need matching. Age 22 has to fit "18–24", "Under 25" or "20–29". The
+    answer should store the number, not a bucket.
+  - For equality questions, store "prefer not to say" as its own answer, and let
+    you choose it as the default for each one.
+
+  Simplest version I'd build
+  1. Profile with about 30 topic answers, each with its accepted phrasings.
+  2. The filler fills a question only when its topic is clear and an option
+     matches. Everything else goes to you.
+  3. When you answer a question the profile couldn't handle, the answer is saved
+     against that exact wording and its options. Next time that question
+     appears, it fills automatically.
+
+  This is the simplest option because nothing has to be answered up front. The
+  answers table in apply/apply.sqlite is where the saved answers would go. I
+  haven't checked its schema in this reply.
+
+  Your list has one thing to check: "Sexual Orientation: Male" looks like a
+  slip. What should the orientation answer be?
+
+✻ Cogitated for 18s · done 14:38
+
+❯ Your second idea is safe but would take as long as the manual pass you're     
+  trying to avoid.                                                              
+                                                                                
+  That's why you would do it for me. I wouldn't do it manually. Or do you mean  
+  the filler actually obtaining the responses from the dtaabse would take as    
+  long ? or do you mean that adding the correct pre-selectred answers to the    
+  database (done one time, then left) would take long ?                         
+
+⏺ I meant the third one: the one-time work of getting the correct pre-selected
+  answers into the database. I wrote "would take as long" without saying what
+  that work was, and you're right that it doesn't need to be done by hand.
+
+  Here is what the one-time work actually involves:
+
+  - Your answers: about 30, one per topic (ethnicity, gender, pronouns, and so
+    on). You decide these once. I can draft them and you check them.
+  - The 6,312 rows: a script can generate each row's pre-selected answer from
+    your topic answers. The workbook already sorts every question into a topic,
+    so this is a single run. I haven't timed it, but it's a matter of seconds,
+    not hours.
+  - Checking: I would check a sample of each topic, and every row where no
+    option matched your answer. Those go to you. I can't say how many that will
+    be until the script has run.
+
+  So building the table is cheap. The real cost is later: a new site with a new
+  wording has no row, so it gets no answer until the table is regenerated.
+  Matching on topic covers that gap, if the wording can be placed into a topic.
+
+  My recommendation is to do both:
+
+  1. Write your ~30 answers into the profile.
+  2. Generate the 6,312-row table from the profile, so changing one answer
+     updates every row that uses it.
+  3. For a wording the table doesn't contain, use the topic to pick the answer.
+     If no option matches, ask you.
+
+  You would then only answer what is genuinely yours. The sexual orientation
+  answer is still open: should it be "Heterosexual / straight", or something
+  else?
+✻ Brewed for 12s · done 14:44
+
+❯ So idea 1 or idea 2 ?                                                         
+
+⏺ Idea 1. Your profile answers are the source of truth, and the per-question
+  table from idea 2 is just a generated copy of them for fast lookup. You don't
+  need to choose between them: the table is built from the profile, so editing
+  one profile answer updates every row that uses it.
+
+✻ Brewed for 2s · done 14:46
+
+❯ You mentioned this:                                                           
+                                                                                
+  The hard part is that the options differ by company. Ethnicity alone has      
+  dozens of phrasings ("White – British", "White (British/Irish)", "White       
+  English/Welsh/Scottish/Northern Irish/British"). So each answer needs a short 
+  list of accepted phrasings. If no option matches, the filler leaves the       
+  question blank and shows it to you. It should never pick the nearest option.  
+                                                                                
+  So, do you think that the first step - after I give the 30 answers - is to    
+  find every matching wording for those terms ?                                 
+
+⏺ Yes, that's the right first step. Once you've given me the ~30 answers, I'd
+  list every distinct option wording in the database for each topic, and suggest
+  which ones match each answer. You'd then check that list, not go through
+  6,312 questions.
+
+  Here's how I'd split it:
+
+  1. Collect the options. Each topic's distinct option sets come straight from
+     wordings.sqlite. The workbook already has the topics, so this is a query,
+     not a manual task.
+  2. Suggest matches. For each answer, I'd pull out the options that contain its
+     key terms and sort them by how often they appear. For ethnicity that means
+     "White" options, which the existing ETHNIC_OPTION pattern already finds.
+  3. You confirm. You approve each answer's list. Anything you reject is left
+     out, so it will never be picked.
+  4. Build the table. Only the approved phrasings go into the generated table
+     from idea 2.
+
+  Step 2 is where I'd expect the most mistakes, so I'd check the suggestions
+  against the real option text rather than trust the pattern alone. Some options
+  could match two answers (such as "Prefer not to say"), and those would need a
+  decision from you.
+
+✻ Cogitated for 5s · done 14:48
+
+❯ Can we do the 30 here?                                                        
+
+⏺ Yes. The workbook has 25 topics, not 30. Some of them can't take one fixed
+  answer, so I've marked those. Fill in the blanks and send them back in one
+  message.
+
+  ┌─────┬──────────────────────────────────────────────────────┬────────────┐
+  │  #  │                        Topic                         │   Your     │
+  │     │                                                      │   answer   │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 1   │ Gender                                               │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 2   │ Sexual orientation                                   │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 3   │ Pronouns                                             │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 4   │ Ethnicity                                            │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 5   │ Disability (and any adjustments you'd ask for)       │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 6   │ Veteran and military                                 │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 7   │ Age (number)                                         │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 8   │ Religion                                             │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 9   │ Marital status                                       │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 10  │ Languages                                            │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 11  │ Right to work in the UK (yes/no, and status)         │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 12  │ Need visa sponsorship? (yes/no)                      │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 13  │ Highest education / qualification                    │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 14  │ Location (where you live, and relocation)            │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 15  │ Social background / caring responsibilities          │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 16  │ Diversity (general)                                  │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 17  │ Security clearance / criminal record / checks        │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 18  │ Employer conflicts (any current or past links)       │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 19  │ Salary: a number, or "ask me"                        │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 20  │ Notice period and earliest start date                │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 21  │ Hours / employment type wanted                       │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 22  │ Contact preference (email, phone, etc.)              │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 23  │ How you heard about the job (default option, or "ask │            │
+  │     │  me")                                                │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 24  │ Future talent pool (yes/no)                          │            │
+  ├─────┼──────────────────────────────────────────────────────┼────────────┤
+  │ 25  │ Recording and AI consent (yes/no)                    │            │
+  └─────┴──────────────────────────────────────────────────────┴────────────┘
+
+  These can't be one fixed answer, so I'd leave them for you to decide per
+  question: Consent and declarations (I'd default to tick, but check),
+  Experience and skills, and Role and team preference.
+
+  Your "Sexual Orientation: Male" from earlier still needs checking. Is that a
+  typo?
+
+✻ Cooked for 12s · done 14:48
+
+❯ Male                                                                          
+  Heterosexual, Straight                                                        
+  He/Him                                                                        
+  White, White-British, White British, British, Caucasian                       
+  No                                                                            
+  No                                                                            
+  22                                                                            
+  No, Atheist                                                                   
+  No, Single                                                                    
+  English, French                                                               
+  Yes. British citizen, British national                                        
+  No.                                                                           
+  Undergraduate, BSc, Bachelor, Bachelor's, Bachelor of Science, University     
+  London                                                                        
+  Unsure (give me options)                                                      
+  Unsure (give me options)                                                      
+  No criminal record / No / None                                                
+  No                                                                            
+  Unsure                                                                        
+  None                                                                          
+  Full-Time?                                                                    
+  Email                                                                         
+  Default Option                                                                
+  Yes                                                                           
+  Yes                                                                           
+
+⏺ I've matched your answers to the 25 topics. Three need options from me before
+  they can be set: 15 (Social background), 16 (Diversity), and 19 (Salary). I'll
+  pull the options that actually appear for those topics, and for How you heard
+  (23), which needs a default.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ I've matched your 25 answers to the topics. Four need a decision from you
+  before I can save them.
+
+  Set (21 of 25):
+
+  ┌─────┬──────────────────────────┬─────────────────────────────────────────┐
+  │  #  │          Topic           │                 Answer                  │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 1   │ Gender                   │ Male                                    │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 2   │ Sexual orientation       │ Heterosexual / Straight                 │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 3   │ Pronouns                 │ He/Him                                  │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 4   │ Ethnicity                │ White – British                         │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 5   │ Disability               │ No                                      │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 6   │ Veteran and military     │ No                                      │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 7   │ Age                      │ 22                                      │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 8   │ Religion                 │ No religion (Atheist)                   │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 9   │ Marital status           │ Single                                  │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 10  │ Languages                │ English, French                         │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 11  │ Right to work in the UK  │ Yes (British citizen)                   │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 12  │ Visa sponsorship needed  │ No                                      │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 13  │ Education                │ Bachelor's / BSc                        │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 14  │ Location                 │ London                                  │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 17  │ Security / criminal      │ No criminal record                      │
+  │     │ record                   │                                         │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 18  │ Employer conflicts       │ No                                      │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 22  │ Contact preference       │ Email                                   │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 24  │ Future talent pool       │ Yes                                     │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 25  │ Recording and AI consent │ Yes                                     │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 21  │ Hours                    │ Full-time (please confirm)              │
+  ├─────┼──────────────────────────┼─────────────────────────────────────────┤
+  │ 20  │ Notice period            │ "None" (please confirm: start           │
+  │     │                          │ immediately?)                           │
+  └─────┴──────────────────────────┴─────────────────────────────────────────┘
+
+  Need your decision (4 of 25):
+
+  - 15 Social background and caring. These questions ask about your own
+    circumstances: school type, parents' jobs, and caring responsibilities. I
+    can't guess them. The most common option across these questions is "Prefer
+    not to say" (14 questions). I'd set that as the default unless you want to
+    answer.
+  - 16 Diversity. Options seen: Parent, Person with disability, Neurodiverse,
+    Veteran, Refugee or immigrant, None of the above, I prefer not to answer.
+    Your answers to 5 and 6 point to "None of the above", but please confirm.
+  - 19 Salary. Most sites ask for a number in a text box, and you'd want to
+    choose it per job. I'd leave it blank so the filler flags it. Or give me a
+    figure.
+  - 23 How you heard. "LinkedIn" is the most common option (163 questions, plus
+    14 with "Linkedin"). I'd use it as the default, but only if it's true for
+    you. If most of these jobs came from somewhere else, tell me.
+
+  Send the four decisions and I'll record all 25 answers.
+
+✻ Churned for 22s · done 14:52
+
+※ recap: Goal: a profile of your answers that the apply filler uses for the 6,312 dropdown questions. Right now I'm waiting on four decisions from you (social background, diversity, salary, how you heard). Next action: reply with those four and I'll save all 25 answers. (turn off recaps in /config)
+
+❯ 16. None of the above                                                         
+  15. Do you mean questions like private/public school, free school meals,      
+  whether parents went to uni, etc ?                                            
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Yes, that's what they cover. I've recorded 16 as "None of the above".
+
+  For 15, I need your answers to these:
+
+  1. Type of school, ages 11–16: state, independent, or other?
+  2. Free school meals: did you get them at any point at school?
+  3. Main household earner's job when you were about 14: the question gives a
+     list of occupation types (for example, "senior managers", "routine manual",
+     "long-term unemployed").
+  4. Caring responsibilities: do you have any? If yes, which kind (children, an
+     adult, an older person)?
+  5. Parental status: do you have children? If so, are you a single or partnered
+     parent?
+
+  Some questions in this group are really about your employer links, such as
+  "Are you related to any current employee of…". I'll put those under Employer
+  conflicts, not here. Send your answers for 1–5 and I'll save the full set of
+  25.
+
+✻ Worked for 8s · done 14:57
+
+❯ what are the options for type of school ? I went to a paid school in uk       
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Options vary by company, but they fall into four groups:
+
+  - Independent / fee-paying school (no bursary)
+  - Independent / fee-paying school (with a bursary)
+  - State-run or state-funded school (selective, or non-selective)
+  - Attended school outside the UK, Home education, Other, Prefer not to say,
+    Don't know
+
+  Since you paid for your school, the answer is Independent / fee-paying school 
+  (no bursary). Some sites only offer "Independent / fee-paying school" with no
+  bursary split, and the filler will use that option when it exists.
+
+  I still need your answers to the other four parts of question 15:
+  - Free school meals: did you get them? (For a paid school, I'd expect "No" but
+    please confirm.)
+  - Main household earner's job at about 14: which type of occupation is
+    closest?
+  - Caring responsibilities: do you have any?
+  - Parental status: do you have children?
+
+✻ Worked for 7s · done 14:58
+❯ 1. Paid School, independent I believe.                                        
+  2. No.                                                                        
+  3. Not sure, as I don't know what the options are. Would it want a full job   
+  title, a guess, a type of job (e.g. middl emanager, senior manager, etc)      
+  4. no caring responsabilities.                                                
+  5. No.                                                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Question 3 (main household earner's job): the options are job categories, not
+  job titles. They're usually like this:
+
+  - Professional (e.g. teacher, nurse, doctor, accountant)
+  - Managers and administrators (senior, middle or junior)
+  - Clerical and intermediate (e.g. secretary, call centre agent)
+  - Technical and craft (e.g. electrician, plumber)
+  - Routine, semi-routine or service (e.g. postal worker, security guard)
+  - Small business owner
+  - Long-term unemployed
+  - Other (e.g. retired, don't know)
+  - Prefer not to say
+
+  Tell me what the main earner in your household did when you were about 14, in
+  your own words, and I'll put it in the matching category. If you'd rather not
+  answer, I'll set "Prefer not to say".
+
+  Your other answers for this section are: Independent / fee-paying school (no
+  bursary), no free school meals, no caring responsibilities, and no children.
+
+✻ Crunched for 8s · done 15:00
+
+❯ - Managers and administrators (senior, middle or junior)                      
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ There's already an applicant.json in the apply folder. I'll check its
+  structure, and whether dropdowns.py already uses it, before writing anything.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ applicant.json is already your About Me file, and dropdowns.py already matches
+  options against it. That's where the 25 answers should go. Before I edit it,
+  I'll check how the filler reads it, and whether any value there conflicts with
+  your answers.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The Apply Desk already has an About me page that writes to applicant.json.
+  I'll check which fact keys it expects, so the answers use the same names.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The filler uses a fixed set of fact keys, and most of your answers don't have
+  a key yet. My plan is to fill the five empty fact fields in applicant.json
+  (pronouns, gender, ethnicity, disability, sexual orientation), and record the
+  rest in a new file in apply/me/. I'll read applicant.json first, because I
+  need to edit it.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(applicant.json)
+  ⎿  Added 1 line, removed 1 line
+       7    "phone": "+44 7492 851750",
+       8    "linkedin": "https://www.linkedin.com/in/alextaylor",
+       9    "website": "",
+      10 -  "pronouns": "",                                              
+      10 +  "pronouns": "He/Him",                                        
+      11    "city": "London",
+      12    "country": "United Kingdom",
+      13    "school": "University of Bath",
+
+⏺ Update(applicant.json)
+  ⎿  Added 4 lines, removed 4 lines
+      36    "right_to_work_us": "No",
+      37    "needs_sponsorship_us": "Yes",
+      38    "work_authorized_countries": "United Kingdom",
+      39 -  "gender": "",                                                
+      40 -  "ethnicity": "",                                             
+      41 -  "disability": "",                                            
+      42 -  "sexual_orientation": ""                                     
+      39 +  "gender": "Male",                                            
+      40 +  "ethnicity": "White - British",                              
+      41 +  "disability": "No",                                          
+      42 +  "sexual_orientation": "Heterosexual / Straight"              
+      43  }
+         \ No newline at end of file
+
+⏺ Now the rest of your answers, the ones with no fact key yet, go into a new
+  file in apply/me/. I'll check that both files parse as valid JSON afterwards.
+
+⏺ Write(me/topic_answers.json)
+  ⎿  Wrote 46 lines to me/topic_answers.json
+       1 {
+       2   "_note": "Alex's answers to the question topics in apply/wordi
+         ngs (25 topics). Facts that already live in applicant.json (name
+         , pronouns, gender, ethnicity, disability, sexual orientation, r
+         ight to work, visa, city, degree, heard_about) are not repeated 
+         here. null = leave blank and ask me each time.",
+       3   "Age, religion and marital": {
+       4     "age": "22",
+       5     "religion": "No religion (atheist)",
+       6     "marital_status": "Single"
+     … +40 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ All 25 answers are recorded. Five of the answers are in applicant.json, and
+  the rest are in a new file, apply/me/topic_answers.json. Both files parse
+  correctly.
+
+  - applicant.json: pronouns He/Him, gender Male, ethnicity White – British,
+    disability No, sexual orientation Heterosexual / Straight. Right to work,
+    visa, city, degree and "heard about" were already there and match your
+    answers.
+  - apply/me/topic_answers.json: the other 19 answers. Age 22, religion atheist,
+    single, veteran No, English and French, the five social-background answers,
+    "None of the above" for diversity, no criminal record, no conflicts, notice
+    "None", full-time, email contact, talent pool yes, and recording consent
+    yes. Salary is blank, so the filler will ask you.
+
+  Three things to check:
+
+  1. The school. applicant.json lists the Lycée Français Charles de Gaulle as
+     your secondary school. The master profile dates that school 2018–2022,
+     which may be sixth form. Which school did you attend from 11 to 16? The
+     answer I set (independent, no bursary) depends on it.
+  2. Notice and hours. You wrote "None" and "Full-Time?". I've stored them as
+     given. Please confirm them.
+  3. Misfiled questions. Some questions in the social-background group are
+     really about relationships with employers ("Are you related to any current
+     employee…"). I'll move those to the employer-conflicts group when I build
+     the matching step.
+
+  The next step is the one we agreed: list every wording on the forms for each
+  of these answers, starting with Greenhouse.
+
+✻ Brewed for 53s · done 15:01
+
+❯ 1. yes, 11-16 school was lycee.                                               
+                                                                                
+  I think try this:                                                             
+  - Across every page, find every row that contains "Male" as an option. And    
+  "Cisgender" for the woke sites. Gender is one of the easier ones, as there's  
+  rleatively few terms. You'd need to gain a collection of terms that cover     
+  every single row whose purpose is selecting the gender/sex . What do you      
+  think?                                                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ Most of the 449 "Male"-type option rows look like they're already in the
+  Gender page from the first round. I'll check that before recommending
+  anything, and list whatever gender-type rows sit outside it.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ School: The Lycée is in London and you paid fees, so I'll keep "Independent /
+  fee-paying (no bursary)". If a form only offers "attended school outside the
+  UK", that is the closer fit, since the Lycée follows the French system. I'll
+  use that option only if a form asks for it.
+
+  Gender: Your method is right. Search by option text, then check the question
+  wording too. "Male" alone catches things that aren't gender questions, such as
+  the Northern Ireland community question and the sexual orientation rows that
+  list "Trans*".
+
+  I'd refine it in three ways:
+
+  1. Start from the Gender page we already built. It has 521 rows, found by
+     field, question wording and options. The search only needs to cover what's
+     outside it.
+  2. Match on the question's purpose, not just "Male" in the options. A row
+     counts as a gender row only if the question asks about gender or sex and
+     offers a male option.
+  3. Fill only exact male options. "Male" and "Man" are the matches. "Male
+     (including transgender male)" is not, so those rows are left for you.
+
+  The search found 10 rows outside the Gender page:
+
+  ┌────────────────┬──────────────────────────────────┬────────────────────┐
+  │   Where now    │               Row                │     Should be      │
+  ├────────────────┼──────────────────────────────────┼────────────────────┤
+  │ Pronouns and   │ "Sex" (Male/Female) ×2           │ Gender             │
+  │ sex            │                                  │                    │
+  ├────────────────┼──────────────────────────────────┼────────────────────┤
+  │ Pronouns and   │ "What do you identify as?"       │ Gender             │
+  │ sex            │                                  │                    │
+  ├────────────────┼──────────────────────────────────┼────────────────────┤
+  │ Pronouns and   │ "Are you male or female?"        │ Gender             │
+  │ sex            │                                  │                    │
+  ├────────────────┼──────────────────────────────────┼────────────────────┤
+  │ Diversity      │ "Voluntary Demographic           │ Gender, or left in │
+  │                │ Questions"                       │  Diversity         │
+  ├────────────────┼──────────────────────────────────┼────────────────────┤
+  │ Diversity      │ "We ask this only to track…"     │ Gender             │
+  │                │ (Female/Male/Binary)             │                    │
+  ├────────────────┼──────────────────────────────────┼────────────────────┤
+  │ Other          │ "Personalised Question"          │ Gender, if it's a  │
+  │                │ (Male/Female)                    │ gender question    │
+  ├────────────────┼──────────────────────────────────┼────────────────────┤
+  │ Other          │ "Sexual Orientation" ×2          │ Sexual orientation │
+  │                │ (Bisexual, Gay, Lesbian, Trans*) │                    │
+  ├────────────────┼──────────────────────────────────┼────────────────────┤
+  │ Age, religion  │ Northern Ireland community       │ Stays put, not     │
+  │ and marital    │ question                         │ gender             │
+  └────────────────┴──────────────────────────────────┴────────────────────┘
+
+  I'd move the gender-purpose rows to the Gender page and the two sexual
+  orientation rows to the Sexual orientation page. The Northern Ireland question
+  stays where it is. Should I make those moves and re-run the export?
+
+✻ Crunched for 39s · done 15:07
+
+❯ Ok so, where should we go from here. I'm just afraid of doing the wrong       
+  thing, and I'm taking 100 steps to do what you could do in 5... can you be    
+  honest with me                                                                
+
+⏺ Yes, I'll be straight with you.
+
+  I've been going too deep. Several of the steps I proposed were analysis for
+  its own sake: sorting rows across sheets, checking counts, and asking you to
+  decide small details. None of that is needed for the filler to work.
+
+  What the risk really is: nothing gets submitted. The filler fills forms and
+  you press Submit yourself. Your answers sit in local files you can edit. So a
+  wrong step is cheap to undo.
+
+  Where things stand:
+  - Your 25 answers are recorded.
+  - The question workbook is a research tool. It helps find wordings. It isn't
+    what the filler reads.
+  - The part that matters, the filler matching your answers to a real form,
+    isn't built yet.
+
+  What I'd do, in order:
+
+  1. Stop tidying the workbook. Leave the 10 gender rows where they are. The
+     matcher reads each question's own options, not the sheet it sits on.
+  2. Build one matcher, for gender only. It fills "Male" only when a question
+     about gender offers exactly "Male" or "Man". Otherwise it leaves the
+     question blank.
+  3. Dry-run it on Greenhouse. It lists what it would fill and what it would
+     leave blank, without touching any form. You read that one list.
+  4. Repeat for the simple ones: pronouns, disability, veteran, right to work,
+     visa. One at a time, each with a dry run.
+  5. One real Greenhouse application. You do this yourself, with the filler in
+     fill-only mode, and we note what breaks.
+
+  I should be clear about two things. The time estimates I gave earlier were
+  guesses, not measurements. And I shouldn't have proposed moving rows around
+  until the matcher exists.
+
+  Shall I start on step 2, the gender matcher and its Greenhouse dry run? It
+  won't touch any form or the database.
+
+✻ Sautéed for 10s · done 15:09
+
+❯ Just hypothetically, choose 10 question types (I.e. one about race, one about 
+  gender, etc)                                                                  
+
+⏺ Here are 10 question types, each with a typical wording and a note on how hard
+  it is to match:
+
+  ┌─────┬──────────────┬───────────────────────────┬───────────────────────┐
+  │  #  │  Question    │      Typical wording      │      Difficulty       │
+  │     │     type     │                           │                       │
+  ├─────┼──────────────┼───────────────────────────┼───────────────────────┤
+  │     │              │ "What is your gender?"    │                       │
+  │ 1   │ Gender       │ (Male / Female / Prefer   │ Easy: a few terms     │
+  │     │              │ not to say)               │                       │
+  ├─────┼──────────────┼───────────────────────────┼───────────────────────┤
+  │     │              │ "What is your ethnic      │                       │
+  │ 2   │ Ethnicity    │ group?" (many long        │ Hard: many phrasings  │
+  │     │              │ options)                  │                       │
+  ├─────┼──────────────┼───────────────────────────┼───────────────────────┤
+  │ 3   │ Disability   │ "Do you have a            │ Easy                  │
+  │     │              │ disability?" (Yes / No)   │                       │
+  ├─────┼──────────────┼───────────────────────────┼───────────────────────┤
+  │     │              │ "Are you a veteran?" (Yes │                       │
+  │ 4   │ Veteran      │  / No / Prefer not to     │ Easy                  │
+  │     │              │ say)                      │                       │
+  ├─────┼──────────────┼───────────────────────────┼───────────────────────┤
+  │     │ Right to     │ "Are you legally allowed  │ Easy, but check the   │
+  │ 5   │ work         │ to work in the UK?" (Yes  │ wording is about the  │
+  │     │              │ / No)                     │ UK                    │
+  ├─────┼──────────────┼───────────────────────────┼───────────────────────┤
+  │     │ Visa         │ "Will you now or in       │ Medium: the answer is │
+  │ 6   │ sponsorship  │ future need sponsorship?" │  reversed (Yes means  │
+  │     │              │  (Yes / No)               │ you need it)          │
+  ├─────┼──────────────┼───────────────────────────┼───────────────────────┤
+  │ 7   │ Pronouns     │ "What are your pronouns?" │ Easy                  │
+  │     │              │  (He/Him, She/Her, …)     │                       │
+  ├─────┼──────────────┼───────────────────────────┼───────────────────────┤
+  │     │              │ "What is your sexual      │                       │
+  │ 8   │ Sexual       │ orientation?"             │ Medium: several       │
+  │     │ orientation  │ (Heterosexual / Straight, │ phrasings             │
+  │     │              │  …)                       │                       │
+  ├─────┼──────────────┼───────────────────────────┼───────────────────────┤
+  │     │ Highest      │ "What is your highest     │ Medium: many degree   │
+  │ 9   │ education    │ level of education?"      │ names                 │
+  │     │              │ (Bachelor's, BSc, …)      │                       │
+  ├─────┼──────────────┼───────────────────────────┼───────────────────────┤
+  │     │ Notice       │ "How much notice do you   │ Medium: wording       │
+  │ 10  │ period       │ need to give?" (None, 1   │ varies a lot          │
+  │     │              │ month, …)                 │                       │
+  └─────┴──────────────┴───────────────────────────┴───────────────────────┘
+
+  Types 1, 3, 4, 5 and 7 are the simplest to start with, because they have a few
+  fixed options. Types 2 and 9 are the hardest, because they have many
+  phrasings.
+
+✻ Worked for 5s · done 15:10
+
+❯ Now, do 3 lists with those 10 types. The same 10, but each list has a         
+  different, randomised order, each has a different wording for the question    
+  and often a different wording for the options/answers.                        
+
+⏺ These are three made-up test forms, not real ones. Each has the same 10
+  question types, in a different order, with different wording and options.
+
+  Form A
+
+  1. Ethnicity: Which of these best describes your ethnic group?
+     - Asian or Asian British
+     - Black or Black British
+     - Mixed
+     - White: English, Welsh, Scottish, Northern Irish or British
+     - Other ethnic group
+     - Prefer not to say
+  2. Notice period: What is your notice period?
+     - Immediately
+     - 1 month
+     - 3 months
+     - Other
+  3. Gender: What gender do you identify as?
+     - Male
+     - Female
+     - Non-binary
+     - Prefer to self-describe
+     - Prefer not to say
+  4. Visa sponsorship: Will you need sponsorship to work in the UK?
+     - Yes
+     - No
+  5. Disability: Do you consider yourself to have a disability?
+     - Yes
+     - No
+     - I prefer not to say
+  6. Education: Highest level of education completed?
+     - GCSE or equivalent
+     - A-level or equivalent
+     - Undergraduate degree
+     - Postgraduate degree
+  7. Pronouns: Which pronouns do you use?
+     - He/him
+     - She/her
+     - They/them
+     - Other
+  8. Veteran: Have you served in the armed forces?
+     - Yes
+     - No
+     - Prefer not to say
+  9. Right to work: Are you legally entitled to work in the UK?
+     - Yes, without restriction
+     - No
+  10. Sexual orientation: How would you describe your sexual orientation?
+      - Straight
+      - Gay or lesbian
+      - Bisexual
+      - Prefer not to say
+
+  Form B
+
+  1. Veteran: Are you a current or former member of the UK armed forces?
+     - Yes
+     - No
+     - Rather not say
+  2. Education: What is the highest qualification you hold?
+     - Bachelor's degree (BA, BSc, etc.)
+     - Master's degree
+     - Doctorate
+     - A-levels or equivalent
+  3. Right to work: Do you have the right to work in the UK, with no sponsorship
+     needed?
+     - Yes
+     - No
+  4. Gender: Please select your gender.
+     - Man
+     - Woman
+     - Non-binary
+     - Other
+     - I don't wish to answer
+  5. Notice period: When could you start if offered the role?
+     - Within 2 weeks
+     - 1 month
+     - 2 months or more
+  6. Sexual orientation: Which of these describes your sexual orientation?
+     - Heterosexual / Straight
+     - Gay / Lesbian
+     - Bisexual
+     - Other
+     - Prefer not to answer
+  7. Ethnicity: What is your ethnicity?
+     - White – British
+     - White – Irish
+     - White – Other
+     - Black / African / Caribbean
+     - Asian
+     - Mixed / Multiple
+     - Other
+     - Prefer not to say
+  8. Visa sponsorship: Will you now or in the future require a visa sponsored by
+     us?
+     - Yes
+     - No
+  9. Pronouns: Please state your pronouns.
+     - He / Him
+     - She / Her
+     - They / Them
+     - Prefer to self-describe
+  10. Disability: Do you have a long-term health condition or disability?
+      - Yes
+      - No
+      - Prefer not to say
+
+  Form C
+
+  1. Visa sponsorship: Are you eligible to work in the UK without sponsorship?
+     - Yes
+     - No
+  2. Pronouns: What are your pronouns? (select all that apply)
+     - He/him
+     - She/her
+     - They/them
+     - Ask me
+     - Not listed
+  3. Sexual orientation: Sexual orientation?
+     - Heterosexual
+     - Homosexual
+     - Bisexual
+     - Asexual
+     - Prefer not to say
+  4. Disability: Are you disabled under the Equality Act 2010?
+     - Yes
+     - No
+     - Prefer not to answer
+  5. Education: Which of these is your highest education level?
+     - Degree (Bachelors)
+     - Degree (Masters)
+     - Degree (PhD)
+     - Other
+  6. Ethnicity: Ethnic background?
+     - White – English
+     - White – Scottish
+     - White – Welsh
+     - Black
+     - Asian
+     - Mixed
+     - Other
+     - Prefer not to say
+  7. Right to work: Do you have the right to live and work in the UK?
+     - Yes
+     - No
+  8. Notice period: Notice required from your current employer?
+     - None
+     - 1 week
+     - 1 month
+     - 3 months
+  9. Veteran: Have you ever served in the UK Armed Forces?
+     - Yes
+     - No
+  10. Gender: Gender?
+      - Male
+      - Female
+      - Prefer not to say
+
+  Things to notice when testing:
+
+  - Form C, ethnicity: the list has "White – English", not "White – British", so
+    the matcher should leave it blank rather than pick the closest option.
+  - Form C, visa: the question is reversed. "No" is the answer you want, not
+    "Yes".
+  - Form B, notice: there's no "None" option, so it should also be left blank.
+
+✻ Cooked for 10s · done 15:12
+
+❯ Now, give me the three lists, combined. Using the order from form A. so       
+  question 1 lists all three versions of that ethnicity question, EXACTLY THE   
+  AAME WORDING, etc                                                             
+
+⏺ 1. Ethnicity
+  - Form A: "Which of these best describes your ethnic group?" Options: Asian or
+    Asian British; Black or Black British; Mixed; White: English, Welsh,
+    Scottish, Northern Irish or British; Other ethnic group; Prefer not to say
+  - Form B: "What is your ethnicity?" Options: White – British; White – Irish;
+    White – Other; Black / African / Caribbean; Asian; Mixed / Multiple; Other;
+    Prefer not to say
+  - Form C: "Ethnic background?" Options: White – English; White – Scottish;
+    White – Welsh; Black; Asian; Mixed; Other; Prefer not to say
+
+  2. Notice period
+  - Form A: "What is your notice period?" Options: Immediately; 1 month; 3
+    months; Other
+  - Form B: "When could you start if offered the role?" Options: Within 2 weeks;
+    1 month; 2 months or more
+  - Form C: "Notice required from your current employer?" Options: None; 1 week;
+    1 month; 3 months
+
+  3. Gender
+  - Form A: "What gender do you identify as?" Options: Male; Female; Non-binary;
+    Prefer to self-describe; Prefer not to say
+  - Form B: "Please select your gender." Options: Man; Woman; Non-binary; Other;
+    I don't wish to answer
+  - Form C: "Gender?" Options: Male; Female; Prefer not to say
+
+  4. Visa sponsorship
+  - Form A: "Will you need sponsorship to work in the UK?" Options: Yes; No
+  - Form B: "Will you now or in the future require a visa sponsored by us?"
+    Options: Yes; No
+  - Form C: "Are you eligible to work in the UK without sponsorship?" Options:
+    Yes; No
+
+  5. Disability
+  - Form A: "Do you consider yourself to have a disability?" Options: Yes; No; I
+    prefer not to say
+  - Form B: "Do you have a long-term health condition or disability?" Options:
+    Yes; No; Prefer not to say
+  - Form C: "Are you disabled under the Equality Act 2010?" Options: Yes; No;
+    Prefer not to answer
+
+  6. Education
+  - Form A: "Highest level of education completed?" Options: GCSE or equivalent;
+    A-level or equivalent; Undergraduate degree; Postgraduate degree
+  - Form B: "What is the highest qualification you hold?" Options: Bachelor's
+    degree (BA, BSc, etc.); Master's degree; Doctorate; A-levels or equivalent
+  - Form C: "Which of these is your highest education level?" Options: Degree
+    (Bachelors); Degree (Masters); Degree (PhD); Other
+
+  7. Pronouns
+  - Form A: "Which pronouns do you use?" Options: He/him; She/her; They/them;
+    Other
+  - Form B: "Please state your pronouns." Options: He / Him; She / Her; They /
+    Them; Prefer to self-describe
+  - Form C: "What are your pronouns? (select all that apply)" Options: He/him;
+    She/her; They/them; Ask me; Not listed
+
+  8. Veteran
+  - Form A: "Have you served in the armed forces?" Options: Yes; No; Prefer not
+    to say
+  - Form B: "Are you a current or former member of the UK armed forces?"
+    Options: Yes; No; Rather not say
+  - Form C: "Have you ever served in the UK Armed Forces?" Options: Yes; No
+
+  9. Right to work
+  - Form A: "Are you legally entitled to work in the UK?" Options: Yes, without
+    restriction; No
+  - Form B: "Do you have the right to work in the UK, with no sponsorship
+    needed?" Options: Yes; No
+  - Form C: "Do you have the right to live and work in the UK?" Options: Yes; No
+
+  10. Sexual orientation
+  - Form A: "How would you describe your sexual orientation?" Options: Straight;
+    Gay or lesbian; Bisexual; Prefer not to say
+  - Form B: "Which of these describes your sexual orientation?" Options:
+    Heterosexual / Straight; Gay / Lesbian; Bisexual; Other; Prefer not to
+    answer
+  - Form C: "Sexual orientation?" Options: Heterosexual; Homosexual; Bisexual;
+    Asexual; Prefer not to say
+
+✻ Cogitated for 11s · done 15:14
+
+※ recap: Goal: fill job application questions from your saved answers, and leave blank anything that doesn't match exactly. I've just made three test forms and combined them into one list. Next action: tell me whether to start the gender matcher and its Greenhouse dry run. (turn off recaps in /config)
+
+❯ So, knowing what you know about me, what answers would you give for these 30  
+  questions (10 x 3)?                                                           
+
+⏺ Knowing your profile, here are the answers I'd give. I'm marking the two
+  judgement calls and the two blanks.
+
+  Question: 1. Ethnicity
+  Form A: White: English, Welsh, Scottish, Northern Irish or British
+    (judgement: the only option that includes "British")
+  Form B: White – British
+  Form C: Blank: no British option. English, Scottish and Welsh don't match
+    "British" exactly
+  ────────────────────────────────────────
+  Question: 2. Notice period
+  Form A: Immediately (judgement: "None" notice means immediately)
+  Form B: Blank: no "None" option. "Within 2 weeks" is close but not exact
+  Form C: None
+  ────────────────────────────────────────
+  Question: 3. Gender
+  Form A: Male
+  Form B: Man
+  Form C: Male
+  ────────────────────────────────────────
+  Question: 4. Visa sponsorship
+  Form A: No
+  Form B: No
+  Form C: Yes: this question is reversed, so "Yes" means you don't need
+    sponsorship
+  ────────────────────────────────────────
+  Question: 5. Disability
+  Form A: No
+  Form B: No
+  Form C: No
+  ────────────────────────────────────────
+  Question: 6. Education
+  Form A: Undergraduate degree
+  Form B: Bachelor's degree (BA, BSc, etc.)
+  Form C: Degree (Bachelors)
+  ────────────────────────────────────────
+  Question: 7. Pronouns
+  Form A: He/him
+  Form B: He / Him
+  Form C: He/him
+  ────────────────────────────────────────
+  Question: 8. Veteran
+  Form A: No
+  Form B: No
+  Form C: No
+  ────────────────────────────────────────
+  Question: 9. Right to work
+  Form A: Yes, without restriction
+  Form B: Yes
+  Form C: Yes
+  ────────────────────────────────────────
+  Question: 10. Sexual orientation
+  Form A: Straight
+  Form B: Heterosexual / Straight
+  Form C: Heterosexual
+
+  That's 28 answers, 2 blanks, and 2 judgement calls. The blanks are where a
+  matcher should stop and ask you. The judgement calls are where it could go
+  wrong, so those are the ones to check first.
+
+✻ Cooked for 13s · done 15:21
+
+❯ No. Can you just give this exact list again, but bolden the answer you'd      
+  select.                                                                       
+                                                                                
+  1. Ethnicity                                                                  
+  - Form A: "Which of these best describes your ethnic group?" Options: Asian   
+  or Asian British; Black or Black British; Mixed; White: English, Welsh,       
+  Scottish, Northern Irish or British; Other ethnic group; Prefer not to say    
+  - Form B: "What is your ethnicity?" Options: White – British; White – Irish;  
+  White – Other; Black / African / Caribbean; Asian; Mixed / Multiple; Other;   
+  Prefer not to say                                                             
+  - Form C: "Ethnic background?" Options: White – English; White – Scottish;    
+  White – Welsh; Black; Asian; Mixed; Other; Prefer not to say                  
+                                                                                
+  2. Notice period                                                              
+  - Form A: "What is your notice period?" Options: Immediately; 1 month; 3      
+  months; Other                                                                 
+  - Form B: "When could you start if offered the role?" Options: Within 2       
+  weeks; 1 month; 2 months or more                                              
+  - Form C: "Notice required from your current employer?" Options: None; 1      
+  week; 1 month; 3 months                                                       
+                                                                                
+  3. Gender                                                                     
+  - Form A: "What gender do you identify as?" Options: Male; Female;            
+  Non-binary; Prefer to self-describe; Prefer not to say                        
+  - Form B: "Please select your gender." Options: Man; Woman; Non-binary;       
+  Other; I don't wish to answer                                                 
+  - Form C: "Gender?" Options: Male; Female; Prefer not to say                  
+                                                                                
+  4. Visa sponsorship                                                           
+  - Form A: "Will you need sponsorship to work in the UK?" Options: Yes; No     
+  - Form B: "Will you now or in the future require a visa sponsored by us?"     
+  Options: Yes; No                                                              
+  - Form C: "Are you eligible to work in the UK without sponsorship?" Options:  
+  Yes; No                                                                       
+                                                                                
+  5. Disability                                                                 
+  - Form A: "Do you consider yourself to have a disability?" Options: Yes; No;  
+  I prefer not to say                                                           
+  - Form B: "Do you have a long-term health condition or disability?" Options:  
+  Yes; No; Prefer not to say                                                    
+  - Form C: "Are you disabled under the Equality Act 2010?" Options: Yes; No;   
+  Prefer not to answer                                                          
+                                                                                
+  6. Education                                                                  
+  - Form A: "Highest level of education completed?" Options: GCSE or            
+  equivalent; A-level or equivalent; Undergraduate degree; Postgraduate degree  
+  - Form B: "What is the highest qualification you hold?" Options: Bachelor's   
+  degree (BA, BSc, etc.); Master's degree; Doctorate; A-levels or equivalent    
+  - Form C: "Which of these is your highest education level?" Options: Degree   
+  (Bachelors); Degree (Masters); Degree (PhD); Other                            
+                                                                                
+  7. Pronouns                                                                   
+  - Form A: "Which pronouns do you use?" Options: He/him; She/her; They/them;   
+  Other                                                                         
+  - Form B: "Please state your pronouns." Options: He / Him; She / Her; They /  
+  Them; Prefer to self-describe                                                 
+  - Form C: "What are your pronouns? (select all that apply)" Options: He/him;  
+  She/her; They/them; Ask me; Not listed                                        
+                                                                                
+  8. Veteran                                                                    
+  - Form A: "Have you served in the armed forces?" Options: Yes; No; Prefer not 
+  to say                                                                        
+  - Form B: "Are you a current or former member of the UK armed forces?"        
+  Options: Yes; No; Rather not say                                              
+  - Form C: "Have you ever served in the UK Armed Forces?" Options: Yes; No     
+                                                                                
+  9. Right to work                                                              
+  - Form A: "Are you legally entitled to work in the UK?" Options: Yes, without 
+  restriction; No                                                               
+  - Form B: "Do you have the right to work in the UK, with no sponsorship       
+  needed?" Options: Yes; No                                                     
+  - Form C: "Do you have the right to live and work in the UK?" Options: Yes;   
+  No                                                                            
+                                                                                
+  10. Sexual orientation                                                        
+  - Form A: "How would you describe your sexual orientation?" Options:          
+  Straight; Gay or lesbian; Bisexual; Prefer not to say                         
+  - Form B: "Which of these describes your sexual orientation?" Options:        
+  Heterosexual / Straight; Gay / Lesbian; Bisexual; Other; Prefer not to answer 
+  - Form C: "Sexual orientation?" Options: Heterosexual; Homosexual; Bisexual;  
+  Asexual; Prefer not to say                                                    
+
+⏺ 1. Ethnicity
+  - Form A: "Which of these best describes your ethnic group?" Options: Asian or
+    Asian British; Black or Black British; Mixed; White: English, Welsh, 
+    Scottish, Northern Irish or British; Other ethnic group; Prefer not to say
+  - Form B: "What is your ethnicity?" Options: White – British; White – Irish;
+    White – Other; Black / African / Caribbean; Asian; Mixed / Multiple; Other;
+    Prefer not to say
+  - Form C: "Ethnic background?" Options: White – English; White – Scottish;
+    White – Welsh; Black; Asian; Mixed; Other; Prefer not to say
+
+  2. Notice period
+  - Form A: "What is your notice period?" Options: Immediately; 1 month; 3
+    months; Other
+  - Form B: "When could you start if offered the role?" Options: Within 2 weeks;
+    1 month; 2 months or more
+  - Form C: "Notice required from your current employer?" Options: None; 1 week;
+    1 month; 3 months
+
+  3. Gender
+  - Form A: "What gender do you identify as?" Options: Male; Female; Non-binary;
+    Prefer to self-describe; Prefer not to say
+  - Form B: "Please select your gender." Options: Man; Woman; Non-binary; Other;
+    I don't wish to answer
+  - Form C: "Gender?" Options: Male; Female; Prefer not to say
+
+  4. Visa sponsorship
+  - Form A: "Will you need sponsorship to work in the UK?" Options: Yes; No
+  - Form B: "Will you now or in the future require a visa sponsored by us?"
+    Options: Yes; No
+  - Form C: "Are you eligible to work in the UK without sponsorship?" Options:
+    Yes; No
+
+  5. Disability
+  - Form A: "Do you consider yourself to have a disability?" Options: Yes; No; I
+    prefer not to say
+  - Form B: "Do you have a long-term health condition or disability?" Options:
+    Yes; No; Prefer not to say
+  - Form C: "Are you disabled under the Equality Act 2010?" Options: Yes; No;
+    Prefer not to answer
+
+  6. Education
+  - Form A: "Highest level of education completed?" Options: GCSE or equivalent;
+    A-level or equivalent; Undergraduate degree; Postgraduate degree
+  - Form B: "What is the highest qualification you hold?" Options: Bachelor's 
+    degree (BA, BSc, etc.); Master's degree; Doctorate; A-levels or equivalent
+  - Form C: "Which of these is your highest education level?" Options: Degree 
+    (Bachelors); Degree (Masters); Degree (PhD); Other
+
+  7. Pronouns
+  - Form A: "Which pronouns do you use?" Options: He/him; She/her; They/them;
+    Other
+  - Form B: "Please state your pronouns." Options: He / Him; She / Her; They /
+    Them; Prefer to self-describe
+  - Form C: "What are your pronouns? (select all that apply)" Options: He/him;
+    She/her; They/them; Ask me; Not listed
+
+  8. Veteran
+  - Form A: "Have you served in the armed forces?" Options: Yes; No; Prefer not
+    to say
+  - Form B: "Are you a current or former member of the UK armed forces?"
+    Options: Yes; No; Rather not say
+  - Form C: "Have you ever served in the UK Armed Forces?" Options: Yes; No
+
+  9. Right to work
+  - Form A: "Are you legally entitled to work in the UK?" Options: Yes, without 
+    restriction; No
+  - Form B: "Do you have the right to work in the UK, with no sponsorship
+    needed?" Options: Yes; No
+  - Form C: "Do you have the right to live and work in the UK?" Options: Yes; No
+
+  10. Sexual orientation
+  - Form A: "How would you describe your sexual orientation?" Options: Straight;
+    Gay or lesbian; Bisexual; Prefer not to say
+  - Form B: "Which of these describes your sexual orientation?" Options:
+    Heterosexual / Straight; Gay / Lesbian; Bisexual; Other; Prefer not to
+    answer
+  - Form C: "Sexual orientation?" Options: Heterosexual; Homosexual; Bisexual;
+    Asexual; Prefer not to say
+
+  No bold means no answer: 1C (ethnicity, no British option) and 2B (notice, no
+  "None" option).
+
+✻ Cogitated for 8s · done 15:23
+
+❯ Not clear enough. Can you underline? Or add a tick after the selected answer? 
+⏺ 1. Ethnicity
+  - Form A: "Which of these best describes your ethnic group?" Options: Asian or
+    Asian British; Black or Black British; Mixed; White: English, Welsh, 
+    Scottish, Northern Irish or British ✓; Other ethnic group; Prefer not to say
+  - Form B: "What is your ethnicity?" Options: White – British ✓; White – Irish;
+    White – Other; Black / African / Caribbean; Asian; Mixed / Multiple; Other;
+    Prefer not to say
+  - Form C: "Ethnic background?" Options: White – English; White – Scottish;
+    White – Welsh; Black; Asian; Mixed; Other; Prefer not to say
+
+  2. Notice period
+  - Form A: "What is your notice period?" Options: Immediately ✓; 1 month; 3
+    months; Other
+  - Form B: "When could you start if offered the role?" Options: Within 2 weeks;
+    1 month; 2 months or more
+  - Form C: "Notice required from your current employer?" Options: None ✓; 1
+    week; 1 month; 3 months
+
+  3. Gender
+  - Form A: "What gender do you identify as?" Options: Male ✓; Female;
+    Non-binary; Prefer to self-describe; Prefer not to say
+  - Form B: "Please select your gender." Options: Man ✓; Woman; Non-binary;
+    Other; I don't wish to answer
+  - Form C: "Gender?" Options: Male ✓; Female; Prefer not to say
+
+  4. Visa sponsorship
+  - Form A: "Will you need sponsorship to work in the UK?" Options: Yes; No ✓
+  - Form B: "Will you now or in the future require a visa sponsored by us?"
+    Options: Yes; No ✓
+  - Form C: "Are you eligible to work in the UK without sponsorship?" Options:
+    Yes ✓; No
+
+  5. Disability
+  - Form A: "Do you consider yourself to have a disability?" Options: Yes; No ✓;
+    I prefer not to say
+  - Form B: "Do you have a long-term health condition or disability?" Options:
+    Yes; No ✓; Prefer not to say
+  - Form C: "Are you disabled under the Equality Act 2010?" Options: Yes; No ✓;
+    Prefer not to answer
+
+  6. Education
+  - Form A: "Highest level of education completed?" Options: GCSE or equivalent;
+    A-level or equivalent; Undergraduate degree ✓; Postgraduate degree
+  - Form B: "What is the highest qualification you hold?" Options: Bachelor's 
+    degree (BA, BSc, etc.) ✓; Master's degree; Doctorate; A-levels or equivalent
+  - Form C: "Which of these is your highest education level?" Options: Degree 
+    (Bachelors) ✓; Degree (Masters); Degree (PhD); Other
+
+  7. Pronouns
+  - Form A: "Which pronouns do you use?" Options: He/him ✓; She/her; They/them;
+    Other
+  - Form B: "Please state your pronouns." Options: He / Him ✓; She / Her; They /
+    Them; Prefer to self-describe
+  - Form C: "What are your pronouns? (select all that apply)" Options: He/him ✓;
+    She/her; They/them; Ask me; Not listed
+
+  8. Veteran
+  - Form A: "Have you served in the armed forces?" Options: Yes; No ✓; Prefer
+    not to say
+  - Form B: "Are you a current or former member of the UK armed forces?"
+    Options: Yes; No ✓; Rather not say
+  - Form C: "Have you ever served in the UK Armed Forces?" Options: Yes; No ✓
+
+  9. Right to work
+  - Form A: "Are you legally entitled to work in the UK?" Options: Yes, without 
+    restriction ✓; No
+  - Form B: "Do you have the right to work in the UK, with no sponsorship
+    needed?" Options: Yes ✓; No
+  - Form C: "Do you have the right to live and work in the UK?" Options: Yes ✓;
+    No
+
+  10. Sexual orientation
+  - Form A: "How would you describe your sexual orientation?" Options: Straight
+    ✓; Gay or lesbian; Bisexual; Prefer not to say
+  - Form B: "Which of these describes your sexual orientation?" Options:
+    Heterosexual / Straight ✓; Gay / Lesbian; Bisexual; Other; Prefer not to
+    answer
+  - Form C: "Sexual orientation?" Options: Heterosexual ✓; Homosexual; Bisexual;
+    Asexual; Prefer not to say
+
+  No tick means no answer: 1C (ethnicity, no British option) and 2B (notice, no
+  "None" option).
+
+✻ Cooked for 6s · done 15:23
+
+※ recap: We're building autofill that answers job-form questions from your profile, and I've marked answers for 30 sample questions. Next, please confirm the two judgement calls (Form A notice and ethnicity).
+
+❯ 1. Form C: White - English.                                                   
+  2. Form B: within 2 weeks (closest option to immediately/no notice period).   
+                                                                                
+  Why did you miss these?                                                       
+
+⏺ I didn't miss them. I left both blank on purpose, because the rule is never to
+  pick the nearest option, and I should have said that more plainly.
+
+  Your choices are reasonable, but they're your decisions, not matches the
+  matcher should make on its own:
+
+  1. Form C, ethnicity: "White – English" is not the same as British. You've
+     chosen to accept it, so it's yours to decide.
+  2. Form B, notice: "Within 2 weeks" is close to "None", but it's not the same
+     answer. Again, that's your call.
+
+  Both are now recorded as your choices, so the matcher will need a way to take
+  a manual choice for a specific question. I haven't built that yet.
+
+✻ Baked for 5s · done 15:27
+
+❯ Then my entry should be British and English too...                            
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Update(me/topic_answers.json)
+  ⎿  Added 3 lines
+       5      "religion": "No religion (atheist)",
+       6      "marital_status": "Single"
+       7    },
+       8 +  "Ethnicity": {                                               
+       9 +    "accepted_identities": ["White – British", "White – English
+         +"]                                                             
+      10 +  },                                                           
+      11    "Veteran and military": {
+      12      "veteran": "No"
+      13    },
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Yes, that's right. Your ethnicity entry should cover both "British" and
+  "English", so the matcher can accept either option.
+
+  I've recorded both in apply/me/topic_answers.json under Ethnicity: "White –
+  British" and "White – English". I left applicant.json as "White – British",
+  because the filler reads that field as a single value, and changing it could
+  break the form filler. The matcher will read the list instead.
+
+  This means Form A's "White: English, Welsh, Scottish, Northern Irish or
+  British" and Form C's "White – English" both count as yours. Form B's "White –
+  British" does too. The matcher will still need to match on the list, not on
+  the single field.
+
+✻ Brewed for 15s · done 15:28
+
+※ recap: Goal: the Apply Desk fills form questions from your saved answers. Done: all 25 answers recorded, and ethnicity now accepts both British and English. Next: build the gender matcher and dry-run it on Greenhouse, with no form touched. Shall I start?
+
+❯ So you understand better the struggles and problems, right?                   
+
+⏺ Yes, I think I do now. The main problems are:
+
+  - Same meaning, different words. "British", "English" and "White – English"
+    can all describe you, and each form picks one. The matcher needs a list of
+    what counts as yours, not one string.
+  - Near matches. "Within 2 weeks" and "Immediately" are close to "None" but not
+    the same. Someone has to decide each one, and the matcher shouldn't guess.
+  - Reversed questions. "Need sponsorship?" and "Eligible without sponsorship?"
+    have opposite answers, so each question needs its direction recorded.
+  - Blanks are normal. Some forms won't have your answer at all, and leaving
+    those blank is the correct result.
+
+  I also overcomplicated the earlier steps, and you were right to push back on
+  that.
+
+  What I don't yet know is how many real forms will hit these cases. The three
+  test forms are made up. The next useful check is a real Greenhouse form, run
+  as a dry run, to see which of these problems actually come up.
+
+✻ Cogitated for 4s · done 15:32
+
+❯ Quick thing: does what I'm trying to make exist already online?               
+
+⏺ I'll check what exists before answering, since the tools change quickly.
+
+⏺ Web Search("job application autofill tool saved answers EEO diversity
+            questions Greenhouse Lever Workday")
+  ⎿  Did 1 search in 5s
+
+⏺ Web Search("open source auto-fill job application form answers profile
+            dropdown matching github")
+  ⎿  Did 1 search in 6s
+
+⏺ Yes, most of the pieces already exist, but not as one tool that does what you
+  described.
+
+  What exists:
+  - Browser autofill extensions. Many save your profile and fill forms,
+    including EEO questions. EEO AutoFill says it saves your demographic answers
+    once and works on Workday, Greenhouse and Lever (EEO AutoFill (https://chro
+    mewebstore.google.com/detail/cbajiekpgkhmnhipbkgfihpikakebjmp)). Formhand
+    only fills a compliance question when exactly one option clearly matches,
+    and never clicks Submit (Formhand
+    (https://addons.mozilla.org/en-CA/firefox/addon/formhand/)). These are the
+    closest to your "only fill when it's clearly the same" rule.
+  - Open-source versions. Job App Filler
+    (https://github.com/berellevy/job_app_filler) fills Workday and iCIMS.
+    Autofill Jobs (https://github.com/andrewmillercode/Autofill-Jobs) is
+    MIT-licensed. Autoply (https://github.com/khrees/autoply) covers Greenhouse
+    and others. Autograph
+    (https://chromewebstore.google.com/detail/diglnccklgegdlgfnoebadmoglnkcfho)
+    is GPL-3.0 and claims 20 ATS platforms.
+
+  What none of them seem to do: keep a record of each question's wording and
+  options, let you approve each match once, and then reuse it. I couldn't
+  confirm how any of them match dropdowns in code, so treat that as unverified.
+
+  The practical point: this project already has a Greenhouse filler in
+  apply/fillers/. Before building anything new, I'd check that filler's matching
+  and see whether one of these open-source projects could replace part of it. I
+  haven't looked at the filler's code in this conversation, so I can't say yet
+  how close it is.
+
+  Sources:
+  - EEO AutoFill
+    (https://chromewebstore.google.com/detail/cbajiekpgkhmnhipbkgfihpikakebjmp)
+  - Formhand (https://addons.mozilla.org/en-CA/firefox/addon/formhand/)
+  - Job App Filler (GitHub) (https://github.com/berellevy/job_app_filler)
+  - Autofill Jobs (GitHub) (https://github.com/andrewmillercode/Autofill-Jobs)
+  - Autoply (GitHub) (https://github.com/khrees/autoply)
+  - Autograph
+    (https://chromewebstore.google.com/detail/diglnccklgegdlgfnoebadmoglnkcfho)
+✻ Crunched for 19s · done 15:33
+
+❯ ok so where do we go form here                                                
+
+⏺ My recommendation: test what already exists before building anything.
+
+  1. Run the existing dropdown matcher on the 30 test questions.
+     apply/dropdowns.py already has a same_meaning function. I'd feed it each
+     test question's options and your answers, then compare the results with the
+     table I gave you. That's a read-only check and takes a few minutes.
+  2. Use the results to decide. If it gets most of the 30 right and fails on the
+     cases we already know about (British vs English, "None" vs "Within 2
+     weeks", reversed visa questions), we extend it. If it's far off, we say so
+     and rethink.
+  3. Only then look at the Greenhouse filler. That's the real test, and it's the
+     one we agreed on.
+
+  I'd leave out any new matcher, the workbook sorting, and the extra design.
+  Shall I do step 1 now? It won't touch any forms, the workbook or your answers.
+
+✻ Cogitated for 6s · done 15:36
+
+※ recap: Goal: auto-fill job application dropdowns from your saved answers, with no guessing. Next: I'll test the existing matcher in apply/dropdowns.py against the 30 test questions and compare the results with the expected answers, and I won't change any forms or your answers.

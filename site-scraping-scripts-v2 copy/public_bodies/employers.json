@@ -1,0 +1,81 @@
+{
+ "_note": "One line per employer. platform = workday | eightfold | sf_sitemap | tribepad | webitrent | oracle. enabled:false = found but not working yet (see note). Checked 25 Nov 2026.",
+ "employers": [
+  {
+   "key": "boe",
+   "name": "Bank of England",
+   "platform": "oracle",
+   "host": "eoff.fa.em1.ukg.oraclecloud.com",
+   "site": "CX_1001",
+   "note": "includes the PRA (part of the Bank)"
+  },
+  {
+   "key": "fca",
+   "name": "Financial Conduct Authority",
+   "platform": "workday",
+   "tenant": "fca",
+   "wd": "wd3",
+   "site": "FCA_Careers"
+  },
+  {
+   "key": "ofcom",
+   "name": "Ofcom",
+   "platform": "workday",
+   "tenant": "ofcom",
+   "wd": "wd3",
+   "site": "Ofcom_Careers"
+  },
+  {
+   "key": "ico",
+   "name": "Information Commissioner's Office",
+   "platform": "workday",
+   "tenant": "ico",
+   "wd": "wd3",
+   "site": "ICO"
+  },
+  {
+   "key": "nationalarchives",
+   "name": "The National Archives",
+   "platform": "workday",
+   "tenant": "nationalarchives",
+   "wd": "wd3",
+   "site": "Careers"
+  },
+  {
+   "key": "britishcouncil",
+   "name": "British Council",
+   "platform": "eightfold",
+   "host": "careers.britishcouncil.org",
+   "domain": "britishcouncil.org",
+   "note": "worldwide list; about a quarter UK"
+  },
+  {
+   "key": "bbc",
+   "name": "BBC",
+   "platform": "sf_sitemap",
+   "host": "careers.bbc.co.uk"
+  },
+  {
+   "key": "scotgov",
+   "name": "Scottish Government",
+   "platform": "oracle",
+   "host": "fa-evxn-saasfaukgovprod1.fa.ocs.oraclecloud.com",
+   "site": "CX_1",
+   "note": "jobs.gov.scot; also public appointments to Scottish public bodies"
+  },
+  {
+   "key": "niassembly",
+   "name": "Northern Ireland Assembly",
+   "platform": "webitrent",
+   "list_url": "https://niassli.webitrent.com/niassli_webrecruitment/wrd/run/ETREC106gf.display_srch_all?WVID=74798304mQ"
+  },
+  {
+   "key": "metoffice",
+   "name": "Met Office",
+   "platform": "tribepad",
+   "host": "careershub.metoffice.gov.uk",
+   "enabled": false,
+   "note": "TribePad careers hub; job list URL not found yet (careershub.metoffice.gov.uk/members/...)"
+  }
+ ]
+}

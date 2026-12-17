@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Graduate Analyst - practice application</title>
+<style>body{font:16px sans-serif;max-width:520px;margin:30px auto} label,.q{display:block;margin:18px 0 6px}
+input:not([type=file]),select,#rtw{width:100%;padding:8px;box-sizing:border-box;border:1px solid #999}
+#list{border:1px solid #999} #list div{padding:8px;cursor:pointer} .btn{display:inline-block;padding:8px 14px;border:1px solid #999}</style>
+<h1>Graduate Analyst</h1><p>Practice application form. Nothing is sent anywhere.</p>
+<form onsubmit="event.preventDefault(); location.hash='submitted'">
+  <label for="f1">First name</label><input id="f1" required>
+  <label for="f2">Last name</label><input id="f2" required>
+  <label for="f3">Email</label><input id="f3" type="email" required>
+  <label for="f4">Degree classification</label>
+  <select id="f4"><option>Select...</option><option>Third</option><option>2:2</option><option>2:1</option><option>First</option></select>
+  <span class="q" id="rtw-label">Do you have the right to work in the UK?</span>
+  <div id="rtw" role="combobox" tabindex="0" aria-labelledby="rtw-label">Select...</div>
+  <div id="list" hidden><div role="option">No</div><div role="option">Yes</div></div>
+  <span class="q">CV</span>
+  <label class="btn" for="cv">Attach</label> <span id="cvname"></span><input id="cv" type="file" style="display:none">
+  <label for="f5">What is your favourite sandwich filling?</label><input id="f5">
+  <canvas id="c" width="520" height="50" style="margin-top:18px"></canvas>
+  <input id="f6" aria-label="Question 9">
+  <p><button type="submit">Submit application</button></p>
+</form>
+<script>
+const box = document.getElementById('rtw'), list = document.getElementById('list');
+box.onclick = () => list.hidden = !list.hidden;
+list.querySelectorAll('div').forEach(o => o.onclick = () => { box.textContent = o.textContent; list.hidden = true; });
+document.getElementById('cv').onchange = e => document.getElementById('cvname').textContent = e.target.files[0]?.name || '';
+const g = document.getElementById('c').getContext('2d'); g.font = '18px sans-serif';
+g.fillText('Which city do you live in?', 0, 32);
+</script>

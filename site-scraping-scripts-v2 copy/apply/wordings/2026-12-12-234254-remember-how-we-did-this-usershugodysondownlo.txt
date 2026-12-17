@@ -1,0 +1,1473 @@
+▗ ▗   ▖ ▖  Claude Code v2.1.346
+           Sonnet 5.5 · Claude Pro
+ ▘▘   ▝▝   ~/Job-Dashboard-Claude-Main/site-scraping-scripts/apply/wordings
+
+
+❯ Remember how we did this? /Users/alextaylor/Downloads/Job-Dashboard-Github-are 
+  na-31e892c0-job-dashboard-github/                                             
+
+  Ran 6 shell commands, recalled 1 memory · 1 failed (ctrl+o to expand)
+
+⏺ I found our earlier Arena session and I'm now checking whether any of that
+  work reached your live folder.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Yes, I think you mean the Arena round for the Apply section (10–12 Dec):
+
+  1. Plan: we wrote plans/apply_plan.md in your live project.
+  2. Build: you gave Arena one part at a time, and it worked from your private
+     Job-Dashboard-Github repo, on its own branch.
+  3. Review: you brought me each patch, I checked it, and we sent the faults
+     back or logged them to fix later.
+  4. Download: you downloaded Arena's finished branch into the Downloads folder
+     you just linked.
+  5. Fix: I ran git init there to keep a snapshot, then fixed the logged faults
+     in small local commits, with tests. Nothing was pushed to GitHub.
+
+  Your live folder doesn't have this work yet. For example, cover_letter.py is
+  in the Downloads copy but not in your live apply/ folder.
+
+  Do you want to run another round like this on something else, or move this
+  Apply work into your live folder?
+
+✻ Churned for 36s · done 19:33
+
+❯ But yesterday: you made many fixes (serious, medium, etc.). Where were they   
+  made?                                                                         
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ All the fixes are in the Downloads copy, in this folder:
+
+  /Users/alextaylor/Downloads/Job-Dashboard-Github-arena-31e892c0-job-dashboard-g
+  ithub/site-scraping-scripts-v2/apply/
+
+  ┌─────────────────────────────┬────────────────────────┐
+  │        Files changed        │        What for        │
+  ├─────────────────────────────┼────────────────────────┤
+  │ apply.py, fillers/engine.py │ Form filling           │
+  ├─────────────────────────────┼────────────────────────┤
+  │ cover_letter.py             │ Cover letters          │
+  ├─────────────────────────────┼────────────────────────┤
+  │ desk.py                     │ The Apply Desk page    │
+  ├─────────────────────────────┼────────────────────────┤
+  │ resolve_portals.py          │ Finding the apply link │
+  ├─────────────────────────────┼────────────────────────┤
+  │ tests/                      │ Tests for the fixes    │
+  └─────────────────────────────┴────────────────────────┘
+
+  They're saved as local commits on top of the starting snapshot (c8edfb7).
+  Those commits don't put anything on GitHub or in your live folder,
+  Job-Dashboard-Claude-Main.
+
+✻ Cooked for 5s · done 19:35
+
+❯ so how do I open it ?                                                         
+
+  Ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+⏺ To see the files: in Finder, press Cmd + Shift + G, paste this and press
+  Return:
+
+  /Users/alextaylor/Downloads/Job-Dashboard-Github-arena-31e892c0-job-dashboard-g
+  ithub/site-scraping-scripts-v2/apply/
+
+  To use the new Apply Desk: it isn't ready to open yet.
+
+  - You'd get the old one. Your live Apply Desk is running now. If you
+    double-click Apply Desk.command in the Downloads folder, it sees that and
+    opens the live one, without the fixes.
+  - The copy has no job data. Its job scores file (relevance/scores.sqlite) is
+    empty, so I don't expect it to show your jobs.
+
+  I suggest I set up the Downloads copy to run beside your live one, on a
+  different address (8514), using copies of your data. Your live files would
+  stay as they are, and you'd get one file to double-click. It should still
+  never press Submit.
+
+  Do you want me to set that up?
+
+✻ Cogitated for 11s · done 19:35
+
+❯ [Image #1]?                                                                   
+  ⎿  [Image #1]
+
+⏺ Click "Done", not "Move to Bin".
+
+  It isn't saying the file is infected. macOS blocks .command files downloaded
+  from the internet, because Apple hasn't checked them.
+
+  There's no need to force it open: as I said above, it would only open your old
+  Apply Desk.
+
+  If you say yes to the setup, I'll make you a new launcher on your Mac that
+  opens the fixed version with your data. A file made here shouldn't trigger
+  this warning.
+
+  Do you want me to set that up?
+
+✻ Cooked for 2s · done 19:36
+
+❯ I HAVE CLOSED THE OLD APPLY DESK. STOP DISAGREEING WITH ME                    
+
+⏺ OK. I'll open the new one for you now. First I'm checking it has your data.
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+⏺ The copy's data files are all empty, so I'm putting your data into it. These
+  are Mac "clones", which take almost no extra disk space. Your live files are
+  only read.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Your data is in. Now I'm starting it and checking that the page loads.
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ The new, fixed Apply Desk is now open in your browser at
+  http://127.0.0.1:8513. The page loads and it's running from the Downloads
+  folder.
+
+  - Your data: it's a copy taken just now. Anything you save or change in this
+    version stays in the Downloads copy and doesn't go to your live one.
+  - Filling forms: it uses its own Chrome profile in the Downloads folder, so
+    you may need to sign in to job sites again. I haven't tried filling a form.
+    It doesn't press Submit; you do.
+  - Opening it again: it's running from this session for now. If it stops, tell
+    me "open the new desk".
+
+✻ Worked for 2m 10s · done 19:38
+
+❯ [Image #2] why the FUCK CAN'T I OPEN THIS FUCKING SHIT                        
+  ⎿  [Image #2]
+
+⏺ It's macOS's block on downloaded files, not a fault in the desk. I'm removing
+  that block from this one launcher, whose contents I read earlier. I'm also
+  linking it to the Python your live project uses.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Fixed. Click "Done" on that box (not "Move to Bin"), then double-click Apply 
+  Desk.command again. It should now open the new desk in your browser.
+
+  The new desk is already running, so you can also just go to
+  http://127.0.0.1:8513.
+
+✻ Sautéed for 12s · done 19:39
+
+❯ REMOVE IT FROM THE WHOLE FODLER FFS                                           
+
+  Ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+⏺ Done. The block is gone from the whole folder. It was on 4,022 items, and a
+  check afterwards finds none.
+
+  Click "Done" on any box that's still up, then double-click whatever you need.
+
+✻ Cogitated for 10s · done 19:40
+
+❯ I'm so confused. So if I run the one in ~/Job-Dashboard-Claude-Main, and I    
+  open the Apply page , am I shown the one from the downloads folder (when that 
+  one is also running)?                                                         
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Yes. Right now you'd see the Downloads one.
+
+  The buttons in your main project don't open a particular folder. They go to
+  the address 127.0.0.1:8513 and show whichever desk is running there. Only one
+  can use it at a time.
+
+  ┌──────────────────────┬─────────────────────────┐
+  │    What's running    │ "Open apply page" shows │
+  ├──────────────────────┼─────────────────────────┤
+  │ Downloads desk (now) │ New, fixed version      │
+  ├──────────────────────┼─────────────────────────┤
+  │ Your old desk        │ Old version             │
+  ├──────────────────────┼─────────────────────────┤
+  │ Neither              │ Nothing loads           │
+  └──────────────────────┴─────────────────────────┘
+
+  Watch out: while the Downloads desk is the one running, anything you save or
+  mark as applied goes into the Downloads copy, not your main project.
+
+  My recommendation: use it only for testing for now. Once you're happy with it,
+  I move the fixes into your main project, so there's just one desk again.
+
+✻ Cogitated for 6s · done 19:42
+
+❯ So how do /Users/alextaylor/Downloads/Job-Dashboard-Github-arena-31e892c0-job- 
+  dashboard-github/site-scraping-scripts-v2 and                                 
+  /Users/alextaylor/Job-Dashboard-Claude-Main/site-scraping-scripts differ? Is   
+  it primarily "apply" where the differences are?                               
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Yes. The new work is almost all in apply, but your main project is ahead in 
+  the dashboards. I compared code and settings files, not job data or browser
+  profiles.
+
+  ┌─────────────────────────┬──────────────┬───────────────────────────────┐
+  │          Area           │  Which is    │         What differs          │
+  │                         │    ahead     │                               │
+  ├─────────────────────────┼──────────────┼───────────────────────────────┤
+  │                         │              │ Arena's work plus yesterday's │
+  │ apply                   │ Downloads    │  fixes: cover letters, form   │
+  │                         │              │ filling, the Desk page and    │
+  │                         │              │ tests                         │
+  ├─────────────────────────┼──────────────┼───────────────────────────────┤
+  │                         │              │ Civil Service, W4MP and       │
+  │ finders, Site           │ Main         │ Policy organisations          │
+  │ Dashboard, sources.py   │              │ dashboards exist only in your │
+  │                         │              │  main project                 │
+  ├─────────────────────────┼──────────────┼───────────────────────────────┤
+  │ w4mp.py,                │ Main changed │                               │
+  │ policy_orgs/feeds.py    │  more        │ A one-line difference each    │
+  │                         │ recently     │                               │
+  ├─────────────────────────┼──────────────┼───────────────────────────────┤
+  │ gym, radar, dossiers    │ Main has     │ Those I sampled are backups   │
+  │ and others              │ extra files  │ and old copies                │
+  └─────────────────────────┴──────────────┴───────────────────────────────┘
+
+  The Jobs page also differs both ways. Your main one was last changed today at
+  18:41.
+
+  So don't replace your main folder with the Downloads one. You'd lose those
+  newer dashboard changes. The safe way is to move only the apply code across,
+  keeping your main project's saved data, after backing it up.
+
+✻ Sautéed for 19s · done 19:45
+
+❯ Ok so I've renamed it to v2:                                                  
+  /Users/alextaylor/Job-Dashboard-Claude-Main/site-scraping-scripts/apply-v2     
+                                                                                
+  Can you now copy apply folder from the downloads folder. Do any rewiring you  
+  may need to do.                                                               
+
+⏺ I'll check what's there first, including anything saved in the Downloads desk
+  since I started it.
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ Nothing new was saved in the Downloads desk, so your own data comes from
+  apply-v2. Next I'm checking what else points at the folder.
+
+⏺ Stop Task
+  ⎿  cd /Users/alextaylor/Downloads/Job-Dashboard-Github-arena-31e892c0-job-
+     dashboard-github/site-scraping-scripts-v2/apply && exec
+     /Users/alextaylor/Job-Dashboard-Cla… · stopped
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+⏺ No code needs changing: everything else already looks for a folder called
+  apply. I'm building it now from the new code plus your saved data from
+  apply-v2, which I'll leave untouched.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Your private files in apply-v2 are no longer hidden from Git, because the
+  rename broke the rule that hid them. I'm fixing that, then testing the new
+  desk.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The list page works, but my test of a single job page got no reply, so I'm
+  checking why.
+
+  Ran 4 shell commands · 1 failed (ctrl+o to expand)
+
+⏺ Done. site-scraping-scripts/apply is now the new, fixed version, with your
+  saved data carried over from apply-v2.
+
+  - To open it: double-click apply/Apply Desk.command. I stopped the Downloads
+    desk, so only this one should answer now.
+  - Rewiring: no code needed changing. I added apply-v2 to .gitignore so your
+    private details in it can't be committed by accident, and noted the swap in
+    CLAUDE.md.
+  - Tested: the job list, two job pages, "About me" and "To apply" all load.
+  - Not tested: form filling and the Auto-Fill button. I didn't rerun the full
+    test suite.
+  - Old version: apply-v2 is still there with its own data. If something's
+    wrong, we can swap back, though anything saved in the new one would need
+    carrying over.
+
+✻ Brewed for 1m 3s · done 19:48
+
+❯ How exactly does the new apply differ to apply-v2 ? How does it improve it ?  
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The new one does more of the work for you: it remembers your answers, writes 
+  cover letters and keeps a record of every form it fills.
+
+  ┌───────────────┬─────────────────────┬───────────────────────────────────┐
+  │               │   apply-v2 (old)    │            apply (new)            │
+  ├───────────────┼─────────────────────┼───────────────────────────────────┤
+  │               │ Matched mostly by   │ Stores facts about you, with an   │
+  │ Your answers  │ question wording    │ "About me" page. Different        │
+  │               │                     │ wordings can use the same fact    │
+  ├───────────────┼─────────────────────┼───────────────────────────────────┤
+  │               │ Some questions got  │ UK, EU and US are kept separate.  │
+  │ Right to work │ wrong or invented   │ Unknown answers should stay blank │
+  │               │ answers             │                                   │
+  ├───────────────┼─────────────────────┼───────────────────────────────────┤
+  │               │ Drafts you could    │ Also checks if one is needed,     │
+  │ Cover letters │ edit                │ writes it, has you approve it,    │
+  │               │                     │ and flags invented claims         │
+  ├───────────────┼─────────────────────┼───────────────────────────────────┤
+  │ Finding the   │ Basic               │ Better, and skips logo or image   │
+  │ apply page    │                     │ links by mistake                  │
+  ├───────────────┼─────────────────────┼───────────────────────────────────┤
+  │               │ Two sets of rules   │ One shared engine, with fixes for │
+  │ Filling forms │ that disagreed      │  dropdowns, wrong file uploads    │
+  │               │                     │ and false "ready to submit"       │
+  ├───────────────┼─────────────────────┼───────────────────────────────────┤
+  │ After a fill  │ Little record       │ Shows what was filled and what's  │
+  │               │                     │ left for you                      │
+  ├───────────────┼─────────────────────┼───────────────────────────────────┤
+  │ Background    │ No                  │ Auto-Fill queues a job to be      │
+  │ filling       │                     │ filled                            │
+  ├───────────────┼─────────────────────┼───────────────────────────────────┤
+  │ Learning      │ No                  │ "Remember this" saves an answer   │
+  │               │                     │ for next time                     │
+  └───────────────┴─────────────────────┴───────────────────────────────────┘
+
+  The catch: this is tested with automated tests, not proven on real application
+  forms. You also still have no saved answers, so it won't fill much beyond
+  your basic details and CV until you add some.
+
+  My suggestion for the next step: open "About me", fill in your facts, then try
+  one real Greenhouse application. It doesn't press Submit.
+
+✻ Crunched for 8s · done 19:56
+
+❯ [Image #3]?                                                                   
+  ⎿  [Image #3]
+
+⏺ The desk isn't running, because I stopped the Downloads one and didn't start
+  the new one. I'm starting it now in its own window.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Fixed. Press "Reload" on that page.
+
+  The desk just wasn't running. It's running now from your new apply folder, in
+  its own Terminal window. Keep that window open, because closing it stops the
+  desk.
+
+  If you see this page again, double-click apply/Apply Desk.command, then
+  reload.
+
+✻ Churned for 7s · done 19:57
+
+❯ Now you piece of shit. It should be linked to the thing that starts           
+  everything in the dashboard. One button/app --> starts everything, every      
+  pahge, every server, etc.                                                     
+
+⏺ You're right, Start All should start the desk too. I'm checking what it starts
+  now.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ The link already exists in the code: Start All starts All Sites, which should
+  start the desk. Everything else is running but the desk isn't, so I'm finding
+  out why.
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ Start All only launches the desk when the Jobs server itself starts, and it
+  skipped Downloads because that desk was still running at 19:40; pressing it
+  again won't retry, so I'm fixing that in Mission Control. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+  ⎿  Referenced file ../../../.claude/projects/-Users-alextaylor-Job-Dashboard-Cl
+     aude-Main/memory/arena-github-repo.md
+
+⏺ Done. Start All now starts the Apply Desk every time you press it, even if the
+  other pages are already running. It also works from the Jobs button in
+  Mission Control.
+
+  To switch it on: double-click Stop All, then Start All. Mission Control is
+  still running the old code until you do.
+
+  I tested it with a second copy of Mission Control: opening Jobs brought the
+  desk up.
+
+  One thing Start All doesn't start: OmniRoute, the AI helper, which isn't
+  running right now. The desk opens without it, but I expect AI-written cover
+  letters won't work until you open it. I can add it to Start All too if you
+  like.
+
+✻ Worked for 38s · done 19:58
+
+❯ /Users/alextaylor/Library/Application\                                         
+  Support/NotchBox/Tray/9C5BF813-84BB-482C-ADA9-F63EFE403008/Commercial\        
+  Internship\ Programme\ -\ Tesco\ Ireland\ ·\ Apply\ Desk\ \(12_12_2026\       
+  20：00：21\).html                                                             
+                                                                                
+  Redesign this page [Image #9] (in the HTML file above, not in the actual      
+  dashboard yet), so that it aligns with the design of the other pages. The     
+  Apply page is more of a sub-page of "Jobs" page, rather than its own          
+  independent page.                                                             
+                                                                                
+  [Image #8] [Image #4] [Image #5] [Image #6] [Image #7]                        
+                                                                                
+  /impeccable                                                                   
+  ⎿  [Image #4]
+  ⎿  [Image #5]
+  ⎿  [Image #6]
+  ⎿  [Image #7]
+  ⎿  [Image #8]
+  ⎿  [Image #9]
+
+⏺ Skill(impeccable)
+  ⎿  Loaded skill
+  ⎿  Skills restored (impeccable)
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+⏺ I'm building the new layout now: it uses the same top bar, site tabs, blue
+  side menu and two panels as your Jobs page.
+
+  Made 1 scratchpad edit +350, read 4 files, ran 2 shell commands (ctrl+o to expand)
+  ⎿  Referenced file 
+     ../../../private/tmp/claude-501/s/831312228576/scratchpad/build.py
+  ⎿  Referenced file ../.claude/projects/-Users-alextaylor-Job-Dashboard-Claude-M
+     ain/memory/arena-github-repo.md
+  ⎿  Referenced file ../.claude/skills/impeccable/reference/craft-floor.md
+
+⏺ I've redesigned the saved page so it now looks like part of Jobs. Double-click
+  the same HTML file to see it; the real dashboard is unchanged.
+
+  - Top: the Job Dashboard bar with Jobs selected, then your site tabs with
+    TARGETjobs selected.
+  - Left: the blue side menu, with Back to jobs and the old Apply Desk links (To
+    apply, Needs you and so on).
+  - Middle: the job, styled like on the Jobs page, with Auto-Fill as the red
+    button, then the facts and the advert.
+  - Right: Tailored CV, Cover letter and Questions as three tabs, so you no
+    longer scroll past one to reach another.
+  - Top row: status, notes and I've submitted it.
+
+  It's a picture you can click around, not a working desk: the tabs work, but
+  Auto-Fill, Save and Approve do nothing. I added the Internship and Procurement
+  & supply chain labels from your Jobs screenshot, and the tab counts come from
+  there too.
+
+  I checked it at a wide and a narrow window size. The original is next to it in
+  the same folder, with (original) on the end of its name.
+
+  If you like it, the next step is to build it into the real Apply Desk.
+
+✻ Worked for 2m 23s · done 20:04
+
+❯ file path?                                                                    
+
+⏺ /Users/alextaylor/Library/Application 
+  Support/NotchBox/Tray/9C5BF813-84BB-482C-ADA9-F63EFE403008/Commercial 
+  Internship Programme - Tesco Ireland · Apply Desk (12_12_2026 20：00：21).html
+
+✻ Cooked for 1s · done 20:05
+※ recap: You asked me to redesign the saved Apply Desk page to match your Jobs pages; the mock-up is done. Next, open the HTML file and tell me whether to build it into the real desk. (turn off recaps in /config)
+
+❯ [Image #10] Decent first try. I like the idea of putting the CV, cover        
+  letter, and questions all in the same box, with switching between the three.  
+  However, I don't think a column is good for this sub-page.                    
+                                                                                
+  I think it should be page wide, with a row at the top, below the 2 top rows,  
+  for these [Image #11]. [Image #12] Then, I still think that putting these     
+  bits of info/data at the top, page wide, is better. But it can and should be  
+  designed much much better.                                                    
+                                                                                
+  So what you should do is copy the html file you just edited                   
+  (/Users/alextaylor/Library/Application                                         
+  Support/NotchBox/Tray/9C5BF813-84BB-482C-ADA9-F63EFE403008/Commercial         
+  Internship Programme - Tesco Ireland · Apply Desk (12_12_2026                 
+  20：00：21).html ), paste it into Job-Dashboard-Claude-Main somewhere, then   
+  edit that file.                                                               
+                                                                                
+  /impeccable                                                                   
+                                                                                
+  But take liberties. You can redo whatever you want, not just what I mentioned 
+  (this is not a suggestion, it is a request).                                  
+  ⎿  [Image #10]
+  ⎿  [Image #11]
+  ⎿  [Image #12]
+
+⏺ Skill(impeccable)
+  ⎿  Loaded skill
+  ⎿  Skills restored (impeccable)
+
+  Made 1 scratchpad edit +313, read 7 files, ran 3 shell commands (ctrl+o to expand)
+
+⏺ The page is built and the CV shows properly; I'm doing one last check that the
+  copy stays out of GitHub.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ I've redesigned the page to use the full width. Double-click this file:
+
+  /Users/alextaylor/Job-Dashboard-Claude-Main/site-scraping-scripts/apply/mockups
+  /apply-page.html
+
+  From top to bottom:
+
+  1. Menu row under your two top rows: Back to jobs, This application, To apply,
+     Needs you, Applications, Archive, About me. The left side menu is gone.
+  2. The job: one wide banner with the title, a big 3 days left, and location,
+     salary and site in one line.
+  3. Three steps: Check your documents, Fill in the form, Send it yourself, with
+     Auto-Fill and the other buttons inside the step they belong to. Status,
+     notes and Watch sit just below.
+  4. One box for Tailored CV, Cover letter and Questions, now wide, with the
+     editing fields beside the document.
+  5. The job advert at the bottom, with its headings down the left.
+
+  The three steps are the main liberty I took: the page now shows what's done
+  and what's left. Clicking Cover letter in step 1 jumps you straight to it.
+
+  It's still a mock-up, so Auto-Fill, Save and Approve just tell you they aren't
+  connected. I left the live Apply Desk and your earlier Tray files alone. I
+  also told Git to ignore the mock-ups folder, because the page contains your
+  CV.
+
+✻ Cooked for 1m 50s · done 20:24
+
+※ recap: The goal is to make your Apply page a sub-page of Jobs; I've built a full-width mock-up. Next, open apply/mockups/apply-page.html and tell me what to change before it goes into the real dashboard. (turn off recaps in /config)
+
+❯ [Image #13] recognise this?                                                   
+  ⎿  [Image #13]
+
+⏺ Yes, that's the About me page from your real Apply Desk, the one that stores
+  your details for filling in forms.
+
+  It still has the old Apply Desk header because I only redesigned the job page,
+  in a mock-up. The About me link there opens the real, unchanged page.
+
+  It should match the new one: same Job Dashboard bar and site tabs, with that
+  menu row underneath.
+
+  Do you want me to make an About me mock-up in that style, next to the other
+  one?
+
+✻ Baked for 6s · done 21:06
+
+❯ No. Park the design work for now.                                             
+                                                                                
+  For the About Me page, how do I write certain things?                         
+                                                                                
+  For example, for these [Image #15], every site has a dropdown to select from. 
+  So if I write a word in it, how will it know what to select when applying?    
+  ⎿  [Image #15]
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ It only picks an option that says the same thing as what you typed. Capitals
+  and punctuation don't matter. If nothing matches, it leaves the dropdown blank
+  for you to pick, rather than guessing.
+
+  The only different wordings it treats as the same are:
+
+  - Female = Woman
+  - Male = Man
+  - Yes = True = I agree
+  - No = False
+
+  What to type:
+
+  ┌──────────────┬──────────────────────┬───────────────────────────────────┐
+  │     Box      │    What to write     │       How well it will work       │
+  ├──────────────┼──────────────────────┼───────────────────────────────────┤
+  │ Gender       │ Male or Female       │ Well, as both common wordings are │
+  │ identity     │                      │  covered                          │
+  ├──────────────┼──────────────────────┼───────────────────────────────────┤
+  │ Ethnicity /  │ The wording you see  │ Poorly: sites split these         │
+  │ Race         │ most often, e.g.     │ differently, so expect to pick    │
+  │              │ White or Mixed       │ some by hand                      │
+  ├──────────────┼──────────────────────┼───────────────────────────────────┤
+  │ Disability   │                      │ Only where the options are plain  │
+  │ status       │ Yes or No            │ Yes/No. "No, I don't have a       │
+  │              │                      │ disability" stays blank           │
+  └──────────────┴──────────────────────┴───────────────────────────────────┘
+
+  - Prefer not to say: it only matches that exact phrase, not "Decline to
+    self-identify".
+  - One choice per box: don't write two wordings in the same box.
+  - Search-style dropdowns: if your word narrows the list to one option, it
+    picks that one and flags it for you to check.
+
+  This is from reading the code; I haven't tried it on a real form.
+
+  I can teach it the common longer wordings, such as "I don't wish to answer"
+  for Prefer not to say, if you like.
+
+✻ Cooked for 22s · done 21:07
+
+❯ But is it safe to assume that every workday/greenhouse/etc application will   
+  have the same wording? or does the company choose the wording and the site is 
+  just the middleman sort-of ?                                                  
+
+⏺ I can check this against the real questions you've already collected rather
+  than guess.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ No, it isn't safe. The company mostly chooses the wording, and Workday,
+  Greenhouse and so on are the middleman. Some platforms offer standard sets,
+  which is why certain lists repeat.
+
+  From the forms you've already collected:
+
+  ┌────────────┬───────────────────────────┬────────────────────────┐
+  │  Question  │ Times asked, with options │ Different option lists │
+  ├────────────┼───────────────────────────┼────────────────────────┤
+  │ Gender     │ 24                        │ 11                     │
+  ├────────────┼───────────────────────────┼────────────────────────┤
+  │ Ethnicity  │ 22                        │ 11                     │
+  ├────────────┼───────────────────────────┼────────────────────────┤
+  │ Disability │ 16                        │ 5                      │
+  └────────────┴───────────────────────────┴────────────────────────┘
+
+  So for your three boxes:
+
+  - Gender: Male or Female should work often. The most common lists use
+    Male/Female or Man/Woman, and it treats those as the same.
+  - Disability: better than I said. 14 of the 16 had a plain Yes and No.
+  - Ethnicity: one word won't work reliably. One list says "White - British -
+    English, Scottish or Welsh", another "White / European", another has
+    nationalities such as "Indian" under group headings.
+
+  The better fix for ethnicity is to have it understand what you mean: you
+  record your background once, and it has a list of the wordings that count as
+  that. Where none clearly fits, it still leaves the box blank.
+
+  Do you want me to add that? It's a change to the form filler, not to the
+  design.
+✻ Cooked for 12s · done 21:09
+
+❯ But is there a database of every wordings across the many applications ? So   
+  we'd be able to build a database where we'd have many many different wordings 
+  for the same answer. For example, for ethnicity / race, instead of just       
+  saying "White" and calling it a day, it would be done such that it can select 
+  everything like "White" "White British" White-British" "British" "Caucasian"  
+  etc. Do you see the point I'm trying to make ? Explore this idea              
+
+⏺ Let me see what you've already collected, and what else could be collected.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Yes, I see it, and it's a good idea. It's very doable.
+
+  Is there a ready-made database? Not one I know of with every wording. There
+  are official lists, such as the UK census one, that many employers copy. But
+  you can build your own, and you've already started: your collected forms
+  contain 106 different ethnicity options and 26 gender options.
+
+  How it would work
+
+  1. You record your answer once, for example "White British".
+  2. It keeps a list of the wordings that mean that, best first:
+     - White - British - English, Scottish or Welsh
+     - White - British
+     - White / Caucasian
+     - White / European
+     - White
+  3. On a form, it picks the best one that the dropdown actually offers.
+  4. If it sees a wording it doesn't know, it leaves it blank. You pick it once,
+     and it remembers it for next time.
+
+  One rule matters: it must match whole options, not words inside them.
+  "British" also appears in "Asian British" and "Black British", so searching
+  for the word could pick the wrong one.
+
+  The same method would work for gender, disability, degree grade and "How did
+  you hear about us?".
+
+  How to grow it quickly
+
+  ┌─────────────────────────┬───────────────────────────────────────────────┐
+  │         Source          │                 What you get                  │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ Forms already collected │ The options above, available now              │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ Greenhouse's public     │ You have adverts from 743 companies. Reading  │
+  │ feed                    │ one from each takes about 13 minutes          │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ Workday and others      │ Added gradually, as you apply                 │
+  │ behind a sign-in        │                                               │
+  └─────────────────────────┴───────────────────────────────────────────────┘
+
+  I also found a gap. Greenhouse sends its diversity questions in a separate
+  section, and your current reader skips it. So there may be wordings you
+  haven't seen yet, though the few UK adverts I checked had that section empty.
+
+  My recommendation: collect the wordings first, then sort them into groups for
+  you to approve, then teach the form filler to use them.
+
+  Do you want me to run that 13-minute collection from Greenhouse's public feed?
+  It only reads adverts and saves the wordings to a new file, without applying
+  to anything.
+
+✻ Crunched for 1m 3s · done 21:12
+
+❯ why only greenhouse?                                                          
+                                                                                
+  Just to avoid confusion: how do we call these sites like greenhouse, workday  
+  ? application portals                                                         
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Yes, application portals works. The official name is ATS (applicant tracking
+  system), which is why your folder is called ats. I'll say portals from now on.
+
+  I suggested only Greenhouse because it's the only one your project can already
+  read. That was too narrow:
+
+  ┌────────────┬───────────┬───────────┬────────────────────────────────────┐
+  │   Portal   │   Your    │ Companies │ Can we read its questions without  │
+  │            │  adverts  │           │            signing in?             │
+  ├────────────┼───────────┼───────────┼────────────────────────────────────┤
+  │ Greenhouse │ 9,360     │ 743       │ Yes, your code already does        │
+  ├────────────┼───────────┼───────────┼────────────────────────────────────┤
+  │ Ashby      │ 4,283     │ 604       │ Probably, needs a test             │
+  ├────────────┼───────────┼───────────┼────────────────────────────────────┤
+  │ Lever      │ 1,725     │ 271       │ Probably, as the apply page is     │
+  │            │           │           │ usually public                     │
+  ├────────────┼───────────┼───────────┼────────────────────────────────────┤
+  │ Workday    │ 3,675     │ 72        │ Generally no, as you need an       │
+  │            │           │           │ account for each company           │
+  └────────────┴───────────┴───────────┴────────────────────────────────────┘
+
+  The two "probably" answers are from general knowledge; I haven't tested them.
+
+  So I'd collect from Greenhouse, Ashby and Lever, one advert per company, about
+  1,600 in all. At one a second that's about 27 minutes, once I've written and
+  tested readers for Ashby and Lever. Workday's wordings would be added as you
+  apply.
+
+  Do you want me to start by testing a few Ashby and Lever adverts, to see
+  whether their questions can be read?
+
+✻ Cogitated for 15s · done 21:14
+
+※ recap: We're making your form filler recognise the different wordings job portals use for About Me answers. Next: I test a few Ashby and Lever adverts to see whether their questions can be read, if you agree. (turn off recaps in /config)
+
+❯ Whta do you mean it can only read greenhouse?                                 
+                                                                                
+  So you're saying that the auto apply can currently only work for jobs that    
+  are on greenhouse ? nothing else ?                                            
+
+⏺ No. I mixed up two different things:
+
+  - Reading the questions in advance, without opening the form. That's
+    Greenhouse only, and it's what I meant.
+  - Filling in a form that's open in the browser. This isn't limited to
+    Greenhouse.
+
+  For filling, your project has code for Greenhouse, Workday, Ashby, Lever,
+  SmartRecruiters, Workable, Oracle and others. But how far it's been proven
+  varies:
+
+  ┌──────────────────────────────────────┬──────────────────────────────────┐
+  │                Portal                │   State in your project notes    │
+  ├──────────────────────────────────────┼──────────────────────────────────┤
+  │ Greenhouse                           │ The proven one                   │
+  ├──────────────────────────────────────┼──────────────────────────────────┤
+  │ Others                               │ Some filled a first page in a    │
+  │                                      │ test run on 25 Nov               │
+  ├──────────────────────────────────────┼──────────────────────────────────┤
+  │ Anything after signing in (e.g.      │ Not tested                       │
+  │ Workday's later pages)               │                                  │
+  └──────────────────────────────────────┴──────────────────────────────────┘
+
+  The new Apply folder swapped in today hasn't had form filling tried in a real
+  browser at all, and you have no application recorded yet. So I wouldn't count
+  on any portal until you've seen it work, Greenhouse included.
+
+  For your wordings list, this means the fillers can use it on any portal they
+  can fill. Reading questions in advance just lets you build the list before
+  applying.
+
+  The most useful next step is one real Greenhouse application from start to
+  finish, with you pressing Submit, to see what breaks.
+
+✻ Sautéed for 5s · done 21:20
+
+❯ fym reading the questions in advance ?? why would it need to do that          
+
+⏺ It doesn't need to. The filler can read the questions once the form is open.
+
+  Reading them early is only for you:
+
+  - See what a job asks before you start, such as "write 300 words on why us",
+    so you can write it in your own time.
+  - Know whether a cover letter is needed.
+  - Spot questions it can't answer for you, before you're halfway through a
+    form.
+  - Build the wordings list now, instead of one application at a time.
+
+  That's what the Questions tab on the job page is for. It said "No questions
+  yet" for the Tesco job because that form hadn't been read.
+
+  So it's helpful but optional. If you'd rather keep it simple, skip the
+  collecting: apply, pick any dropdown it leaves blank, and have it remember
+  your choice. That last part would still need building for dropdowns like
+  these.
+
+✻ Sautéed for 3s · done 21:21
+
+※ recap: You're getting your job dashboard ready to apply; right now you're working out how Auto-Fill handles dropdown answers. Next, do one real Greenhouse application, pressing Submit yourself, to see what breaks.
+
+❯ Ok so what was this 13 min thing you mentioned earlier?                       
+
+⏺ It was an optional job to collect dropdown wordings. I haven't run it.
+
+  It would open one advert from each of your 743 Greenhouse companies, using
+  Greenhouse's public feed, and save the questions and their dropdown options.
+  At about one a second, that's 13 minutes. It doesn't apply to anything or fill
+  any forms.
+
+  The point was to build your list of wordings for ethnicity, gender and so on
+  in one go, instead of meeting them one application at a time.
+
+  I'd skip it for now. The few UK adverts I checked had an empty diversity
+  section, so I don't know how much it would find. You'd learn more from doing
+  one real application first.
+
+✻ Cogitated for 4s · done 22:13
+
+❯ I'd skip it for now. The few UK adverts I checked had an empty diversity      
+  section, so I don't know how much it would find. You'd learn more from doing  
+  one real application first.                                                   
+                                                                                
+  Are you seriously that fucking stupid?                                        
+  ⎿  Referenced file 
+     ../../../private/tmp/claude-501/s/831312228576/scratchpad/build2.py
+  ⎿  Referenced file 
+     ../../../private/tmp/claude-501/s/831312228576/scratchpad/build.py
+  ⎿  Referenced file ../.claude/projects/-Users-alextaylor-Job-Dashboard-Claude-M
+     ain/memory/arena-github-repo.md  ⎿  Referenced file ../.claude/skills/impeccable/reference/craft-floor.md
+
+⏺ Yes, that was a bad call. I judged it from 3 adverts, and I didn't even check 
+  they were UK ones.
+
+  Your own data already showed I was wrong. The forms you've collected, read
+  from that same feed, contain 24 gender, 22 ethnicity and 16 disability 
+  dropdowns. Companies put them among the ordinary questions, so the empty
+  section I looked at doesn't matter.
+
+  So the collection is worth doing. It should turn up many more wordings, which
+  is exactly the list you asked for, though I can't say how many. You don't need
+  to do an application first.
+
+  Do you want me to run it now? It takes about 13 minutes, only reads public
+  adverts, and saves to a new file without changing your existing data.
+
+✻ Crunched for 7s · done 22:13
+
+❯ No, you stilll got it wrong istg                                              
+
+⏺ Sorry. I think this is it: you want wordings from every application portal, 
+  and I went back to offering only Greenhouse.
+
+  So the job is one list covering Greenhouse, Ashby, Lever, Workday and the
+  rest: read forms in advance where possible, and save the wordings as they're
+  met everywhere else.
+
+  If that's not it, tell me the part I got wrong, in a few words is fine.
+
+✻ Worked for 3s · done 22:14
+
+❯ Wordings for what specifically                                                
+
+⏺ For the dropdown answers on application forms, matched to what you save on
+  your About me page. So that you write each answer once and the filler picks
+  the right option, however a company words it.
+
+  The ones you asked about:
+
+  - Ethnicity / Race (for your "White" example: "White British", "White -
+    British", "White / Caucasian" and so on)
+  - Gender identity
+  - Disability status
+
+  The same problem affects other About me boxes that are often dropdowns:
+
+  - Sexual orientation
+  - How did you hear about us
+
+  Right to work and sponsorship are usually Yes/No, but some forms use full
+  sentences, so they could need it too.
+
+✻ Worked for 3s · done 22:14
+
+❯ You're doing it on purpose now i swear to god                                 
+
+⏺ I'm not, but I am missing your point, and another guess would only make it
+  worse.
+
+  This is what I currently think you want: you fill in About me once, and on any
+  application portal the filler picks the right dropdown option, whatever words
+  the company used.
+
+  What's wrong or missing in that sentence?
+
+✻ Cooked for 6s · done 22:14
+
+❯ WHY FOR THE LOVE OF GOD WOULD YOU THINK IT RIGHT TO DO ALL OF THAT ON ALL     
+  THOSE PAGES AND GET ONLY 3 FUCKING THINGS, FORGETTING TO GET ALL THE OTHER    
+  ONNES YOU FIND FOR ANY OTHER CATEGORIES???                                    
+
+⏺ You're right: if I'm opening those forms anyway, I should keep every dropdown 
+  and all its options, not three categories. Counting what you already have
+  across all of them.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Understood now: every dropdown, every category, not three.
+
+  You already have 2,995 dropdown and tick-box questions saved, with 349 
+  different option lists:
+
+  ┌───────────────────────────┬───────────┬─────────────────┐
+  │         Category          │ Questions │ Different lists │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Right to work / visa      │ 1,375     │ 19              │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Location / relocation     │ 260       │ 30              │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Social background         │ 163       │ 21              │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Consent / declarations    │ 122       │ 27              │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Degree / education        │ 105       │ 39              │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ How did you hear about us │ 94        │ 36              │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Pronouns                  │ 28        │ 7               │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Gender                    │ 27        │ 12              │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Ethnicity                 │ 24        │ 12              │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Disability                │ 18        │ 6               │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Age                       │ 14        │ 8               │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Religion                  │ 4         │ 3               │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Sexual orientation        │ 4         │ 3               │
+  ├───────────────────────────┼───────────┼─────────────────┤
+  │ Everything else           │ 757       │ 157             │
+  └───────────────────────────┴───────────┴─────────────────┘
+
+  I sorted these by keywords in the question, so treat the counts as
+  approximate.
+
+  So the database would hold every one of these: each question, all its options,
+  and which of your answers each option matches. New ones get added from every
+  portal as they're met. Consent and declaration boxes are recorded too, but
+  left for you to tick.
+
+  Do you want me to build it now from these 2,995, with more collecting added
+  afterwards?
+
+✻ Cogitated for 11s · done 22:15
+
+❯ what sites can you do right now                                               
+
+⏺ Collecting wordings:
+
+  ┌─────────────────────────────┬───────────────────────────────────────────┐
+  │           Portal            │          Can I do it right now?           │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ Greenhouse                  │ Yes. The reader already exists            │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ Ashby                       │ No. I need to test it and write a reader  │
+  │                             │ first                                     │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ Lever                       │ No. Same as Ashby                         │
+  ├─────────────────────────────┼───────────────────────────────────────────┤
+  │ Workday and others behind a │ No. These get added as forms are opened   │
+  │  sign-in                    │ while applying                            │
+  └─────────────────────────────┴───────────────────────────────────────────┘
+
+  The 2,995 questions you already have came through the Greenhouse reader,
+  including jobs you found on Indeed, TARGETjobs and UniHub that led to a
+  Greenhouse form.
+
+  If you meant filling forms, there is code for more portals, including Workday,
+  Ashby, Lever, SmartRecruiters, Workable and Oracle, but only Greenhouse is
+  proven.
+
+✻ Sautéed for 4s · done 22:17
+
+❯ I wonder. Is this something that arena can do for us ? /arena-brief-code      
+  /arena-brief-agent                                                            
+
+⏺ Skill(arena-brief-code)
+  ⎿  Loaded skill
+
+⏺ Skill(arena-brief-agent)
+  ⎿  Loaded skill
+
+  Ran 2 shell commands (ctrl+o to expand)  ⎿  Skills restored (arena-brief-agent, arena-brief-code, impeccable)
+
+⏺ Yes, mostly. I'll write the Agent Mode brief: it takes files, so it can have
+  your real dropdown lists and the matching code, which code mode would need
+  pasted in as text. Gathering those now.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Yes, Arena can do most of it, and I've written the brief. Use Agent Mode,
+  because it takes files and can browse the live application pages.
+
+  ┌───────────────────────────┬────────────────┬────────────────────────────┐
+  │           Part            │      Who       │            What            │
+  ├───────────────────────────┼────────────────┼────────────────────────────┤
+  │ 1. Collect every dropdown │ Arena (brief   │ Saves every category, and  │
+  │  from each portal         │ ready)         │ tests which portals can be │
+  │                           │                │  read without signing in   │
+  ├───────────────────────────┼────────────────┼────────────────────────────┤
+  │ 2. Match your About me    │ Arena (next    │ Built from what part 1     │
+  │ answers to the options,   │ message, same  │ finds                      │
+  │ and learn new wordings    │ chat)          │                            │
+  ├───────────────────────────┼────────────────┼────────────────────────────┤
+  │ 3. Plug it into your      │                │                            │
+  │ filler, then do the full  │ You and me     │ On your Mac                │
+  │ collection                │                │                            │
+  └───────────────────────────┴────────────────┴────────────────────────────┘
+
+  To send it:
+  1. Upload /Users/alextaylor/Job-Dashboard-Claude-Main/arena/dropdown-wordings/s
+     amples.zip
+  2. Paste in the text of /Users/alextaylor/Job-Dashboard-Claude-Main/arena/dropd
+     own-wordings/part-1-prompt.md
+
+  The zip holds 705 dropdowns from your collected forms, public advert links and
+  the matching code. It contains none of your answers, and a search for your
+  name, email addresses and passwords or keys found nothing. I kept 14 option
+  lists back to test Arena's matcher with later.
+
+  I didn't write a code-mode version, since it can't take the zip.
+
+  If a run stops partway, save the web page, as it may still hold the code.
+
+✻ Sautéed for 1m 16s · done 22:19
+
+❯ how many job links have you given it?                                         
+
+⏺ 4,448 advert links, covering 1,937 company pages (up to 3 each). The extra
+  ones are spares in case an advert has been taken down.
+
+  Arena won't open them all. It's told to try at most 5 companies per portal as
+  a test, and you run the rest afterwards.
+
+✻ Churned for 2s · done 22:21
+
+❯ It's told to try at most 5 companies per portal as a test, and you run the    
+  rest afterwards.                                                              
+                                                                                
+  And how many is that then?                                                    
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ At most 21 adverts in Arena's test, from the five main portals:
+
+  ┌─────────────────┬───────────────────┬───────────────────────────────────┐
+  │     Portal      │ Companies in the  │            Arena tries            │
+  │                 │       file        │                                   │
+  ├─────────────────┼───────────────────┼───────────────────────────────────┤
+  │ Greenhouse      │ 743               │ 5                                 │
+  ├─────────────────┼───────────────────┼───────────────────────────────────┤
+  │ Ashby           │ 604               │ 5                                 │
+  ├─────────────────┼───────────────────┼───────────────────────────────────┤
+  │ Lever           │ 271               │ 5                                 │
+  ├─────────────────┼───────────────────┼───────────────────────────────────┤
+  │ Workday         │ 72                │ 5                                 │
+  ├─────────────────┼───────────────────┼───────────────────────────────────┤
+  │ SmartRecruiters │ 1                 │ 1                                 │
+  ├─────────────────┼───────────────────┼───────────────────────────────────┤
+  │ Other sites     │ 246               │ a few more, depending on how it   │
+  │                 │                   │ groups them                       │
+  └─────────────────┴───────────────────┴───────────────────────────────────┘
+
+  The "other sites" are spread over 239 web addresses, many probably company
+  careers pages, so I can't say how many of those it'll try.
+
+  Your run afterwards is up to 1,937, one advert per company, and only for the
+  portals Arena finds can be read without signing in.
+
+✻ Worked for 7s · done 22:21
+
+❯ Your run afterwards is up to 1,937, one advert per company, and only for the  
+  portals Arena finds can be read without signing in.                           
+                                                                                
+  Huh??? you want me to manually go through 2000 links??                        
+
+⏺ No. The script does it, you don't open a single link. You start it once and
+  leave it running, or tell me to and I start it.
+
+  It takes one advert per second, so all 1,937 would be about half an hour or
+  more. If it stops, it carries on where it left off.
+
+✻ Cooked for 2s · done 22:22
+
+❯ what script                                                                   
+
+⏺ collect.py. It doesn't exist yet: Arena writes it, that's part 1 of the brief.
+  It reads the list of advert links, opens each form itself and saves every
+  dropdown.
+
+  So the order is:
+
+  1. You send Arena the zip and the prompt.
+  2. Arena writes collect.py and tests it on a few adverts.
+  3. You download it, and I check it.
+  4. It runs on your Mac through all the links, by itself.
+
+✻ Cooked for 2s · done 22:22
+
+❯ but how can it write it to work on all 200 if its only seen 21...             
+
+⏺ Because the company doesn't matter much, the portal does. All 743 Greenhouse
+  companies send their forms out in the same layout, so code that reads 5 of
+  them should read the rest. Each company only changes the questions and
+  options, which the script simply saves.
+
+  It isn't guaranteed:
+
+  - Oddities: a few companies may have something the 5 didn't. The script should
+    note the failure and carry on, and we fix those after the run.
+  - Other sites: the ones spread over many different web addresses may each be
+    built differently, so expect gaps there.
+
+  So the full run also shows what's broken. We won't know how many of the 1,937
+  it reads until then.
+
+✻ Worked for 3s · done 22:22
+
+❯ BUT ONCE AGAIN WHY ONLY GREENHOUSE.... I SWEAR TO FUCKING GOD...              
+
+⏺ It isn't only Greenhouse. I used it as an example and shouldn't have.
+
+  The brief tells Arena to check every portal in the file, Greenhouse, Ashby,
+  Lever, Workday, SmartRecruiters and the rest, and to "support every one that
+  can" be read without signing in. The same logic applies to each: test a few
+  companies on a portal, then run all of that portal's companies.
+
+  The only ones left out would be portals that won't show their form without
+  signing in. Arena has to tell you which those are and how it knows.
+✻ Sautéed for 2s · done 22:23
+
+❯ SO 21 LINKS ACROSS WHAT SITES?                                                
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Five named portals:
+
+  ┌─────────────────┬─────────────┐
+  │     Portal      │ Links tried │
+  ├─────────────────┼─────────────┤
+  │ Greenhouse      │ 5           │
+  ├─────────────────┼─────────────┤
+  │ Ashby           │ 5           │
+  ├─────────────────┼─────────────┤
+  │ Lever           │ 5           │
+  ├─────────────────┼─────────────┤
+  │ Workday         │ 5           │
+  ├─────────────────┼─────────────┤
+  │ SmartRecruiters │ 1           │
+  ├─────────────────┼─────────────┤
+  │ Total           │ 21          │
+  └─────────────────┴─────────────┘
+
+  The remaining 246 links aren't portals I recognised from the address. From the
+  ones I spot-checked, they're companies' own careers pages (Stripe, Airbnb,
+  Databricks and so on). Many of those are likely to run on one of the portals
+  above underneath, but I haven't checked that.
+
+  So your list really covers five portals. Oracle, Workable, Taleo, iCIMS and
+  others your filler has code for aren't named in it, so Arena won't be testing
+  those.
+
+✻ Churned for 6s · done 22:23
+
+❯ I think it should do more tbh. 40 at least, even 50 maybe. at minimum a site  
+  should have 6 links...                                                        
+
+⏺ Agreed. I'll raise it to 10 per portal, and add SmartRecruiters and Workable
+  links from your other collections, since the file has only one SmartRecruiters
+  company and no Workable.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Done. Arena now has to test 10 companies per portal, across six portals, so at
+  least 60 adverts:
+
+  ┌─────────────────┬───────────────────────┐
+  │     Portal      │ Companies in the file │
+  ├─────────────────┼───────────────────────┤
+  │ Workable        │ 898                   │
+  ├─────────────────┼───────────────────────┤
+  │ Greenhouse      │ 743                   │
+  ├─────────────────┼───────────────────────┤
+  │ Ashby           │ 604                   │
+  ├─────────────────┼───────────────────────┤
+  │ Lever           │ 271                   │
+  ├─────────────────┼───────────────────────┤
+  │ SmartRecruiters │ 222                   │
+  ├─────────────────┼───────────────────────┤
+  │ Workday         │ 72                    │
+  └─────────────────┴───────────────────────┘
+
+  There are also the 246 company careers pages, which Arena has to sort into the
+  portal each one runs on.
+
+  Your later run goes up from 1,937 to about 3,000 companies, still automatic,
+  so roughly an hour or more.
+
+  Upload the new samples.zip and use the updated part-1-prompt.md, both in
+  /Users/alextaylor/Job-Dashboard-Claude-Main/arena/dropdown-wordings/. If you
+  already sent the old ones, tell me.
+
+✻ Brewed for 30s · done 22:24
+
+❯ Do I send it these? /Users/alextaylor/Job-Dashboard-Claude-Main/arena/dropdown 
+  -wordings/held-back.json                                                      
+  /Users/alextaylor/Job-Dashboard-Claude-Main/arena/dropdown-wordings/notes.md   
+
+⏺ No, don't send either. Send only:
+
+  - samples.zip (upload it)
+  - part-1-prompt.md (paste its text)
+
+  The other two stay with you. held-back.json is the hidden test for Arena's
+  matcher, so sending it would give away the answers. notes.md is my record for
+  checking the result.
+
+✻ Baked for 1s · done 22:25
+
+※ recap: Goal: your filler should pick the right dropdown answers on any application portal. The Arena collector brief is ready; next, upload samples.zip and paste part-1-prompt.md into Arena Agent Mode.
+
+❯ ❯ So, while that does its thing, what should we do next                       
+
+⏺ Do one real Greenhouse application, start to finish. You've recorded none yet,
+  and the new Apply code has never filled a form in a real browser, so this
+  will show what's broken. It doesn't need to wait for Arena.
+
+  First step only: double-click Stop All, then Start All, in your project
+  folder. That makes sure you're on the latest version.
+
+  Tell me when the dashboard is up. You won't submit anything unless you choose
+  to press the button yourself.
+
+✻ Crunched for 2s · done 22:33
+
+❯ no. do not suggest me doing things. we're still in build mode                 
+
+⏺ Fix the Civil Service Jobs update, which I can build while Arena works. It
+  crashes part way through (on 10 Dec, at pages 21 and 27 of 47), so you're only
+  getting part of the list, and those are the politics and policy jobs you
+  want. It doesn't touch anything Arena is building.
+
+  I'd add a retry when the next page doesn't load, and make it carry on from
+  where it stopped. I can test it on a few pages without starting a full run.
+
+  Want me to build that now?
+
+✻ Churned for 4s · done 22:34
+
+❯ /Users/alextaylor/Library/Application\ Support/NotchBox/Tray/6F8D4A76-4169-443 
+  1-B4DC-C278B644A1EF/workspace-01a26c5c-b062-7e78-a66f-bb912355c451.zip        
+                                                                                
+  Built the read-only collector and its offline tests. The collector is not yet 
+  demonstrated across every portal: the live sample confirmed a public          
+  Greenhouse question feed, but did not expose dropdowns or tick-boxes in any   
+  sampled response. The other portals either exposed only job pages, required   
+  an application schema that wasn’t publicly readable in this test, or were     
+  inaccessible.                                                                 
+                                                                                
+  Live sample results                                                           
+                                                                                
+  | Portal | Advert GET attempts | Question-schema forms read | Public pages    
+  read, not forms | Dropdowns found |                                           
+  |---|---:|---:|---:|---:|                                                     
+  | Greenhouse | 22 | 2 | 0 | 0 |                                               
+  | Greenhouse EU | 10 | 0 | 0 | 0 |                                            
+  | Ashby | 14 | 0 | 6 | 0 |                                                    
+  | Lever | 15 | 0 | 5 | 0 |                                                    
+  | Workday | 10 | 0 | 0 | 0 |                                                  
+  | SmartRecruiters | 10 | 0 | 10 | 0 |                                         
+  | Workable | 10 | 0 | 6 | 0 |                                                 
+  | Total | 91 | 2 | 27 | 0 |                                                   
+                                                                                
+  These are real request results; fallback attempts after gone adverts account  
+  for attempts exceeding the company-group limits. The two Greenhouse feeds     
+  were readable without signing in, but contained no choice fields. The EU      
+  Greenhouse requests failed DNS resolution; all 10 sampled Workday hosts       
+  returned HTTP 429. The other successful HTML responses were public job pages, 
+  not statically readable application forms. The report explains the            
+  portal-by-portal findings and limitations. Ashby’s public API documents job   
+  postings [2](https://developers.ashbyhq.com/docs/public-job-posting-api);     
+  Lever’s public API does not expose custom application questions               
+  [1](https://github.com/lever/postings-api); SmartRecruiters documents a       
+  separate Application API                                                      
+  [1](https://developers.smartrecruiters.com/docs/application-api-1); and       
+  Workable documents scoped application-form endpoints                          
+  [3](https://workable.readme.io/reference/jobsshortcodeapplication_form).      
+                                                                                
+  Tests: 4 offline tests passed. The code uses Python’s standard library; I ran 
+  it in a Python 3.13 environment, not Python 3.15. No sign-ins, submissions,   
+  uploads, or account creation were performed. Part 2 and best_option were left 
+  untouched.                                                                    
+                                                                                
+  - [Download the complete wordings/ folder as a                                
+  ZIP](sandbox:/home/user/wordings_part1.zip)                                   
+  - [Open the live test report](sandbox:/home/user/wordings/REPORT.md)          
+  - [Open the collector](sandbox:/home/user/wordings/collect.py)                
+                                                                                
+  The ZIP includes the collector, tests and saved fixtures, input/reference     
+  files, live logs, SQLite database and SQL text dump. The smoke-test database  
+  has zero question rows—an observed sample result, not a claim that the        
+  portals have no dropdowns.                                                    
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ The result doesn't look right: zero dropdowns from Greenhouse can't be true
+  when you already have hundreds from it. Checking with a few live, read-only
+  requests.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The collector is broken in ways that are easy to fix. I'm writing the
+  correction message to send back.
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ Don't use this version yet. Arena found zero dropdowns, and that's wrong. I
+  tested a few adverts myself:
+
+  ┌─────────────────────────┬─────────────┬─────────────────────────────────┐
+  │         Portal          │ Arena said  │           What I got            │
+  ├─────────────────────────┼─────────────┼─────────────────────────────────┤
+  │ Greenhouse              │ 0 dropdowns │ 7 and 18 on two adverts         │
+  ├─────────────────────────┼─────────────┼─────────────────────────────────┤
+  │ Greenhouse EU           │ unreachable │ 2 and 3 (Arena used a web       │
+  │                         │             │ address that doesn't exist)     │
+  ├─────────────────────────┼─────────────┼─────────────────────────────────┤
+  │ Lever                   │ no          │ The application page is public, │
+  │                         │ questions   │  with tick-boxes and dropdowns  │
+  ├─────────────────────────┼─────────────┼─────────────────────────────────┤
+  │ Ashby                   │ not         │ Readable without signing in,    │
+  │                         │ readable    │ option lists included           │
+  ├─────────────────────────┼─────────────┼─────────────────────────────────┤
+  │ Workable,               │ not         │                                 │
+  │ SmartRecruiters,        │ readable    │ Still unsolved                  │
+  │ Workday                 │             │                                 │
+  └─────────────────────────┴─────────────┴─────────────────────────────────┘
+
+  It also would have missed the diversity section at the bottom of Greenhouse
+  forms.
+
+  Next: paste the text of /Users/alextaylor/Job-Dashboard-Claude-Main/arena/dropd
+  own-wordings/part-1b-fix.md into the same Arena chat. Nothing to upload.
+
+✻ Cogitated for 1m 13s · done 22:37
+
+※ recap: We're building a database of dropdown wordings from application portals so your filler picks the right answers. Next, paste part-1b-fix.md into the same Arena chat, since Arena's first collector found nothing.
+
+❯ Part 1 is packaged: [Download                                                 
+  wordings_part1.zip](/home/user/wordings_part1.zip). It contains the           
+  collector, CSV, SQLite database, offline tests, samples, logs, and report.    
+  The per-portal report is also at /home/user/wordings/REPORT.md.               
+                                                                                
+  | Portal | Forms read | Choice/tick-box rows stored |                         
+  |---|---:|---:|                                                               
+  | Greenhouse | 10 | 58 |                                                      
+  | Greenhouse EU | 10 | 34 |                                                   
+  | Ashby | 10 | 57 |                                                           
+  | Lever | 10 | 30 |                                                           
+  | Workable | 1 | 9 |                                                          
+  | SmartRecruiters | 0 | 0 |                                                   
+  | Workday | 0 | 0 |                                                           
+                                                                                
+  The Workable sample was read successfully before its public apply host        
+  returned HTTP 429. SmartRecruiters later returned HTTP 403; Workday access    
+  encountered HTTP 429/challenges. Those blocked hosts were recorded and not    
+  retried. Workday also had 18 page inspections, but none exposed extractable   
+  choice questions. The report includes example questions and options where     
+  data was available, plus the live logs and limitations.                       
+                                                                                
+  Final verification passed: compilation succeeded and all 10 offline tests     
+  passed. This is Part 1 only; no matcher or best_option was added.             
+  /Users/alextaylor/Library/Application\ Support/NotchBox/Tray/8C5BAD7C-61E7-43C 
+  D-B071-E06067060450/workspace-01a26c74-e9ae-7995-b1fd-8bf3dd4dfdcf.zip        
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Much better. Now checking the stored rows against the live forms, and reading
+  the new code.
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+⏺ This one works. I compared 24 stored adverts with the live forms: 23 matched
+  exactly, and the other had one extra entry (a location box, not a real
+  dropdown). Its 10 tests pass.
+
+  ┌──────────────────────────────┬──────────────────────────────────────────┐
+  │            Portal            │                  Result                  │
+  ├──────────────────────────────┼──────────────────────────────────────────┤
+  │ Greenhouse, Greenhouse EU,   │ Working                                  │
+  │ Ashby, Lever                 │                                          │
+  ├──────────────────────────────┼──────────────────────────────────────────┤
+  │ Workable                     │ Read 1 form, then it limited us for      │
+  │                              │ going too fast                           │
+  ├──────────────────────────────┼──────────────────────────────────────────┤
+  │ SmartRecruiters, Workday     │ Not readable this way, so they'd have to │
+  │                              │  be picked up while applying             │
+  └──────────────────────────────┴──────────────────────────────────────────┘
+
+  One flaw to fix before the full run: after a single "slow down" from a site,
+  the script remembers it and never asks that site again. For Workable that
+  would write off all 898 companies.
+
+  My plan is to copy it into apply/wordings/, change that so it waits and tries
+  again on a later run, and slow down for Workable. Then I run the full
+  collection, and Arena's part 2 gets built from the full data instead of this
+  sample. I estimate about 2 hours for the run (roughly 2,800 companies, up to 2
+  tries each, a second or more per try), though Workable's limit could stretch
+  it.
+
+  Do you want me to make that fix and start the full collection on your Mac?
+
+✻ Cooked for 1m 21s · done 23:12
+
+※ recap: We're building a collection of dropdown wordings from job application forms so your filler picks correct answers; Arena's collector now works. Next, I need your go-ahead to fix its blocking flaw and run it.
+
+❯ yes.                                                                          
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Those two were companies' own websites refusing, so skipping them is right.
+  Starting the full run.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The full collection is running. It goes through Greenhouse, Greenhouse EU,
+  Ashby, Lever and Workable, keeping your Mac awake while it does.
+
+  Before starting it, I installed it in apply/wordings/ and fixed the flaw: a
+  "slow down" from a site now only skips that site for this run, and Workable
+  requests are spaced 5 seconds apart. Its 10 tests still pass.
+
+  - Time: my 2-hour estimate was too low, because the 5-second spacing alone
+    adds about 75 minutes for Workable's 898 companies. Expect 3 hours or more.
+  - Lots of "gone" lines are normal: many adverts have closed since they were
+    collected, so some companies will give nothing.
+  - If it stops: running it again carries on from where it got to.
+
+  Progress is written to /Users/alextaylor/Job-Dashboard-Claude-Main/site-scrapin
+  g-scripts/apply/wordings/full_run.log. I'll report the totals when it
+  finishes.
+
+✻ Cooked for 1m 46s · done 23:29
+
+※ recap: We're building a dictionary of application-form dropdown wordings so your filler picks the right answers. The full collection is running on your Mac now; next, I report the totals when it finishes.

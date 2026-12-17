@@ -1,0 +1,35 @@
+<!--slot title-->
+<title>Job Finder - Civil Service Jobs</title>
+<!--slot brand-->
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <div class="brand-name">Job Finder</div>
+        <div class="brand-sub" id="siteLine">Civil Service Jobs</div>
+      </div>
+      <button class="icon-btn rail-close" id="railClose" aria-label="Close filters"><svg><use href="#i-x"/></svg></button>
+    </div>
+<!--slot types_heading-->
+      <h2>Type of role</h2>
+<!--slot sectors_heading-->
+      <h2>Grade <button class="linkish" id="clearSectors" hidden>clear</button></h2>
+<!--slot update_title-->
+      <h2 id="scrapeTitle">Update Civil Service Jobs</h2>
+<!--slot update_choices-->
+      <fieldset>
+        <legend>What to read</legend>
+        <label class="radio"><input type="radio" name="mode" data-opt="mode" value="new" checked><span><b>New jobs with their full advert</b>: reads every list page, then opens each job that has no advert saved yet.</span></label>
+        <label class="radio"><input type="radio" name="mode" data-opt="mode" value="listing"><span><b>List only</b>: titles, pay and closing dates. Much quicker.</span></label>
+        <p class="hint">After a long gap nearly everything is new: about 55 list pages, then one page per job (roughly an hour for 1,300 jobs, estimated).</p>
+        <div class="checks" id="scrapeTypes"></div>
+<!--slot update_row-->
+
+<!--slot update_delay-->
+          <label>Pause between requests <input type="number" data-opt="delay" value="1.5" min="1.5" max="10" step="0.5"> s</label>
+<!--slot update_note-->
+        <p class="hint">"Stop after" limits how many full adverts are opened. This update never removes stored jobs.</p>
+<!--slot update_footer-->
+      <p class="hint">A Chrome window opens. If the site shows its <b>Quick Check</b>, complete it in that window; the update waits for you.</p>
+<!--slot filter_labels-->
+  { key: "types", label: "Type of role", set: () => state.types, limit: 60, noun: "roles" },
+  { key: "sectors", label: "Grade", set: () => state.sectors, limit: 60, noun: "grades" },

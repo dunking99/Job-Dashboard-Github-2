@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview and Test Gym</title>
+<style>
+:root{--bg:oklch(0.972 0.014 285);--panel:oklch(0.995 0.004 285);--ink:oklch(0.25 0.04 285);--muted:oklch(0.45 0.04 285);--line:oklch(0.9 0.02 285);--line2:oklch(0.82 0.03 285);--accent:oklch(0.62 0.22 18);--accent-ink:oklch(0.99 0.01 18);--warm:oklch(0.55 0.19 40);--good:oklch(0.5 0.14 150);--bad:oklch(0.55 0.2 25);--soft:oklch(0.94 0.035 276);--amber:oklch(0.96 0.05 80);--shadow:0 1px 2px oklch(0.3 0.1 285 / .05),0 6px 18px oklch(0.3 0.1 285 / .06);--r:20px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage","Segoe UI",system-ui,sans-serif;line-height:1.2;margin:0 0 .5em;letter-spacing:-.02em;font-weight:700}
+h1{font-size:2rem}h2{font-size:1.35rem}h3{font-size:1.08rem}
+a{color:var(--accent)}
+#app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+@font-face{font-family:"Bricolage";src:url(/static/fonts/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/static/fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+/* sidebar: the same look as the Job Finder, Mission Control and Radar (the rail) */
+#nav{--rail:oklch(0.4 0.2 276);--rail-2:oklch(0.35 0.19 276);--rail-ink:oklch(0.97 0.02 280);--rail-ink-2:oklch(0.84 0.07 280);background:var(--rail);color:var(--rail-ink);padding:22px 14px 14px;position:sticky;top:0;height:calc(100vh - var(--jd-h));overflow:auto;display:flex;flex-direction:column;gap:2px;font-family:"Figtree","Segoe UI",system-ui,sans-serif}
+#nav .brand{display:flex;align-items:center;gap:11px;padding:0 6px 14px}
+#nav .brand-mark{display:grid;grid-template-columns:repeat(2,9px);gap:3px;flex:none}
+#nav .brand-mark i{display:block;width:9px;height:9px;border-radius:3px}
+#nav .brand-mark i:nth-child(1){background:oklch(0.82 0.17 85)}
+#nav .brand-mark i:nth-child(2){background:oklch(0.7 0.2 18)}
+#nav .brand-mark i:nth-child(3){background:oklch(0.78 0.15 190);grid-column:1 / 3;width:21px;height:6px}
+#nav .brand small{display:block;font:600 11px/1 "Figtree",system-ui,sans-serif;color:var(--rail-ink-2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+#nav .brand-name{display:block;font:700 18px/1.15 "Bricolage","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;color:#fff}
+#nav a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;padding:9px 10px;border-radius:10px;font-size:14px;font-weight:500}
+#nav a::before{content:"";width:9px;height:9px;border-radius:50%;background:oklch(0.62 0.03 280);flex:none}
+#nav a:hover{background:var(--rail-2)}
+#nav a.on{background:oklch(0.91 0.1 150);color:oklch(0.28 0.1 150);font-weight:600}
+#nav a.on::before{background:oklch(0.5 0.15 150)}
+#nav .sep{height:1px;background:oklch(0.5 0.15 276 / .5);margin:10px 6px}
+#aichip{margin-top:auto;font-size:13px;padding:12px 14px;border-radius:14px;background:var(--rail-2);color:var(--rail-ink-2);line-height:1.4}
+#aichip b{color:var(--rail-ink)}
+main{padding:30px 34px 60px;width:100%}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:18px}
+.card.tint{background:var(--soft)}.card.warn{background:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2>.card,.grid3>.card{margin-bottom:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.muted{color:var(--muted)}.small{font-size:.86rem}.big{font-size:2.3rem;font-family:"Bricolage","Segoe UI",system-ui,sans-serif;line-height:1;letter-spacing:-.02em}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.warm{background:var(--warm);color:#fff;border-color:var(--warm)}
+.btn.sm{padding:5px 13px;font-size:.88rem;border-radius:999px}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-width:100%}
+textarea{width:100%;min-height:150px;resize:vertical;line-height:1.5}
+input[type=text],input[type=date],input[type=time],input[type=search],input[type=number]{min-width:0}
+label{font-weight:600;font-size:.9rem;display:block;margin:10px 0 4px}
+label.inl{display:inline-flex;gap:6px;align-items:center;font-weight:500;margin:0}
+.chip{display:inline-block;padding:3px 11px;border-radius:99px;background:var(--soft);color:var(--accent);font-size:.82rem;font-weight:600;margin:2px 3px 2px 0;border:1px solid transparent}
+.chip.bad{background:var(--amber);color:var(--warm)}.chip.ai{background:oklch(0.94 0.04 300);color:oklch(0.42 0.18 300)}
+.chip.btn2{cursor:pointer}.chip.on{background:var(--accent);color:var(--accent-ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer;background:var(--panel);font-weight:600}
+.pill input{margin:0}.pill:has(input:checked){border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.bar.warm>i{background:var(--warm)}.bar.bad>i{background:var(--bad)}
+table.data{border-collapse:collapse;margin:8px 0;min-width:280px;max-width:100%}
+table.data th,table.data td{border:1px solid var(--line);padding:6px 12px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{background:var(--soft);font-size:.88rem}
+table.plain{width:100%;border-collapse:collapse}table.plain td,table.plain th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.qstem{white-space:pre-line;margin:0 0 12px}
+.qq{font-weight:650;margin:10px 0 12px;white-space:pre-line}
+.opt{display:flex;gap:12px;width:100%;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0;font:inherit;color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .l{font-weight:700;color:var(--muted);min-width:1.2em}
+.opt.correct{border-color:var(--good);background:oklch(0.5 0.14 150 / .12)}.opt.wrong{border-color:var(--bad);background:oklch(0.55 0.2 25 / .1)}.opt.picked{border-color:var(--accent);background:var(--soft)}
+.expl{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:12px}.expl p{margin:.35em 0}
+.timer{font:700 1.3rem ui-monospace,Menlo,Consolas,monospace}.timer.low{color:var(--bad)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}.tab{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;font:inherit;color:var(--ink)}.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chartwrap{overflow-x:auto;margin:8px 0}svg.chart text{fill:var(--ink);font:12px system-ui}svg.chart .ax{stroke:var(--line)}
+.check{display:flex;gap:8px;margin:4px 0}.check .m{font-weight:800;width:1.2em}.check.ok .m{color:var(--good)}.check.no .m{color:var(--warm)}
+.quote{border-left:4px solid var(--accent);padding:4px 12px;background:var(--soft);border-radius:0 10px 10px 0;font-size:.92rem;margin:4px 0}
+mark{background:#ffe08a;color:#2b2200;padding:0 2px;border-radius:3px}
+.advert{white-space:pre-wrap;max-height:340px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.92rem}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;display:none;z-index:50;max-width:90vw}
+#toast.bad{background:var(--bad);color:#fff}
+.stat{font:700 1.7rem "Bricolage","Segoe UI",system-ui,sans-serif}.hero{background:linear-gradient(135deg,oklch(0.4 0.2 276),oklch(0.35 0.19 276));color:#fff;border:0}.hero .muted{color:oklch(0.84 0.07 280)}.hero .btn{border-color:rgba(255,255,255,.35)}
+.hero .btn.primary{background:#fff;color:oklch(0.4 0.2 276);border-color:#fff}
+.rec{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.rec:last-child{border:0}
+.day{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:10px 0}.day.today{border-color:var(--accent)}
+.sheet{background:#fff;color:#111;border:1px solid #bbb;padding:22px 26px;border-radius:6px;font-size:13.5px;line-height:1.4}.sheet h2,.sheet h3{color:#111}.sheet h3{font-size:1rem;margin:12px 0 4px;border-bottom:1px solid #999}.sheet ul{margin:2px 0 6px 18px;padding:0}
+.sr{position:absolute;left:-9999px}
+@media (max-width:860px){#app{grid-template-columns:1fr}#nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px}#nav .brand,#aichip,#nav .sep{display:none}main{padding:18px 14px 50px}.grid2,.grid3{grid-template-columns:1fr}}
+@media print{#nav,.noprint,#toast{display:none!important}#app{display:block}main{padding:0;max-width:none}body{background:#fff}.card{box-shadow:none;border:0;padding:0}.sheet{border:0;padding:0}}
+</style>
+</head>
+<body>
+<style>
+:root{--jd-h:64px}
+.jd{height:var(--jd-h);box-sizing:border-box;display:flex;align-items:center;gap:28px;padding:0 20px 0 18px;background:#2b2199;color:#fff;font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:10;width:100%}
+.jd a{color:#fff;text-decoration:none}
+.jd .b{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.jd .k{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:26px;height:26px}
+.jd .k i{display:block;border-radius:4px}
+.jd .k i:nth-child(1){background:#ff5f8f}.jd .k i:nth-child(2){background:#ffc23c}.jd .k i:nth-child(3){background:#34d6c5;grid-column:span 2}
+.jd .n{font-size:17px;font-weight:700}
+.jd .ts{display:flex;align-items:center;gap:4px;flex:1;overflow-x:auto}
+.jd .t{color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;white-space:nowrap;font-weight:600}
+.jd a.t:hover{background:rgba(255,255,255,.1)}
+.jd .t.on{background:#3d33c4}
+.jd .a{display:flex;align-items:center;gap:10px;color:#e4e1ff;font-weight:500;white-space:nowrap}
+.jd .a select{font:600 14px system-ui,sans-serif;color:#1d1a4d;background:#fff;border:1px solid #cfcaf7;border-radius:999px;padding:8px 34px 8px 14px}
+</style>
+<div class="jd"><div class="b"><span class="k"><i></i><i></i><i></i></span><a class="n" href="http://127.0.0.1:7600/">Job Dashboard</a></div><div class="ts"><a class="t" href="http://127.0.0.1:7600/">Home</a><a class="t" href="http://127.0.0.1:7600/open/jobs">Jobs</a><a class="t" href="http://127.0.0.1:7600/open/graduate-radar">Graduate Radar</a><span class="t">Application Tracker</span><span class="t">CV Lab</span><a class="t on" href="http://127.0.0.1:7600/open/interview">Interview</a><a class="t" href="http://127.0.0.1:7600/open/companies">Companies</a><span class="t">Control Panel</span></div><label class="a">AI account <select aria-label="AI account"><option>#2 xavart-AGY</option></select></label></div>
+<div id="app">
+  <nav id="nav">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><small>Personal practice</small><span class="brand-name">Interview and Test Gym</span></div></div>
+    <a href="#/home" data-r="home">Today</a>
+    <a href="#/tests" data-r="tests">Online tests</a>
+    <a href="#/interview" data-r="interview">Interview questions</a>
+    <a href="#/mock" data-r="mock">Mock interview</a>
+    <a href="#/job" data-r="job">Practise for a job</a>
+    <a href="#/ac" data-r="ac">Assessment centre</a>
+    <div class="sep"></div>
+    <a href="#/examples" data-r="examples">My examples</a>
+    <a href="#/dates" data-r="dates">Interview dates</a>
+    <a href="#/progress" data-r="progress">Progress</a>
+    <a href="#/crib" data-r="crib">Crib sheet</a>
+    <a href="#/data" data-r="data">Data and settings</a>
+    <div id="aichip">AI: checking…</div>
+  </nav>
+  <main id="main"><p class="muted">Loading…</p></main>
+</div>
+<div id="toast"></div>
+<script src="/static/core.js"></script>
+<script src="/static/pages.js"></script>
+</body>
+</html>

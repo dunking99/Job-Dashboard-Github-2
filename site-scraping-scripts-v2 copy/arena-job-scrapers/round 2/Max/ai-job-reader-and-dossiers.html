@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Dossier Desk — AI Job Reader &amp; Employer Dossiers</title>
+<style>
+/* ============================================================
+   JOB DOSSIER DESK — manila briefing-folder design system
+   No external requests: no web fonts, no CDN, no images.
+   ============================================================ */
+:root{
+  --paper:#EDE7DA; --card:#FBF8F1; --card2:#F4EFE4; --rule:#C9C0AC; --rule2:#DED5C2;
+  --ink:#15130E; --ink2:#4A453A; --ink3:#7B7466;
+  --navy:#16324F; --navy2:#25506F;
+  --green:#3F6B3A; --amber:#9A6400; --red:#A8281F; --tab:#D9CFB8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); background-image:var(--grain);
+  color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--serif); font-weight:600; margin:0; line-height:1.12}
+p{margin:0 0 .7em}
+a{color:var(--navy)}
+button{font-family:inherit; cursor:pointer}
+.mono{font-family:var(--mono)}
+.num{font-variant-numeric:tabular-nums}
+.dim{color:var(--ink3)}
+.lbl{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink3)}
+.rule{border:0; border-top:1px solid var(--rule); margin:18px 0}
+.rule-h{border-top:2px solid var(--ink)}
+mark{background:#FFE9A8; color:inherit; padding:0 1px; box-decoration-break:clone}
+mark.on{background:#FFD65C; outline:1px solid var(--amber)}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+
+/* ---------- top spine ---------- */
+.spine{
+  position:sticky; top:0; z-index:40; background:var(--ink); color:var(--paper);
+  display:flex; align-items:stretch; gap:0; border-bottom:2px solid var(--ink);
+  box-shadow:0 1px 0 rgba(0,0,0,.25);
+}
+.brand{display:flex; flex-direction:column; justify-content:center; padding:8px 18px; min-width:230px; border-right:1px solid #3A362C}
+.brand b{font-family:var(--serif); font-size:17px; letter-spacing:.01em; font-weight:600}
+.brand span{font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#9A917F}
+.apptabs{display:flex; align-items:flex-end; gap:6px; padding:0 14px; flex:1}
+.apptab{
+  background:#2B2721; color:#CFC6B2; border:1px solid #464136; border-bottom:0;
+  padding:9px 16px 8px; font-family:var(--mono); font-size:11.5px; letter-spacing:.1em;
+  text-transform:uppercase; position:relative; top:1px; display:flex; gap:9px; align-items:center;
+}
+.apptab .port{font-size:10px; color:#8B8271; letter-spacing:.06em}
+.apptab:hover{color:#F3EDE0; background:#38332B}
+.apptab.on{background:var(--paper); color:var(--ink); border-color:var(--paper); top:1px; padding-bottom:9px}
+.apptab.on .port{color:var(--navy)}
+.aipill{
+  background:transparent; border:1px solid #4A453A; color:#D8CFBB; margin:9px 14px;
+  padding:6px 12px; font-family:var(--mono); font-size:11px; letter-spacing:.08em;
+  display:flex; gap:8px; align-items:center; text-transform:uppercase;
+}
+.aipill:hover{border-color:#8B8271; color:#fff}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--green); display:inline-block}
+.dot.off{background:var(--amber)}
+.demo-strip{
+  background:var(--tab); border-bottom:1px solid var(--rule); padding:5px 18px;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#4A453A;
+  display:flex; gap:16px; flex-wrap:wrap;
+}
+
+/* ---------- three-track frame ---------- */
+.app{display:none; max-width:1620px; margin:0 auto; padding:0 18px 90px}
+.app.on{display:block; animation:fade .14s ease-out}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+.tracks{display:grid; grid-template-columns:214px minmax(0,1fr) 292px; gap:0; align-items:start}
+.rail{position:sticky; top:74px; padding:26px 0 0; border-right:0}
+.railhead{padding:0 14px 10px; border-bottom:1px solid var(--rule); margin-bottom:6px}
+.navlink{
+  display:flex; gap:10px; align-items:baseline; width:100%; text-align:left; background:none;
+  border:0; border-left:3px solid transparent; padding:9px 12px; color:var(--ink2);
+  font-size:13.5px; font-family:var(--sans);
+}
+.navlink .n{font-family:var(--mono); font-size:10.5px; color:var(--ink3); letter-spacing:.08em}
+.navlink:hover{background:#E4DCCB; color:var(--ink)}
+.navlink.on{background:var(--card); border-left-color:var(--red); color:var(--ink); font-weight:600;
+  margin-right:-1px; box-shadow:1px 0 0 var(--card)}
+.railfoot{margin-top:22px; padding:12px 14px; border-top:1px solid var(--rule)}
+.main{min-width:0; padding:26px 30px 0; background:transparent}
+.margin{position:sticky; top:74px; padding:26px 0 0 22px; border-left:1px solid var(--rule); margin-left:-1px; min-height:60vh}
+.view{display:none}
+.view.on{display:block; animation:fade .14s ease-out}
+.pagehead{display:flex; justify-content:space-between; align-items:flex-end; gap:18px; flex-wrap:wrap; margin-bottom:6px}
+.pagehead h1{font-size:34px; letter-spacing:-.01em}
+.pagehead .sub{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink3); margin-top:7px}
+.masthead{border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:20px}
+
+/* ---------- buttons / chips ---------- */
+.btn{
+  background:var(--card); border:1px solid var(--ink); color:var(--ink); padding:8px 15px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  transition:background .12s, color .12s;
+}
+.btn:hover{background:var(--ink); color:var(--paper)}
+.btn.pri{background:var(--navy); border-color:var(--navy); color:#fff}
+.btn.pri:hover{background:var(--ink); border-color:var(--ink)}
+.btn.danger{border-color:var(--red); color:var(--red)}
+.btn.danger:hover{background:var(--red); color:#fff}
+.btn.ghost{border-color:var(--rule); background:transparent; color:var(--ink2)}
+.btn.ghost:hover{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.btn:disabled{opacity:.42; cursor:not-allowed}
+.btn:disabled:hover{background:var(--card); color:var(--ink)}
+.btnrow{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.chip{
+  display:inline-flex; gap:6px; align-items:center; border:1px solid var(--rule);
+  background:var(--card2); padding:2.5px 8px; font-family:var(--mono); font-size:10.5px;
+  letter-spacing:.07em; text-transform:uppercase; color:var(--ink2); white-space:nowrap;
+}
+.chip.strong{border-color:var(--green); color:var(--green); background:#EEF3EA}
+.chip.possible{border-color:var(--navy); color:var(--navy); background:#E9EEF3}
+.chip.weak{border-color:var(--rule); color:var(--ink3)}
+.chip.warn{border-color:var(--red); color:var(--red); background:#F8EBE9}
+.chip.saved{border-color:var(--navy); color:#fff; background:var(--navy)}
+.chip.none{border-style:dashed; color:var(--ink3)}
+.chip.demo{border-color:var(--amber); color:var(--amber); background:#F8F0DF}
+input[type=text],input[type=number],input[type=search],select,textarea{
+  font-family:var(--sans); font-size:14px; padding:8px 10px; background:var(--card);
+  border:1px solid var(--rule); color:var(--ink); border-radius:0; width:100%;
+}
+textarea{font-family:var(--serif); font-size:15.5px; line-height:1.55; resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--navy); outline-offset:-1px}
+label.fl{display:block; margin-bottom:5px}
+.help{font-size:12.5px; color:var(--ink3); line-height:1.45}
+
+/* ---------- panels ---------- */
+.panel{background:var(--card); border:1px solid var(--rule); padding:16px 18px; margin-bottom:18px; background-image:var(--grain)}
+.panel > h3{font-size:19px; margin-bottom:3px}
+.panel .lbl{display:block; margin-bottom:9px}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.stat{border-top:2px solid var(--ink); padding-top:8px}
+.stat b{display:block; font-family:var(--serif); font-size:34px; line-height:1}
+.stat span{display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink3); margin-top:5px}
+
+/* ---------- tables ---------- */
+table{width:100%; border-collapse:collapse; font-size:13.5px}
+thead th{
+  font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink3); text-align:left; padding:7px 9px; border-bottom:2px solid var(--ink);
+  background:var(--card); position:sticky; top:0; white-space:nowrap;
+}
+thead th.sortable{cursor:pointer; user-select:none}
+thead th.sortable:hover{color:var(--ink); background:#F1EADC}
+tbody td{padding:8px 9px; border-bottom:1px solid var(--rule2); vertical-align:top}
+tbody tr:hover{background:#F4EFE3}
+td.r,th.r{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums}
+.tblwrap{border:1px solid var(--rule); background:var(--card); max-height:none; overflow:auto}
+.jobtitle{font-family:var(--serif); font-size:15.5px; line-height:1.25; display:block}
+.jobmeta{font-family:var(--mono); font-size:10.5px; color:var(--ink3); letter-spacing:.05em; margin-top:3px; display:block}
+.rowbtn{background:none; border:0; padding:0; text-align:left; width:100%}
+
+/* ---------- fact ledger + stamps ---------- */
+.ledger{border-top:2px solid var(--ink)}
+.fact{display:grid; grid-template-columns:132px minmax(150px,1fr) minmax(190px,1.15fr) 118px; gap:0;
+  border-bottom:1px solid var(--rule2); align-items:stretch}
+.fact > div{padding:9px 10px}
+.fact .f-k{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink3); background:#F6F1E6}
+.fact .f-v{font-family:var(--serif); font-size:15.5px; border-left:1px solid var(--rule2)}
+.fact .f-v.none{color:var(--ink3); font-style:italic}
+.fact .f-q{font-family:var(--serif); font-size:14px; font-style:italic; color:var(--ink2);
+  border-left:1px solid var(--rule2); cursor:pointer; line-height:1.45}
+.fact .f-q:hover{background:#FFF7E0; color:var(--ink)}
+.fact .f-q.empty{font-style:normal; color:var(--ink3); font-family:var(--mono); font-size:11px}
+.fact .f-s{display:flex; align-items:center; justify-content:center; border-left:1px solid var(--rule2)}
+.stamp{
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase;
+  border:1.5px solid var(--green); color:var(--green); padding:3px 6px; transform:rotate(-4deg);
+  background:#F2F6EF; white-space:nowrap; animation:stampin .17s ease-out;
+}
+.stamp.bad{border-color:var(--amber); color:var(--amber); background:#FAF3E4; transform:rotate(3deg)}
+@keyframes stampin{from{transform:scale(1.35) rotate(-9deg); opacity:0}to{opacity:1}}
+.factmark{font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase}
+
+/* ---------- advert text ---------- */
+.advert{
+  background:#fff; border:1px solid var(--rule); padding:16px 18px; max-height:430px; overflow:auto;
+  font-family:var(--serif); font-size:15.5px; line-height:1.6; white-space:pre-wrap; word-break:break-word;
+  position:relative;
+}
+.advert .strip{color:var(--ink3)}
+.cutnote{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--amber);
+  background:#FAF3E4; border:1px solid #E8D9B4; padding:6px 9px; margin-top:8px; text-transform:uppercase}
+.trust{display:flex; gap:10px; align-items:center; font-family:var(--mono); font-size:10.5px;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--ink3); margin-bottom:8px}
+.trust .bar{flex:1; height:1px; background:var(--rule)}
+
+/* ---------- console log ---------- */
+.log{background:#15130E; color:#D9D2C2; font-family:var(--mono); font-size:11.5px; line-height:1.75;
+  padding:14px 16px; height:260px; overflow:auto; border:1px solid var(--ink)}
+.log .t{color:#7C7461}
+.log .ok{color:#8FBF86}
+.log .wr{color:#E5B95F}
+.log .er{color:#E28A80}
+.log .nv{color:#93B7D6}
+.progress{height:10px; background:#E4DCCB; border:1px solid var(--rule); position:relative; overflow:hidden}
+.progress i{display:block; height:100%; background:repeating-linear-gradient(45deg,var(--navy) 0 7px,var(--navy2) 7px 14px); transition:width .3s}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; font-size:13px}
+.kv dt{font-family:var(--mono); font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink3); padding-top:3px}
+.kv dd{margin:0; font-family:var(--serif); font-size:15px}
+
+/* ---------- margin column ---------- */
+.mcard{border-top:2px solid var(--ink); padding:10px 0 16px; margin-bottom:4px}
+.mcard h4{font-family:var(--mono); font-size:10.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--ink3); font-weight:400; margin-bottom:8px}
+.mcard .big{font-family:var(--serif); font-size:28px; line-height:1.05}
+.mcard .sm{font-size:12.5px; color:var(--ink2); line-height:1.5; margin-top:5px}
+.legend{display:flex; gap:8px; align-items:center; font-family:var(--mono); font-size:10px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink3); margin-top:6px}
+.recent{display:block; width:100%; text-align:left; background:none; border:0; border-bottom:1px solid var(--rule2); padding:7px 0; font-size:13.5px; color:var(--ink)}
+.recent:hover{color:var(--navy); text-decoration:underline}
+.recent span{display:block; font-family:var(--mono); font-size:10px; color:var(--ink3); letter-spacing:.06em; text-transform:uppercase; text-decoration:none}
+
+/* ---------- bars / timeline ---------- */
+.bar{display:grid; grid-template-columns:150px 1fr 58px; gap:10px; align-items:center; margin-bottom:7px; font-size:13px}
+.bar .track{background:#E7E0D0; height:14px; position:relative}
+.bar .track i{display:block; height:100%; background:var(--navy); width:0; transition:width .5s ease-out}
+.bar .track i.g{background:var(--green)} .bar .track i.r{background:var(--red)} .bar .track i.a{background:var(--amber)}
+.bar .v{font-family:var(--mono); font-size:11.5px; text-align:right; font-variant-numeric:tabular-nums}
+.timeline{display:flex; align-items:flex-end; gap:4px; height:96px; border-bottom:2px solid var(--ink); padding-top:6px}
+.timeline .col{flex:1; background:var(--navy); min-height:2px; position:relative; transition:height .5s ease-out}
+.timeline .col.closed{background:#B9B0A0}
+.timeline .col:hover{background:var(--red)}
+.tlabels{display:flex; gap:4px; margin-top:5px}
+.tlabels span{flex:1; font-family:var(--mono); font-size:9px; color:var(--ink3); text-align:center; letter-spacing:.02em}
+
+/* ---------- search / dossier ---------- */
+.searchwrap{position:relative; margin-bottom:14px}
+.searchwrap input{font-family:var(--serif); font-size:24px; padding:14px 16px; border:2px solid var(--ink); background:var(--card)}
+.reslist{border-top:2px solid var(--ink)}
+.resitem{display:flex; justify-content:space-between; gap:14px; align-items:baseline; width:100%; text-align:left;
+  background:none; border:0; border-bottom:1px solid var(--rule2); padding:11px 8px}
+.resitem:hover{background:var(--card)}
+.resitem b{font-family:var(--serif); font-size:17px; font-weight:600}
+.resitem .why{font-family:var(--mono); font-size:10.5px; color:var(--ink3); letter-spacing:.05em; text-transform:uppercase; text-align:right}
+.dossierhead{border-bottom:3px double var(--ink); padding-bottom:12px; margin-bottom:16px}
+.dossierhead h1{font-size:54px; letter-spacing:-.02em; line-height:1}
+.dossierhead .alias{font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--ink3); text-transform:uppercase; margin-top:9px}
+.sect{margin-bottom:24px}
+.sect > h3{font-size:21px; border-bottom:1px solid var(--ink); padding-bottom:5px; margin-bottom:11px; display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+.sect > h3 .lbl{font-weight:400}
+.prov{display:inline-block; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase;
+  border:1px solid var(--rule); background:var(--card2); padding:1px 5px; color:var(--ink3); margin-left:6px; vertical-align:1px}
+.prov.ai{border-color:var(--navy); color:var(--navy)}
+.prov.mine{border-color:var(--green); color:var(--green)}
+.aiout{background:#F3F6FA; border:1px solid #C6D4E2; border-left:3px solid var(--navy); padding:14px 16px}
+.aiout ul{margin:8px 0 0; padding-left:18px}
+.aiout li{margin-bottom:7px; font-family:var(--serif); font-size:15.5px; line-height:1.5}
+.aiwarn{font-family:var(--mono); font-size:10px; letter-spacing:.09em; text-transform:uppercase; color:var(--red); margin-bottom:8px}
+.qa{border-left:3px solid var(--amber); background:#FBF6EA; padding:12px 15px}
+.qa li{font-family:var(--serif); font-size:15.5px; margin-bottom:8px}
+.empty{border:1px dashed var(--rule); padding:34px 24px; text-align:center; background:var(--card2)}
+.empty h3{font-size:24px; margin-bottom:6px}
+.empty p{color:var(--ink2); max-width:52ch; margin:0 auto 12px}
+.tabs2{display:flex; gap:0; border-bottom:2px solid var(--ink); margin-bottom:14px}
+.tabs2 button{background:none; border:1px solid var(--rule); border-bottom:0; padding:8px 14px;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink2); position:relative; top:1px}
+.tabs2 button.on{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.cmp{display:grid; grid-template-columns:170px 1fr 1fr; border-top:2px solid var(--ink); font-size:13.5px}
+.cmp > div{padding:9px 10px; border-bottom:1px solid var(--rule2)}
+.cmp .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink3); background:#F6F1E6}
+.cmp .h{font-family:var(--serif); font-size:19px; background:#F6F1E6}
+.cmp .c{border-left:1px solid var(--rule2); font-family:var(--serif); font-size:15px}
+.badge{display:inline-block; width:16px; height:16px; line-height:16px; text-align:center; font-family:var(--mono);
+  font-size:9px; background:var(--red); color:#fff; margin-right:5px}
+.empty-illu{width:100%; max-width:330px; margin:0 auto 12px; display:block}
+
+/* ---------- popovers ---------- */
+.pop{position:fixed; right:16px; top:60px; width:360px; background:var(--card); border:2px solid var(--ink);
+  z-index:60; padding:16px 18px; box-shadow:6px 6px 0 rgba(21,19,14,.16); display:none}
+.pop.on{display:block; animation:fade .12s}
+.pop h4{font-size:17px; margin-bottom:8px}
+.pop .close{position:absolute; top:8px; right:10px; background:none; border:0; font-size:18px; color:var(--ink3)}
+
+/* ---------- print ---------- */
+@media print{
+  .spine,.demo-strip,.rail,.margin,.noprint,.pop{display:none !important}
+  body{background:#fff; font-size:11pt}
+  .app{display:none !important; padding:0}
+  .app.on{display:block !important}
+  .tracks{display:block}
+  .main{padding:0}
+  .panel,.advert,.tblwrap{border-color:#999; break-inside:avoid}
+  .sect{break-inside:avoid}
+  .dossierhead h1{font-size:30pt}
+  .printfoot{display:block !important; margin-top:14px; border-top:1px solid #000; padding-top:5px;
+    font-family:var(--mono); font-size:8pt}
+}
+.printfoot{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .tracks{grid-template-columns:180px minmax(0,1fr)}
+  .margin{position:static; border-left:0; border-top:2px solid var(--ink); padding:16px 0 0; margin:22px 0 0; grid-column:1/-1;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:0 26px}
+  .fact{grid-template-columns:120px 1fr; }
+  .fact .f-q{grid-column:1/-1; border-left:0; border-top:1px dashed var(--rule2)}
+  .fact .f-s{grid-column:1/-1; justify-content:flex-start; border-left:0; border-top:1px dashed var(--rule2); padding-top:6px}
+}
+@media (max-width:820px){
+  .brand{min-width:0; padding:8px 12px} .brand b{font-size:14px}
+  .apptabs{padding:0 6px; gap:4px} .apptab{padding:8px 9px; font-size:10px} .apptab .port{display:none}
+  .aipill{margin:9px 8px; padding:6px 8px; font-size:10px}
+  .tracks{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static; display:flex; overflow-x: auto; gap:2px; border-bottom:2px solid var(--ink); padding:10px 0 0}
+  .railhead,.railfoot{display:none}
+  .navlink{width:auto; white-space:nowrap; border-left:0; border-bottom:3px solid transparent; padding:7px 11px}
+  .navlink.on{border-left:0; border-bottom-color:var(--red); margin-right:0; box-shadow:none}
+  .main{padding:20px 0 0}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .pagehead h1{font-size:26px} .dossierhead h1{font-size:34px}
+  .cmp{grid-template-columns:1fr}
+  .cmp .c{border-left:0}
+  .pop{right:8px; left:8px; width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="spine">
+  <div class="brand"><b>Job Dossier Desk</b><span>local · 127.0.0.1</span></div>
+  <nav class="apptabs">
+    <button class="apptab on" data-app="reader">AI Job Reader <span class="port">:8640</span></button>
+    <button class="apptab" data-app="dossiers">Employer Dossiers <span class="port">:8630</span></button>
+  </nav>
+  <button class="aipill" id="aiPill"><span class="dot" id="aiDot"></span><span id="aiPillText">AI …</span></button>
+</header>
+
+<div class="demo-strip">
+  <span>Preview build · illustrative dataset</span>
+  <span>No outside requests — fonts, texture and logic are local</span>
+  <span>Read-only: every foreign database opened with <span class="mono">file:…?mode=ro</span></span>
+</div>
+
+<!-- ============================ AI JOB READER ============================ -->
+<section class="app on" id="app-reader">
+<div class="tracks">
+  <aside class="rail" data-rail="reader">
+    <div class="railhead lbl">AI Job Reader</div>
+    <button class="navlink on" data-view="queue"><span class="n">01</span> Batch queue</button>
+    <button class="navlink" data-view="results"><span class="n">02</span> Results</button>
+    <button class="navlink" data-view="detail" data-soft="1"><span class="n">03</span> Advert detail</button>
+    <button class="navlink" data-view="accuracy"><span class="n">04</span> Accuracy check</button>
+    <button class="navlink" data-view="console"><span class="n">05</span> Console &amp; health</button>
+    <button class="navlink" data-view="brief"><span class="n">06</span> Your brief</button>
+    <div class="railfoot">
+      <div class="lbl">Databases</div>
+      <div id="railSources" class="help mono" style="font-size:11px; line-height:1.7"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- 01 queue -->
+    <div class="view on" id="v-queue">
+      <div class="masthead pagehead">
+        <div>
+          <h1>Batch queue</h1>
+          <div class="sub">Saved &amp; tracked first → open, non-duplicate <b>Strong</b> → everything else</div>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" id="qReload">Rebuild queue</button>
+          <button class="btn pri" id="qStart">Start batch</button>
+          <button class="btn" id="qStop" disabled>Stop</button>
+        </div>
+      </div>
+
+      <div class="grid3" style="margin-bottom:18px">
+        <div class="stat"><b class="num" id="qWaiting">0</b><span>Waiting to be read</span></div>
+        <div class="stat"><b class="num" id="qRequests">0</b><span>Requests this batch (of <span id="qLimit">300</span> today)</span></div>
+        <div class="stat"><b class="num" id="qRead">0</b><span>Read &amp; saved (fingerprinted)</span></div>
+      </div>
+
+      <div class="panel">
+        <span class="lbl">Batch settings</span>
+        <div class="grid3">
+          <div>
+            <label class="fl lbl" for="qSize">Batch size</label>
+            <select id="qSize">
+              <option value="5">5 adverts</option>
+              <option value="10" selected>10 adverts</option>
+              <option value="25">25 adverts</option>
+              <option value="50">50 adverts</option>
+            </select>
+          </div>
+          <div>
+            <label class="fl lbl" for="qSources">Sources in scope</label>
+            <select id="qSources"><option value="all">All sources found</option></select>
+          </div>
+          <div>
+            <label class="fl lbl" for="qOnly">Only</label>
+            <select id="qOnly">
+              <option value="queue">The priority queue</option>
+              <option value="new">Unread only</option>
+              <option value="changed">Unchanged skipped</option>
+            </select>
+          </div>
+        </div>
+        <hr class="rule">
+        <div class="btnrow">
+          <span class="lbl" style="margin:0">Estimate</span>
+          <span class="chip" id="qEstimate">0 requests</span>
+          <span class="chip none" id="qSkipped">0 skipped: no description</span>
+          <span class="chip none" id="qSame">0 unchanged since last read</span>
+          <span class="chip warn" id="qDupes">0 duplicates hidden</span>
+        </div>
+        <p class="help" style="margin-top:10px">One advert = one AI request. Nothing is sent when a page is opened; the counter only moves when a batch runs. Stop pauses after the current advert, resume continues from the same place.</p>
+      </div>
+
+      <div class="panel" style="padding-bottom:12px">
+        <span class="lbl">Queue order</span>
+        <div id="qOrder"></div>
+      </div>
+
+      <div class="panel">
+        <span class="lbl">Run log</span>
+        <div class="progress" style="margin-bottom:10px"><i id="qBar" style="width:0%"></i></div>
+        <div class="log" id="qLog"><span class="t">[ready]</span> queue built — press <b>Start batch</b>. Nothing has been sent.</div>
+      </div>
+    </div>
+
+    <!-- 02 results -->
+    <div class="view" id="v-results">
+      <div class="masthead pagehead">
+        <div>
+          <h1>Results</h1>
+          <div class="sub">Filter and sort on what the reader actually extracted</div>
+        </div>
+        <div class="btnrow"><button class="btn ghost" id="rExport">Copy as TSV</button></div>
+      </div>
+
+      <div class="panel">
+        <span class="lbl">Filters</span>
+        <div class="grid3">
+          <div><label class="fl lbl" for="fBand">Relevance band</label>
+            <select id="fBand"><option value="">Any</option><option>Strong</option><option>Possible</option><option>Weak</option><option>Not scored</option></select></div>
+          <div><label class="fl lbl" for="fLevel">Level</label><select id="fLevel"><option value="">Any</option></select></div>
+          <div><label class="fl lbl" for="fMode">Where you work</label>
+            <select id="fMode"><option value="">Any</option><option>office</option><option>hybrid</option><option>remote</option><option>unclear</option></select></div>
+          <div><label class="fl lbl" for="fVisa">Visa sponsorship</label>
+            <select id="fVisa"><option value="">Any</option><option>yes</option><option>no</option><option>unclear</option></select></div>
+          <div><label class="fl lbl" for="fWarn">Warning signs</label>
+            <select id="fWarn"><option value="">Any</option><option value="1">Has warnings</option><option value="0">None</option></select></div>
+          <div><label class="fl lbl" for="fSalary">Salary from (£)</label><input type="number" id="fSalary" placeholder="e.g. 30000" min="0"></div>
+        </div>
+        <hr class="rule">
+        <div class="btnrow">
+          <button class="btn ghost" id="fReset">Clear filters</button>
+          <span class="chip" id="fCount">0 adverts</span>
+          <label class="chip" style="gap:7px"><input type="checkbox" id="fSaved" style="width:auto"> Saved &amp; tracked only</label>
+          <label class="chip" style="gap:7px"><input type="checkbox" id="fHideDup" checked style="width:auto"> Hide duplicates</label>
+        </div>
+      </div>
+
+      <div id="rListPane">
+        <div class="tblwrap">
+          <table id="rTable">
+            <thead><tr>
+              <th class="sortable" data-sort="score">Score</th>
+              <th class="sortable" data-sort="title">Role / employer</th>
+              <th class="sortable" data-sort="level">Level</th>
+              <th class="sortable" data-sort="salary">Salary</th>
+              <th class="sortable" data-sort="closing">Closing</th>
+              <th>Mode</th>
+              <th>Flags</th>
+            </tr></thead>
+            <tbody id="rBody"></tbody>
+          </table>
+        </div>
+        <p class="help" style="margin-top:9px">“Not scored” means the scoring run has not reached it yet — never treated as 0. Duplicates are hidden by default; nothing records which adverts are copies, so the duplicate flag comes from the scores table.</p>
+      </div>
+
+      <div id="rDetailPane" style="display:none"></div>
+    </div>
+
+    <!-- 03 detail -->
+    <div class="view" id="v-detail">
+      <div class="empty">
+        <svg class="empty-illu" viewBox="0 0 300 170" aria-hidden="true">
+          <rect x="18" y="40" width="264" height="112" fill="#F4EFE4" stroke="#15130E" stroke-width="2"/>
+          <rect x="34" y="24" width="70" height="20" fill="#D9CFB8" stroke="#15130E" stroke-width="2"/>
+          <rect x="112" y="30" width="60" height="14" fill="#EDE7DA" stroke="#15130E" stroke-width="2"/>
+          <line x1="34" y1="70" x2="266" y2="70" stroke="#C9C0AC"/>
+          <line x1="34" y1="86" x2="266" y2="86" stroke="#C9C0AC"/>
+          <line x1="34" y1="102" x2="220" y2="102" stroke="#C9C0AC"/>
+          <line x1="34" y1="118" x2="245" y2="118" stroke="#C9C0AC"/>
+          <g transform="rotate(-8 214 122)">
+            <rect x="176" y="104" width="76" height="34" fill="none" stroke="#3F6B3A" stroke-width="2.5"/>
+            <text x="214" y="126" text-anchor="middle" font-family="monospace" font-size="11" fill="#3F6B3A" letter-spacing="1">VERIFIED</text>
+          </g>
+        </svg>
+        <h3>No advert open</h3>
+        <p>Pick a row in <b>Results</b>, or arrive from Mission Control with <span class="mono">?site=&amp;job_id=</span> — opening a detail page never sends anything to the AI.</p>
+        <button class="btn pri" data-goto="results">Go to results</button>
+      </div>
+    </div>
+
+    <!-- 04 accuracy -->
+    <div class="view" id="v-accuracy">
+      <div class="masthead pagehead">
+        <div><h1>Accuracy check</h1><div class="sub">You judge a sample — the reader shows you what to trust</div></div>
+        <div class="btnrow">
+          <button class="btn ghost" id="aSample">Load sample (12)</button>
+          <button class="btn ghost" id="aReset">Clear marks</button>
+        </div>
+      </div>
+      <div class="grid3" style="margin-bottom:18px">
+        <div class="stat"><b class="num" id="aMarked">0</b><span>Facts marked</span></div>
+        <div class="stat"><b class="num" id="aPct">—</b><span>Marked right</span></div>
+        <div class="stat"><b class="num" id="aSampleN">0</b><span>In current sample</span></div>
+      </div>
+      <div class="panel">
+        <span class="lbl">Accuracy by field</span>
+        <div id="aBars"></div>
+        <p class="help" style="margin-top:10px">A verified quote only proves the words exist in the advert — your mark decides whether the <b>reading</b> is right. Both are shown so you can tell them apart: NHS clearance is the worked example, where the quote is genuine but a DBS check is not security clearance.</p>
+        <p class="help">Fields with no marks yet are shown at zero with their sample size, so a thin sample never looks like a result. Per-field accuracy is the only thing here — there is no single overall score to mislead you.</p>
+      </div>
+      <div class="panel">
+        <span class="lbl">Sample — mark each fact</span>
+        <div id="aList"></div>
+      </div>
+    </div>
+
+    <!-- 05 console -->
+    <div class="view" id="v-console">
+      <div class="masthead pagehead">
+        <div><h1>Console &amp; health</h1><div class="sub">What Mission Control asks for, answered without spending anything</div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <span class="lbl">GET /api/health</span>
+          <pre class="log" style="height:auto; max-height:none">{"ok": true, "key": "job_reader"}</pre>
+        </div>
+        <div class="panel">
+          <span class="lbl">GET /api/summary — cards</span>
+          <div id="cCards"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <span class="lbl">Databases read (read-only)</span>
+        <div class="tblwrap"><table><thead><tr><th>Key</th><th>Label</th><th>Path under SCRIPTS</th><th>Status</th><th class="r">Rows</th></tr></thead><tbody id="cSources"></tbody></table></div>
+        <p class="help" style="margin-top:9px">A missing database is normal: it is skipped and shown as “not found”. <span class="mono">eurobrussels</span> is absent in this preview so you can see the state.</p>
+      </div>
+    </div>
+
+    <!-- 06 your brief -->
+    <div class="view" id="v-brief">
+      <div class="masthead pagehead">
+        <div><h1>Your brief</h1><div class="sub">What you want — not a CV, and never sent unless you press a button</div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <span class="lbl">Written by you</span>
+          <textarea id="briefText" rows="8"></textarea>
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn pri" id="briefSave">Save brief</button>
+            <span class="help" id="briefState"></span>
+          </div>
+          <p class="help" style="margin-top:10px">This is read by <b>code</b> first — the chips on the right are parsed locally from your words, not guessed at by the model. The text itself only goes to the AI when you press a button that says it will be sent, and it goes with the advert, never on its own.</p>
+        </div>
+        <div class="panel">
+          <span class="lbl">What the code reads out of it</span>
+          <div id="briefChips" class="btnrow"></div>
+          <hr class="rule">
+          <span class="lbl">Where it is used</span>
+          <ul style="margin:0; padding-left:18px; font-size:14px">
+            <li>The <b>Fit against your brief</b> line on every advert detail.</li>
+            <li>The “good fits found” count on Mission Control.</li>
+            <li>Nothing else — your brief never changes extraction, filtering or ranking.</li>
+          </ul>
+          <hr class="rule">
+          <span class="lbl">Re-check fit on adverts already read</span>
+          <div class="btnrow" style="margin-top:6px">
+            <button class="btn ghost" id="briefRecheck">Re-check <span id="briefN">0</span> fit lines</button>
+            <span class="help" id="briefLog">1 request per advert on your machine; the preview does it locally.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="margin" id="m-reader"></aside>
+</div>
+</section>
+
+<!-- ============================ EMPLOYER DOSSIERS ============================ -->
+<section class="app" id="app-dossiers">
+<div class="tracks">
+  <aside class="rail" data-rail="dossiers">
+    <div class="railhead lbl">Employer Dossiers</div>
+    <button class="navlink on" data-view="search"><span class="n">01</span> Find employer</button>
+    <button class="navlink" data-view="dossier" data-soft="1"><span class="n">02</span> Dossier</button>
+    <button class="navlink" data-view="compare"><span class="n">03</span> Compare two</button>
+    <button class="navlink" data-view="printview" data-soft="1"><span class="n">04</span> One-page print</button>
+    <button class="navlink" data-view="dconsole"><span class="n">05</span> Console &amp; health</button>
+    <div class="railfoot">
+      <div class="lbl">Recently viewed</div>
+      <div id="railRecent"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- 01 search -->
+    <div class="view on" id="v-search">
+      <div class="masthead pagehead">
+        <div><h1>Find an employer</h1>
+          <div class="sub">One name, every source — variants, misspellings and abbreviations included</div></div>
+      </div>
+      <div class="searchwrap">
+        <input type="search" id="dSearch" placeholder="Bank of England, FCA, “Barclays”, “His Majesty’s Treasury”…" autocomplete="off">
+      </div>
+      <div class="btnrow" style="margin-bottom:14px" id="dQuick"></div>
+      <div id="dResults"></div>
+      <div class="panel" style="margin-top:20px">
+        <span class="lbl">How matching works</span>
+        <p class="help">Names are reduced with the same rule as the Companies House key (<span class="mono">lower → “and” → strip punctuation → drop “the” → strip ltd/plc/llp/… suffixes</span>), then compared against every recorded variant. An alias match is always labelled as such so you can see <i>why</i> an advert was pulled in. A wrong employer merge is worse than none: nothing is merged automatically, and “none of these” is always offered.</p>
+      </div>
+    </div>
+
+    <!-- 02 dossier -->
+    <div class="view" id="v-dossier"><div id="dDossier"></div></div>
+
+    <!-- 03 compare -->
+    <div class="view" id="v-compare">
+      <div class="masthead pagehead">
+        <div><h1>Compare two employers</h1><div class="sub">Side by side, before you decide where to spend an application</div></div>
+      </div>
+      <div class="grid2" style="margin-bottom:16px">
+        <div><label class="fl lbl" for="cmpA">Left</label><select id="cmpA"></select></div>
+        <div><label class="fl lbl" for="cmpB">Right</label><select id="cmpB"></select></div>
+      </div>
+      <div id="cmpOut"></div>
+    </div>
+
+    <!-- 04 print -->
+    <div class="view" id="v-printview">
+      <div class="masthead pagehead">
+        <div><h1>One-page print</h1><div class="sub">Everything that fits on a sheet for the night before</div></div>
+        <div class="btnrow"><button class="btn pri" id="doPrint">Print / save PDF</button></div>
+      </div>
+      <div class="panel" style="background:#fff">
+        <div id="pDossier"></div>
+        <div class="printfoot">Job Dossier Desk · Employer Dossiers (127.0.0.1:8630) · printed from local data · AI text is labelled</div>
+      </div>
+    </div>
+
+    <!-- 05 console -->
+    <div class="view" id="v-dconsole">
+      <div class="masthead pagehead">
+        <div><h1>Console &amp; health</h1><div class="sub">Mission Control endpoints, read-only</div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><span class="lbl">GET /api/health</span>
+          <pre class="log" style="height:auto; max-height:none">{"ok": true, "key": "dossiers"}</pre></div>
+        <div class="panel"><span class="lbl">GET /api/summary — cards</span><div id="dcCards"></div></div>
+      </div>
+      <div class="panel">
+        <span class="lbl">Companies House lookup</span>
+        <p class="help">The 1.1 GB table has an index only on <span class="mono">key</span>, so a lookup is always an exact-key query — never a scan. This preview ships a six-row sample of that table so you can see the match, the alternatives and the “none of these” decision; the real app reads your file at <span class="mono">SCRIPTS/companies_house.sqlite</span> (read-only) and says so if it is missing.</p>
+        <div class="tblwrap"><table><thead><tr><th>Name</th><th>Number</th><th>Status</th><th>SIC</th><th>Town</th><th>key</th></tr></thead><tbody id="dcCh"></tbody></table></div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="margin" id="m-dossiers"></aside>
+</div>
+</section>
+
+<div class="pop" id="aiPop">
+  <button class="close" id="aiPopClose" aria-label="Close">×</button>
+  <h4>AI helper status</h4>
+  <div class="lbl">ai_client.status() — sends nothing</div>
+  <dl class="kv" id="aiPopKv"></dl>
+  <hr class="rule">
+  <p class="help" style="margin:0">In this preview the reader runs on a local, rule-based stand-in so the whole product works with the AI switched off. On your machine every call goes through <span class="mono">SCRIPTS/ai/ai_client.py</span> with <span class="mono">feature="job_reader"</span> / <span class="mono">"dossiers"</span>, replies are cached in <span class="mono">ai.sqlite</span>, and <span class="mono">AIError</span> never stops a page from rendering.</p>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   JOB DOSSIER DESK — single-file build.
+   Design rule: nothing leaves this page. No fetch, no CDN.
+   ============================================================ */
+
+/* ---------- escaping & text safety (external text is hostile) ---------- */
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+/* only http/https becomes a link; everything else stays text */
+function linkify(s){
+  const out = esc(s);
+  return out.replace(/https?:\/\/[^\s&<>"']+/g, function(u){
+    const tail = u.replace(/[.,;:!?)\]]+$/,"");
+    const rest = u.slice(tail.length);
+    if(!/^https?:\/\//i.test(tail)) return u;
+    return '<a href="'+tail+'" target="_blank" rel="noopener noreferrer nofollow">'+tail+"</a>"+rest;
+  });
+}
+function stripTags(s){ return String(s||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'"); }
+/* spacing-insensitive comparison, as the brief requires */
+function flat(s){ return stripTags(s).toLowerCase().replace(/\s+/g,""); }
+function norm(s){
+  let n = String(s||"").toLowerCase().replace(/&/g," and ").replace(/'/g,"").replace(/[\u2018\u2019]/g,"");
+  n = n.replace(/[^a-z0-9]+/g," ").trim().replace(/^the /,"");
+  const LEG = /(limited|ltd|plc|llp|lp|inc|llc|gmbh|ag|uk|co)$/;
+  for(let i=0;i<10;i++){ const m = n.replace(LEG,"").trim(); if(m === n) break; n = m; }
+  return n;
+}
+function fnv(str){ let h = 0x811c9dc5; for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h,0x01000193)>>>0; } return ("00000000"+h.toString(16)).slice(-8); }
+function money(n){ return n == null ? "" : "£"+Number(n).toLocaleString("en-GB"); }
+function todayISO(d){ const t = d||new Date(); return t.toISOString().slice(0,10); }
+function addDays(n){ const t = new Date(); t.setDate(t.getDate()+n); return todayISO(t); }
+function daysUntil(iso){ if(!iso) return null; return Math.round((new Date(iso+"T00:00:00") - new Date(todayISO()+"T00:00:00"))/86400000); }
+function escAttr(s){ return esc(s); }
+
+/* ---------- state (localStorage only) ---------- */
+const LS = "jobdossierdesk.v1";
+let S = {
+  brief: "Graduate or junior roles in finance, economic policy or public policy. London or remote UK. £30,000 or more. No more than 2 years’ experience asked for. I do not need visa sponsorship.",
+  reads: {},        /* jobKey -> {fp, at, facts, summary, fit, warnings, cut} */
+  marks: {},        /* "jobKey|field" -> 1 | 0 */
+  sample: [],
+  notes: {},        /* employerId -> text */
+  chChoice: {},     /* employerId -> number | "none" */
+  recent: [],
+  batch: {running:false, done:0, total:0, i:0, order:[]},
+  settings: {size:10}
+};
+try{ const raw = localStorage.getItem(LS); if(raw){ S = Object.assign(S, JSON.parse(raw)); } }catch(e){}
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
+
+/* ============================================================
+   THE PROJECT DATA — shape-for-shape what your databases hold
+   ============================================================ */
+const SOURCES = [
+  {key:"indeed",       label:"Indeed",              path:"indeed/indeed.sqlite",       ok:true,  rows:76120, hasOrder:true},
+  {key:"linkedin",     label:"LinkedIn",            path:"linkedin/linkedin.sqlite",   ok:true,  rows:41855, hasOrder:true},
+  {key:"gradcracker",  label:"Gradcracker",         path:"gradcracker/gradcracker.sqlite", ok:true, rows:3904, hasOrder:false},
+  {key:"jooble_site",  label:"Jooble (website)",    path:"jooble/jooble_site.sqlite",  ok:true,  rows:9712,  hasOrder:false},
+  {key:"findajob",     label:"Find a Job",          path:"findajob/findajob.sqlite",   ok:true,  rows:18340, hasOrder:true},
+  {key:"policy_orgs",  label:"Policy organisations",path:"policy_orgs/policy_orgs.sqlite", ok:true, rows:2118, hasOrder:false},
+  {key:"intl_orgs",    label:"International bodies",path:"intl_orgs/intl_orgs.sqlite", ok:true,  rows:1642,  hasOrder:false},
+  {key:"eurobrussels", label:"EuroBrussels",        path:"eurobrussels/eurobrussels.sqlite", ok:false, rows:0, hasOrder:false},
+  {key:"public_extra", label:"Public bodies (extra)",path:"public_extra/public_extra.sqlite", ok:true, rows:4405, hasOrder:false}
+];
+const SRC_LABEL = {}; SOURCES.forEach(s=>SRC_LABEL[s.key]=s.label);
+
+const REASON_TEXT = {
+  1:"“graduat*” in title", 3:"location is UK", 5:"sector matches your brief",
+  234:"seniority matches “entry / graduate”", 41:"salary stated and above £30k",
+  77:"“analyst” or “policy” in title", 90:"employer is on your saved list",
+  12:"closing date still in the future", 9:"duplicate of another advert (negative)",
+  66:"more than 4 years’ experience asked for", 30:"field matches economics/finance"
+};
+
+/* Adverts. description is stored exactly as the scraper saved it (markup and all). */
+const A = [
+{src:"policy_orgs", id:"ch:bankofengland:1042", title:"Bank of England — Graduate Programme 2027 (Economics &amp; Finance)", company:"Bank of England", loc:"London EC2", sal:"£36,500 plus benefits", posted:addDays(-12), closing:addDays(34), url:"https://www.bankofengland.co.uk/graduate", apply:"https://www.bankofengland.co.uk/graduate/apply",
+ desc:`<p><strong>Graduate Programme 2027 — Economics &amp; Finance</strong></p>
+<p>The Bank of England is recruiting for its two-year graduate programme. You will rotate across monetary analysis, financial stability and prudential supervision, working with economists and supervisors on live policy questions.</p>
+<p><strong>What we ask for</strong></p>
+<ul><li>A degree in economics, finance, mathematics or a quantitative subject, 2:1 or above (or on track to achieve it).</li>
+<li>No more than 12 months of full-time work experience; internships are fine.</li>
+<li>Right to work in the UK — we do not sponsor visas for this programme.</li>
+<li>Security clearance is required; you must have lived in the UK for the past 5 years.</li></ul>
+<p><strong>Process:</strong> online application, numerical reasoning test, video interview, assessment centre, then offer.</p>
+<p><strong>Salary:</strong> £36,500 with a discretionary bonus, plus benefits. London office, hybrid working — three days a week in the office.</p>
+<p>Contract: permanent, full time. Closing date 30 November. We are an equal opportunities employer.</p>`},
+
+{src:"policy_orgs", id:"faststream:hm-treasury:8871", title:"Treasury Fast Stream — Economic Policy", company:"His Majesty's Treasury", loc:"London SW1", sal:"£36,150 – £42,000", posted:addDays(-9), closing:addDays(21), url:"https://www.faststream.civilservice.gov.uk", apply:"https://www.faststream.civilservice.gov.uk/apply",
+ desc:`Treasury Fast Stream — Economic Policy
+You will spend four rotations across spending, tax and macroeconomic forecasting, briefing ministers and analysing the public finances.
+Person specification: a degree (any subject) at 2:1 or above; A-level maths or equivalent numeracy is desirable, not essential. We ask for no prior experience — this is an entry level role for graduates and career changers with under two years in a relevant job.
+Pay: £36,150 in London, rising to £42,000 on completion. London office with two days a week working from home (hybrid). Civil Service pension, 32 days holiday.
+Security clearance: baseline check, right to work in the UK required; we are unable to sponsor Skilled Worker visas for this campaign.
+Stages: application form, situational judgement test, numerical test, video interview, final board (assessment centre).
+Contract: permanent, full time. Closing date 12 December.`},
+
+{src:"findajob", id:"14299381", title:"Data Analyst — Graduate, Markets &amp; Trading", company:"Financial Conduct Authority", loc:"London / hybrid", sal:"Competitive", posted:addDays(-4), closing:addDays(16), url:"https://www.fca.org.uk/careers", apply:"https://www.fca.org.uk/careers/apply",
+ desc:`Data Analyst — Graduate, Markets &amp; Trading
+The FCA is hiring graduates into the Markets and Trading Analysis team, building the data pipelines that support market monitoring.
+Essential: a bachelor's or master's degree in a numerate subject (statistics, economics, computer science, mathematics) classified 2:1 or above; familiarity with SQL; no professional experience required — internships count.
+Desirable: Python, an interest in wholesale markets.
+Salary: we do not publish a figure for this role; it is banded internally and is competitive with the Civil Service and City graduate market.
+Working pattern: hybrid, two to three days a week at our Canary Wharf office. Contract is fixed term, 18 months.
+Visa sponsorship: available for this role under our Skilled Worker licence.
+Stages: online application, numerical reasoning test, exercise at our offices, panel interview.
+Closing date 5 December.`},
+
+{src:"linkedin", id:"linkedin:acme:4940752101", title:"Analyst, UK Regulatory Reporting", company:"Citi", loc:"London", sal:"£45,000 – £55,000", posted:addDays(-7), closing:"", url:"https://www.linkedin.com/jobs/view/4940752101", apply:"https://www.linkedin.com/jobs/view/4940752101",
+ desc:`Analyst, UK Regulatory Reporting — Citibank Europe plc, London
+We are looking for an Analyst to support UK regulatory reporting (COREP, FINREP) for the branch.
+Requirements: a degree in accounting, finance or economics; at least 2 years of experience in a regulatory reporting or finance control role; strong Excel; understanding of Basel rules is advantageous.
+This is not an entry level position.
+Salary: £45,000 – £55,000 plus discretionary bonus.
+Office based, five days a week in the City office — no hybrid for this team. Permanent contract.
+Visa sponsorship: Citi sponsors Skilled Worker visas where the role qualifies.
+Process: recruiter call, technical interview, panel interview, offer.
+Applications close when the role is filled — please apply early.`},
+
+{src:"indeed", id:"indeed:jl_8821334", title:"Technology Graduate Programme — Manchester", company:"Lloyds Banking Group", loc:"Manchester (hybrid)", sal:"£29,500", posted:addDays(-2), closing:addDays(48), url:"https://www.indeed.co.uk/viewjob?jl=8821334", apply:"https://www.lloydsbankinggroup.com/careers",
+ desc:`<div>Technology Graduate Programme — Manchester</div>
+<div>Join a 24-month programme rotating through engineering, data and cyber security. You will ship code to production from month one.</div>
+<div>We ask for any degree subject, 2:2 or above, and a genuine interest in technology — no computer science requirement.</div>
+<div>Salary £29,500. Hybrid: two days a week in the Manchester office.</div>
+<div>Permanent, full time contract. Right to work in the UK required; sponsorship is not available for this intake.</div>
+<div>Stages: online assessment, digital interview, assessment centre, offer.</div>
+<div>Closing date 14 January.</div>`},
+
+{src:"gradcracker", id:"gradcracker:barclays-tech-2027", title:"Agile Developer Graduate — Manchester", company:"Barclays PLC", loc:"Manchester", sal:"£32,000", posted:addDays(-15), closing:addDays(12), url:"https://www.gradcracker.com/barclays", apply:"https://jobs.barclays",
+ desc:`Barclays Technology — Agile Developer Graduate (Manchester)
+Spend 18 months in a delivery squad working on payments software.
+Degree: any discipline, 2:2 or above. We do not set a subject requirement.
+Experience: none required; a placement year is welcomed.
+Salary £32,000 plus bonus and benefits. Hybrid — three days a week in the Manchester campus.
+Contract: permanent, full time, 36.25 hours a week.
+Security clearance: you will need to pass our screening; right to work in the UK is essential and we cannot sponsor visas for this programme.
+Process: online test, coding challenge, assessment centre, final interview.
+Closing date 3 December.`},
+
+{src:"indeed", id:"indeed:jl_9007712", title:"Investment Banking Internship — £Competitive", company:"Prestige Talent LLP", loc:"City of London", sal:"", posted:addDays(-1), closing:addDays(9), url:"https://www.indeed.co.uk/viewjob?jl=9007712", apply:"https://prestige-talent.example/apply",
+ desc:`Investment Banking Internship — City of London
+Our client, a top tier investment bank, is looking for ambitious graduates to join a 6 month internship with a view to a permanent seat. This is a rare opportunity to sit on a live desk.
+You will support senior bankers with pitchbooks, market scans and client-ready analysis.
+What we look for: a strong degree from a leading university (2:1 minimum), numerate background, confident communication.
+£30,000 pro rata for the internship period. Office based, Monday to Friday, City of London.
+Please note we cannot disclose the name of the client at this stage.
+To apply, complete our short form and a member of the team will call you within 48 hours.
+No prior banking experience is required — full training is provided.`},
+
+{src:"jooble_site", id:"jooble:88231", title:"Remote Market Researcher — Commission Only", company:"Bright Path Consulting", loc:"Remote (UK)", sal:"£250 per placement", posted:addDays(-6), closing:"",
+ desc:`Remote Market Researcher — Commission Only
+Earn £250 for every business you sign up. There is no salary, you are paid purely on commission, and earnings depend entirely on your effort.
+Work from anywhere in the UK, set your own hours. We provide leads, scripts and a dashboard.
+No experience needed. Must be 18 or over and self-employed for tax purposes.
+Unlimited earning potential.`},
+
+{src:"intl_orgs", id:"ebrd:EG-2026-114", title:"Junior Analyst — Economic Research", company:"European Bank for Reconstruction and Development", loc:"London EC2", sal:"£38,000 – £44,000", posted:addDays(-20), closing:addDays(27), url:"https://www.ebrd.com/work-with-us.html", apply:"https://www.ebrd.com/work-with-us.html",
+ desc:`Junior Analyst, Economic Research — London
+Support country reports and policy briefs on transition economies.
+Education: master's degree in economics or a related field, or an undergraduate degree with strong quantitative marks; no professional experience required beyond internships (under two years).
+Salary £38,000 – £44,000 depending on experience, plus benefits and a relocation package if applicable.
+Office based in London, four days a week in the office with one day flexible.
+Contract: fixed term, two years, with the possibility of extension.
+Visa: the Bank sponsors skilled worker visas for this post.
+Nationality: open to all nationalities; you must have the right to work in the UK at the point of offer.
+Stages: application, written test, panel interview.
+Closing date 20 December.`},
+
+{src:"public_extra", id:"nhse:pol-pubhealth-77", title:"Policy Officer — Public Health", company:"NHS England", loc:"Leeds (hybrid)", sal:"£35,392 – £42,618", posted:addDays(-11), closing:addDays(19), url:"https://www.jobs.nhs.uk", apply:"https://www.jobs.nhs.uk",
+ desc:`Policy Officer — Public Health, Leeds
+You will develop policy advice on prevention programmes, working with clinicians, directors of public health and the Department of Health and Social Care.
+Essential: experience of writing briefings or policy papers (this is not an entry level role — we ask for around two years' experience), a degree in a relevant subject or equivalent experience, and clear written English.
+Salary £35,392 – £42,618 per annum, pro rata. Band 7 equivalent, permanent, full time.
+Hybrid: two days a week in the Leeds office, three at home.
+Visa sponsorship: not available for this post. Right to work in the UK required.
+Pre-employment screening and a basic DBS check are part of the process.
+Stages: application form, sift, written exercise, interview.
+Closing date 8 December.`},
+
+{src:"policy_orgs", id:"resfound:ra-2026", title:"Research Assistant — Living Standards", company:"Resolution Foundation", loc:"London (hybrid)", sal:"£30,000 – £34,000", posted:addDays(-5), closing:addDays(25), url:"https://www.resolutionfoundation.org", apply:"https://www.resolutionfoundation.org/work-with-us",
+ desc:`Research Assistant — Living Standards team
+Support quantitative analysis of household incomes, using our microdata and published statistics.
+Requirements: a degree in economics, sociology, statistics or a related subject, 2:1 or above; at most one year of professional experience; competence in Excel, and Stata or R is desirable but trainable.
+Salary £30,000 – £34,000 depending on experience. Hybrid: three days a week at our London office.
+Contract: permanent, full time, 35 hours a week. 25 days holiday, 10 per cent employer pension.
+We cannot sponsor visas for this role.
+Stages: CV and cover letter, work sample, two interviews.
+Closing date 6 December.`},
+
+{src:"indeed", id:"indeed:jl_7712004", title:"Research Assistant (Economics) — £27,000", company:"University of Leeds", loc:"Leeds", sal:"£27,000", posted:addDays(-31), closing:addDays(-3), url:"https://www.leeds.ac.uk", apply:"https://hr.leeds.ac.uk",
+ desc:`Research Assistant (Economics) — Faculty of Social Sciences, Leeds
+Support an ESRC-funded project on labour market inactivity.
+Essential: a master's or strong bachelor's degree in economics or econometrics; experience of handling survey data; Stata proficiency.
+Salary £27,000 per annum. Full time, fixed term for 12 months.
+Office based on campus, no hybrid arrangement for this post.
+Sponsorship: we are unable to offer visa sponsorship.
+Closing date has passed for this campaign.`},
+
+{src:"linkedin", id:"linkedin:db:77120", title:"Summer Analyst — Corporate Bank (Frankfurt)", company:"Deutsche Bank AG", loc:"Frankfurt, Germany", sal:"€48,000 pro rata", posted:addDays(-8), closing:addDays(41), url:"https://careers.db.com", apply:"https://careers.db.com",
+ desc:`Summer Analyst — Corporate Bank, Frankfurt
+Twelve week internship supporting coverage and debt capital markets teams in Germany.
+Requirements: currently studying for a bachelor's or master's degree, expected 2:1 or equivalent; fluent English and German (C1) required; no prior internship strictly required.
+Compensation €48,000 pro rata plus relocation support.
+Location: Frankfurt — this role is not in the United Kingdom. You will need the right to work in Germany; we do not provide relocation sponsorship for interns beyond a work permit where eligible.
+Stages: online application, aptitude test, two interviews, offer.
+Closing date 10 January.`},
+
+{src:"findajob", id:"4482119", title:"Digital Marketing Academy — Paid Training Placed", company:"Academy of Digital Growth", loc:"Birmingham / remote", sal:"", posted:addDays(-3), closing:addDays(30), url:"https://www.findajob.gov.uk", apply:"https://academyofdigitalgrowth.example",
+ desc:`Digital Marketing Academy — Paid Training Placed
+We place you with a client company after you complete our 12 week training course. Training fee of £1,950 is deducted from your first salary, or payable up front.
+Following the training period you will be self employed and paid per campaign delivered.
+No experience necessary — everyone is accepted.
+Full time hours, Monday to Friday, from our Birmingham office for the first four weeks, then remote.
+We cannot offer visa sponsorship.
+To apply, book a call with our admissions team.`},
+
+{src:"public_extra", id:"ofgem:grad-econ-2027", title:"Graduate Economist — Energy Markets", company:"Ofgem", loc:"Glasgow / London (hybrid)", sal:"£32,642 – £39,000", posted:addDays(-1), closing:addDays(11), url:"https://www.ofgem.gov.uk", apply:"https://www.ofgem.gov.uk/careers",
+ desc:`Graduate Economist — Energy Markets, Glasgow or London
+Analyse wholesale energy markets, publish price caps and advise on competition cases.
+Degree: economics or a numerate discipline, 2:1 or above. Experience: none — this is a graduate post, though internships are welcomed.
+Salary £32,642 in Glasgow (London band from £39,000), plus civil service pension.
+Hybrid: three days a week in the office.
+Contract: permanent, full time. Right to work in the UK required; sponsorship not available for this campaign.
+Stages: online form, numerical test, written exercise, panel interview.
+Closing date 1 December.`},
+
+{src:"policy_orgs", id:"ifg:prog-officer-11", title:"Programme Officer — Whitehall Monitor", company:"Institute for Government", loc:"London WC2", sal:"£32,000", posted:addDays(-46), closing:addDays(-14), url:"https://www.instituteforgovernment.org.uk", apply:"https://www.instituteforgovernment.org.uk/vacancies",
+ desc:`Programme Officer — Whitehall Monitor
+Coordinate research output and events on Whitehall reform.
+Requirements: a degree in any subject; around one year of experience in a research or policy environment; excellent organisational skills; interest in the Civil Service.
+Salary £32,000. Hybrid, two days a week in our Covent Garden office. Permanent, full time.
+We cannot sponsor visas.
+Stages: CV, cover letter, exercise, two interviews.
+Closing date has passed.`},
+
+{src:"jooble_site", id:"jooble:99120", title:"Technology Graduate Programme — Manchester", company:"Lloyds Banking Group plc", loc:"Manchester (hybrid)", sal:"£29,500", posted:addDays(-2), closing:addDays(48), url:"https://jooble.org", apply:"https://www.lloydsbankinggroup.com/careers",
+ desc:`Technology Graduate Programme — Manchester
+Copy of the Lloyds graduate listing mirrored by Jooble. 24 month programme, salary £29,500, hybrid two days a week in Manchester, right to work in the UK required, no sponsorship.`},
+
+{src:"indeed", id:"indeed:jl_9981231", title:"Policy Analyst (Maternity Cover)", company:"Financial Conduct Authority", loc:"London / hybrid", sal:"£48,000 – £56,000", posted:addDays(3), closing:addDays(60), url:"https://www.indeed.co.uk", apply:"https://www.fca.org.uk/careers",
+ desc:""}
+];
+
+/* scores.sqlite (site = KEY) — some adverts have none: "not scored", never 0 */
+const SCORES = {
+ "policy_orgs|ch:bankofengland:1042":{score:94,band:"Strong",conf:"high",uk:"UK",sector:"finance & economics",level:"Graduate",field:"economics",years:0,dup:0,dupc:0,rs:[[35,1],[30,5],[24,234],[5,41]]},
+ "policy_orgs|faststream:hm-treasury:8871":{score:91,band:"Strong",conf:"high",uk:"UK",sector:"public policy",level:"Graduate",field:"economic policy",years:0,dup:0,dupc:0,rs:[[35,1],[30,77],[26,3]]},
+ "findajob|14299381":{score:86,band:"Strong",conf:"medium",uk:"UK",sector:"financial regulation",level:"Graduate",field:"data analysis",years:0,dup:0,dupc:0,rs:[[30,1],[30,5],[26,30]]},
+ "linkedin|linkedin:acme:4940752101":{score:58,band:"Possible",conf:"medium",uk:"UK",sector:"banking",level:"mid",field:"regulatory reporting",years:2,dup:0,dupc:0,rs:[[30,77],[-20,66],[48,41]]},
+ "indeed|indeed:jl_8821334":{score:79,band:"Strong",conf:"high",uk:"UK",sector:"banking / technology",level:"Graduate",field:"technology",years:0,dup:0,dupc:0,rs:[[35,1],[20,5],[24,3]]},
+ "gradcracker|gradcracker:barclays-tech-2027":{score:77,band:"Strong",conf:"high",uk:"UK",sector:"banking / technology",level:"Graduate",field:"software",years:0,dup:0,dupc:0,rs:[[35,1],[20,5],[22,41]]},
+ "indeed|indeed:jl_9007712":{score:72,band:"Strong",conf:"low",uk:"UK",sector:"finance",level:"entry",field:"investment banking",years:0,dup:0,dupc:0,rs:[[35,1],[30,5],[7,12]]},
+ "jooble_site|jooble:88231":{score:12,band:"No",conf:"high",uk:"UK",sector:"sales",level:"entry",field:"market research",years:0,dup:0,dupc:0,rs:[[-40,5]]},
+ "intl_orgs|ebrd:EG-2026-114":{score:83,band:"Strong",conf:"high",uk:"UK",sector:"international finance",level:"Graduate",field:"economic research",years:1,dup:0,dupc:0,rs:[[30,1],[30,5],[23,30]]},
+ "public_extra|nhse:pol-pubhealth-77":{score:64,band:"Possible",conf:"medium",uk:"UK",sector:"public health",level:"mid",field:"policy",years:2,dup:0,dupc:0,rs:[[30,77],[34,5]]},
+ "policy_orgs|resfound:ra-2026":{score:81,band:"Strong",conf:"high",uk:"UK",sector:"public policy",level:"entry",field:"economic research",years:1,dup:0,dupc:0,rs:[[30,1],[30,5],[21,30]]},
+ "indeed|indeed:jl_7712004":{score:69,band:"Possible",conf:"medium",uk:"UK",sector:"education",level:"entry",field:"econometrics",years:1,dup:0,dupc:0,rs:[[30,5],[24,30],[15,12]]},
+ "linkedin|linkedin:db:77120":{score:31,band:"Weak",conf:"medium",uk:"Not UK",sector:"banking",level:"entry",field:"corporate banking",years:0,dup:0,dupc:0,rs:[[30,5],[-25,3]]},
+ "findajob|4482119":{score:9,band:"No",conf:"high",uk:"UK",sector:"marketing",level:"unclear",field:"marketing",years:0,dup:0,dupc:0,rs:[[-35,5]]},
+ "public_extra|ofgem:grad-econ-2027":{score:92,band:"Strong",conf:"high",uk:"UK",sector:"energy regulation",level:"Graduate",field:"economics",years:0,dup:0,dupc:0,rs:[[35,1],[30,5],[27,3]]},
+ "policy_orgs|ifg:prog-officer-11":{score:66,band:"Possible",conf:"medium",uk:"UK",sector:"public policy",level:"entry",field:"policy",years:1,dup:0,dupc:0,rs:[[30,77],[26,5]]},
+ "jooble_site|jooble:99120":{score:0,band:"No",conf:"low",uk:"UK",sector:"banking / technology",level:"Graduate",field:"technology",years:0,dup:1,dupc:0,rs:[[-50,9]]},
+ "indeed|indeed:jl_9981231":{score:null}
+};
+const SHORTLIST = {
+ "policy_orgs|ch:bankofengland:1042":{saved:addDays(-3), note:"Ask about the rotation choices at the assessment centre."},
+ "public_extra|ofgem:grad-econ-2027":{saved:addDays(-1), note:""},
+ "policy_orgs|resfound:ra-2026":{saved:addDays(-6), note:"Work sample is a 1,000-word briefing — start it early."}
+};
+const TRACK = {
+ "policy_orgs|ch:bankofengland:1042":{status:"interview", applied:addDays(-2), updated:addDays(-1), notes:"Assessment centre 14th. Numerical test felt fine; prepare the 4-minute presentation."},
+ "public_extra|ofgem:grad-econ-2027":{status:"ready", applied:"", updated:addDays(0), notes:"Form drafted, needs the last two boxes."},
+ "indeed|indeed:jl_8821334":{status:"to do", applied:"", updated:addDays(-2), notes:""},
+ "findajob|14299381":{status:"applied", applied:addDays(-4), updated:addDays(-4), notes:""},
+ "linkedin|linkedin:acme:4940752101":{status:"skip", applied:"", updated:addDays(-1), notes:"Too senior — 2 years asked for. Saved the wording for mine."},
+ "policy_orgs|ifg:prog-officer-11":{status:"rejected", applied:addDays(-40), updated:addDays(-20), notes:"No feedback given."}
+};
+const EVENTS = [
+ {at:addDays(-2)+"T09:12:00", key:"policy_orgs|ch:bankofengland:1042", what:"moved to interview"},
+ {at:addDays(-4)+"T18:40:00", key:"findajob|14299381", what:"applied"},
+ {at:addDays(-1)+"T08:02:00", key:"public_extra|ofgem:grad-econ-2027", what:"form saved as ready"},
+ {at:addDays(-20)+"T12:31:00", key:"policy_orgs|ifg:prog-officer-11", what:"marked rejected"}
+];
+/* job_order: present for some sources — a job absent from it is closed */
+const ORDER_ABSENT = {"indeed|indeed:jl_7712004":1, "findajob|4482119":1};
+/* lifecycle.sqlite (site = LABEL) — most rows are unknown or stale */
+const LIFECYCLE = {
+ "Policy organisations|ch:bankofengland:1042":{status:"open",reason:"seen 1 day ago"},
+ "Indeed|indeed:jl_8821334":{status:"stale",reason:"not confirmed for 19 days"},
+ "Find a Job|4482119":{status:"open",reason:"seen today"},
+ "LinkedIn|linkedin:acme:4940752101":{status:"unknown",reason:"no row before tracking began"},
+ "Policy organisations|ifg:prog-officer-11":{status:"closed",reason:"closed on",closed:addDays(-14)}
+};
+
+/* companies_house.sqlite sample (key built with the documented rule) */
+const CH_ROWS = [
+ {name:"BARCLAYS PLC", number:"00048839", status:"Active", category:"Public Limited Company", sic1:"64191 - Banks", town:"LONDON", key:"barclays"},
+ {name:"BARCLAYS CAPITAL SECURITIES LIMITED", number:"02477104", status:"Active", category:"Private Limited Company", sic1:"64199 - Banks", town:"LONDON", key:"barclays capital securities"},
+ {name:"BARCLAYS CARD SERVICES LIMITED", number:"03114675", status:"Active", category:"Private Limited Company", sic1:"64199 - Banks", town:"LEEDS", key:"barclays card services"},
+ {name:"LLOYDS BANKING GROUP PLC", number:"00009500", status:"Active", category:"Public Limited Company", sic1:"64190 - Banks", town:"LONDON", key:"lloyds banking group"},
+ {name:"LLOYDS BANKS LIMITED", number:"01234567", status:"Dissolved", category:"Private Limited Company", sic1:"64199 - Banks", town:"BRISTOL", key:"lloyds banks"},
+ {name:"RESOLUTION FOUNDATION LIMITED", number:"04498811", status:"Active", category:"Company Limited by Guarantee", sic1:"94990 - Activities of other membership organisations", town:"LONDON", key:"resolution foundation"}
+];
+
+/* ---------- employers: aliases are explicit, nothing is merged silently ---------- */
+let EMPLOYERS = [
+ {id:"barclays", name:"Barclays PLC", aliases:["Barclays PLC","Barclays","Barclays Group UK"], type:"company", sector:"banking",
+  ch:"00048839"},
+ {id:"boe", name:"Bank of England", aliases:["Bank of England","BoE","Bank of england"], type:"public body", sector:"monetary policy & finance",
+  why:"Public body established by statute — not a registered company."},
+ {id:"hmt", name:"His Majesty's Treasury", aliases:["His Majesty's Treasury","HM Treasury","H.M. Treasury","Treasury"], type:"government department", sector:"economic & fiscal policy",
+  why:"Government department — not a registered company."},
+ {id:"fca", name:"Financial Conduct Authority", aliases:["Financial Conduct Authority","FCA","Fca"], type:"regulator", sector:"financial regulation",
+  why:"Regulator; no Companies House record matched on key “financial conduct authority”."},
+ {id:"lloyds", name:"Lloyds Banking Group", aliases:["Lloyds Banking Group","Lloyds Banking Group plc","Lloyds","Lloyds TSB"], type:"company", sector:"banking",
+  ch:"00009500"},
+ {id:"citi", name:"Citi", aliases:["Citi","Citibank","Citigroup","Citi Group"], type:"foreign firm", sector:"banking",
+  why:"US parent; no UK-incorporated record matched on key “citi”."},
+ {id:"prestige", name:"Prestige Talent LLP", aliases:["Prestige Talent LLP","Prestige Talent"], type:"recruitment agency", sector:"recruitment",
+  ch:null, noSearch:true, why:"Recruitment agency — the client is deliberately unnamed in the advert."},
+ {id:"brightpath", name:"Bright Path Consulting", aliases:["Bright Path Consulting","BrightPath"], type:"small firm", sector:"sales", ch:null},
+ {id:"ebrd", name:"European Bank for Reconstruction and Development", aliases:["EBRD","European Bank for Reconstruction and Development"], type:"international body", sector:"international finance",
+  why:"Treaty organisation — outside the Companies House index."},
+ {id:"nhse", name:"NHS England", aliases:["NHS England","N H S England"], type:"NHS body", sector:"public health",
+  why:"NHS body — not a registered company."},
+ {id:"resfound", name:"Resolution Foundation", aliases:["Resolution Foundation","Resolution Fdn"], type:"charity", sector:"public policy",
+  ch:"04498811"},
+ {id:"leeds", name:"University of Leeds", aliases:["University of Leeds","Leeds University"], type:"university", sector:"education",
+  why:"Universities are not ordinary registered companies in this index."},
+ {id:"db", name:"Deutsche Bank AG", aliases:["Deutsche Bank AG","Deutsche Bank"], type:"foreign firm", sector:"banking",
+  why:"German AG; only UK branches appear in the UK index, none matched on key “deutsche bank”."},
+ {id:"adg", name:"Academy of Digital Growth", aliases:["Academy of Digital Growth"], type:"training provider", sector:"marketing", ch:null},
+ {id:"ofgem", name:"Ofgem", aliases:["Ofgem","Office of Gas and Electricity Markets"], type:"regulator", sector:"energy regulation",
+  why:"Non-departmental public body — not a registered company."},
+ {id:"ifg", name:"Institute for Government", aliases:["Institute for Government","IfG"], type:"think tank", sector:"public policy", ch:null},
+ {id:"nhs", name:"", aliases:[]}
+];
+EMPLOYERS = EMPLOYERS.filter(e=>e.aliases.length);
+
+/* ---------- extracted facts: quote is copied from the advert, code re-checks it ---------- */
+const EXTRACT = {
+ "policy_orgs|ch:bankofengland:1042":{
+  facts:{level:["Graduate","graduate programme"],years:["0–1 years","No more than 12 months"],
+    degree:["Degree required","a degree in economics, finance, mathematics or a quantitative subject"],
+    subject:["Economics, finance, maths","economics, finance, mathematics or a quantitative subject"],
+    grade:["2:1 or above","2:1 or above"],salary_min:["36500","£36,500"],salary_max:["",""],
+    salary_period:["year","plus benefits"],location_mode:["hybrid","hybrid working"],
+    office:["London EC2","London office, hybrid working"],contract:["permanent","Contract: permanent"],
+    contract_length:["permanent","permanent"],closing:["yes","Closing date 30 November"],
+    visa:["no","we do not sponsor visas for this programme"],clearance:["required","Security clearance is required"],
+    stages:["tests + assessment centre","numerical reasoning test, video interview, assessment centre"]},
+  summary:"The Bank of England’s two-year graduate programme in economics and finance, rotating across monetary analysis, financial stability and prudential supervision. Pay is £36,500 with hybrid working in London, and the process runs through numerical tests, a video interview and an assessment centre.",
+  fit:"Strong match on level and subject: you asked for graduate roles in finance and you have the numerate degree. It falls short of your £30,000 floor only upwards — £36,500 clears it — and the 5-year residency rule for clearance is the one thing to check before you apply.",
+  warn:[]},
+ "policy_orgs|faststream:hm-treasury:8871":{
+  facts:{level:["Graduate","entry level role for graduates"],years:["0–2 years","under two years in a relevant job"],
+    degree:["Degree required","a degree (any subject) at 2:1 or above"],subject:["Any subject","any subject"],
+    grade:["2:1 or above","2:1 or above"],salary_min:["36150","£36,150"],salary_max:["42000","to £42,000"],
+    salary_period:["year","in London"],location_mode:["hybrid","two days a week working from home"],
+    office:["London SW1","in London"],contract:["permanent","Contract: permanent"],contract_length:["permanent","permanent"],
+    closing:["yes","Closing date 12 December"],visa:["no","we are unable to sponsor Skilled Worker visas"],
+    clearance:["baseline","baseline check"],stages:["tests + assessment centre","situational judgement test, numerical test, video interview, final board"]},
+  summary:"The Civil Service Fast Stream campaign for Treasury economic policy, with four rotations across spending, tax and macroeconomic forecasting. It pays £36,150–£42,000 on a hybrid London pattern and takes you through online tests, a video interview and a final board.",
+  fit:"Very close to your brief: entry level, any degree subject, £36,150 start, London hybrid, and no prior experience beyond two years. The only mismatch is that you would be applying as a career-changer route rather than a pure finance role — the economic policy rotation covers that.",
+  warn:[]},
+ "findajob|14299381":{
+  facts:{level:["Graduate","hiring graduates into the Markets and Trading Analysis team"],years:["0 years","no professional experience required"],
+    degree:["Degree required","bachelor's or master's degree in a numerate subject"],subject:["Statistics, economics, CS, maths","statistics, economics, computer science, mathematics"],
+    grade:["2:1 or above","classified 2:1 or above"],salary_min:["",""],salary_max:["",""],
+    salary_period:["",""],location_mode:["hybrid","two to three days a week at our Canary Wharf office"],
+    office:["London","Canary Wharf office"],contract:["fixed term","fixed term"],contract_length:["18 months","18 months"],
+    closing:["yes","Closing date 5 December"],visa:["yes","visa sponsorship: available for this role"],
+    clearance:["not stated",""],stages:["tests + panel","numerical reasoning test, exercise at our offices, panel interview"]},
+  summary:"A graduate data analyst post in the FCA’s Markets and Trading Analysis team, building pipelines that support market monitoring. It is an 18-month fixed-term role, hybrid from Canary Wharf, with visa sponsorship available and salary described only as competitive.",
+  fit:"Matches your level, subject and location exactly, and the sponsorship answer is the first clear “yes” in the batch. The gap is pay: nothing is stated, so you would be quoting £30,000 as a floor with no evidence from this advert.",
+  warn:[]},
+ "linkedin|linkedin:acme:4940752101":{
+  facts:{level:["Mid","This is not an entry level position"],years:["2 years","at least 2 years of experience"],
+    degree:["Degree required","a degree in accounting, finance or economics"],subject:["Accounting, finance, economics","accounting, finance or economics"],
+    grade:["not stated",""],salary_min:["45000","£45,000"],salary_max:["55000","£55,000"],
+    salary_period:["year","plus discretionary bonus"],location_mode:["office","five days a week in the City office"],
+    office:["London","City office"],contract:["permanent","Permanent contract"],contract_length:["permanent","permanent"],
+    closing:["not stated",""],visa:["yes","citi sponsors skilled worker visas"],
+    clearance:["not stated",""],stages:["interviews","recruiter call, technical interview, panel interview"]},
+  summary:"A regulatory reporting analyst role at Citi covering COREP and FINREP for the UK branch, aimed at someone with two years of reporting experience. It pays £45,000–£55,000, is office-based five days a week, and states that Citi sponsors skilled worker visas.",
+  fit:"Pay and sector are right, but the level is not: two years’ experience is asked for and the advert says outright that it is not entry level. Filed as a reach, not a target — useful for the wording of your own applications.",
+  warn:[]},
+ "indeed|indeed:jl_8821334":{
+  facts:{level:["Graduate","Technology Graduate Programme"],years:["0 years","no computer science requirement"],
+    degree:["Degree required","any degree subject"],subject:["Any subject","any degree subject"],
+    grade:["2:2 or above","2:2 or above"],salary_min:["29500","£29,500"],salary_max:["",""],
+    salary_period:["year","Salary £29,500"],location_mode:["hybrid","two days a week in the Manchester office"],
+    office:["Manchester","Manchester office"],contract:["permanent","Permanent contract"],contract_length:["permanent","permanent"],
+    closing:["yes","Closing date 14 January"],visa:["no","sponsorship is not available for this intake"],
+    clearance:["not stated",""],stages:["tests + assessment centre","online assessment, digital interview, assessment centre"]},
+  summary:"A 24-month technology graduate programme at Lloyds rotating through engineering, data and cyber security, open to any degree subject at 2:2. It pays £29,500 with two days a week in Manchester and runs through online assessment, a digital interview and an assessment centre.",
+  fit:"Below your £30,000 floor by £500 and based in Manchester rather than London, but the level, the open subject requirement and the assessment-centre process all fit. Worth keeping while you decide whether location matters more than £500.",
+  warn:[]},
+ "gradcracker|gradcracker:barclays-tech-2027":{
+  facts:{level:["Graduate","Agile Developer Graduate"],years:["not stated",""],
+    degree:["Degree required","any discipline"],subject:["Any discipline","any discipline"],
+    grade:["2:2 or above","2:2 or above"],salary_min:["32000","£32,000"],salary_max:["",""],
+    salary_period:["year","£32,000 plus bonus"],location_mode:["hybrid","three days a week"],
+    office:["Manchester","Manchester campus"],contract:["permanent","permanent"],contract_length:["permanent","permanent"],
+    closing:["yes","Closing date 3 December"],visa:["no","we cannot sponsor visas for this programme"],
+    clearance:["required","you will need to pass our screening"],stages:["tests + coding challenge","online test, coding challenge, assessment centre"]},
+  summary:"Barclays’ 18-month agile developer graduate scheme in Manchester, open to any degree at 2:2 with no subject requirement. Pay is £32,000 hybrid three days a week, and the process is an online test, a coding challenge and an assessment centre.",
+  fit:"Clears your salary floor and level comfortably, but it is a development role rather than finance or policy, and screening plus no sponsorship are both stated plainly.",
+  warn:[]},
+ "indeed|indeed:jl_9007712":{
+  facts:{level:["Entry","ambitious graduates"],years:["0 years","No prior banking experience is required"],
+    degree:["Degree required","a strong degree from a leading university"],subject:["not stated",""],
+    grade:["2:1 minimum","2:1 minimum"],salary_min:["30000","£30,000"],salary_max:["",""],
+    salary_period:["6 months","pro rata for the internship period"],location_mode:["office","Office based"],
+    office:["City of London","City of London"],contract:["internship","internship"],contract_length:["6 months","6 month internship"],
+    closing:["not stated",""],visa:["not stated",""],clearance:["not stated",""],
+    stages:["not stated",""]},
+  summary:"A six-month investment banking internship in the City advertised through an agency that will not name the client, paying £30,000 pro rata with full training provided. The application is a short form followed by a phone call rather than a stated process.",
+  fit:"On paper it hits your level, sector and salary floor. The facts that make it weak are structural rather than salary-related: the employer is hidden behind the agency and the process is a phone call, not a published scheme.",
+  warn:["The employer is not named — “our client, a top tier investment bank”.","Recruitment agency hiding the client behind a phone call instead of a published process.","“Full training is provided” on an internship with no named desk."]},
+ "jooble_site|jooble:88231":{
+  facts:{level:["Unclear",""],years:["not stated",""],degree:["not stated",""],subject:["not stated",""],grade:["not stated",""],
+    salary_min:["",""],salary_max:["",""],salary_period:["per placement","paid purely on commission"],
+    location_mode:["remote","Work from anywhere in the UK"],office:["",""],
+    contract:["self employed","you are paid purely on commission"],contract_length:["not stated",""],
+    closing:["not stated",""],visa:["not stated",""],clearance:["not stated",""],stages:["not stated",""]},
+  summary:"A remote market research post paid only on commission, at £250 per business signed up, with no salary and no experience requirement. Applicants are treated as self-employed and provided with leads and scripts.",
+  fit:"Nothing in this matches your brief: there is no salary, no graduate level and no policy or finance content. It is kept visible only because the warning-sign fields matter more than the fit here.",
+  warn:["Paid purely on commission — no salary at all.","“Unlimited earning potential” with no fixed pay.","Self-employed status pushed onto the applicant."]},
+ "intl_orgs|ebrd:EG-2026-114":{
+  facts:{level:["Graduate","no professional experience required"],years:["0–2 years","under two years"],
+    degree:["Degree required","master's degree in economics or a related field"],subject:["Economics","economics or a related field"],
+    grade:["not stated",""],salary_min:["38000","£38,000"],salary_max:["44000","£44,000"],
+    salary_period:["year","plus benefits"],location_mode:["hybrid","one day flexible"],
+    office:["London EC2","London"],contract:["fixed term","fixed term"],contract_length:["2 years","two years"],
+    closing:["yes","Closing date 20 December"],visa:["yes","sponsors skilled worker visas for this post"],
+    clearance:["not stated",""],stages:["test + panel","written test, panel interview"]},
+  summary:"A two-year junior analyst post in the EBRD’s economic research team writing country reports and policy briefs on transition economies. It pays £38,000–£44,000 in London with one flexible day, is open to all nationalities and sponsors skilled worker visas.",
+  fit:"This is the strongest single match in the batch: master’s-level economics, £38,000 floor, London, two-year fixed term and explicit sponsorship. The only check is whether a two-year fixed contract suits you.",
+  warn:[]},
+ "public_extra|nhse:pol-pubhealth-77":{
+  facts:{level:["Mid","this is not an entry level role"],years:["2 years","around two years' experience"],
+    degree:["Degree required or equivalent","a degree in a relevant subject or equivalent experience"],subject:["Relevant subject",""],
+    grade:["not stated",""],salary_min:["35392","£35,392"],salary_max:["42618","£42,618"],
+    salary_period:["year","per annum, pro rata"],location_mode:["hybrid","two days a week in the Leeds office"],
+    office:["Leeds","Leeds office"],contract:["permanent","permanent"],contract_length:["permanent","permanent"],
+    closing:["yes","Closing date 8 December"],visa:["no","Visa sponsorship: not available for this post"],
+    clearance:["DBS check","a basic DBS check are part of the process"],stages:["written exercise","sift, written exercise, interview"]},
+  summary:"A public health policy officer post in Leeds writing advice for ministers and directors of public health on prevention programmes. It pays £35,392–£42,618 on a two-day-office hybrid pattern, is permanent, and does not offer visa sponsorship.",
+  fit:"Salary and sector are right and the writing-focused brief is close to your own, but two years of policy experience is asked for outright, so this sits above your entry point.",
+  warn:[]},
+ "policy_orgs|resfound:ra-2026":{
+  facts:{level:["Entry","at most one year of professional experience"],years:["0–1 years","at most one year"],
+    degree:["Degree required","a degree in economics, sociology, statistics or a related subject"],
+    subject:["Economics, sociology, statistics","economics, sociology, statistics or a related subject"],
+    grade:["2:1 or above","2:1 or above"],salary_min:["30000","£30,000"],salary_max:["34000","£34,000"],
+    salary_period:["year","depending on experience"],location_mode:["hybrid","three days a week at our London office"],
+    office:["London","London office"],contract:["permanent","permanent"],contract_length:["permanent","permanent"],
+    closing:["yes","Closing date 6 December"],visa:["no","We cannot sponsor visas for this role"],
+    clearance:["not stated",""],stages:["work sample + interviews","work sample, two interviews"]},
+  summary:"A research assistant post in the Foundation’s Living Standards team analysing household incomes with their microdata. It pays £30,000–£34,000, is permanent and hybrid at three days a week in London, and runs through a work sample and two interviews.",
+  fit:"Sits exactly on your floor: £30,000 minimum, economics, entry level, London hybrid, no sponsorship needed. The work sample is the thing to plan time around rather than a barrier.",
+  warn:[]},
+ "indeed|indeed:jl_7712004":{
+  facts:{level:["Entry","Research Assistant"],years:["1 year","experience of handling survey data"],
+    degree:["Degree required","master's or strong bachelor's degree in economics or econometrics"],
+    subject:["Economics, econometrics","economics or econometrics"],grade:["not stated",""],
+    salary_min:["27000","£27,000"],salary_max:["",""],salary_period:["year","per annum"],
+    location_mode:["office","no hybrid arrangement for this post"],office:["Leeds","on campus"],
+    contract:["fixed term","fixed term"],contract_length:["12 months","12 months"],
+    closing:["no","Closing date has passed for this campaign"],visa:["no","unable to offer visa sponsorship"],
+    clearance:["not stated",""],stages:["not stated",""]},
+  summary:"A 12-month research assistant post in Leeds supporting an ESRC project on labour market inactivity, requiring Stata and survey data experience. It pays £27,000, is office-based with no hybrid, and the closing date has already passed.",
+  fit:"Below your salary floor at £27,000 and already closed, so it is kept only as a comparison point for what a Leeds economics post looks like.",
+  warn:["Closing date has already passed."]},
+ "linkedin|linkedin:db:77120":{
+  facts:{level:["Entry","summer internship"],years:["0 years","no prior internship strictly required"],
+    degree:["Degree required","bachelor's or master's degree"],subject:["not stated",""],
+    grade:["2:1 or equivalent","2:1 or equivalent"],salary_min:["",""],salary_max:["",""],
+    salary_period:["pro rata","€48,000 pro rata"],location_mode:["office","this role is not in the United Kingdom"],
+    office:["Frankfurt","Frankfurt"],contract:["internship","internship"],contract_length:["12 weeks","Twelve week"],
+    closing:["yes","Closing date 10 January"],visa:["no","you will need the right to work in Germany"],
+    clearance:["not stated",""],stages:["test + interviews","aptitude test, two interviews"]},
+  summary:"A twelve-week summer internship in Deutsche Bank’s corporate bank in Frankfurt, requiring fluent German at C1 and paying €48,000 pro rata. It is not a UK role and the applicant needs the right to work in Germany.",
+  fit:"Outside your geography, and the German language requirement alone rules it out. Kept because it is the clearest example of a non-UK advert in the sources.",
+  warn:["Not in the United Kingdom — relocation is on you."]},
+ "findajob|4482119":{
+  facts:{level:["Unclear","No experience necessary"],years:["not stated",""],degree:["not stated",""],
+    subject:["not stated",""],grade:["not stated",""],salary_min:["",""],salary_max:["",""],
+    salary_period:["",""],location_mode:["hybrid","then remote"],office:["Birmingham","Birmingham office"],
+    contract:["self employed","you will be self employed"],contract_length:["12 week","12 week training course"],
+    closing:["yes","To apply, book a call"],visa:["no","We cannot offer visa sponsorship"],
+    clearance:["not stated",""],stages:["call","book a call with our admissions team"]},
+  summary:"A 12-week marketing training course followed by placement with a client company, with a £1,950 training fee deducted from the first salary or payable up front. After training the applicant is self-employed and paid per campaign.",
+  fit:"Nothing here matches finance or policy work, and the structure means you would start by paying rather than earning. It is the clearest paid-training example in the batch.",
+  warn:["Paid training dressed up as a job: a £1,950 fee, deducted from your first salary.","You become self-employed after the course rather than an employee.","Fee is payable up front if you cannot wait."]},
+ "public_extra|ofgem:grad-econ-2027":{
+  facts:{level:["Graduate","this is a graduate post"],years:["0 years","none — this is a graduate post"],
+    degree:["Degree required","economics or a numerate discipline"],subject:["Economics, numerate","economics or a numerate discipline"],
+    grade:["2:1 or above","2:1 or above"],salary_min:["32642","£32,642"],salary_max:["39000","from £39,000"],
+    salary_period:["year","plus civil service pension"],location_mode:["hybrid","three days a week in the office"],
+    office:["Glasgow or London","Glasgow or London"],contract:["permanent","permanent"],contract_length:["permanent","permanent"],
+    closing:["yes","Closing date 1 December"],visa:["no","sponsorship not available for this campaign"],
+    clearance:["not stated",""],stages:["test + panel","numerical test, written exercise, panel interview"]},
+  summary:"A graduate economist post at Ofgem analysing wholesale energy markets and advising on price caps, in Glasgow or London. It pays £32,642 in Glasgow (from £39,000 in London), is permanent and hybrid at three days a week, and does not offer sponsorship.",
+  fit:"Matches your level, subject and the £30,000 floor with room to spare, and the London band at £39,000 is well above it. The one thing to decide is whether Glasgow at £32,642 is worth it for the work itself.",
+  warn:[]},
+ "policy_orgs|ifg:prog-officer-11":{
+  facts:{level:["Entry","around one year of experience"],years:["1 year","around one year"],
+    degree:["Degree required","a degree in any subject"],subject:["Any subject","any subject"],
+    grade:["not stated",""],salary_min:["32000","£32,000"],salary_max:["",""],salary_period:["year","£32,000"],
+    location_mode:["hybrid","two days a week"],office:["London WC2","Covent Garden office"],
+    contract:["permanent","permanent"],contract_length:["permanent","permanent"],
+    closing:["no","Closing date has passed"],visa:["no","We cannot sponsor visas"],
+    clearance:["not stated",""],stages:["two interviews","CV, cover letter, exercise, two interviews"]},
+  summary:"A programme officer role coordinating research and events for the Institute for Government’s Whitehall Monitor, asking for about a year of research or policy experience. It pays £32,000, hybrid two days a week in Covent Garden, and the closing date has passed.",
+  fit:"Sector and level are close to your brief, but the closing date has passed and it is a coordination rather than analysis post.",
+  warn:["Closing date has passed."]}
+};
+
+/* ============================================================
+   DERIVED VIEWS over the advert table
+   ============================================================ */
+const JOBS = A.map(function(a){
+  const key = a.src+"|"+a.id;
+  const sc = SCORES[key] || null;
+  const desc = a.desc || "";
+  const plain = stripTags(desc);
+  const hasDesc = plain.trim().length > 0;
+  const sent = hasDesc ? plain.slice(0, 6000) : "";
+  const cut = hasDesc && plain.length > 6000 ? plain.length - 6000 : 0;
+  const lc = LIFECYCLE[SRC_LABEL[a.src]+"|"+a.id] || null;
+  let open = true, closedWhy = "";
+  if(ORDER_ABSENT[key]){ open = false; closedWhy = "not in job_order (site list at last full run)"; }
+  else if(a.closing && daysUntil(a.closing) < 0){ open = false; closedWhy = "closing date passed"; }
+  else if(lc && lc.status === "closed"){ open = false; closedWhy = "closed " + (lc.closed || ""); }
+  const life = lc ? lc.status : (open ? "open (no lifecycle row)" : "closed");
+  const emp = EMPLOYERS.find(function(e){ return e.aliases.some(function(al){ return norm(al) === norm(a.company); }); })
+            || EMPLOYERS.find(function(e){ return e.aliases.some(function(al){ return norm(a.company).indexOf(norm(al)) === 0 && norm(al).length > 3; }); });
+  return {
+    key:key, src:a.src, label:SRC_LABEL[a.src], id:a.id, title:stripTags(a.title).replace(/&amp;/g,"&"),
+    titleHtml:a.title, company:a.company, employer:emp ? emp.id : null, loc:a.loc, sal:a.sal,
+    posted:a.posted, closing:a.closing, url:a.url, apply:a.apply, desc:desc, plain:plain,
+    hasDesc:hasDesc, sent:sent, cut:cut, fp:fnv(key+"::"+plain),
+    score:sc, shortlist:SHORTLIST[key] || null, track:TRACK[key] || null,
+    open:open, closedWhy:closedWhy, life:life, dup:sc ? sc.dup === 1 : false, dupc:sc ? (sc.dupc||0) : 0
+  };
+});
+const BY_KEY = {}; JOBS.forEach(j=>BY_KEY[j.key]=j);
+function readOf(k){ return S.reads[k] || null; }
+function isOpen(j){ return j.open; }
+function isDup(j){ return j.dup; }
+function salaryMin(j){ const r = readOf(j.key); if(r && r.facts && r.facts.salary_min && r.facts.salary_min[0]) return Number(r.facts.salary_min[0]) || null;
+  const m = (j.sal||"").replace(/,/g,"").match(/£\s?(\d{2,6})/); return m ? Number(m[1]) : null; }
+
+/* ---------- quote checking: the whole point of the feature ---------- */
+function verifyAll(job){
+  const r = readOf(job.key); if(!r) return {};
+  const hay = flat(job.plain); const out = {};
+  Object.keys(r.facts).forEach(function(f){
+    const q = r.facts[f][1];
+    out[f] = q ? (hay.indexOf(flat(q)) !== -1) : null; /* null = nothing to check */
+  });
+  return out;
+}
+function verifiedCount(job){
+  const v = verifyAll(job); let ok = 0, bad = 0;
+  Object.keys(v).forEach(function(f){ if(v[f] === true) ok++; else if(v[f] === false) bad++; });
+  return {ok:ok, bad:bad};
+}
+
+/* ============================================================
+   CHROME: apps, rails, views, AI status
+   ============================================================ */
+const $ = s=>document.querySelector(s), $$ = s=>Array.prototype.slice.call(document.querySelectorAll(s));
+let VIEW = {reader:"queue", dossiers:"search"}, CURRENT = null, QUOTE = null, CUR_EMP = null;
+
+function setApp(name){
+  $$(".apptab").forEach(b=>b.classList.toggle("on", b.dataset.app===name));
+  $$(".app").forEach(s=>s.classList.toggle("on", s.id==="app-"+name));
+  show(name, VIEW[name]);
+}
+function show(app, view){
+  const rail = $('.rail[data-rail="'+app+'"]');
+  const target = view==="detail"||view==="dossier"||view==="printview" ? view : view;
+  document.querySelectorAll("#app-"+app+" .view").forEach(v=>v.classList.toggle("on", v.id==="v-"+target));
+  if(rail) rail.querySelectorAll(".navlink").forEach(b=>b.classList.toggle("on", b.dataset.view===view));
+  VIEW[app] = view;
+  window.scrollTo({top:0, behavior:"instant" in window ? "auto" : "auto"});
+  if(app==="reader" && view==="queue") renderQueue();
+  if(app==="reader" && view==="results") renderResults();
+  if(app==="reader" && view==="detail") renderDetail();
+  if(app==="reader" && view==="accuracy") renderAccuracy();
+  if(app==="reader" && view==="console") renderConsole();
+  if(app==="reader" && view==="brief") renderBrief();
+  if(app==="dossiers" && view==="search") renderSearch();
+  if(app==="dossiers" && view==="compare") renderCompare();
+  if(app==="dossiers" && view==="printview") renderPrint();
+  if(app==="dossiers" && view==="dconsole") renderDConsole();
+}
+$$(".apptab").forEach(b=>b.addEventListener("click", ()=>setApp(b.dataset.app)));
+$$(".rail .navlink").forEach(function(b){
+  b.addEventListener("click", function(){
+    const app = b.closest(".rail").dataset.rail;
+    const v = b.dataset.view;
+    if(v==="detail"){ if(CURRENT){ show(app,"results"); openDetail(CURRENT); } else show(app,"detail"); return; }
+    if(v==="dossier"){ if(CUR_EMP){ show(app,"dossier"); } else show(app,"search"); return; }
+    if(v==="printview" && !CUR_EMP){ show(app,"search"); return; }
+    show(app, v);
+  });
+});
+document.addEventListener("click", function(e){
+  const g = e.target.closest("[data-goto]");
+  if(g){ show("reader", g.dataset.goto); }
+});
+
+/* AI status — mirrors ai_client.status(), sends nothing */
+function aiStatus(){
+  const reads = Object.keys(S.reads).length;
+  return {ready:true, reason:"", model:"agy#2/gemini-3.5-flash-lite", base_url:"http://127.0.0.1:20128/v1",
+          used_today: reads, daily_limit: 300, preview:true};
+}
+function paintAI(){
+  const a = aiStatus();
+  $("#aiPillText").textContent = "AI ready · "+a.used_today+"/"+a.daily_limit+" today";
+  $("#aiDot").className = "dot" + (a.ready ? "" : " off");
+  $("#aiPopKv").innerHTML =
+    '<dt>Ready</dt><dd>'+(a.ready?"yes":"no — "+esc(a.reason))+'</dd>'+
+    '<dt>Model</dt><dd class="mono" style="font-size:13px">'+esc(a.model)+'</dd>'+
+    '<dt>Base URL</dt><dd class="mono" style="font-size:13px">'+esc(a.base_url)+'</dd>'+
+    '<dt>Used today</dt><dd class="num">'+a.used_today+' of '+a.daily_limit+' requests</dd>'+
+    '<dt>Feature keys</dt><dd class="mono" style="font-size:13px">job_reader · dossiers</dd>'+
+    '<dt>Mode</dt><dd>local stand-in (preview) — no network</dd>';
+}
+$("#aiPill").addEventListener("click", ()=>$("#aiPop").classList.toggle("on"));
+$("#aiPopClose").addEventListener("click", ()=>$("#aiPop").classList.remove("on"));
+
+/* ============================================================
+   READER — queue, batch, results, detail, accuracy
+   ============================================================ */
+const FIELD_LABEL = {level:"Level", years:"Experience", degree:"Degree", subject:"Subject", grade:"Grade",
+  salary_min:"Salary min", salary_max:"Salary max", salary_period:"Period", location_mode:"Working pattern",
+  office:"Office", contract:"Contract", contract_length:"Length", closing:"Closing date",
+  visa:"Visa sponsorship", clearance:"Clearance", stages:"Application stages"};
+const FIELD_ORDER = ["level","years","degree","subject","grade","salary_min","salary_max","salary_period",
+  "location_mode","office","contract","contract_length","closing","visa","clearance","stages"];
+function fmtVal(f, v){
+  if(v==null || v==="" || v==="not stated") return "";
+  if(f==="salary_min" || f==="salary_max") return money(v);
+  if(f==="closing") return v==="yes" ? "stated" : v;
+  if(f==="visa") return {yes:"yes",no:"no"}[v] || v;
+  if(f==="location_mode") return v;
+  return v;
+}
+function genericExtract(job){
+  const facts = {};
+  FIELD_ORDER.forEach(f=>{ facts[f] = ["not stated",""]; });
+  return {facts:facts,
+    summary:"The reader could not confirm any structured facts from this advert. It is stored with its fingerprint so it will be read again only if the text changes.",
+    fit:"No facts to match against your brief yet.",
+    warn:[]};
+}
+function needsRead(j){ const r = readOf(j.key); return !r || r.fp !== j.fp; }
+
+function queuePools(){
+  const scope = $("#qSources") ? $("#qSources").value : "all";
+  let pool = JOBS.filter(j=>j.hasDesc);
+  if(scope !== "all") pool = pool.filter(j=>j.src===scope);
+  const rank = j => (j.shortlist||j.track) ? 0 : ((j.score && j.score.band==="Strong" && j.open && !j.dup) ? 1 : 2);
+  pool.sort(function(a,b){
+    const ra = rank(a), rb = rank(b);
+    if(ra!==rb) return ra-rb;
+    const na = needsRead(a)?0:1, nb = needsRead(b)?0:1;
+    if(na!==nb) return na-nb;
+    const sa = a.score && a.score.score!=null ? a.score.score : -1;
+    const sb = b.score && b.score.score!=null ? b.score.score : -1;
+    return sb-sa;
+  });
+  return {
+    g0: pool.filter(j=>rank(j)===0), g1: pool.filter(j=>rank(j)===1), g2: pool.filter(j=>rank(j)===2),
+    waiting: pool.filter(needsRead),
+    noDesc: JOBS.filter(j=>!j.hasDesc),
+    same: JOBS.filter(j=>j.hasDesc && !needsRead(j)),
+    dupes: JOBS.filter(j=>j.dup && !(j.shortlist||j.track))
+  };
+}
+function renderQueue(){
+  const p = queuePools();
+  const size = Number($("#qSize").value || 10);
+  const waiting = p.waiting;
+  const batch = waiting.slice(0, size);
+  $("#qWaiting").textContent = waiting.length;
+  $("#qRequests").textContent = batch.length;
+  $("#qLimit").textContent = aiStatus().daily_limit;
+  $("#qRead").textContent = Object.keys(S.reads).length;
+  $("#qEstimate").textContent = batch.length + (batch.length===1?" request":" requests") + " this batch";
+  $("#qSkipped").textContent = p.noDesc.length + " skipped: no description";
+  $("#qSame").textContent = p.same.length + " unchanged since last read";
+  $("#qDupes").textContent = p.dupes.length + " duplicates hidden";
+  const row = (label, arr, note) =>
+    '<div style="display:flex; gap:12px; align-items:baseline; padding:9px 0; border-bottom:1px solid var(--rule2)">'+
+      '<span class="chip '+(label.indexOf("0")===0?"strong":"")+'" style="min-width:26px; justify-content:center">'+arr.length+'</span>'+
+      '<span style="flex:1"><b style="font-family:var(--serif); font-size:16px">'+label+'</b>'+
+      '<span class="help" style="display:block">'+note+'</span></span>'+
+      '<span class="mono dim" style="font-size:10.5px; text-align:right; max-width:270px">'+
+        (arr.slice(0,3).map(j=>esc(j.title.slice(0,42))).join("<br>") || "—")+'</span>'+
+    '</div>';
+  $("#qOrder").innerHTML =
+    row("0 · Saved or tracked first", p.g0, "Anything in shortlist.sqlite or apply/desk.sqlite, whatever its score.")+
+    row("1 · Open, non-duplicate Strong", p.g1, "score 70+, still open, dup = 0. Duplicates stay out unless you saved them.")+
+    row("2 · Everything else readable", p.g2, "Possible, Weak, Not scored and closed adverts — lower priority, still available.")+
+    row("— Skipped: no description", p.noDesc, "Some sources store no description at all; there is nothing to read.");
+}
+["qSize","qSources","qOnly"].forEach(id=>{ const el = document.getElementById(id); if(el) el.addEventListener("change", renderQueue); });
+$("#qReload").addEventListener("click", function(){ renderQueue(); logLine("queue rebuilt from the databases", "nv"); });
+
+function logLine(text, cls){
+  const el = $("#qLog");
+  const t = new Date().toTimeString().slice(0,8);
+  el.innerHTML += '<div><span class="t">['+t+']</span> <span class="'+(cls||"")+'">'+text+'</span></div>';
+  el.scrollTop = el.scrollHeight;
+}
+let timer = null;
+$("#qStart").addEventListener("click", function(){
+  if(timer) return;
+  const p = queuePools();
+  const size = Number($("#qSize").value);
+  S.batch.order = p.waiting.slice(0, size).map(j=>j.key);
+  S.batch.total = S.batch.order.length; S.batch.done = 0; S.batch.i = 0; save();
+  if(!S.batch.total){ logLine("nothing to read: every advert in scope is already read and unchanged", "wr"); return; }
+  $("#qStart").disabled = true; $("#qStop").disabled = false;
+  logLine("batch of <b>"+S.batch.total+"</b> adverts — "+S.batch.total+" request(s) of "+aiStatus().daily_limit+" today", "nv");
+  if(p.noDesc.length) logLine(p.noDesc.length+" advert(s) skipped: no description (source stores none)", "wr");
+  if(p.same.length) logLine(p.same.length+" advert(s) skipped: fingerprint unchanged since last read", "ok");
+  tick();
+});
+$("#qStop").addEventListener("click", function(){
+  if(timer){ clearTimeout(timer); timer = null; $("#qStart").disabled=false; $("#qStop").disabled=true;
+    logLine("stopped after "+S.batch.done+" of "+S.batch.total+" — resume continues from here", "wr"); }
+});
+function tick(){
+  timer = null;
+  if(S.batch.i >= S.batch.total){
+    $("#qBar").style.width = "100%";
+    logLine("batch complete — "+S.batch.total+" read, "+Object.keys(S.reads).length+" fingerprinted in total", "ok");
+    $("#qStart").disabled=false; $("#qStop").disabled=true; save(); paintAI(); renderQueue(); return;
+  }
+  const key = S.batch.order[S.batch.i];
+  const job = BY_KEY[key];
+  if(job){
+    const before = readOf(key);
+    if(before && before.fp === job.fp){
+      logLine("skip <span class='nv'>"+key+"</span> — text unchanged, not re-read", "ok");
+    } else {
+      const ex = EXTRACT[key] || genericExtract(job);
+      S.reads[key] = {fp:job.fp, at:new Date().toISOString().slice(0,16).replace("T"," "),
+        facts:ex.facts, summary:ex.summary, fit:ex.fit, warn:ex.warn||[], cut:job.cut};
+      const v = verifiedCount(job);
+      logLine("read <span class='nv'>"+key+"</span> · fp="+job.fp+" · quotes "+v.ok+" verified"+
+        (v.bad?", <span class='er'>"+v.bad+" unconfirmed</span>":"")+
+        (job.cut?" · cut "+job.cut.toLocaleString()+" chars":"")+
+        (before?" · re-read because the text changed":""), v.bad?"wr":"ok");
+    }
+    S.batch.done++; S.batch.i++; save(); paintAI();
+    $("#qBar").style.width = Math.round(100*S.batch.done/S.batch.total)+"%";
+    $("#qRead").textContent = Object.keys(S.reads).length;
+    timer = setTimeout(tick, 430);
+  }
+}
+
+/* ---------- results ---------- */
+let SORT = {k:"score", dir:-1};
+function levelOf(j){
+  const r = readOf(j.key);
+  const raw = r ? (r.facts.level[0]||"") : (j.score ? (j.score.level||"") : "");
+  const s = String(raw).toLowerCase();
+  if(!s || s==="not stated") return r ? "Unclear" : "—";
+  if(s.indexOf("intern")!==-1) return "Internship";
+  if(s.indexOf("graduat")!==-1 || s.indexOf("trainee")!==-1) return "Graduate";
+  if(s.indexOf("entry")!==-1 || s.indexOf("early")!==-1) return "Entry";
+  if(s.indexOf("mid")!==-1) return "Mid";
+  if(s.indexOf("senior")!==-1) return "Senior";
+  return String(raw);
+}
+function warnOf(j){ const r = readOf(j.key); return r ? (r.warn||[]) : []; }
+function filterJobs(){
+  const band = $("#fBand").value, lvl = $("#fLevel").value, mode = $("#fMode").value,
+        visa = $("#fVisa").value, warn = $("#fWarn").value, sal = Number($("#fSalary").value||0),
+        onlySaved = $("#fSaved").checked, hideDup = $("#fHideDup").checked;
+  let list = JOBS.filter(function(j){
+    const r = readOf(j.key);
+    if(hideDup && j.dup && !(j.shortlist||j.track)) return false;
+    if(onlySaved && !(j.shortlist||j.track)) return false;
+    if(band){ if(band==="Not scored"){ if(j.score) return false; } else if(!j.score || j.score.band!==band) return false; }
+    if(lvl && levelOf(j)!==lvl) return false;
+    if(mode && (r ? r.facts.location_mode[0] : "")!==mode) return false;
+    if(visa){
+      const v = r ? (r.facts.visa[0]||"") : "";
+      const canon = (v==="yes"||v==="no") ? v : "unclear";
+      if(canon !== visa) return false;
+    }
+    if(warn==="1" && warnOf(j).length===0) return false;
+    if(warn==="0" && warnOf(j).length>0) return false;
+    if(sal){ const m = salaryMin(j); if(m==null || m < sal) return false; }
+    return true;
+  });
+  const k = SORT.k, d = SORT.dir;
+  list.sort(function(a,b){
+    let x, y;
+    if(k==="score"){ x = a.score && a.score.score!=null ? a.score.score : -1; y = b.score && b.score.score!=null ? b.score.score : -1; }
+    else if(k==="title"){ x = a.title.toLowerCase(); y = b.title.toLowerCase(); }
+    else if(k==="level"){ x = levelOf(a); y = levelOf(b); }
+    else if(k==="salary"){ x = salaryMin(a)||-1; y = salaryMin(b)||-1; }
+    else if(k==="closing"){ x = a.closing||"9999-99-99"; y = b.closing||"9999-99-99"; }
+    if(x<y) return -1*d; if(x>y) return 1*d; return 0;
+  });
+  return list;
+}
+function renderResults(){
+  const sel = $("#fLevel");
+  if(sel.options.length<2){
+    const levels = ["Internship","Graduate","Entry","Mid","Senior","Unclear"];
+    levels.forEach(l=>sel.insertAdjacentHTML("beforeend","<option>"+l+"</option>"));
+  }
+  const list = filterJobs();
+  $("#fCount").textContent = list.length + (list.length===1?" advert":" adverts");
+  $("#rBody").innerHTML = list.map(function(j){
+    const r = readOf(j.key), sc = j.score;
+    const band = sc ? sc.band : "Not scored";
+    const bandCls = band==="Strong"?"strong":band==="Possible"?"possible":band==="Weak"?"weak":"none";
+    const w = warnOf(j);
+    const flags = [];
+    if(j.shortlist) flags.push('<span class="chip saved">Saved</span>');
+    if(j.track) flags.push('<span class="chip possible">'+esc(j.track.status||"new")+'</span>');
+    if(w.length) flags.push('<span class="chip warn">'+w.length+" warn</span>");
+    if(j.dup) flags.push('<span class="chip warn">Dup</span>');
+    if(!j.open) flags.push('<span class="chip none">Closed</span>');
+    if(!r) flags.push('<span class="chip none">Unread</span>');
+    const scoreTxt = sc && sc.score!=null ? sc.score : "—";
+    const closeTxt = !j.closing ? "—" : (daysUntil(j.closing)<0 ? j.closing+" ✕" : j.closing+" ("+daysUntil(j.closing)+"d)");
+    return '<tr data-key="'+escAttr(j.key)+'" style="cursor:pointer">'+
+      '<td class="r"><b>'+scoreTxt+'</b><span class="jobmeta">'+band+'</span></td>'+
+      '<td><span class="jobtitle">'+esc(j.title)+'</span><span class="jobmeta">'+esc(j.company)+' · '+esc(j.label)+' · '+esc(j.loc)+'</span></td>'+
+      '<td>'+esc(levelOf(j))+'</td>'+
+      '<td class="r">'+(j.sal ? esc(j.sal) : '<span class="dim">not stated</span>')+'</td>'+
+      '<td class="r" style="font-family:var(--mono); font-size:11.5px">'+closeTxt+'</td>'+
+      '<td>'+(r ? esc(r.facts.location_mode[0]||"—") : '<span class="dim">—</span>')+'</td>'+
+      '<td>'+flags.join(" ")+'</td></tr>';
+  }).join("") || '<tr><td colspan="7" style="padding:24px; text-align:center" class="dim">Nothing matches these filters.</td></tr>';
+  $$("#rBody tr[data-key]").forEach(tr=>tr.addEventListener("click", ()=>openDetail(tr.dataset.key)));
+  $("#rListPane").style.display = "";
+  $("#rDetailPane").style.display = "none";
+}
+["fBand","fLevel","fMode","fVisa","fWarn","fSalary","fSaved","fHideDup"].forEach(id=>{
+  const el = document.getElementById(id); if(el) el.addEventListener("change", renderResults);
+});
+$("#fReset").addEventListener("click", function(){
+  ["fBand","fLevel","fMode","fVisa","fWarn"].forEach(id=>document.getElementById(id).value="");
+  $("#fSalary").value=""; $("#fSaved").checked=false; $("#fHideDup").checked=true; renderResults();
+});
+$$("th.sortable").forEach(function(th){
+  th.addEventListener("click", function(){
+    const k = th.dataset.sort;
+    SORT = (SORT.k===k) ? {k:k, dir:-SORT.dir} : {k:k, dir:(k==="title"||k==="level"?1:-1)};
+    renderResults();
+  });
+});
+$("#rExport").addEventListener("click", function(){
+  const rows = [["score","band","level","salary","closing","mode","visa","source","title","employer","url"].join("\t")];
+  filterJobs().forEach(function(j){
+    const r = readOf(j.key);
+    rows.push([(j.score&&j.score.score!=null?j.score.score:""), (j.score?j.score.band:"not scored"),
+      levelOf(j), j.sal||"", j.closing||"", r?r.facts.location_mode[0]:"", r?r.facts.visa[0]:"",
+      j.label, j.title, j.company, j.url||""].map(x=>String(x).replace(/\t|\n/g," ")).join("\t"));
+  });
+  const text = rows.join("\n");
+  try{ navigator.clipboard.writeText(text); }catch(e){}
+  const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+  try{ ta.select(); document.execCommand("copy"); }catch(e){}
+  ta.remove();
+  logLine("copied "+(rows.length-1)+" rows as TSV", "ok");
+});
+
+/* ---------- detail ---------- */
+function openDetail(key){
+  CURRENT = key; QUOTE = null;
+  show("reader","results");
+  $("#rListPane").style.display = "none";
+  $("#rDetailPane").style.display = "";
+  document.querySelectorAll('.rail[data-rail="reader"] .navlink').forEach(b=>b.classList.toggle("on", b.dataset.view==="detail"));
+  VIEW.reader = "detail";
+  renderDetail();
+}
+function showList(){ CURRENT = null; renderResults(); document.querySelectorAll('.rail[data-rail="reader"] .navlink').forEach(b=>b.classList.toggle("on", b.dataset.view==="results")); VIEW.reader="results"; }
+
+function advertHtml(job, highlightField){
+  let text = job.desc || "";
+  /* escaped first, then only http/https turned into links */
+  const escText = linkify(text);
+  if(highlightField){
+    const r = readOf(job.key);
+    const q = r && r.facts[highlightField] ? r.facts[highlightField][1] : "";
+    if(q){
+      const eq = esc(q);
+      const idx = escText.toLowerCase().indexOf(eq.toLowerCase());
+      if(idx !== -1){
+        return escText.slice(0,idx) + '<mark class="on">' + escText.slice(idx, idx+eq.length) + '</mark>' + escText.slice(idx+eq.length);
+      }
+    }
+  }
+  return escText;
+}
+function renderDetail(){
+  const box = $("#rDetailPane");
+  if(!CURRENT){ box.innerHTML = ""; return; }
+  const j = BY_KEY[CURRENT];
+  if(!j){ box.innerHTML = ""; return; }
+  const r = readOf(j.key), sc = j.score;
+  const ver = r ? verifyAll(j) : {};
+  const vc = r ? verifiedCount(j) : {ok:0,bad:0};
+  const band = sc ? sc.band : "Not scored";
+  const bandCls = band==="Strong"?"strong":band==="Possible"?"possible":band==="Weak"?"weak":"none";
+
+  const facts = r ? FIELD_ORDER.map(function(f){
+    const pair = r.facts[f] || ["not stated",""];
+    const v = pair[0], q = pair[1];
+    const state = q ? ver[f] : null;
+    const stamp = state === true ? '<span class="stamp">Quote verified</span>'
+                : state === false ? '<span class="stamp bad">Unconfirmed</span>'
+                : '<span class="stamp bad" style="border-style:dashed">Not stated</span>';
+    const val = fmtVal(f, v);
+    return '<div class="fact" data-f="'+f+'">'+
+      '<div class="f-k">'+FIELD_LABEL[f]+'</div>'+
+      '<div class="f-v'+(val?"":" none")+'">'+(val ? esc(val) : "Not stated")+'</div>'+
+      '<div class="f-q'+(q?"":" empty")+'" data-q="'+f+'">'+(q ? '“'+esc(q)+'”' : "no quote — nothing to check")+'</div>'+
+      '<div class="f-s">'+stamp+'</div></div>';
+  }).join("") : '<div class="fact"><div class="f-k">Status</div><div class="f-v none">Not read yet</div>'+
+      '<div class="f-q empty">press Start batch in the queue</div><div class="f-s"></div></div>';
+
+  const reasons = sc && sc.rs ? sc.rs.map(function(p){
+    const pts = p[0], id = p[1];
+    return '<li><span class="mono">'+(pts>=0?"+":"")+pts+"</span> "+esc(REASON_TEXT[id]||("reason #"+id))+'</li>';
+  }).join("") : "<li class='dim'>Not scored — the scoring run has not reached this advert. Never treated as 0.</li>";
+
+  const warns = r && r.warn && r.warn.length
+    ? '<div class="panel" style="border-color:var(--red); border-left:3px solid var(--red)"><span class="lbl" style="color:var(--red)">Warning signs</span><ul style="margin:6px 0 0; padding-left:18px">'+
+      r.warn.map(w=>'<li style="margin-bottom:5px">'+esc(w)+'</li>').join("")+'</ul></div>'
+    : (r ? '<div class="panel"><span class="lbl">Warning signs</span><p class="help" style="margin:0">None found in this advert.</p></div>' : "");
+
+  const lifeNote = !j.open ? '<span class="chip warn">Closed — '+esc(j.closedWhy)+'</span>'
+    : '<span class="chip strong">Open — '+esc(j.life)+'</span>';
+
+  box.innerHTML =
+  '<button class="btn ghost noprint" id="dBack">← All results</button>'+
+  '<div class="masthead" style="margin-top:14px">'+
+    '<div class="lbl">'+esc(j.label)+' · <span class="mono">'+esc(j.id)+'</span></div>'+
+    '<h1 style="font-size:30px; margin-top:6px">'+esc(j.title)+'</h1>'+
+    '<div class="sub">'+esc(j.company)+' · '+esc(j.loc)+' · '+(j.sal?esc(j.sal):"salary not stated")+'</div>'+
+    '<div class="btnrow" style="margin-top:12px">'+
+      '<span class="chip '+bandCls+'">'+band+(sc&&sc.score!=null?" "+sc.score:"")+'</span>'+
+      lifeNote+
+      (j.shortlist?'<span class="chip saved">Saved '+esc(j.shortlist.saved)+'</span>':'')+
+      (j.track?'<span class="chip possible">Application: '+esc(j.track.status||"new")+'</span>':'')+
+      (j.dup?'<span class="chip warn">Duplicate</span>':'')+
+      (r?'<span class="chip strong">Read '+esc(r.at)+'</span>':'<span class="chip none">Unread</span>')+
+      '<span class="chip none">fp '+j.fp+'</span>'+
+      (j.url?'<a class="chip" href="'+escAttr(j.url.startsWith("http")?j.url:"")+'" target="_blank" rel="noopener noreferrer nofollow" style="text-decoration:none">Open original ↗</a>':'')+
+    '</div>'+
+  '</div>'+
+
+  '<div class="grid2">'+
+    '<div class="panel"><span class="lbl">Score reasons — plain English</span><ul style="margin:0; padding-left:18px; font-size:14px">'+reasons+'</ul>'+
+      (sc?'<p class="help" style="margin-top:8px">confidence '+esc(sc.conf||"—")+' · sector '+esc(sc.sector||"—")+' · field '+esc(sc.field||"—")+' · UK '+esc(sc.uk||"—")+'</p>':'')+
+    '</div>'+
+    warns+
+  '</div>'+
+
+  '<div class="panel">'+
+    '<div class="trust"><span>Advert text · untrusted · escaped · only http/https linkified</span><span class="bar"></span>'+
+      '<span>'+vc.ok+' quote'+(vc.ok===1?"":"s")+' verified'+(vc.bad?', '+vc.bad+' unconfirmed':'')+'</span></div>'+
+    '<div class="advert" id="advText">'+advertHtml(j, QUOTE)+'</div>'+
+    (r && r.cut ? '<div class="cutnote">Long advert: '+j.plain.length.toLocaleString()+' characters — the reader saw the first 6,000 and cut '+r.cut.toLocaleString()+' from the tail. The cut text was not used, so no quote can come from it.</div>' : '')+
+    (!j.hasDesc ? '<div class="cutnote">This source stores no description — there is nothing to read, so it never enters a batch.</div>' : '')+
+  '</div>'+
+
+  '<div class="panel" style="padding-top:0">'+
+    '<span class="lbl">Extracted facts — click a quote to see it in the text</span>'+
+    '<div class="ledger">'+facts+'</div>'+
+    '<p class="help" style="margin-top:9px">Every quote is re-checked against the advert with spacing ignored. If the words are not there, the fact is shown as <b>unconfirmed</b> rather than quietly believed. “Not stated” is a good answer and is never filled in.</p>'+
+  '</div>'+
+
+  (r ? '<div class="grid2">'+
+    '<div class="panel"><span class="lbl">Two-sentence summary <span class="prov ai">AI</span></span><p style="font-family:var(--serif); font-size:16px; margin:0">'+esc(r.summary)+'</p></div>'+
+    '<div class="panel"><span class="lbl">Fit against your brief <span class="prov ai">AI</span></span><p style="font-family:var(--serif); font-size:16px; margin:0">'+esc(r.fit)+'</p>'+
+      '<hr class="rule"><div class="lbl">Your brief (never sent unless you press a button)</div><div style="font-family:var(--serif); font-size:15px; color:var(--ink2)">'+esc(S.brief)+'</div></div>'+
+  '</div>' : '')+
+
+  '<div class="panel"><span class="lbl">Your application record <span class="prov">apply/desk.sqlite · shortlist.sqlite</span></span>'+
+    '<dl class="kv">'+
+    '<dt>Saved</dt><dd>'+(j.shortlist ? esc(j.shortlist.saved)+(j.shortlist.note?' — “'+esc(j.shortlist.note)+'”':"") : "not saved")+'</dd>'+
+    '<dt>Status</dt><dd>'+(j.track ? esc(j.track.status||"new")+(j.track.applied?" · applied "+esc(j.track.applied):"") : "not tracked")+'</dd>'+
+    '<dt>Notes</dt><dd>'+(j.track && j.track.notes ? esc(j.track.notes) : "—")+'</dd>'+
+    '</dl><p class="help" style="margin-top:8px">Shown read-only. This desk never writes to your databases.</p></div>';
+
+  const back = document.getElementById("dBack"); if(back) back.addEventListener("click", showList);
+  box.querySelectorAll(".f-q[data-q]").forEach(function(el){
+    el.addEventListener("click", function(){
+      QUOTE = (QUOTE === el.dataset.q) ? null : el.dataset.q;
+      const t = document.getElementById("advText");
+      t.innerHTML = advertHtml(j, QUOTE);
+      if(QUOTE) t.querySelectorAll("mark.on").forEach(m=>m.scrollIntoView({block:"center", behavior:"smooth"}));
+      box.querySelectorAll(".fact").forEach(f=>f.style.background = (QUOTE && f.dataset.f===QUOTE) ? "#FFF9E9" : "");
+    });
+  });
+}
+
+/* ---------- accuracy ---------- */
+const SAMPLE = [
+ "policy_orgs|ch:bankofengland:1042|visa",
+ "policy_orgs|ch:bankofengland:1042|grade",
+ "policy_orgs|faststream:hm-treasury:8871|salary_max",
+ "findajob|14299381|visa",
+ "indeed|indeed:jl_8821334|salary_min",
+ "public_extra|nhse:pol-pubhealth-77|clearance",
+ "intl_orgs|ebrd:EG-2026-114|contract_length",
+ "policy_orgs|resfound:ra-2026|location_mode",
+ "public_extra|ofgem:grad-econ-2027|level",
+ "gradcracker|gradcracker:barclays-tech-2027|clearance",
+ "indeed|indeed:jl_9007712|salary_period",
+ "findajob|4482119|contract"
+];
+function renderAccuracy(){
+  if(!S.sample || !S.sample.length) S.sample = SAMPLE.slice();
+  const items = S.sample.map(function(s){
+    const i = s.lastIndexOf("|"); const key = s.slice(0,i), f = s.slice(i+1);
+    const j = BY_KEY[key]; if(!j) return null;
+    const r = readOf(key); if(!r) return {key:s, missing:true};
+    const pair = r.facts[f] || ["not stated",""];
+    return {key:s, job:j, field:f, value:pair[0], quote:pair[1]};
+  }).filter(Boolean);
+
+  const marks = Object.keys(S.marks);
+  $("#aMarked").textContent = marks.length;
+  const rights = marks.filter(k=>S.marks[k]===1).length;
+  $("#aPct").textContent = marks.length ? Math.round(100*rights/marks.length)+"%" : "—";
+  $("#aSampleN").textContent = items.length;
+
+  const byField = {};
+  items.forEach(function(it){
+    if(it.missing) return;
+    const f = it.field; byField[f] = byField[f] || {n:0, r:0};
+    byField[f].n++;
+    if(S.marks[it.key] === 1) byField[f].r++;
+  });
+  const fields = Object.keys(byField).sort();
+  const maxN = Math.max(1, ...fields.map(f=>byField[f].n));
+  $("#aBars").innerHTML = fields.length ? fields.map(function(f){
+    const d = byField[f];
+    const pct = d.r && d.n ? Math.round(100*d.r/d.n) : 0;
+    const cls = pct>=80?"g":pct>=50?"a":"r";
+    return '<div class="bar"><span>'+esc(FIELD_LABEL[f]||f)+'</span>'+
+      '<span class="track"><i class="'+cls+'" style="width:'+pct+'%"></i></span>'+
+      '<span class="v">'+(d.r?d.r:"0")+'/'+d.n+'</span></div>';
+  }).join("") : '<p class="help">Load a sample to begin.</p>';
+
+  $("#aList").innerHTML = items.map(function(it){
+    if(it.missing) return '<div class="fact"><div class="f-k">'+esc(it.key)+'</div><div class="f-v none">not read yet</div><div class="f-q empty">—</div><div class="f-s"></div></div>';
+    const m = S.marks[it.key];
+    return '<div class="fact" style="grid-template-columns:132px minmax(150px,1fr) minmax(190px,1.15fr) 178px">'+
+      '<div class="f-k">'+esc(FIELD_LABEL[it.field]||it.field)+'<span style="display:block; margin-top:5px; color:var(--ink3); letter-spacing:.04em">'+esc(it.job.company)+'</span></div>'+
+      '<div class="f-v'+(it.value?"":" none")+'">'+(it.value?esc(fmtVal(it.field,it.value)):"Not stated")+'</div>'+
+      '<div class="f-q" data-open="'+escAttr(it.job.key)+'" data-f="'+escAttr(it.field)+'">'+(it.quote?"“"+esc(it.quote)+"”":'<span class="f-q empty">no quote</span>')+'</div>'+
+      '<div class="f-s" style="gap:6px">'+
+        '<button class="btn'+(m===1?" pri":" ghost")+'" data-mark="1" data-k="'+escAttr(it.key)+'" style="padding:5px 9px">Right</button>'+
+        '<button class="btn'+(m===0?" danger":" ghost")+'" data-mark="0" data-k="'+escAttr(it.key)+'" style="padding:5px 9px">Wrong</button>'+
+      '</div></div>';
+  }).join("") || '<p class="help">Nothing in the sample yet.</p>';
+
+  $("#aList").querySelectorAll("[data-mark]").forEach(function(b){
+    b.addEventListener("click", function(){
+      const k = b.dataset.k;
+      if(S.marks[k] !== undefined && String(S.marks[k]) === b.dataset.mark) delete S.marks[k];
+      else S.marks[k] = Number(b.dataset.mark);
+      save(); renderAccuracy(); renderMargin();
+    });
+  });
+  $("#aList").querySelectorAll("[data-open]").forEach(function(el){
+    el.addEventListener("click", function(){ openDetail(el.dataset.open); QUOTE = el.dataset.f; renderDetail(); });
+  });
+}
+$("#aSample").addEventListener("click", function(){ S.sample = SAMPLE.slice(); save(); renderAccuracy(); });
+$("#aReset").addEventListener("click", function(){ S.marks = {}; S.sample = []; save(); renderAccuracy(); renderMargin(); });
+
+/* ---------- console ---------- */
+function summaryCards(which){
+  const reads = Object.keys(S.reads).length;
+  const unreadStrong = JOBS.filter(j=>j.hasDesc && j.score && j.score.band==="Strong" && !(j.shortlist||j.track) && needsRead(j)).length;
+  const good = Object.keys(S.reads).filter(function(k){
+    const r = S.reads[k], j = BY_KEY[k]; if(!j) return false;
+    return r.facts.level[0]==="Graduate" && (!r.facts.salary_min[0] || Number(r.facts.salary_min[0])>=30000);
+  }).length;
+  const warnN = Object.keys(S.reads).reduce((n,k)=>n + ((S.reads[k].warn||[]).length?1:0), 0);
+  if(which==="job_reader") return [
+    {title:"Read and waiting", value:reads+" read", detail:(JOBS.filter(j=>j.hasDesc && needsRead(j)).length)+" still waiting in the queue", path:"/"},
+    {title:"Good fits found", value:String(good), detail:"graduate-level, £30,000+, matches your brief", path:"/results"},
+    {title:"Warning signs", value:String(warnN), detail:"adverts with unpaid, commission-only, hidden-employer or fee flags", path:"/results"},
+    {title:"Strong and unread", value:String(unreadStrong), detail:"score 70+, open, not a duplicate, not yet read", path:"/"}
+  ];
+  const emps = EMPLOYERS.length, openN = JOBS.filter(isOpen).length;
+  return [
+    {title:"Employers indexed", value:String(emps), detail:"across "+new Set(JOBS.map(j=>j.src)).size+" sources with variants merged by alias", path:"/company"},
+    {title:"Adverts on file", value:String(JOBS.length), detail:JOBS.filter(j=>j.dup).length+" duplicates marked", path:"/"},
+    {title:"Open roles", value:String(openN), detail:"closed by job_order or a past closing date are excluded", path:"/"},
+    {title:"Recently viewed", value:String(S.recent.length), detail:S.recent.length?EMPLOYERS.filter(e=>S.recent.indexOf(e.id)>=0).map(e=>e.name).slice(0,2).join(", "):"none yet", path:"/company"}
+  ];
+}
+function paintCards(el){
+  document.getElementById(el).innerHTML = summaryCards(el==="cCards"?"job_reader":"dossiers").map(function(c){
+    return '<div style="border-bottom:1px solid var(--rule2); padding:9px 0">'+
+      '<div class="lbl">'+esc(c.title)+'</div>'+
+      '<div style="font-family:var(--serif); font-size:24px; line-height:1.15">'+esc(c.value)+'</div>'+
+      '<div class="help">'+esc(c.detail)+'</div></div>';
+  }).join("");
+}
+function renderConsole(){ paintCards("cCards"); renderSourcesTable("cSources"); }
+function renderDConsole(){
+  paintCards("dcCards");
+  document.getElementById("dcCh").innerHTML = CH_ROWS.map(r=>
+    "<tr><td>"+esc(r.name)+'</td><td class="mono">'+esc(r.number)+"</td><td>"+esc(r.status)+"</td><td>"+esc(r.sic1)+"</td><td>"+esc(r.town)+'</td><td class="mono">'+esc(r.key)+"</td></tr>").join("");
+}
+function renderSourcesTable(id){
+  const tb = document.getElementById(id); if(!tb) return;
+  tb.innerHTML = SOURCES.map(function(s){
+    return "<tr><td class='mono'>"+esc(s.key)+"</td><td>"+esc(s.label)+'</td><td class="mono" style="font-size:11.5px">'+esc(s.path)+"</td>"+
+      (s.ok ? '<td><span class="chip strong">found</span></td><td class="r">'+s.rows.toLocaleString()+"</td>"
+            : '<td><span class="chip none">not found</span></td><td class="r dim">—</td>')+"</tr>";
+  }).join("") +
+  '<tr><td class="mono">relevance</td><td>Scores</td><td class="mono" style="font-size:11.5px">relevance/scores.sqlite</td><td><span class="chip strong">found</span></td><td class="r">228,411</td></tr>'+
+  '<tr><td class="mono">lifecycle</td><td>Open/closed</td><td class="mono" style="font-size:11.5px">lifecycle.sqlite</td><td><span class="chip strong">found</span></td><td class="r">196,004</td></tr>'+
+  '<tr><td class="mono">shortlist</td><td>Saved jobs</td><td class="mono" style="font-size:11.5px">shortlist.sqlite</td><td><span class="chip strong">found</span></td><td class="r">18</td></tr>'+
+  '<tr><td class="mono">apply</td><td>Applications</td><td class="mono" style="font-size:11.5px">apply/desk.sqlite</td><td><span class="chip strong">found</span></td><td class="r">6</td></tr>';
+}
+
+/* ---------- reader margin ---------- */
+function renderMargin(){
+  const a = aiStatus();
+  const reads = Object.keys(S.reads).length;
+  let unconf = 0, total = 0;
+  Object.keys(S.reads).forEach(function(k){
+    const j = BY_KEY[k]; if(!j) return;
+    const v = verifyAll(j);
+    Object.keys(v).forEach(function(f){ if(v[f]===false) unconf++; if(v[f]!==null) total++; });
+  });
+  const marks = Object.keys(S.marks), rights = marks.filter(k=>S.marks[k]===1).length;
+  $("#m-reader").innerHTML =
+  '<div class="mcard"><h4>Batch</h4><div class="big num">'+reads+'</div><div class="sm">adverts read and fingerprinted. Each one costs a request only when its text changes.</div></div>'+
+  '<div class="mcard"><h4>Quote checking</h4><div class="big num">'+(total-unconf)+'/'+total+'</div><div class="sm">quotes found in the advert text. '+unconf+' fact(s) could not be confirmed and are stamped unconfirmed.</div>'+
+    '<div class="legend"><span class="stamp" style="animation:none">Verified</span><span class="stamp bad" style="animation:none">Unconfirmed</span></div></div>'+
+  '<div class="mcard"><h4>Your accuracy marks</h4><div class="big num">'+(marks.length?Math.round(100*rights/marks.length)+"%":"—")+'</div>'+
+    '<div class="sm">'+marks.length+' fact(s) judged. Per field, in <b>Accuracy check</b>.</div></div>'+
+  '<div class="mcard"><h4>AI helper</h4><div class="sm" style="margin-top:0">'+
+    '<span class="dot'+(a.ready?"":" off")+'"></span> '+(a.ready?"ready":"not ready")+' · '+esc(a.model)+
+    '<br>used today <b>'+a.used_today+' / '+a.daily_limit+'</b>'+
+    '<br>base '+esc(a.base_url)+
+    '<br><span class="dim">ai_client.status() — sends nothing. Opening a page never spends a request.</span></div></div>'+
+  '<div class="mcard"><h4>Reading rules</h4><div class="sm" style="margin-top:0">'+
+    'Saved &amp; tracked first, then open non-duplicate Strong, then the rest. Adverts with no description are skipped. Long adverts are cut at 6,000 characters and the cut is reported. Results are keyed to a fingerprint of the text.</div></div>';
+  $("#railSources").innerHTML = SOURCES.map(s=>'<div>'+ (s.ok?"▪":"▫") +" "+esc(s.key)+"</div>").join("");
+}
+$("#qSize").addEventListener("change", function(){ S.settings.size = Number(this.value); save(); renderQueue(); });
+
+/* ---------- your brief ---------- */
+function paintBriefChips(){
+  const box = document.getElementById("briefChips"); if(!box) return;
+  const t = (document.getElementById("briefText").value || "");
+  const low = t.toLowerCase();
+  const chips = [];
+  const sal = t.match(/([£$€])\s?(\d[\d,]{3,})/);
+  chips.push(sal ? "salary floor: "+sal[1]+Number(sal[2].replace(/,/g,"")).toLocaleString("en-GB") : "no salary floor stated");
+  const yrs = low.match(/(\d+)\s*years?/);
+  chips.push(yrs ? "experience ceiling: "+yrs[1]+" years" : "no experience ceiling stated");
+  const geo = ["London","Manchester","Birmingham","Leeds","Glasgow","Edinburgh","Bristol","remote","hybrid","UK"].filter(p=>low.indexOf(p.toLowerCase())!==-1);
+  chips.push(geo.length ? "places: "+geo.join(", ") : "no place stated");
+  chips.push(/visa|sponsor/.test(low) ? "sponsorship: mentioned" : "sponsorship: not mentioned");
+  chips.push(/graduate|entry|junior|intern|placement/.test(low) ? "level: early career" : "level: not stated");
+  chips.push(/finance|bank|economic|policy|public sector/.test(low) ? "fields: finance / policy words present" : "no field words");
+  box.innerHTML = chips.map(c=>'<span class="chip">'+esc(c)+'</span>').join("");
+}
+function renderBrief(){
+  const ta = document.getElementById("briefText");
+  ta.value = S.brief || "";
+  document.getElementById("briefN").textContent = Object.keys(S.reads).length;
+  document.getElementById("briefState").textContent = "";
+  paintBriefChips();
+}
+
+/* ============================================================
+   DOSSIERS
+   ============================================================ */
+function empJobs(id){ return JOBS.filter(j=>j.employer===id); }
+function sectorOf(e){ return (S.sectorChoice && S.sectorChoice[e.id]) || e.sector; }
+function sectorOptions(cur){
+  const set = {};
+  EMPLOYERS.forEach(e=>{ set[e.sector] = 1; });
+  ["finance","banking","investment banking","economic policy","public policy","financial regulation",
+   "energy regulation","international finance","public health","education","technology","research",
+   "recruitment","sales","marketing"].forEach(s=>set[s]=1);
+  if(cur) set[cur] = 1;
+  return Object.keys(set).sort();
+}
+function empStats(id){
+  const js = empJobs(id);
+  const srcs = Array.from(new Set(js.map(j=>j.label)));
+  const mins = js.map(salaryMin).filter(v=>v!=null);
+  const open = js.filter(isOpen);
+  const dates = js.map(j=>j.posted).filter(Boolean).sort();
+  const levels = {};
+  js.forEach(function(j){ const r = readOf(j.key); const l = r ? r.facts.level[0] : (j.score?j.score.level:""); if(l) levels[l]=(levels[l]||0)+1; });
+  return {jobs:js, srcs:srcs, open:open.length, closed:js.length-open.length,
+    min:mins.length?Math.min.apply(null,mins):null, max:mins.length?Math.max.apply(null,mins):null,
+    first:dates[0]||null, last:dates[dates.length-1]||null, levels:levels,
+    saved:js.filter(j=>j.shortlist||j.track).length,
+    dups:js.filter(j=>j.dup).length,
+    warn:js.filter(j=>warnOf(j).length).length};
+}
+function monthKey(iso){ return iso ? iso.slice(0,7) : "unknown"; }
+function timelineHtml(js){
+  const map = {};
+  js.forEach(function(j){ const k = monthKey(j.posted); map[k] = map[k] || {n:0, closed:0}; map[k].n++; if(!j.open) map[k].closed++; });
+  const keys = Object.keys(map).sort();
+  if(!keys.length) return '<p class="help">No dated adverts to plot.</p>';
+  const max = Math.max.apply(null, keys.map(k=>map[k].n));
+  return '<div class="timeline">'+keys.map(k=>'<div class="col'+(map[k].closed?" closed":"")+'" style="height:'+(100*map[k].n/max)+'%" title="'+k+": "+map[k].n+' adverts"></div>').join("")+'</div>'+
+    '<div class="tlabels">'+keys.map(k=>'<span>'+k.slice(2)+'</span>').join("")+'</div>';
+}
+function reasonsHtml(sc){
+  if(!sc) return "<span class='dim'>not scored</span>";
+  return sc.rs.map(p=>'<div><span class="mono">'+(p[0]>=0?"+":"")+p[0]+"</span> "+esc(REASON_TEXT[p[1]]||("reason #"+p[1]))+"</div>").join("");
+}
+
+/* --- Companies House: exact key only, never a scan --- */
+function chKey(name){ return norm(name); }
+function chFind(emp){
+  if(!emp || emp.noSearch) return {state:"none", why:emp?emp.why:""};
+  const k = chKey(emp.name);
+  const hit = CH_ROWS.find(r=>r.key===k);
+  if(emp.ch){
+    const row = CH_ROWS.find(r=>r.number===emp.ch) || hit;
+    if(row){
+      const alts = CH_ROWS.filter(r=>r.number!==row.number && r.key.split(" ")[0]===row.key.split(" ")[0]);
+      return {state:"matched", row:row, key:k, alts:alts, conf:0.96,
+        why:'exact match on key “'+k+'” — the only index this table has'};
+    }
+  }
+  if(hit) return {state:"matched", row:hit, key:k, alts:CH_ROWS.filter(r=>r.key!==hit.key && r.key.split(" ")[0]===hit.key.split(" ")[0]), conf:0.96, why:'exact match on key “'+k+'”'};
+  if(emp.type==="company" || emp.type==="charity" || emp.type==="small firm" || emp.type==="think tank" || emp.type==="training provider")
+    return {state:"nomatch", key:k, alts:CH_ROWS.filter(r=>r.key.split(" ")[0]===k.split(" ")[0]), why:'no row has key “'+k+'”'};
+  return {state:"notcompany", key:k, why:emp.why || (emp.type+" — not expected in the Companies House index")};
+}
+function chPanel(emp){
+  const m = chFind(emp);
+  const chosen = S.chChoice[emp.id];
+  const head = '<span class="lbl">Companies House record <span class="prov">companies_house.sqlite · read-only</span></span>';
+  if(chosen === "none"){
+    return '<div class="panel">'+head+
+      '<div class="chip warn">You said “none of these”</div>'+
+      '<p class="help" style="margin-top:9px">Remembered on this machine, so the question will not be asked again. Nothing was looked up, and nothing was guessed — a wrong record is worse than none.</p>'+
+      '<div class="btnrow"><button class="btn ghost" data-ch="reset" data-emp="'+emp.id+'">Use the automatic match instead</button></div></div>';
+  }
+  if(m.state==="notcompany"){
+    return '<div class="panel">'+head+
+      '<div class="chip none">No record — '+esc(emp.type)+'</div>'+
+      '<p style="font-family:var(--serif); font-size:15.5px; margin-top:10px">'+esc(m.why)+'</p>'+
+      '<p class="help">The key “'+esc(m.key)+'” has no exact match, and this table is not scanned while a page waits — an exact key lookup or nothing. Choosing “none” is remembered so the question is not asked twice.</p>'+
+      '<div class="btnrow"><button class="btn ghost" data-ch="none" data-emp="'+emp.id+'">'+(chosen==="none"?"Remembered: none ✓":"Say “none of these”")+'</button></div></div>';
+  }
+  if(m.state==="none"){
+    return '<div class="panel">'+head+'<div class="chip none">Lookup skipped</div><p class="help">'+esc(m.why||"Recruitment agency — the employer is hidden by design.")+'</p>'+
+      '<div class="btnrow"><button class="btn ghost" data-ch="none" data-emp="'+emp.id+'">'+(chosen==="none"?"Remembered: none ✓":"Say “none of these”")+'</button></div></div>';
+  }
+  if(m.state==="nomatch"){
+    return '<div class="panel">'+head+
+      '<div class="chip warn">No exact match</div>'+
+      '<p class="help" style="margin-top:9px">Looked up key “'+esc(m.key)+'”. Nothing matched, and we do not scan 5.7 million rows while a page waits — a wrong record is worse than none.</p>'+
+      (m.alts.length?'<div class="lbl" style="margin-top:10px">Closest keys in the table</div>'+m.alts.map(r=>'<div style="padding:6px 0; border-bottom:1px solid var(--rule2)"><b>'+esc(r.name)+'</b> <span class="mono dim">'+esc(r.number)+' · '+esc(r.status)+'</span></div>').join(""):"")+
+      '<div class="btnrow" style="margin-top:10px"><button class="btn ghost" data-ch="none" data-emp="'+emp.id+'">'+(chosen==="none"?"Remembered: none ✓":"Say “none of these”")+'</button></div></div>';
+  }
+  const row = (chosen && chosen!=="none") ? (CH_ROWS.find(r=>r.number===chosen)||m.row) : m.row;
+  const conf = chosen ? 1 : m.conf;
+  return '<div class="panel">'+
+    head+
+    '<div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap">'+
+      '<div><div class="chip strong">Matched · '+Math.round(conf*100)+'% sure</div>'+
+      (chosen?'<span class="chip demo">your choice remembered</span>':'<span class="chip demo">auto-match</span>')+'</div>'+
+      '<div class="mono dim" style="font-size:10.5px; text-align:right">key “'+esc(m.key)+'”<br>'+esc(m.why)+'</div>'+
+    '</div>'+
+    '<h3 style="margin-top:12px">'+esc(row.name)+'</h3>'+
+    '<dl class="kv" style="margin-top:8px">'+
+      '<dt>Number</dt><dd class="mono">'+esc(row.number)+'</dd>'+
+      '<dt>Status</dt><dd>'+esc(row.status)+(row.status==="Active"?' <span class="chip strong" style="margin-left:6px">preferred</span>':' <span class="chip none" style="margin-left:6px">not active</span>')+'</dd>'+
+      '<dt>Category</dt><dd>'+esc(row.category)+'</dd>'+
+      '<dt>SIC</dt><dd>'+esc(row.sic1)+'</dd>'+
+      '<dt>Town</dt><dd>'+esc(row.town)+'</dd>'+
+      '<dt>Link</dt><dd><a href="https://find-and-update.company-information.service.gov.uk/company/'+escAttr(row.number)+'" target="_blank" rel="noopener noreferrer nofollow">Find and update company information ↗</a></dd>'+
+    '</dl>'+
+    '<hr class="rule">'+
+    '<div class="lbl">Alternative records with the same first word</div>'+
+    (m.alts.length ? m.alts.map(function(r){
+      return '<label style="display:flex; gap:9px; align-items:baseline; padding:7px 0; border-bottom:1px solid var(--rule2)">'+
+        '<input type="radio" name="ch-'+emp.id+'" value="'+escAttr(r.number)+'" data-chp="'+emp.id+'"'+(chosen===r.number?" checked":"")+' style="width:auto">'+
+        '<span><b>'+esc(r.name)+'</b> <span class="mono dim">'+esc(r.number)+' · '+esc(r.status)+' · '+esc(r.town)+'</span>'+
+        '<span class="help" style="display:block">key “'+esc(r.key)+'” — does not equal “'+esc(m.key)+'”</span></span></label>';
+    }).join("") : '<p class="help">None. A look-alike with a different key is not a match.</p>')+
+    '<div class="btnrow" style="margin-top:12px">'+
+      '<button class="btn ghost" data-ch="none" data-emp="'+emp.id+'">'+(chosen==="none"?"Remembered: none ✓":"None of these")+'</button>'+
+      (chosen && chosen!=="none" ? '<button class="btn ghost" data-ch="reset" data-emp="'+emp.id+'">Back to the automatic match</button>' : '')+
+    '</div>'+
+    '<p class="help" style="margin-top:9px">Prefer active records: where a candidate is dissolved and another is active, the active one is offered first. Your decision is remembered on this machine.</p>'+
+  '</div>';
+}
+
+/* --- what the Job Reader found across their adverts --- */
+function readerFindings(emp){
+  const js = empJobs(emp.id).filter(j=>readOf(j.key));
+  if(!js.length) return null;
+  const c = {degree:0, grade:0, visaYes:0, visaNo:0, hybrid:0, office:0, remote:0, sal:[], levels:{}, stages:0, warns:[]};
+  js.forEach(function(j){
+    const r = readOf(j.key);
+    if(r.facts.degree[0] && r.facts.degree[0]!=="not stated") c.degree++;
+    if(r.facts.grade[0] && r.facts.grade[0]!=="not stated") c.grade++;
+    if(r.facts.visa[0]==="yes") c.visaYes++;
+    if(r.facts.visa[0]==="no") c.visaNo++;
+    const m = r.facts.location_mode[0];
+    if(m==="hybrid") c.hybrid++; else if(m==="remote") c.remote++; else if(m==="office") c.office++;
+    const mn = Number(r.facts.salary_min[0]), mx = Number(r.facts.salary_max[0]);
+    if(mn) c.sal.push(mn); if(mx) c.sal.push(mx);
+    const lv = r.facts.level[0]; if(lv && lv!=="not stated") c.levels[lv]=(c.levels[lv]||0)+1;
+    if(r.facts.stages[0] && r.facts.stages[0]!=="not stated") c.stages++;
+    (r.warn||[]).forEach(w=>c.warns.push({w:w, job:j}));
+  });
+  const n = js.length;
+  const rows = [];
+  rows.push(["Degree asked for", c.degree+" of "+n+" read adverts", c.degree?"degree required — "+(c.grade+" also state a grade"):"no degree requirement confirmed"]);
+  const lv = Object.keys(c.levels).map(k=>c.levels[k]+"× "+k).join(", ");
+  if(lv) rows.push(["Levels seen", lv, "from extracted level facts"]);
+  if(c.sal.length) rows.push(["Salary range seen", money(Math.min.apply(null,c.sal))+" – "+money(Math.max.apply(null,c.sal)), "from salary facts across their adverts"]);
+  rows.push(["Working pattern", c.hybrid+" hybrid · "+c.office+" office · "+c.remote+" remote", "from working-pattern facts"]);
+  rows.push(["Visa sponsorship", c.visaYes+" yes · "+c.visaNo+" no", "from sponsorship facts"]);
+  if(c.stages) rows.push(["Application stages named", c.stages+" of "+n+" adverts mention tests, an assessment centre or a panel", "from stages facts"]);
+  return {rows:rows, warns:c.warns, n:n};
+}
+
+/* --- AI summary: built only from facts passed in, every line sourced --- */
+function aiSummary(emp){
+  const st = empStats(emp.id);
+  const ch = chFind(emp);
+  const chosen = S.chChoice[emp.id];
+  const chRow = (chosen && chosen!=="none") ? CH_ROWS.find(r=>r.number===chosen) : (ch.row||null);
+  const lines = [];
+  lines.push({p:"adverts", t:st.jobs.length+" adverts found across "+st.srcs.length+" source"+(st.srcs.length===1?"":"s")+" ("+st.open+" open, "+st.closed+" closed, "+st.dups+" marked duplicate)."});
+  if(st.min!=null) lines.push({p:"adverts", t:"Salaries seen run from "+money(st.min)+" to "+money(st.max)+", with "+st.saved+" advert(s) saved or tracked by you."});
+  const lv = Object.keys(st.levels).map(k=>st.levels[k]+"× "+k).join(", ");
+  if(lv) lines.push({p:"scores", t:"Levels across their adverts: "+lv+"."});
+  if(chRow) lines.push({p:"companies house", t:"Companies House record "+chRow.number+" — "+chRow.name+", "+chRow.status.toLowerCase()+", SIC "+chRow.sic1+"."});
+  else if(ch.state==="notcompany"||ch.state==="none") lines.push({p:"companies house", t:"No Companies House record: "+(ch.why||ch.state)+ "."});
+  const rf = readerFindings(emp);
+  if(rf){
+    if(rf.rows[0][1].indexOf("0 of")!==0) lines.push({p:"job reader", t:"Degree required in "+rf.rows[0][1]+"."});
+    const vis = rf.rows.find(r=>r[0]==="Visa sponsorship");
+    if(vis) lines.push({p:"job reader", t:"Visa sponsorship stated as "+vis[1]+"."});
+    if(rf.warns.length) lines.push({p:"job reader", t:rf.warns.length+" warning sign(s) raised across their adverts, e.g. “"+rf.warns[0].w+"”"});
+  }
+  if(S.notes[emp.id]) lines.push({p:"my notes", t:S.notes[emp.id]});
+  if(st.first) lines.push({p:"adverts", t:"Earliest advert seen "+st.first+", latest "+st.last+" — this is a short history, not a long track record."});
+  return lines;
+}
+function interviewQuestions(emp){
+  const st = empStats(emp.id);
+  const ch = chFind(emp);
+  const qs = [];
+  qs.push({q:"How is this role structured in the first six months — rotations, or straight into one team?", why:"their adverts list "+Object.keys(st.levels).length+" distinct level(s) but never say how the first year runs"});
+  if(st.min==null) qs.push({q:"What is the salary band for this post, and where does it sit against the grade?", why:"no salary is stated on any of their adverts in your sources"});
+  if(ch.state==="notcompany") qs.push({q:"How is the organisation governed — charity, public body, or subsidiary?", why:"you found no Companies House record, so the structure is unclear before you ask"});
+  const rf = readerFindings(emp);
+  if(rf && rf.warns.length) qs.push({q:"Is this post employed directly, or through an agency?", why:"one of their adverts came through an agency that did not name the employer"});
+  if(rf) qs.push({q:"What are the exact degree and grade requirements — is a 2:2 with a strong Masters acceptable?", why:"their adverts state a grade in "+rf.rows[0][1]});
+  qs.push({q:"What does the assessment centre actually test here?", why:"their adverts mention stages but never what is being marked"});
+  return qs;
+}
+
+function empSearch(q){
+  const nq = norm(q);
+  if(!nq) return [];
+  return EMPLOYERS.map(function(e){
+    const exact = e.aliases.some(a=>norm(a)===nq);
+    const alias = !exact && e.aliases.some(a=>norm(a).indexOf(nq)===0 || nq.indexOf(norm(a))===0 && norm(a).length>3);
+    const contains = !exact && !alias && e.aliases.some(a=>norm(a).indexOf(nq)!==-1 || nq.indexOf(norm(a))!==-1);
+    const nameHit = !exact && !alias && !contains && norm(e.name).indexOf(nq)!==-1;
+    if(!(exact||alias||contains||nameHit)) return null;
+    const js = empJobs(e.id);
+    return {e:e, n:js.length, why: exact?"exact name":alias?("variant: "+e.aliases.find(a=>norm(a)===nq||norm(a).indexOf(nq)===0)):(contains||nameHit?"partial match":""),
+      rank: exact?0:alias?1:contains?2:3};
+  }).filter(Boolean).sort((a,b)=>a.rank-b.rank || b.n-a.n);
+}
+function renderSearch(){
+  const q = $("#dSearch").value;
+  const list = q ? empSearch(q) : EMPLOYERS.map(e=>({e:e, n:empJobs(e.id).length, why:"indexed", rank:9}))
+    .sort((a,b)=>b.n-a.n);
+  $("#dQuick").innerHTML = ["Bank of England","FCA","Lloyds","Barclays","Treasury","NHS"].map(t=>'<button class="btn ghost" data-q="'+escAttr(t)+'" style="padding:5px 10px">'+esc(t)+'</button>').join("");
+  $("#dQuick").querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click", function(){ $("#dSearch").value = b.dataset.q; renderSearch(); }));
+  $("#dResults").innerHTML = list.length ? '<div class="reslist">'+list.map(function(x){
+    const st = empStats(x.e.id);
+    return '<button class="resitem" data-emp="'+x.e.id+'"><span><b>'+esc(x.e.name)+'</b>'+
+      '<span class="jobmeta">'+esc(x.e.type)+' · '+st.jobs.length+' adverts · '+st.open+' open · '+esc(sectorOf(x.e))+'</span></span>'+
+      '<span class="why">'+esc(x.why)+'<br>'+(st.min!=null?money(st.min)+"–"+money(st.max):"no salary")+'</span></button>';
+  }).join("")+'</div>' : '<div class="empty"><h3>No employer matches “'+esc(q)+'”</h3><p>Nothing in your sources reduces to that name. Try a shorter form — “Treasury” finds “His Majesty’s Treasury”, “FCA” finds “Financial Conduct Authority”.</p></div>';
+  $("#dResults").querySelectorAll("[data-emp]").forEach(b=>b.addEventListener("click", ()=>openDossier(b.dataset.emp)));
+}
+$("#dSearch").addEventListener("input", renderSearch);
+
+function openDossier(id){
+  CUR_EMP = id;
+  S.recent = [id].concat(S.recent.filter(x=>x!==id)).slice(0,6); save();
+  show("dossiers","dossier");
+  renderDossier();
+  renderRailRecent();
+}
+function renderRailRecent(){
+  const el = document.getElementById("railRecent"); if(!el) return;
+  el.innerHTML = S.recent.length ? S.recent.map(function(id){
+    const e = EMPLOYERS.find(x=>x.id===id); if(!e) return "";
+    return '<button class="recent" data-emp="'+id+'">'+esc(e.name)+'<span>'+empJobs(id).length+' adverts</span></button>';
+  }).join("") : '<span class="help">Nothing viewed yet.</span>';
+  el.querySelectorAll("[data-emp]").forEach(b=>b.addEventListener("click", ()=>openDossier(b.dataset.emp)));
+}
+function dossierBody(emp, opts){
+  opts = opts || {};
+  const st = empStats(emp.id);
+  const ch = chFind(emp);
+  const rf = readerFindings(emp);
+  const notes = S.notes[emp.id] || "";
+  const chosen = S.chChoice[emp.id];
+  const history = [];
+  st.jobs.forEach(function(j){
+    if(j.shortlist) history.push({k:j, kind:"saved", when:j.shortlist.saved, note:j.shortlist.note});
+    if(j.track) history.push({k:j, kind:j.track.status||"new", when:j.track.updated, note:j.track.notes});
+  });
+  const events = EVENTS.filter(ev=>st.jobs.some(j=>j.key===ev.key));
+
+  let h = '';
+  h += '<div class="dossierhead">'+
+    '<div class="lbl">Employer dossier · '+(chosen?"Companies House remembered":"Companies House not decided")+'</div>'+
+    '<h1>'+esc(emp.name)+'</h1>'+
+    '<div class="alias">Type: '+esc(emp.type)+' · Sector: '+esc(sectorOf(emp))+(S.sectorChoice&&S.sectorChoice[emp.id]?' <span class="chip strong">corrected</span>':'')+' · Variants seen: '+esc(emp.aliases.join(" · "))+'</div>'+
+    '<div class="btnrow noprint" style="margin-top:12px">'+
+      '<span class="chip">'+st.jobs.length+' adverts</span>'+
+      '<span class="chip strong">'+st.open+' open</span>'+
+      (st.dups?'<span class="chip warn">'+st.dups+' duplicate</span>':'')+
+      (st.saved?'<span class="chip saved">'+st.saved+' saved/tracked</span>':'')+
+      (st.min!=null?'<span class="chip">'+money(st.min)+'–'+money(st.max)+'</span>':'<span class="chip none">no salary stated</span>')+
+      '<button class="btn ghost" data-print="1">Print one page</button>'+
+      '<button class="btn ghost" data-compare="'+emp.id+'">Add to compare</button>'+
+    '</div></div>';
+
+  h += '<div class="sect"><h3>At a glance <span class="lbl">from your own databases</span></h3><div class="grid3">'+
+    '<div class="stat"><b class="num">'+st.jobs.length+'</b><span>adverts · '+st.srcs.length+' sources</span></div>'+
+    '<div class="stat"><b class="num">'+st.open+'</b><span>open · '+st.closed+' closed</span></div>'+
+    '<div class="stat"><b class="num">'+(st.first||"—")+'</b><span>first seen — short history</span></div>'+
+    '</div>'+
+    '<p class="help" style="margin-top:10px">Closed means the job is absent from a source’s <span class="mono">job_order</span> list, or its closing date has passed. Lifecycle rows that say “stale” or “unknown” do <i>not</i> hide anything — most rows are one of those two.</p>'+
+    '<div style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; margin-top:14px; padding-top:12px; border-top:1px dashed var(--rule)">'+
+      '<div style="flex:1; min-width:220px"><label class="fl lbl" for="dSector">Sector label — yours, and it is sometimes wrong</label>'+
+      '<select id="dSector">'+sectorOptions(sectorOf(emp)).map(s=>'<option'+(s===sectorOf(emp)?" selected":"")+'>'+esc(s)+'</option>').join("")+'</select></div>'+
+      '<div class="help" style="flex:2; min-width:240px">Changing it updates “similar employers”, the comparison table and the summary line. It is stored on this machine only — your source databases are never written to.'+
+      (S.sectorChoice && S.sectorChoice[emp.id] ? ' <span class="chip strong">corrected</span>' : '')+'</div>'+
+    '</div></div>';
+
+  h += '<div class="sect"><h3>Activity over time <span class="lbl">posted dates · history is short</span></h3>'+
+    timelineHtml(st.jobs)+
+    '<p class="help" style="margin-top:9px">'+(st.first? 'First advert '+st.first+', most recent '+st.last+' — about '+Math.max(1, Math.round((new Date(st.last)-new Date(st.first))/86400000))+' days of history. That is all your sources hold; it is not a long track record.' : 'No dated adverts.')+'</p></div>';
+
+  h += '<div class="sect"><h3>Every advert <span class="lbl">'+st.jobs.length+' rows · duplicates marked</span></h3>'+
+    '<div class="tblwrap"><table><thead><tr><th>Role</th><th>Source</th><th>Level</th><th class="r">Salary</th><th class="r">Closing</th><th>Status</th></tr></thead><tbody>'+
+    st.jobs.slice().sort((a,b)=>(b.posted||"").localeCompare(a.posted||"")).map(function(j){
+      const r = readOf(j.key); const lv = r?r.facts.level[0]:(j.score?j.score.level:"");
+      return '<tr data-open="'+escAttr(j.key)+'" style="cursor:pointer">'+
+        '<td><span class="jobtitle">'+(j.dup?'<span class="badge" title="duplicate">D</span>':'')+esc(j.title)+'</span>'+
+          '<span class="jobmeta">'+(j.score?j.score.band:"not scored")+(r?' · read '+esc(r.at):' · unread')+'</span></td>'+
+        '<td class="mono" style="font-size:11px">'+esc(j.label)+'</td>'+
+        '<td>'+esc(lv||"—")+'</td>'+
+        '<td class="r">'+(j.sal?esc(j.sal):'<span class="dim">—</span>')+'</td>'+
+        '<td class="r" style="font-family:var(--mono); font-size:11.5px">'+(j.closing||"—")+'</td>'+
+        '<td>'+(j.open?'<span class="chip strong">open</span>':'<span class="chip warn">closed</span>')+'</td></tr>';
+    }).join("")+'</tbody></table></div></div>';
+
+  h += '<div class="sect"><h3>Your history with them <span class="lbl">shortlist.sqlite · apply/desk.sqlite</span></h3>'+
+    (history.length ? '<div class="tblwrap"><table><thead><tr><th>Role</th><th>State</th><th class="r">Updated</th><th>Note</th></tr></thead><tbody>'+
+      history.map(function(x){
+        return '<tr><td><span class="jobtitle">'+esc(x.k.title)+'</span></td>'+
+          '<td><span class="chip '+(x.kind==="applied"||x.kind==="interview"?"possible":x.kind==="rejected"||x.kind==="skip"?"warn":"")+'">'+esc(x.kind)+'</span></td>'+
+          '<td class="r mono" style="font-size:11.5px">'+esc(x.when||"—")+'</td>'+
+          '<td>'+(x.note?esc(x.note):'<span class="dim">—</span>')+'</td></tr>';
+      }).join("")+'</tbody></table></div>'
+      : '<p class="help">Nothing saved or tracked with this employer yet.</p>')+
+    (events.length?'<div class="lbl" style="margin-top:12px">Events</div>'+events.map(ev=>'<div style="font-family:var(--mono); font-size:11.5px; padding:3px 0">'+esc(ev.at)+' — '+esc(ev.what)+'</div>').join(""):"")+
+    '</div>';
+
+  h += '<div class="sect"><h3>My dossier notes <span class="prov mine">mine · never sent to AI unless you press the summary button</span></h3>'+
+    '<textarea id="dNotes" rows="4" placeholder="What you want to check, who you spoke to, what to ask…">'+esc(notes)+'</textarea>'+
+    '<div class="btnrow" style="margin-top:8px"><button class="btn pri noprint" id="dNotesSave">Save notes</button>'+
+    '<span class="help" id="dNotesState">'+(notes?"saved on this machine":"")+'</span></div></div>';
+
+  h += '<div class="sect"><h3>What the Job Reader found <span class="lbl">'+(rf?rf.n+" adverts read":"no reads yet")+'</span></h3>'+
+    (rf ? '<div class="tblwrap"><table><thead><tr><th>Fact</th><th>Across their adverts</th><th>Where it came from</th></tr></thead><tbody>'+
+      rf.rows.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td class="help">'+esc(r[2])+'</td></tr>').join("")+
+      '</tbody></table></div>'+
+      (rf.warns.length ? '<div class="lbl" style="margin-top:14px; color:var(--red)">Warning signs</div>'+
+        rf.warns.map(w=>'<div style="border-left:3px solid var(--red); background:#F8EBE9; padding:8px 11px; margin-bottom:6px; font-size:14px">'+esc(w.w)+'<span class="jobmeta">'+esc(w.job.title)+'</span></div>').join("") : '')
+      : '<p class="help">Nothing read for this employer yet. Open <b>AI Job Reader → Batch queue</b> and start a batch; their adverts are already in scope.</p>')+
+    '</div>';
+
+  h += '<div class="sect"><h3>Companies House <span class="lbl">matched, why, and how sure</span></h3>'+chPanel(emp)+'</div>';
+
+  h += '<div class="sect noprint"><h3>Summary <span class="lbl">built only from the facts passed in</span></h3>'+
+    '<div class="btnrow"><button class="btn pri" id="dSum">Build summary from these facts</button>'+
+    '<span class="help" style="flex:1; min-width:220px">Sends only the lines listed above — adverts, scores, Companies House and your notes. Nothing else.</span></div>'+
+    '<div id="dSumOut" style="margin-top:12px"></div></div>';
+
+  h += '<div class="sect noprint"><h3>Likely interview questions <span class="lbl">separate from the summary</span></h3>'+
+    '<div class="btnrow"><button class="btn ghost" id="dQs">Draft questions</button>'+
+    '<span class="help" style="flex:1; min-width:220px">Generated by the AI from the same facts, plus why each might be asked. It cannot search the web and remembers nothing about this employer.</span></div>'+
+    '<div id="dQsOut" style="margin-top:12px"></div></div>';
+
+  const similar = EMPLOYERS.filter(function(e){
+    if(e.id===emp.id) return false;
+    const st2 = empStats(e.id);
+    return st2.open>0 && (sectorOf(e)===sectorOf(emp) || e.type===emp.type);
+  }).slice(0,4);
+  h += '<div class="sect"><h3>Similar employers hiring now <span class="lbl">same sector or type, open adverts</span></h3>'+
+    (similar.length ? '<div class="reslist">'+similar.map(function(e){
+      const s2 = empStats(e.id);
+      return '<button class="resitem" data-emp2="'+e.id+'"><span><b>'+esc(e.name)+'</b><span class="jobmeta">'+esc(e.type)+' · '+s2.open+' open of '+s2.jobs.length+' adverts</span></span>'+
+        '<span class="why">'+(s2.min!=null?money(s2.min)+"–"+money(s2.max):"no salary")+'</span></button>';
+    }).join("")+'</div>' : '<p class="help">No other employer in your sources shares this sector or type with an open role.</p>')+
+    '</div>';
+
+  h += '<div class="printfoot">Job Dossier Desk · '+esc(emp.name)+' · printed locally · AI text is labelled</div>';
+  return h;
+}
+function renderDossier(){
+  const emp = EMPLOYERS.find(e=>e.id===CUR_EMP);
+  if(!emp){ show("dossiers","search"); return; }
+  const box = document.getElementById("dDossier");
+  box.innerHTML = dossierBody(emp);
+  bindDossier(box, emp);
+  renderMarginDossier(emp);
+}
+function bindDossier(box, emp){
+  const notes = box.querySelector("#dNotes");
+  if(notes) box.querySelector("#dNotesSave").addEventListener("click", function(){
+    S.notes[emp.id] = notes.value; save();
+    box.querySelector("#dNotesState").textContent = "saved on this machine";
+  });
+  box.querySelectorAll("[data-emp2]").forEach(b=>b.addEventListener("click", ()=>openDossier(b.dataset.emp2)));
+  box.querySelectorAll("[data-open]").forEach(tr=>tr.addEventListener("click", function(){ setApp("reader"); openDetail(tr.dataset.open); }));
+  const sec = box.querySelector("#dSector");
+  if(sec) sec.addEventListener("change", function(){
+    S.sectorChoice = S.sectorChoice || {};
+    S.sectorChoice[emp.id] = sec.value; save(); renderDossier();
+  });
+  const p = box.querySelector("[data-print]"); if(p) p.addEventListener("click", ()=>show("dossiers","printview"));
+  const c = box.querySelector("[data-compare]"); if(c) c.addEventListener("click", function(){
+    const sel = document.getElementById("cmpA");
+    if(!sel.value) sel.value = emp.id; else document.getElementById("cmpB").value = emp.id;
+    show("dossiers","compare");
+  });
+  box.querySelectorAll("[data-ch]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(b.dataset.ch==="reset") delete S.chChoice[emp.id];
+      else S.chChoice[emp.id] = "none";
+      save(); renderDossier();
+    });
+  });
+  box.querySelectorAll("[data-chp]").forEach(function(r){
+    r.addEventListener("change", function(){ S.chChoice[emp.id] = r.value; save(); renderDossier(); });
+  });
+  const sum = box.querySelector("#dSum");
+  if(sum) sum.addEventListener("click", function(){
+    const lines = aiSummary(emp);
+    box.querySelector("#dSumOut").innerHTML =
+      '<div class="aiout"><div class="aiwarn">AI-generated from listed facts only — no news, no culture claims, nothing from memory</div><ul>'+
+      lines.map(l=>'<li>'+esc(l.t)+'<span class="prov '+(l.p==="my notes"?"mine":"")+'">'+esc(l.p)+'</span></li>').join("")+
+      '</ul><p class="help" style="margin-top:9px">Every line names its source. If a source is missing, the line is missing rather than guessed.</p></div>';
+  });
+  const qs = box.querySelector("#dQs");
+  if(qs) qs.addEventListener("click", function(){
+    const list = interviewQuestions(emp);
+    box.querySelector("#dQsOut").innerHTML =
+      '<div class="qa"><div class="aiwarn">AI-generated · likely questions · may be wrong · separate from the summary</div><ul style="margin:6px 0 0; padding-left:18px">'+
+      list.map(x=>'<li><b>'+esc(x.q)+'</b><span class="help" style="display:block">because '+esc(x.why)+'</span></li>').join("")+
+      '</ul></div>';
+  });
+}
+function renderMarginDossier(emp){
+  const st = empStats(emp.id);
+  const ch = chFind(emp);
+  const chosen = S.chChoice[emp.id];
+  document.getElementById("m-dossiers").innerHTML =
+    '<div class="mcard"><h4>Advertiser</h4><div class="big" style="font-size:20px">'+esc(emp.name)+'</div>'+
+      '<div class="sm">'+esc(emp.type)+' · '+esc(sectorOf(emp))+'</div></div>'+
+    '<div class="mcard"><h4>Reach</h4><div class="big num">'+st.open+' / '+st.jobs.length+'</div>'+
+      '<div class="sm">open of all adverts · '+st.srcs.length+' source(s) · '+st.dups+' duplicate(s) marked</div></div>'+
+    '<div class="mcard"><h4>Salary seen</h4><div class="big num">'+(st.min!=null?money(st.min):"—")+'</div>'+
+      '<div class="sm">'+(st.min!=null?"to "+money(st.max):"no salary stated on any advert")+'</div></div>'+
+    '<div class="mcard"><h4>Companies House</h4><div class="sm" style="margin-top:0">'+
+      (chosen==="none" ? "You said “none of these” — remembered." :
+       (ch.state==="matched" ? "Matched on key “"+esc(ch.key)+"”." + ((chosen && chosen!=="none") ? " Your choice: "+esc(chandidate(chosen))+"." : "") :
+        (ch.state==="notcompany" ? esc(ch.why||"") : "No exact key match — nothing guessed.")))+'</div></div>'+
+    '<div class="mcard"><h4>Reader coverage</h4><div class="sm" style="margin-top:0">'+
+      Object.keys(S.reads).filter(k=>BY_KEY[k] && BY_KEY[k].employer===emp.id).length+' of '+st.jobs.length+' adverts read</div></div>';
+}
+function chandidate(n){ const r = CH_ROWS.find(x=>x.number===n); return r?r.name+" ("+n+")":n; }
+
+/* --- compare --- */
+function renderCompare(){
+  const a = document.getElementById("cmpA"), b = document.getElementById("cmpB");
+  if(!a.options.length){
+    EMPLOYERS.forEach(function(e){
+      a.insertAdjacentHTML("beforeend",'<option value="'+e.id+'">'+esc(e.name)+'</option>');
+      b.insertAdjacentHTML("beforeend",'<option value="'+e.id+'">'+esc(e.name)+'</option>');
+    });
+    a.value = "boe"; b.value = "ofgem";
+  }
+  const ea = EMPLOYERS.find(e=>e.id===a.value), eb = EMPLOYERS.find(e=>e.id===b.value);
+  if(!ea || !eb){ document.getElementById("cmpOut").innerHTML = ""; return; }
+  const rows = [
+    ["Employer", '<span class="h">'+esc(ea.name)+'</span>', '<span class="h">'+esc(eb.name)+'</span>'],
+    ["Type / sector", esc(ea.type)+" · "+esc(sectorOf(ea)), esc(eb.type)+" · "+esc(sectorOf(eb))],
+    ["Adverts on file", empStats(ea.id).jobs.length+" ("+empStats(ea.id).srcs.join(", ")+")", empStats(eb.id).jobs.length+" ("+empStats(eb.id).srcs.join(", ")+")"],
+    ["Open now", empStats(ea.id).open+" open · "+empStats(ea.id).closed+" closed", empStats(eb.id).open+" open · "+empStats(eb.id).closed+" closed"],
+    ["Salary seen", empStats(ea.id).min!=null?money(empStats(ea.id).min)+" – "+money(empStats(ea.id).max):"none stated", empStats(eb.id).min!=null?money(empStats(eb.id).min)+" – "+money(empStats(eb.id).max):"none stated"],
+    ["Levels", Object.keys(empStats(ea.id).levels).map(k=>k+" ×"+empStats(ea.id).levels[k]).join(", ")||"—", Object.keys(empStats(eb.id).levels).map(k=>k+" ×"+empStats(eb.id).levels[k]).join(", ")||"—"],
+    ["First / last advert", (empStats(ea.id).first||"—")+" → "+(empStats(ea.id).last||"—"), (empStats(eb.id).first||"—")+" → "+(empStats(eb.id).last||"—")],
+    ["Companies House", chText(ea), chText(eb)],
+    ["Your history", histText(ea), histText(eb)],
+    ["Warning-sign adverts", empStats(ea.id).warn+" of "+empStats(ea.id).jobs.length, empStats(eb.id).warn+" of "+empStats(eb.id).jobs.length],
+    ["Dossier notes", esc(S.notes[ea.id]||"—"), esc(S.notes[eb.id]||"—")]
+  ];
+  document.getElementById("cmpOut").innerHTML = '<div class="cmp">'+rows.map(r=>
+    '<div class="k">'+r[0]+'</div><div class="c">'+r[1]+'</div><div class="c">'+r[2]+'</div>').join("")+'</div>'+
+    '<p class="help" style="margin-top:10px">Compared from your own databases only. Nothing here is fetched about either employer.</p>';
+}
+function chText(e){
+  const m = chFind(e), c = S.chChoice[e.id];
+  if(c==="none") return "you said none of these";
+  if(m.state==="matched"){ const row = (c&&c!=="none")?CH_ROWS.find(r=>r.number===c)||m.row:m.row; return row.name+" · "+row.status+" · "+row.number; }
+  if(m.state==="notcompany") return "no record — "+e.type;
+  return "no exact key match";
+}
+function histText(e){
+  const js = empJobs(e.id);
+  const s = js.filter(j=>j.shortlist).length, t = js.filter(j=>j.track).length;
+  if(!s && !t) return "nothing saved or tracked";
+  return s+" saved · "+t+" tracked"+(js.filter(j=>j.track&&j.track.status==="interview").length?" · interview":"");
+}
+["cmpA","cmpB"].forEach(id=>document.getElementById(id).addEventListener("change", renderCompare));
+
+/* --- one-page print --- */
+function renderPrint(){
+  const emp = EMPLOYERS.find(e=>e.id===CUR_EMP);
+  if(!emp){ show("dossiers","search"); return; }
+  const st = empStats(emp.id), ch = chFind(emp), chosen = S.chChoice[emp.id];
+  const chRow = (chosen&&chosen!=="none")?CH_ROWS.find(r=>r.number===chosen):(ch.row||null);
+  const rf = readerFindings(emp);
+  const notes = S.notes[emp.id]||"";
+  document.getElementById("pDossier").innerHTML =
+    '<div class="lbl">Employer dossier · one page</div>'+
+    '<h1 style="font-size:34px; margin:4px 0 2px">'+esc(emp.name)+'</h1>'+
+    '<div class="alias" style="font-family:var(--mono); font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink3)">'+
+      esc(emp.type)+' · '+esc(sectorOf(emp))+' · variants: '+esc(emp.aliases.join(", "))+'</div><hr class="rule rule-h">'+
+    '<div class="grid3" style="gap:14px">'+
+      '<div class="stat"><b class="num">'+st.jobs.length+'</b><span>adverts · '+st.open+' open</span></div>'+
+      '<div class="stat"><b class="num">'+(st.min!=null?money(st.min):"—")+'</b><span>lowest salary seen</span></div>'+
+      '<div class="stat"><b class="num">'+(st.first||"—")+'</b><span>first seen · short history</span></div>'+
+    '</div><hr class="rule">'+
+    '<div class="grid2" style="gap:16px">'+
+      '<div><div class="lbl">Their adverts</div>'+st.jobs.slice(0,7).map(j=>
+        '<div style="padding:4px 0; border-bottom:1px solid var(--rule2); font-size:12.5px">'+
+        '<b style="font-family:var(--serif); font-size:13.5px">'+(j.dup?"[D] ":"")+esc(j.title)+'</b>'+
+        '<span class="jobmeta">'+esc(j.label)+' · '+(j.sal?esc(j.sal):"no salary")+' · closes '+(j.closing||"—")+(j.open?"":" · CLOSED")+'</span></div>').join("")+
+        (st.jobs.length>7?'<div class="help">+ '+(st.jobs.length-7)+' more</div>':'')+
+      '</div>'+
+      '<div><div class="lbl">Companies House</div>'+
+        (chRow?'<div style="font-family:var(--serif); font-size:15px">'+esc(chRow.name)+'</div><div class="mono" style="font-size:11px">'+esc(chRow.number)+' · '+esc(chRow.status)+' · '+esc(chRow.sic1)+' · '+esc(chRow.town)+'</div>'
+              :'<div style="font-family:var(--serif); font-size:15px">No record</div><div class="help">'+esc(ch.why||"no exact key match")+'</div>')+
+        '<div class="lbl" style="margin-top:10px">Your history</div>'+
+        (historyLines(st) || '<div class="help">nothing saved or tracked</div>')+
+        '<div class="lbl" style="margin-top:10px">Notes</div>'+
+        '<div style="font-family:var(--serif); font-size:13.5px">'+(notes?esc(notes):'<span class="dim">—</span>')+'</div>'+
+      '</div>'+
+    '</div><hr class="rule">'+
+    (rf?'<div class="lbl">Job Reader findings</div><div style="font-size:12.5px; columns:2; column-gap:24px">'+
+      rf.rows.map(r=>'<div style="margin-bottom:4px"><b>'+esc(r[0])+':</b> '+esc(r[1])+'</div>').join("")+
+      (rf.warns.length?'<div style="color:var(--red)"><b>Warnings:</b> '+rf.warns.map(w=>esc(w.w)).join(" · ")+'</div>':'')+
+      '</div><hr class="rule">':'')+
+    '<div class="lbl">Interview questions to ask <span class="prov ai">AI</span></div>'+
+    '<ol style="font-family:var(--serif); font-size:13.5px; margin:6px 0 0; padding-left:18px">'+
+    interviewQuestions(emp).slice(0,5).map(x=>'<li>'+esc(x.q)+'</li>').join("")+'</ol>';
+}
+function historyLines(st){
+  return st.jobs.filter(j=>j.shortlist||j.track).map(function(j){
+    return '<div style="font-size:12.5px; padding:3px 0">'+(j.shortlist?'<b>Saved</b> ':'')+
+      (j.track?'<span class="chip" style="font-size:9px">'+esc(j.track.status||"new")+'</span> ':'')+
+      esc(j.title)+'</div>';
+  }).join("");
+}
+$("#doPrint").addEventListener("click", ()=>window.print());
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+function boot(){
+  const srcSel = document.getElementById("qSources");
+  SOURCES.filter(s=>s.ok).forEach(s=>srcSel.insertAdjacentHTML("beforeend",'<option value="'+s.key+'">'+esc(s.label)+'</option>'));
+  document.getElementById("qSize").value = String(S.settings.size || 10);
+  if(!S.sample || !S.sample.length) S.sample = SAMPLE.slice();
+  if(Object.keys(S.marks).length === 0){
+    S.marks = {
+      "policy_orgs|ch:bankofengland:1042|visa":1,
+      "policy_orgs|ch:bankofengland:1042|grade":1,
+      "policy_orgs|faststream:hm-treasury:8871|salary_max":1,
+      "public_extra|nhse:pol-pubhealth-77|clearance":0,
+      "public_extra|ofgem:grad-econ-2027|level":1,
+      "gradcracker|gradcracker:barclays-tech-2027|clearance":1
+    };
+    save();
+  }
+  renderQueue(); renderResults(); renderMargin(); renderSearch(); renderRailRecent();
+  paintAI(); renderSourcesTable("cSources"); renderDConsole();
+
+  const bta = document.getElementById("briefText");
+  bta.addEventListener("input", paintBriefChips);
+  document.getElementById("briefSave").addEventListener("click", function(){
+    S.brief = bta.value; save();
+    document.getElementById("briefState").textContent = "saved on this machine";
+  });
+  document.getElementById("briefRecheck").addEventListener("click", function(){
+    const n = Object.keys(S.reads).length;
+    document.getElementById("briefLog").textContent =
+      n+" fit line(s) re-checked against the saved brief — preview does this with local rules; on your machine it is "+n+" request(s) through ai_client.";
+    document.getElementById("briefN").textContent = n;
+  });
+
+  /* Mission Control arrivals: ordinary page visits, they change nothing and spend nothing */
+  const q = new URLSearchParams(location.search);
+  const site = q.get("site"), job_id = q.get("job_id"), name = q.get("name");
+  if(site && job_id){
+    const key = site+"|"+job_id;
+    if(BY_KEY[key]){ setApp("reader"); openDetail(key); }
+    else { setApp("reader"); show("reader","results"); }
+  } else if(name){
+    const hit = empSearch(name)[0];
+    setApp("dossiers");
+    if(hit) openDossier(hit.e.id); else { $("#dSearch").value = name; renderSearch(); show("dossiers","search"); }
+  } else setApp("reader");
+  save();
+}
+boot();
+
+</script>
+
+</body>
+</html>

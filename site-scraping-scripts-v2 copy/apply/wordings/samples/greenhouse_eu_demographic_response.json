@@ -1,0 +1,653 @@
+{
+  "absolute_url": "https://job-boards.eu.greenhouse.io/aisi/jobs/4919338101",
+  "data_compliance": [
+    {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": true
+    }
+  ],
+  "internal_job_id": 4497299101,
+  "location": {
+    "name": "London, UK"
+  },
+  "metadata": [
+    {
+      "id": 8672976101,
+      "name": "Salary",
+      "value": {
+        "unit": "GBP",
+        "max_value": "145000.0",
+        "min_value": "65000.0"
+      },
+      "value_type": "currency_range"
+    }
+  ],
+  "id": 4919338101,
+  "updated_at": "2026-11-26T09:59:16-05:00",
+  "requisition_id": "151",
+  "title": "Expression of Interest- Chem Bio",
+  "company_name": "AI Security Institute",
+  "first_published": "2026-07-05T04:05:54-04:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h2&gt;About the AI Security Institute&lt;/h2&gt;\n&lt;p&gt;The AI Security Institute is the world&#39;s largest and best-funded team dedicated to understanding advanced AI risks and translating that knowledge into action. We’re in the heart of the UK government with direct lines to No. 10 (the Prime Minister&#39;s office), and we work with frontier developers and governments globally.&lt;/p&gt;\n&lt;p&gt;We’re here because governments are critical for advanced AI going well, and UK AISI is uniquely positioned to mobilise them. With our resources, unique agility and international influence, this is the best place to shape both AI development and government action.&lt;/p&gt;&lt;/div&gt;&lt;h2&gt;Expression of Interest – Chem Bio&lt;/h2&gt;\n&lt;p&gt;AISI’s Chem Bio team is open to expressions of interest from talented software engineers, research engineers and scientists of all levels of seniority who want to work at the forefront of frontier AI safety and security, but do not see a role listed that matches their skills and experience. Our talent team will reach out should a role arise that may be a good match.&lt;/p&gt;\n&lt;h2&gt;Team Description&lt;/h2&gt;\n&lt;p&gt;The Chem Bio team conducts cutting-edge research to understand, evaluate and mitigate chemical and biological risks associated with frontier AI systems. We assess the extent to which advanced models may enable harmful capabilities, develop methods for evaluating these risks rigorously, and share our findings directly with leading AI companies, UK officials and allied governments to inform deployment, research and policy decisions.&lt;/p&gt;\n&lt;p&gt;Our work spans a range of technical and scientific challenges, including capability elicitation, model evaluations, benchmarking, threat modelling, and the development of safeguards and monitoring approaches. We combine expertise from machine learning, chemistry, biology, biosecurity and related disciplines to better understand how frontier AI systems may affect the chemical and biological risk landscape.&lt;/p&gt;\n&lt;p&gt;We work closely with partners across government, academia and industry, and collaborate with other technical teams across AISI to ensure our work is scientifically rigorous, operationally relevant and decision-useful. Many of our most impactful projects draw on expertise from across multiple domains, and we actively encourage collaboration in tackling the most pressing challenges in frontier AI safety and security.&lt;/p&gt;\n&lt;h2&gt;What you might work on&lt;/h2&gt;\n&lt;p&gt;Depending on your background and the needs of the team, you could contribute to work such as:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Designing and running evaluations to assess chemical and biological capabilities in frontier AI systems&lt;/li&gt;\n&lt;li&gt;Developing benchmarks, datasets and experimental protocols for assessing high-consequence risks&lt;/li&gt;\n&lt;li&gt;Studying how model capabilities may generalise or transfer across scientific domains and task settings&lt;/li&gt;\n&lt;li&gt;Building tools and automated methods for capability elicitation, testing and monitoring&lt;/li&gt;\n&lt;li&gt;Investigating model safeguards and identifying where they may fail or require strengthening&lt;/li&gt;\n&lt;li&gt;Conducting threat modelling and risk analysis to understand realistic pathways to harm&lt;/li&gt;\n&lt;li&gt;Translating technical findings into actionable recommendations for frontier AI companies and government stakeholders&lt;/li&gt;\n&lt;li&gt;Working with external partners in science, security and policy to improve the broader ecosystem’s understanding of chem/bio-related AI risks&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;Who we’re interested in&lt;/h2&gt;\n&lt;p&gt;We are interested in hearing from candidates with strong technical, scientific or research backgrounds relevant to the Chem Bio team’s mission. This may include people with experience in:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Machine learning, especially evaluation, robustness, interpretability or capability assessment&lt;/li&gt;\n&lt;li&gt;Computational biology, bioinformatics, molecular biology, synthetic biology or related life sciences&lt;/li&gt;\n&lt;li&gt;Chemistry, computational chemistry, cheminformatics or related disciplines&lt;/li&gt;\n&lt;li&gt;Biosecurity, chemical security, threat assessment or dual-use risk analysis&lt;/li&gt;\n&lt;li&gt;Research engineering, scientific software, automation or infrastructure for technical research&lt;/li&gt;\n&lt;li&gt;Experimental design, benchmarking and empirical evaluation&lt;/li&gt;\n&lt;li&gt;Interdisciplinary work at the intersection of AI and the natural sciences&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;We welcome expressions of interest from people at a range of seniority levels, including individual contributors, technical leads and research managers.&lt;/p&gt;\n&lt;h2&gt;&lt;br&gt;Security Clearance&lt;/h2&gt;\n&lt;p&gt;For positions in our Chem Bio team, appointment is conditional on successfully completing UK Government Developed Vetting (DV) clearance. Prior clearance is not required—we will sponsor and support you. To be eligible to apply for DV you need to have been resident in the UK for a minimum of 5 out of the last 10 years (with at least one period of 12 consecutive months residency within that time). Employment is conditional on obtaining and maintaining the required clearance(s). More detail on clearance eligibility can be found on the UK Government website: &lt;a href=&quot;https://www.gov.uk/government/publications/united-kingdom-security-vetting-clearance-levels/national-security-vetting-clearance-levels&quot; target=&quot;_blank&quot;&gt;National security vetting: clearance levels - GOV.UK.&lt;/a&gt;&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;&lt;div class=&quot;content-pay-transparency&quot;&gt;&lt;div class=&quot;pay-input&quot;&gt;&lt;div class=&quot;title&quot;&gt;Salary&lt;/div&gt;&lt;div class=&quot;pay-range&quot;&gt;&lt;span&gt;£65,000&lt;/span&gt;&lt;span class=&quot;divider&quot;&gt;&amp;mdash;&lt;/span&gt;&lt;span&gt;£145,000 GBP&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;h2&gt;&lt;strong&gt;&lt;span data-contrast=&quot;none&quot;&gt;What We Offer&lt;/span&gt;&lt;/strong&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559685&amp;quot;:0,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/h2&gt;\n&lt;p&gt;&lt;strong&gt;&lt;span data-contrast=&quot;none&quot;&gt;Impact&amp;nbsp;you&amp;nbsp;couldn&#39;t&amp;nbsp;have anywhere else&lt;/span&gt;&lt;/strong&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559685&amp;quot;:0,&amp;quot;335559738&amp;quot;:240,&amp;quot;335559739&amp;quot;:240}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;1&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Incredibly talented, mission-driven&amp;nbsp;and supportive colleagues.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;2&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Direct influence on how frontier AI is governed and deployed globally.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;3&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Work at the centre of government and with leading AI companies.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;4&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Opportunity to shape the first &amp;amp; best-resourced public-interest research team focused on AI security.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;&lt;span data-contrast=&quot;none&quot;&gt;Resources &amp;amp; access&lt;/span&gt;&lt;/strong&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559685&amp;quot;:0,&amp;quot;335559738&amp;quot;:240,&amp;quot;335559739&amp;quot;:240}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;5&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Pre-release access to multiple frontier models and ample compute.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;6&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Extensive operational support so you can focus on research and ship quickly.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;7&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Work with experts across national security, policy, AI&amp;nbsp;research&amp;nbsp;and adjacent sciences.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;&lt;span data-contrast=&quot;none&quot;&gt;Growth &amp;amp; autonomy&lt;/span&gt;&lt;/strong&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559685&amp;quot;:0,&amp;quot;335559738&amp;quot;:240,&amp;quot;335559739&amp;quot;:240}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;8&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;If&amp;nbsp;you’re&amp;nbsp;talented and driven,&amp;nbsp;you’ll&amp;nbsp;own important problems early.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;9&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;5 days off&amp;nbsp;and annual stipends for&amp;nbsp;learning and development, and&amp;nbsp;funding for conferences and external collaborations.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;10&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Freedom to pursue research bets without product pressure.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;11&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Opportunities to publish and collaborate externally.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;&lt;span data-contrast=&quot;none&quot;&gt;Life &amp;amp; family*&lt;/span&gt;&lt;/strong&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559685&amp;quot;:0,&amp;quot;335559738&amp;quot;:240,&amp;quot;335559739&amp;quot;:240}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;12&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Modern central London office, or where applicable, option to work in similar government offices in Birmingham, Cardiff, Darlington, Edinburgh, Salford or Bristol.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;13&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Hybrid working, flexibility for occasional remote work abroad and stipends for work-from-home equipment.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;14&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;At least 25 days’ annual leave, 8 public holidays, extra team-wide&amp;nbsp;breaks&amp;nbsp;and 3 days off for volunteering.&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;15&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Generous paid parental leave (36 weeks of UK statutory leave shared between parents + 3 extra paid weeks + option for&amp;nbsp;additional&amp;nbsp;unpaid time).&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;16&quot; data-aria-level=&quot;1&quot;&gt;Excellent pension provision, with a choice between Partnership (no employee contributions required and up to 14.75% employer contributions) or Alpha, a valuable defined benefit scheme that provides a guaranteed, inflation-linked retirement income for life. &lt;a href=&quot;https://www.civilservicepensionscheme.org.uk/memberhub/joining-the-pension-scheme/benefits-of-the-pension-scheme/&quot; target=&quot;_blank&quot;&gt;Find out what benefits a Civil Service Pension provides (opens in a new window).&lt;/a&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li data-leveltext=&quot;&quot; data-font=&quot;Symbol&quot; data-listid=&quot;52&quot; data-list-defn-props=&quot;{&amp;quot;335552541&amp;quot;:1,&amp;quot;335559685&amp;quot;:720,&amp;quot;335559991&amp;quot;:360,&amp;quot;469769226&amp;quot;:&amp;quot;Symbol&amp;quot;,&amp;quot;469769242&amp;quot;:[8226],&amp;quot;469777803&amp;quot;:&amp;quot;left&amp;quot;,&amp;quot;469777804&amp;quot;:&amp;quot;&amp;quot;,&amp;quot;469777815&amp;quot;:&amp;quot;hybridMultilevel&amp;quot;}&quot; data-aria-posinset=&quot;17&quot; data-aria-level=&quot;1&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;Discounts and benefits for cycling to work, donations and retail/gyms.&lt;/span&gt;&amp;nbsp;&lt;br&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335557856&amp;quot;:16777215,&amp;quot;335559738&amp;quot;:0,&amp;quot;335559739&amp;quot;:0}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;em&gt;&lt;span data-contrast=&quot;auto&quot;&gt;*These benefits apply to direct employees. Benefits may differ for individuals joining through other employment arrangements such as secondments.&lt;/span&gt;&lt;/em&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134233117&amp;quot;:false,&amp;quot;134233118&amp;quot;:false,&amp;quot;335559738&amp;quot;:240,&amp;quot;335559739&amp;quot;:240}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;h2&gt;&lt;span data-contrast=&quot;auto&quot;&gt;Salary&lt;/span&gt;&lt;/h2&gt;\n&lt;p&gt;&lt;span data-contrast=&quot;auto&quot;&gt;Annual salary is benchmarked to role scope and relevant experience. Most offers land between £65,000 and £145,000 made up of a base salary plus a technical allowance (take-home salary = base + technical allowance).&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span data-contrast=&quot;auto&quot;&gt;This role sits outside of the&amp;nbsp;&lt;/span&gt;&lt;a href=&quot;https://ddat-capability-framework.service.gov.uk/&quot;&gt;&lt;span data-contrast=&quot;none&quot;&gt;&lt;span data-ccp-charstyle=&quot;Hyperlink&quot;&gt;DDaT pay framework&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;span data-contrast=&quot;auto&quot;&gt;&amp;nbsp;given the scope of this role requires in depth technical&amp;nbsp;expertise&amp;nbsp;in frontier AI safety,&amp;nbsp;robustness&amp;nbsp;and advanced AI architectures.&lt;/span&gt;&lt;span data-ccp-props=&quot;{}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span data-contrast=&quot;auto&quot;&gt;The full range of salaries are available below:&lt;/span&gt;&lt;span data-ccp-props=&quot;{}&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Level 3:&lt;/strong&gt; £65,000–£75,000 (Base £40,850 + Technical Allowance £24,150–£34,150)&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Level 4:&lt;/strong&gt; £85,000–£95,000 (Base £48,540 + Technical Allowance £36,460–£46,460)&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Level 5:&lt;/strong&gt; £105,000–£115,000 (Base £63,165 + Technical Allowance £41,835–£51,835)&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Level 6:&lt;/strong&gt; £125,000–£135,000 (Base £76,475 + Technical Allowance £48,525–£58,525)&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Level 7:&lt;/strong&gt; £145,000 (Base £76,475 + Technical Allowance £68,525)&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;hr&gt;\n&lt;h4&gt;Additional Information&lt;/h4&gt;\n&lt;div class=&quot;vac_display_field&quot;&gt;\n&lt;div class=&quot;vac_display_nullclass&quot;&gt;\n&lt;h3&gt;&lt;span style=&quot;font-size: 8pt;&quot;&gt;&lt;strong&gt;Use of AI in Applications&lt;/strong&gt;&lt;/span&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 8pt;&quot;&gt;Artificial Intelligence can be a useful tool to support your application, however, all examples and statements provided must be truthful, factually accurate and taken directly from your own experience. Where plagiarism has been identified (presenting the ideas and experiences of others, or generated by artificial intelligence, as your own) applications may be withdrawn and internal candidates may be subject to disciplinary action. Please see our&amp;nbsp;&lt;u&gt;&lt;a href=&quot;https://eur02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.civil-service-careers.gov.uk%2Fartificial-intelligence-and-recruitment%2F&amp;amp;data=05%7C02%7CLynn.Tan%40dsit.gov.uk%7Ccf5d753b7f19427afc8f08de4c307014%7Ccbac700502c143ebb497e6492d1b2dd8%7C0%7C0%7C639031968075235036%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;amp;sdata=jCrYoy62YfXN%2FLIB%2FhtHxdLGbCOgropbkZXDyQsUMC4%3D&amp;amp;reserved=0&quot; target=&quot;_blank&quot; data-outlook-id=&quot;02db05e7-03ca-4ca6-bcd9-73ff8bf258f2&quot; data-auth=&quot;NotApplicable&quot; data-linkindex=&quot;1&quot;&gt;candidate guidance&amp;nbsp;&lt;/a&gt;&lt;/u&gt;for more information on appropriate and inappropriate use.&lt;br&gt;&lt;br&gt;&lt;strong&gt;Use of AI tools in recruitment&lt;em&gt; &lt;/em&gt;&lt;/strong&gt;&lt;br&gt;&lt;br&gt;We may use AI tools to help our hiring team review applications, for example by summarising application materials and helping us prioritise them against the published criteria. We do not use AI tools to find information about you from other sources, including online.&amp;nbsp;People make every decision. We do not make solely automated decisions about candidates. Find out more, including your rights, in our recruitment privacy notice: https://www.aisi.gov.uk/careers/privacy-policy.&lt;br&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;span style=&quot;font-size: 8pt;&quot;&gt;&lt;strong&gt;Internal Fraud Database&lt;/strong&gt;&amp;nbsp;&lt;/span&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 8pt;&quot;&gt;The Internal Fraud function of the Fraud, Error, Debt and Grants Function at the Cabinet Office processes details of civil servants who have been dismissed for committing internal fraud, or who would have been dismissed had they not resigned. The Cabinet Office receives the details from participating government organisations of civil servants who have been dismissed, or who would have been dismissed had they not resigned, for internal fraud. In instances such as this, civil servants are then banned for 5 years from further employment in the civil service. The Cabinet Office then processes this data and discloses a limited dataset back to DLUHC as a participating government organisations. DLUHC then carry out the pre employment checks so as to detect instances where known fraudsters are attempting to reapply for roles in the civil service. In this way, the policy is ensured and the repetition of internal fraud is prevented.&amp;nbsp; &lt;/span&gt;&lt;span style=&quot;font-size: 8pt;&quot;&gt;For more information please see -&amp;nbsp;&lt;a href=&quot;https://www.gov.uk/government/publications/internal-fraud-register-privacy-notice/internal-fraud-register-privacy-notice&quot;&gt;Internal Fraud Register.&lt;/a&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;span style=&quot;font-size: 8pt;&quot;&gt;Security&lt;/span&gt;&lt;/h3&gt;\n&lt;span style=&quot;font-size: 8pt;&quot;&gt;Successful candidates must undergo a criminal record check and get&amp;nbsp;&lt;a class=&quot;c-link&quot; href=&quot;https://www.gov.uk/government/publications/government-baseline-personnel-security-standard&quot; target=&quot;_blank&quot; data-stringify-link=&quot;https://www.gov.uk/government/publications/government-baseline-personnel-security-standard&quot; data-sk=&quot;tooltip_parent&quot;&gt;baseline personnel security standard (BPSS)&amp;nbsp;clearance&lt;/a&gt;&amp;nbsp;before they can be appointed. Additionally, there is a strong preference for eligibility for&amp;nbsp;&lt;a class=&quot;c-link&quot; href=&quot;https://www.gov.uk/government/publications/national-security-vetting-advice-for-people-who-are-being-vetted&quot; target=&quot;_blank&quot; data-stringify-link=&quot;https://www.gov.uk/government/publications/national-security-vetting-advice-for-people-who-are-being-vetted&quot; data-sk=&quot;tooltip_parent&quot;&gt;counter-terrorist check (CTC)&amp;nbsp;clearance&lt;/a&gt;. Some roles may require higher levels of clearance, and we will state this by exception in the job advertisement.&amp;nbsp;&lt;a class=&quot;c-link&quot; href=&quot;https://www.gov.uk/government/publications/vetting-explained-and-our-vetting-charter/the-vetting-charter&quot; target=&quot;_blank&quot; data-stringify-link=&quot;https://www.gov.uk/government/publications/vetting-explained-and-our-vetting-charter/the-vetting-charter&quot; data-sk=&quot;tooltip_parent&quot;&gt;See our vetting charter here.&lt;/a&gt;&lt;/span&gt;&lt;/div&gt;\n&lt;/div&gt;\n&lt;div class=&quot;vac_display_field&quot;&gt;\n&lt;h3&gt;&lt;span style=&quot;font-size: 8pt;&quot;&gt;Nationality requirements&lt;/span&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 8pt;&quot;&gt;We may be able to offer roles to applicant from &lt;strong&gt;any nationality or background&lt;/strong&gt;. As such we encourage you to apply even if you do not meet the standard &lt;a href=&quot;https://www.gov.uk/government/publications/nationality-rules&quot; target=&quot;_blank&quot;&gt;nationality requirements (opens in a new window).&lt;/a&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;/div&gt;\n&lt;div class=&quot;vac_display_field&quot;&gt;\n&lt;h3&gt;&lt;span style=&quot;font-size: 8pt;&quot;&gt;Working for the Civil Service&lt;/span&gt;&lt;/h3&gt;\n&lt;div class=&quot;vac_display_field&quot;&gt;\n&lt;div class=&quot;vac_display_field_value&quot;&gt;&lt;span style=&quot;font-size: 8pt;&quot;&gt;The&amp;nbsp;&lt;a href=&quot;http://civilservicecommission.independent.gov.uk/code/&quot; target=&quot;_blank&quot;&gt;Civil Service Code (opens in a new window)&lt;/a&gt; sets out the standards of behaviour expected of civil servants.&amp;nbsp;The Civil Service embraces diversity and promotes equal opportunities. As such, we run a Disability Confident Scheme (DCS) for candidates with disabilities who meet the minimum selection criteria.&amp;nbsp;The Civil Service also offers a Redeployment Interview Scheme to civil servants who are at risk of redundancy, and who meet the minimum requirements for the advertised vacancy.&lt;/span&gt;&lt;/div&gt;\n&lt;/div&gt;\n&lt;/div&gt;\n&lt;div class=&quot;vac_display_field&quot;&gt;\n&lt;h3&gt;&lt;span style=&quot;font-size: 8pt;&quot;&gt;Diversity and Inclusion&lt;/span&gt;&lt;/h3&gt;\n&lt;div class=&quot;vac_display_field_value&quot;&gt;&lt;span style=&quot;font-size: 8pt;&quot;&gt;The Civil Service is committed to attract, retain and invest in talent wherever it is found. To learn more please see the&amp;nbsp;&lt;a href=&quot;https://www.gov.uk/government/publications/civil-service-people-plan-2024-2027/civil-service-people-plan-2024-2027-html&quot; target=&quot;_blank&quot;&gt;Civil Service People Plan (opens in a new window)&lt;/a&gt;&amp;nbsp;and the&amp;nbsp;&lt;a href=&quot;https://www.gov.uk/government/publications/civil-service-diversity-and-inclusion-strategy-2022-to-2025&quot; target=&quot;_blank&quot;&gt;Civil Service Diversity and Inclusion Strategy (opens in a new window)&lt;/a&gt;. As part of the application process, we monitor statistics on D&amp;amp;I. You can see how we process this data here: &lt;a href=&quot;https://www.gov.uk/government/publications/government-digital-service-recruitment-privacy-notice/recruitment-privacy-notice&quot; target=&quot;_blank&quot;&gt;Recruitment privacy notice - GOV.UK&lt;/a&gt;.&lt;/span&gt;&lt;/div&gt;\n&lt;/div&gt;&lt;/div&gt;",
+  "departments": [
+    {
+      "id": 4038210101,
+      "name": "Chem/Bio",
+      "child_ids": [],
+      "parent_id": 4038329101
+    }
+  ],
+  "offices": [
+    {
+      "id": 4016108101,
+      "name": "London",
+      "location": "London, England, United Kingdom",
+      "child_ids": [],
+      "parent_id": null
+    }
+  ],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": null,
+  "ai_opt_out_request_url": "http://s101.recruiting.eu.greenhouse.io/ai_opt_out_request/job_post/4919338101/ai_opt_out",
+  "compliance": null,
+  "demographic_questions": {
+    "header": "UK Diversity Questions",
+    "description": "<h2><strong>Diversity monitoring</strong></h2>\n<p>We know that we deliver better services when our workforce reflects the full range of backgrounds and experiences in the society we serve.</p>\n<p>To continue to do this we need your help in filling out a short monitoring form.</p>\n<p>None of the information you provide will be visible as part of your application. It will only be used anonymously to monitor the inclusivity of our selection processes.</p>\n<p>You can select 'prefer not to say&rsquo; if you would rather not answer any question.</p>",
+    "questions": [
+      {
+        "id": 4007926101,
+        "label": "What is your gender?",
+        "required": true,
+        "type": "multi_value_multi_select",
+        "answer_options": [
+          {
+            "id": 4049584101,
+            "label": "Man",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049585101,
+            "label": "Woman",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049586101,
+            "label": "Other, please self-describe if you would like",
+            "free_form": true,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049587101,
+            "label": "I don't wish to answer",
+            "free_form": false,
+            "decline_to_answer": true
+          }
+        ]
+      },
+      {
+        "id": 4007927101,
+        "label": "What is your sexual orientation?",
+        "required": true,
+        "type": "multi_value_single_select",
+        "answer_options": [
+          {
+            "id": 4049588101,
+            "label": "Heterosexual or straight",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049589101,
+            "label": "Bisexual",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049590101,
+            "label": "Gay or lesbian",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049591101,
+            "label": "Prefer to self-describe",
+            "free_form": true,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049592101,
+            "label": "Other",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049593101,
+            "label": "I don't wish to answer",
+            "free_form": false,
+            "decline_to_answer": true
+          }
+        ]
+      },
+      {
+        "id": 4007928101,
+        "label": "What is your current age group?",
+        "required": true,
+        "type": "multi_value_single_select",
+        "answer_options": [
+          {
+            "id": 4049594101,
+            "label": "16-24",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049595101,
+            "label": "25-29",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049596101,
+            "label": "30-34",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049597101,
+            "label": "35-39",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049598101,
+            "label": "40-44",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049599101,
+            "label": "45-49",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049600101,
+            "label": "50-54",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049601101,
+            "label": "55-59",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049602101,
+            "label": "60-64",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049603101,
+            "label": "65+",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049604101,
+            "label": "I don't wish to answer",
+            "free_form": false,
+            "decline_to_answer": true
+          }
+        ]
+      },
+      {
+        "id": 4007929101,
+        "label": "How would you describe your national identity?",
+        "required": true,
+        "type": "multi_value_single_select",
+        "answer_options": [
+          {
+            "id": 4049605101,
+            "label": "English",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049606101,
+            "label": "Welsh",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049607101,
+            "label": "Scottish",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049608101,
+            "label": "Northern Irish",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049609101,
+            "label": "British",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049610101,
+            "label": "Other",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049611101,
+            "label": "I don't wish to answer",
+            "free_form": false,
+            "decline_to_answer": true
+          }
+        ]
+      },
+      {
+        "id": 4007930101,
+        "label": "What is your ethnic group?",
+        "required": true,
+        "type": "multi_value_single_select",
+        "answer_options": [
+          {
+            "id": 4049612101,
+            "label": "Asian / Asian British",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049613101,
+            "label": "Black / African / Caribbean / Black British",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049614101,
+            "label": "Mixed / Multiple Ethnic Groups",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049615101,
+            "label": "Other Ethnic Group",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049616101,
+            "label": "White",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049617101,
+            "label": "I don't wish to answer",
+            "free_form": false,
+            "decline_to_answer": true
+          }
+        ]
+      },
+      {
+        "id": 4007931101,
+        "label": "What is your religion or belief?",
+        "required": true,
+        "type": "multi_value_single_select",
+        "answer_options": [
+          {
+            "id": 4049618101,
+            "label": "Buddhist",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049619101,
+            "label": "Christian",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049620101,
+            "label": "Hindu",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049621101,
+            "label": "Jewish",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049622101,
+            "label": "Muslim",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049623101,
+            "label": "Sikh",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049624101,
+            "label": "Other Religion",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049625101,
+            "label": "No Religion",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049626101,
+            "label": "I don't wish to answer",
+            "free_form": false,
+            "decline_to_answer": true
+          }
+        ]
+      },
+      {
+        "id": 4007968101,
+        "label": "Would you describe yourself as having a disability?",
+        "required": true,
+        "type": "multi_value_single_select",
+        "answer_options": [
+          {
+            "id": 4049843101,
+            "label": "Yes",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049844101,
+            "label": "No",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4049845101,
+            "label": "I don't wish to answer",
+            "free_form": false,
+            "decline_to_answer": true
+          }
+        ]
+      },
+      {
+        "id": 4011646101,
+        "label": "Which of the following best describes your current employment status?",
+        "required": true,
+        "type": "multi_value_single_select",
+        "answer_options": [
+          {
+            "id": 4070743101,
+            "label": "Current employee of DSIT ",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4070744101,
+            "label": "Current employee of another Civil Service Department",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4070745101,
+            "label": "Current employee of an Accredited Non-Departmental Public Body",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4070746101,
+            "label": "External applicant / not a current Civil Servant",
+            "free_form": false,
+            "decline_to_answer": false
+          },
+          {
+            "id": 4070747101,
+            "label": "I don't wish to answer",
+            "free_form": false,
+            "decline_to_answer": true
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "description": null,
+      "label": "First Name",
+      "required": true,
+      "fields": [
+        {
+          "name": "first_name",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Last Name",
+      "required": true,
+      "fields": [
+        {
+          "name": "last_name",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Preferred First Name",
+      "required": false,
+      "fields": [
+        {
+          "name": "preferred_name",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Email",
+      "required": true,
+      "fields": [
+        {
+          "name": "email",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Phone",
+      "required": true,
+      "fields": [
+        {
+          "name": "phone",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Resume/CV",
+      "required": false,
+      "fields": [
+        {
+          "name": "resume",
+          "type": "input_file",
+          "values": []
+        },
+        {
+          "name": "resume_text",
+          "type": "textarea",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Cover Letter",
+      "required": false,
+      "fields": [
+        {
+          "name": "cover_letter",
+          "type": "input_file",
+          "values": []
+        },
+        {
+          "name": "cover_letter_text",
+          "type": "textarea",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "What interested you in the Chem Bio Team?",
+      "required": true,
+      "fields": [
+        {
+          "name": "question_9250769101",
+          "type": "textarea",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Do you have the right to work in the UK?",
+      "required": true,
+      "fields": [
+        {
+          "name": "question_9390275101",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Please specify your nationality",
+      "required": true,
+      "fields": [
+        {
+          "name": "question_9390276101",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "LinkedIn Profile",
+      "required": false,
+      "fields": [
+        {
+          "name": "question_9250770101",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Website",
+      "required": false,
+      "fields": [
+        {
+          "name": "question_9250771101",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Google Scholar",
+      "required": false,
+      "fields": [
+        {
+          "name": "question_9250772101",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "GitHub",
+      "required": false,
+      "fields": [
+        {
+          "name": "question_9250773101",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    }
+  ],
+  "location_questions": [
+    {
+      "description": null,
+      "label": "Longitude",
+      "required": true,
+      "fields": [
+        {
+          "name": "longitude",
+          "type": "input_hidden",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Latitude",
+      "required": true,
+      "fields": [
+        {
+          "name": "latitude",
+          "type": "input_hidden",
+          "values": []
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Location",
+      "required": true,
+      "fields": [
+        {
+          "name": "location",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    }
+  ]
+}

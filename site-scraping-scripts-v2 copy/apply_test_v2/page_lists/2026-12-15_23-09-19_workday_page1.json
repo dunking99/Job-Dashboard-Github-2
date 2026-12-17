@@ -1,0 +1,24 @@
+{
+  "taken_at": "2026-12-15 23:09:19",
+  "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-GB/crowdstrikecareers/job/United-Kingdom---London/Network-Engineer-III_R29233/apply/autofillWithResume",
+  "page_number": 1,
+  "headings": [
+    "Network Engineer III - Backbone (Hybrid, London)",
+    "Autofill with Resume"
+  ],
+  "settled": true,
+  "seconds_to_read": 0,
+  "boxes": [
+    {
+      "n": 1,
+      "question": "",
+      "kind": "file upload",
+      "required": false,
+      "now": "",
+      "field": "file",
+      "seconds": 0.0
+    }
+  ],
+  "changed_by_reading": [],
+  "already_filled": []
+}

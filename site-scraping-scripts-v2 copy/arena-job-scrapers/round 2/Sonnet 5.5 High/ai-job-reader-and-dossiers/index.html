@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Job Reader and Employer Dossiers</title>
+<style>
+:root{--bg:#f4f2ec;--card:#fff;--ink:#1c2331;--muted:#69718a;--line:#e3dfd3;--teal:#2b5d63;--plum:#6a3f8f}
+@media (prefers-color-scheme:dark){:root{--bg:#14181f;--card:#1c222c;--ink:#e8ebf2;--muted:#9aa3b8;--line:#2d3544;--teal:#6fb5bb;--plum:#c39be6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:48px 24px}
+h1{font-size:34px;margin:0 0 8px}p.lead{color:var(--muted);max-width:68ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.card h2{margin:0 0 6px;font-size:21px}.a h2{color:var(--teal)}.b h2{color:var(--plum)}
+code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:13.5px}
+ul{padding-left:20px;margin:8px 0}li{margin:4px 0}.muted{color:var(--muted);font-size:14px}
+a.btn{display:inline-block;margin-top:10px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Job Reader &amp; Employer Dossiers</h1>
+  <p class="lead">Two local apps for your personal job finder. They run on your own computer, read your job databases without ever changing them, and keep working when the AI is off. This page is only a map: the apps themselves are started from their folders.</p>
+  <div class="grid">
+    <div class="card a">
+      <h2>AI Job Reader</h2>
+      <p>An AI reads adverts properly. Every fact comes with a quote that code checks against the advert.</p>
+      <ul><li>Level, experience, degree, salary, office/hybrid/remote, contract, closing date, visa, stages</li><li>Warning signs: unpaid, commission only, paid training, hidden agencies</li><li>Batches you control, with the request count shown first</li><li>Accuracy check per field</li></ul>
+      <p class="muted">Folder <code>site-scraping-scripts/job_reader/</code> &middot; port 8640</p>
+      <a class="btn" href="http://127.0.0.1:8640" target="_blank" rel="noopener">Open (if running)</a>
+    </div>
+    <div class="card b">
+      <h2>Employer Dossiers</h2>
+      <p>One page about an employer before you apply or interview.</p>
+      <ul><li>Every advert across all sources, open and closed, copies marked</li><li>Your saved jobs, statuses and notes</li><li>Companies House record, only when the match is safe, always correctable</li><li>Questions to ask, optional AI briefing, one-page print, side-by-side compare</li></ul>
+      <p class="muted">Folder <code>site-scraping-scripts/dossiers/</code> &middot; port 8630</p>
+      <a class="btn" href="http://127.0.0.1:8630" target="_blank" rel="noopener">Open (if running)</a>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>Start and test</h2>
+    <ul><li>Double-click <code>start_job_reader.command</code> / <code>.bat</code> or <code>start_dossiers.command</code> / <code>.bat</code>.</li>
+    <li>Self-test: <code>python server.py --selftest</code> inside either folder. Fake data: <code>python make_fake_data.py DEST</code> in <code>job_reader/</code>.</li>
+    <li>See <code>README.md</code> for the plain-English guide.</li></ul>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Interview and Test Gym</title>
+  <style>
+    :root {
+      --ink: #152b29;
+      --ink-soft: #38504c;
+      --muted: #71807b;
+      --paper: #f4f3ed;
+      --white: #fffefa;
+      --line: #dddcd3;
+      --line-dark: #c9cdc2;
+      --forest: #183d37;
+      --forest-2: #245a4c;
+      --lime: #d6ee8d;
+      --lime-dark: #a6c654;
+      --coral: #e27b5b;
+      --coral-dark: #a24b35;
+      --gold: #e0b85a;
+      --blue: #93b9bd;
+      --shadow: 0 18px 45px rgba(21, 43, 41, .08);
+      --radius: 4px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); }
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--gold); outline-offset: 3px;
+    }
+    .app-shell { min-height: 100vh; display: grid; grid-template-columns: 246px minmax(0, 1fr); }
+    .sidebar { position: fixed; z-index: 5; inset: 0 auto 0 0; width: 246px; padding: 25px 18px 18px; display: flex; flex-direction: column; background: var(--ink); color: #f6f4e9; }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 26px; border-bottom: 1px solid rgba(255,255,255,.14); }
+    .brand-mark { width: 35px; height: 35px; position: relative; border: 1px solid var(--lime); display: grid; place-items: center; color: var(--lime); font-family: Georgia, serif; font-size: 22px; line-height: 1; }
+    .brand-mark:after { content: ""; position: absolute; width: 8px; height: 8px; right: -4px; bottom: -4px; background: var(--coral); border: 2px solid var(--ink); }
+    .brand-copy { min-width: 0; }
+    .brand-name { margin: 0; color: #fffefa; font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.05; letter-spacing: -.35px; }
+    .brand-caption { margin: 5px 0 0; color: #b4c2b8; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+    .nav-label { margin: 24px 11px 10px; color: #849a8f; font-size: 9px; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 3px; }
+    .nav-button { min-height: 42px; padding: 0 11px; display: flex; align-items: center; gap: 11px; border: 0; border-radius: 2px; background: transparent; color: #c1cbc3; text-align: left; font-size: 12px; font-weight: 650; transition: background .2s ease, color .2s ease, transform .2s ease; }
+    .nav-button:hover { background: rgba(255,255,255,.08); color: #fffefa; transform: translateX(2px); }
+    .nav-button[aria-current="page"] { color: var(--ink); background: var(--lime); }
+    .nav-index { width: 19px; color: #8aa096; font: 11px Georgia, serif; }
+    .nav-button[aria-current="page"] .nav-index { color: var(--forest); }
+    .sidebar-bottom { margin-top: auto; padding: 17px 11px 3px; border-top: 1px solid rgba(255,255,255,.14); }
+    .local-lock { display: flex; align-items: center; gap: 9px; color: #bdc9c1; font-size: 10px; line-height: 1.45; }
+    .lock-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(214,238,141,.12); }
+    .local-lock strong { display: block; color: #fffefa; font-size: 10px; letter-spacing: .6px; }
+    .main-shell { grid-column: 2; min-width: 0; }
+    .topbar { min-height: 70px; padding: 0 clamp(22px, 5vw, 74px); display: flex; align-items: center; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--line); background: rgba(244,243,237,.9); }
+    .topbar-kicker { margin: 0; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: 1.3px; text-transform: uppercase; }
+    .topbar-state { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 11px; }
+    .ai-state-button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid var(--line-dark); background: transparent; color: var(--ink-soft); font-size: 10px; font-weight: 750; letter-spacing: .2px; transition: border .2s ease, background .2s ease; }
+    .ai-state-button:hover { border-color: var(--forest); background: var(--white); }
+    .ai-dot { width: 7px; height: 7px; border-radius: 50%; background: #a6aaa3; }
+    .ai-dot.ready { background: #70a04c; }
+    .ai-dot.off { background: var(--coral); }
+    main { width: min(1280px, 100%); min-height: calc(100vh - 70px); margin: 0 auto; padding: 35px clamp(22px, 5vw, 74px) 80px; }
+    .page-enter { animation: arrive .42s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    .eyebrow { margin: 0 0 12px; color: var(--forest-2); font-size: 10px; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; }
+    .page-title { max-width: 760px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 5vw, 58px); line-height: 1.02; font-weight: 400; letter-spacing: -1.7px; }
+    .page-lead { max-width: 670px; margin: 15px 0 0; color: var(--ink-soft); font-size: 15px; line-height: 1.7; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 0 0 20px; }
+    .section-head h2, .section-title { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 26px; line-height: 1.1; font-weight: 400; letter-spacing: -.5px; }
+    .section-head p { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .rule { height: 1px; margin: 28px 0; background: var(--line); }
+    .muted { color: var(--muted); }
+    .small { font-size: 11px; line-height: 1.6; }
+    .micro { font-size: 9px; line-height: 1.55; }
+    .btn { min-height: 42px; padding: 0 17px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid transparent; border-radius: 2px; background: var(--forest); color: #fffefa; font-size: 11px; font-weight: 800; letter-spacing: .3px; text-decoration: none; transition: background .2s ease, transform .2s ease, box-shadow .2s ease; }
+    .btn:hover { background: var(--forest-2); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(24,61,55,.15); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-light { border-color: var(--line-dark); background: transparent; color: var(--ink); }
+    .btn-light:hover { border-color: var(--forest); background: var(--white); }
+    .btn-lime { background: var(--lime); color: var(--ink); }
+    .btn-lime:hover { background: #e2f5ae; }
+    .btn-danger { border-color: #c77860; background: #fff9f5; color: #853f2e; }
+    .btn-danger:hover { background: #f9e8e0; }
+    .btn-small { min-height: 33px; padding: 0 11px; font-size: 10px; }
+    .text-button { padding: 0; border: 0; background: transparent; color: var(--forest-2); font-size: 11px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    .text-button:hover { color: var(--coral-dark); }
+    .field { display: grid; gap: 7px; min-width: 0; }
+    .field label, .field-label { color: var(--ink-soft); font-size: 10px; font-weight: 800; letter-spacing: .65px; text-transform: uppercase; }
+    input, select, textarea { width: 100%; border: 1px solid var(--line-dark); border-radius: 2px; background: var(--white); color: var(--ink); }
+    input, select { min-height: 41px; padding: 0 11px; }
+    textarea { min-height: 116px; padding: 11px; line-height: 1.6; resize: vertical; }
+    textarea::placeholder, input::placeholder { color: #9ba39c; }
+    .field-hint { color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 17px; }
+    .form-grid .wide { grid-column: 1 / -1; }
+    .control-row { display: flex; flex-wrap: wrap; align-items: end; gap: 13px; }
+    .control-row .field { flex: 1 1 140px; }
+    .workspace { margin-top: 30px; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); background: var(--white); box-shadow: var(--shadow); }
+    .workspace-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .workspace-head h2 { margin: 0; font-family: Georgia, serif; font-size: 22px; font-weight: 400; }
+    .workspace-kicker { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .workspace-body { padding-top: 20px; }
+    .interaction-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .tagline { padding: 6px 0; color: var(--muted); font-size: 10px; }
+    .inline-note { padding: 12px 14px; border-left: 3px solid var(--gold); background: #faf6e8; color: #554b32; font-size: 11px; line-height: 1.6; }
+    .good-note { border-left-color: var(--lime-dark); background: #f2f7e5; color: #365039; }
+    .warning-note { border-left-color: var(--coral); background: #fff1e9; color: #704234; }
+    .error-note { color: var(--coral-dark); font-size: 11px; line-height: 1.55; }
+    .empty-state { padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .status-line { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+
+    /* The home screen is a single practice-first composition, not a stack of metric cards. */
+    .home-hero { position: relative; overflow: hidden; min-height: 345px; margin: 2px 0 28px; padding: clamp(27px, 5vw, 60px); display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(210px, .65fr); gap: 38px; align-items: end; background: var(--forest); color: #f8f5e8; animation: arrive .5s ease both; }
+    .home-hero:before { content: ""; position: absolute; top: -94px; right: 19%; width: 270px; height: 270px; border: 1px solid rgba(214,238,141,.24); border-radius: 50%; box-shadow: 0 0 0 35px rgba(214,238,141,.035), 0 0 0 70px rgba(214,238,141,.025); pointer-events: none; }
+    .home-hero-main, .home-hero-side { position: relative; z-index: 1; }
+    .home-hero .eyebrow { color: var(--lime); }
+    .home-brand-title { max-width: 630px; margin: 0; color: #fffefa; font-family: Georgia, serif; font-size: clamp(37px, 5vw, 63px); font-weight: 400; line-height: .99; letter-spacing: -1.8px; }
+    .home-brand-title span { color: var(--lime); font-style: italic; }
+    .home-copy { max-width: 520px; margin: 17px 0 23px; color: #cbd6cd; font-size: 13px; line-height: 1.7; }
+    .home-hero-side { align-self: stretch; display: flex; flex-direction: column; justify-content: end; border-left: 1px solid rgba(255,255,255,.2); padding-left: 25px; }
+    .daily-number { margin: 0; color: var(--lime); font: 54px/.9 Georgia, serif; }
+    .daily-label { margin: 10px 0 0; color: #e8e9df; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    .daily-detail { margin: 9px 0 0; color: #b9c6bd; font-size: 11px; line-height: 1.6; }
+    .home-lower { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(250px,.7fr); gap: 45px; }
+    .focus-list { margin: 0; padding: 0; list-style: none; }
+    .focus-list li { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 13px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .focus-index { color: var(--coral); font: 19px Georgia, serif; }
+    .focus-name { margin: 0; font-size: 12px; font-weight: 800; }
+    .focus-hint { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+    .focus-arrow { color: var(--forest-2); font-size: 17px; }
+    .home-aside { padding-top: 3px; }
+    .home-aside h2 { margin: 0 0 11px; font: 23px Georgia, serif; font-weight: 400; }
+    .home-aside p { color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .quiet-metric { margin-top: 17px; padding-top: 14px; display: flex; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .quiet-metric strong { color: var(--ink); font-size: 12px; }
+
+    .test-setup { margin-top: 27px; padding: 20px; display: grid; grid-template-columns: 1.3fr 1fr .6fr .8fr auto; gap: 13px; align-items: end; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .test-clock { display: flex; align-items: center; gap: 10px; color: var(--forest); font: 28px Georgia, serif; }
+    .clock-ring { width: 13px; height: 13px; border: 2px solid var(--lime-dark); border-radius: 50%; box-shadow: 0 0 0 4px rgba(166,198,84,.12); }
+    .clock-ring.urgent { border-color: var(--coral); animation: pulse 1s ease-in-out infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(226,123,91,.12); } }
+    .test-progress { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .8px; text-transform: uppercase; }
+    .question-prompt { margin: 19px 0; color: var(--ink); font: 24px/1.35 Georgia, serif; white-space: pre-line; }
+    .passage-box { margin: 0 0 17px; padding: 17px 19px; border-left: 3px solid var(--blue); background: #f1f5f2; color: var(--ink-soft); font: 13px/1.75 Georgia, serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .visual-title { margin: 5px 0 10px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
+    .data-table { width: 100%; max-width: 700px; margin: 13px 0 20px; border-collapse: collapse; font-size: 11px; }
+    .data-table th { padding: 9px 10px; border-bottom: 2px solid var(--forest); color: var(--ink-soft); text-align: left; font-size: 9px; letter-spacing: .5px; text-transform: uppercase; }
+    .data-table td { padding: 10px; border-bottom: 1px solid var(--line); color: var(--ink); }
+    .chart-view { max-width: 640px; margin: 17px 0 22px; padding: 17px 16px 10px; background: #f2f4ed; }
+    .chart-bars { height: 170px; display: flex; align-items: end; justify-content: space-around; gap: 18px; border-bottom: 1px solid var(--line-dark); }
+    .chart-column { flex: 1 1 0; min-width: 32px; display: grid; justify-items: center; gap: 7px; height: 100%; align-content: end; }
+    .chart-bar { width: min(52px, 70%); min-height: 8px; background: var(--forest-2); transform-origin: bottom; animation: bar-rise .7s cubic-bezier(.2,.8,.2,1) both; }
+    .chart-column:nth-child(2) .chart-bar { background: #688e77; animation-delay: .08s; }
+    .chart-column:nth-child(3) .chart-bar { background: var(--coral); animation-delay: .16s; }
+    @keyframes bar-rise { from { transform: scaleY(.08); } to { transform: scaleY(1); } }
+    .chart-value { color: var(--ink-soft); font-size: 9px; font-weight: 750; }
+    .chart-label { margin: 8px 0 0; color: var(--muted); font-size: 9px; text-align: center; }
+    .answer-list { display: grid; gap: 8px; margin: 18px 0; }
+    .answer-option { width: 100%; padding: 12px 13px; display: grid; grid-template-columns: 28px 1fr; align-items: start; gap: 10px; border: 1px solid var(--line); border-radius: 2px; background: var(--white); color: var(--ink); text-align: left; line-height: 1.55; transition: border .18s ease, background .18s ease, transform .18s ease; }
+    .answer-option:hover { border-color: var(--forest-2); transform: translateX(2px); }
+    .answer-option.selected { border-color: var(--forest); background: #f1f5e8; box-shadow: inset 3px 0 var(--lime-dark); }
+    .answer-letter { width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid var(--line-dark); border-radius: 50%; color: var(--forest); font: 11px Georgia, serif; }
+    .answer-option.selected .answer-letter { border-color: var(--forest); background: var(--forest); color: #fffefa; }
+    .answer-text { font-size: 12px; }
+    .feedback-block { margin: 17px 0; padding: 18px; border-left: 3px solid var(--lime-dark); background: #f2f6e8; }
+    .feedback-block.wrong { border-color: var(--coral); background: #fff2ea; }
+    .feedback-block h3 { margin: 0 0 8px; font: 18px Georgia, serif; }
+    .feedback-block p { margin: 7px 0; color: var(--ink-soft); font-size: 11px; line-height: 1.65; }
+    .option-reason { margin: 7px 0; padding-top: 7px; border-top: 1px solid rgba(21,43,41,.1); color: var(--ink-soft); font-size: 10px; line-height: 1.55; }
+    .option-reason strong { color: var(--ink); }
+    .result-score { display: flex; align-items: baseline; gap: 12px; margin: 15px 0 8px; }
+    .result-score strong { color: var(--forest); font: 42px Georgia, serif; font-weight: 400; }
+    .result-score span { color: var(--muted); font-size: 11px; }
+    .result-review { margin-top: 24px; }
+    .result-item { padding: 15px 0; border-top: 1px solid var(--line); }
+    .result-item h4 { margin: 0 0 7px; font: 17px Georgia, serif; font-weight: 400; }
+    .result-item p { margin: 5px 0; color: var(--ink-soft); font-size: 10px; line-height: 1.55; }
+    .ai-extra-box { margin-top: 35px; padding-top: 23px; border-top: 1px solid var(--line); }
+    .ai-extra-label { color: var(--coral-dark); font-size: 9px; font-weight: 850; letter-spacing: 1px; text-transform: uppercase; }
+
+    .question-layout { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(245px,.7fr); gap: 28px; align-items: start; }
+    .interview-stage { min-height: 315px; padding: 24px; background: var(--forest); color: #fffefa; }
+    .interview-stage .workspace-kicker { color: var(--lime); }
+    .interview-question { margin: 22px 0; color: #fffefa; font: clamp(24px,3vw,34px)/1.25 Georgia, serif; }
+    .interview-timer { display: flex; align-items: baseline; gap: 10px; color: var(--lime); font: 36px Georgia, serif; }
+    .interview-timer span { color: #b9c7bd; font: 10px sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+    .rubric-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 14px; }
+    .rubric-field { padding: 11px; border: 1px solid var(--line); background: #fbfaf5; }
+    .rubric-field label { display: block; margin-bottom: 7px; color: var(--ink-soft); font-size: 9px; font-weight: 850; letter-spacing: .6px; text-transform: uppercase; }
+    .rubric-field select { min-height: 34px; font-size: 11px; }
+    .feedback-scores { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 14px 0; }
+    .score-mark { padding: 10px; background: #edf2df; color: var(--forest); text-align: center; }
+    .score-mark strong { display: block; font: 23px Georgia, serif; }
+    .score-mark span { color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+    .recording-row { padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .job-search-bar { display: grid; grid-template-columns: minmax(180px,1fr) 190px 190px auto; gap: 10px; align-items: end; margin: 24px 0 17px; }
+    .job-list { border-top: 1px solid var(--line); }
+    .job-row { padding: 15px 0; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; align-items: center; border-bottom: 1px solid var(--line); }
+    .job-row-button { padding: 0; border: 0; background: transparent; color: inherit; text-align: left; }
+    .job-row-button:hover .job-title { color: var(--forest-2); text-decoration: underline; text-underline-offset: 3px; }
+    .job-title { margin: 0; font: 20px Georgia, serif; }
+    .job-company { margin: 5px 0 0; color: var(--ink-soft); font-size: 11px; }
+    .job-meta { margin: 5px 0 0; color: var(--muted); font-size: 9px; }
+    .job-badges { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: end; }
+    .label-tag { padding: 4px 7px; border: 1px solid var(--line-dark); color: var(--ink-soft); font-size: 8px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+    .label-tag.closed { border-color: #e4b6a3; color: var(--coral-dark); }
+    .job-detail { margin-top: 26px; padding-top: 22px; border-top: 2px solid var(--forest); }
+    .job-detail h2 { margin: 0; font: 30px Georgia, serif; font-weight: 400; }
+    .job-description { max-height: 360px; overflow: auto; margin: 19px 0; padding: 17px; border: 1px solid var(--line); background: var(--white); color: var(--ink-soft); font: 12px/1.75 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .evidence-row { padding: 15px 0; display: grid; grid-template-columns: 140px minmax(0,1fr); gap: 18px; border-top: 1px solid var(--line); }
+    .evidence-label { color: var(--coral-dark); font-size: 9px; font-weight: 850; letter-spacing: .6px; text-transform: uppercase; }
+    .evidence-content h4 { margin: 0; font: 18px/1.35 Georgia, serif; font-weight: 400; }
+    .evidence-content p { margin: 8px 0 0; color: var(--ink-soft); font-size: 10px; line-height: 1.65; }
+    .evidence-quote { display: block; margin-top: 8px; color: var(--muted); font-size: 10px; line-height: 1.55; }
+
+    .example-list { margin-top: 24px; border-top: 1px solid var(--line); }
+    .example-row { padding: 15px 0; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; border-bottom: 1px solid var(--line); }
+    .example-row h3 { margin: 0; font: 20px Georgia, serif; font-weight: 400; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+    .skill-label { padding: 3px 6px; background: #e8eee4; color: var(--forest); font-size: 8px; font-weight: 750; text-transform: uppercase; letter-spacing: .35px; }
+    .example-summary { color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .coverage-wrap { margin-top: 30px; }
+    .coverage-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 20px; margin-top: 13px; }
+    .coverage-item { padding: 8px 0; display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 10px; }
+    .coverage-item span:last-child { font-size: 9px; font-weight: 800; }
+    .coverage-item .covered { color: #537b40; }
+    .coverage-item .uncovered { color: var(--coral-dark); }
+
+    .interview-list { margin: 26px 0; border-top: 1px solid var(--line); }
+    .interview-row { padding: 17px 0; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 18px; align-items: start; border-bottom: 1px solid var(--line); }
+    .interview-row h3 { margin: 0; font: 21px Georgia, serif; font-weight: 400; }
+    .interview-row p { margin: 5px 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .countdown { min-width: 75px; color: var(--forest); font: 25px Georgia, serif; text-align: right; }
+    .countdown span { display: block; color: var(--muted); font: 8px sans-serif; letter-spacing: .7px; text-transform: uppercase; }
+    .plan-list { margin: 13px 0 0; padding: 0; list-style: none; }
+    .plan-list li { margin: 7px 0; padding-left: 13px; border-left: 2px solid var(--lime-dark); color: var(--ink-soft); font-size: 10px; line-height: 1.55; }
+    .plan-list time { display: block; color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+
+    .assessment-workspace { margin-top: 25px; }
+    .exercise-brief { margin: 18px 0; padding: 18px 20px; border-left: 3px solid var(--blue); background: #eef3ef; color: var(--ink-soft); font: 14px/1.75 Georgia, serif; white-space: pre-wrap; }
+    .assessment-rubric { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 15px 0; }
+
+    .progress-bars { margin-top: 18px; }
+    .progress-row { display: grid; grid-template-columns: 150px minmax(70px,1fr) 56px 66px; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
+    .progress-name { color: var(--ink-soft); font-size: 10px; font-weight: 750; }
+    .progress-track { height: 7px; background: #e2e4da; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--forest-2); transform-origin: left; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+    .progress-pct { color: var(--ink); font-size: 10px; font-weight: 800; text-align: right; }
+    .progress-seconds { color: var(--muted); font-size: 9px; text-align: right; }
+    .history-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    .history-table th, .history-table td { padding: 10px 8px; border-top: 1px solid var(--line); color: var(--ink-soft); text-align: left; font-size: 10px; }
+    .history-table th { color: var(--muted); font-size: 8px; letter-spacing: .7px; text-transform: uppercase; }
+    .history-table td:first-child { color: var(--ink); font-weight: 750; }
+    .due-item { padding: 15px 0; border-top: 1px solid var(--line); }
+    .due-item h4 { margin: 0 0 6px; font: 17px Georgia, serif; font-weight: 400; }
+    .due-item p { margin: 5px 0; color: var(--muted); font-size: 10px; }
+
+    .source-table { width: 100%; border-collapse: collapse; }
+    .source-table td { padding: 9px 5px; border-top: 1px solid var(--line); font-size: 10px; }
+    .source-table td:last-child { color: var(--muted); text-align: right; }
+    .privacy-block { max-width: 780px; padding: 20px 0; border-top: 1px solid var(--line); }
+    .privacy-block h3 { margin: 0 0 8px; font: 20px Georgia, serif; font-weight: 400; }
+    .privacy-block p { margin: 6px 0; color: var(--ink-soft); font-size: 11px; line-height: 1.65; }
+
+    .toast { position: fixed; z-index: 20; right: 22px; bottom: 22px; max-width: min(420px, calc(100vw - 44px)); padding: 12px 16px; background: var(--ink); color: #fffefa; box-shadow: var(--shadow); font-size: 11px; line-height: 1.5; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .modal-backdrop { position: fixed; z-index: 30; inset: 0; padding: 22px; display: grid; place-items: center; background: rgba(12,27,24,.6); }
+    .modal { width: min(510px, 100%); padding: 25px; background: var(--paper); box-shadow: 0 24px 75px rgba(0,0,0,.24); }
+    .modal h2 { margin: 0; font: 27px Georgia, serif; font-weight: 400; }
+    .modal p { color: var(--ink-soft); font-size: 11px; line-height: 1.7; }
+    .modal-actions { display: flex; justify-content: end; gap: 10px; margin-top: 18px; }
+    .hidden { display: none !important; }
+    .no-margin { margin: 0; }
+
+    #printSheet { display: none; }
+    @media print {
+      body { background: #fff; }
+      .sidebar, .topbar, main, .toast, .modal-backdrop { display: none !important; }
+      #printSheet { display: block !important; padding: 12mm; color: #152b29; font-family: Georgia, serif; }
+      #printSheet h1 { margin: 0; font-size: 26pt; font-weight: 400; }
+      #printSheet h2 { margin: 16pt 0 5pt; font-size: 14pt; font-weight: 400; }
+      #printSheet p, #printSheet li { font-size: 9pt; line-height: 1.45; }
+      #printSheet .print-eyebrow { font: 8pt sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+      #printSheet .print-rule { border-top: 1px solid #9ba39c; margin: 12pt 0; }
+    }
+    @media (max-width: 1050px) {
+      .test-setup { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .job-search-bar { grid-template-columns: minmax(180px,1fr) 1fr; }
+      .job-search-bar .search-button { grid-column: 1 / -1; justify-self: start; }
+    }
+    @media (max-width: 790px) {
+      .app-shell { display: block; }
+      .sidebar { position: sticky; top: 0; width: 100%; height: auto; padding: 10px 12px 8px; display: block; }
+      .brand { width: max-content; padding: 0 3px 9px; border: 0; }
+      .brand-mark { width: 28px; height: 28px; font-size: 18px; }
+      .brand-name { font-size: 15px; }
+      .brand-caption { margin-top: 3px; font-size: 8px; }
+      .nav-label, .sidebar-bottom { display: none; }
+      .nav-list { display: flex; gap: 4px; overflow-x: auto; padding: 2px 0 1px; scrollbar-width: thin; }
+      .nav-button { flex: 0 0 auto; min-height: 33px; padding: 0 9px; gap: 5px; font-size: 9px; }
+      .nav-index { width: auto; font-size: 9px; }
+      .topbar { min-height: 49px; padding: 0 19px; }
+      .topbar-kicker { font-size: 8px; }
+      .topbar-state { gap: 7px; }
+      .ai-state-button { padding: 6px 8px; font-size: 8px; }
+      main { min-height: calc(100vh - 126px); padding: 24px 19px 55px; }
+      .home-hero { min-height: 0; grid-template-columns: 1fr; gap: 24px; padding: 28px 23px; }
+      .home-hero-side { padding: 16px 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.2); }
+      .daily-number { font-size: 40px; }
+      .home-lower, .question-layout { grid-template-columns: 1fr; gap: 28px; }
+      .progress-row { grid-template-columns: 115px minmax(60px,1fr) 45px 56px; gap: 8px; }
+      .coverage-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .evidence-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    @media (max-width: 500px) {
+      .form-grid, .test-setup, .assessment-rubric { grid-template-columns: 1fr; }
+      .form-grid .wide { grid-column: auto; }
+      .job-search-bar { grid-template-columns: 1fr; }
+      .job-search-bar .search-button { grid-column: auto; }
+      .page-title { font-size: 38px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .job-row, .example-row, .interview-row { grid-template-columns: 1fr; }
+      .job-badges { justify-content: start; }
+      .countdown { text-align: left; }
+      .rubric-grid { grid-template-columns: 1fr; }
+      .feedback-scores { grid-template-columns: repeat(2,1fr); }
+      .coverage-grid { grid-template-columns: 1fr; }
+      .progress-row { grid-template-columns: 100px minmax(45px,1fr) 38px 45px; gap: 6px; }
+      .history-table th, .history-table td { padding: 8px 4px; font-size: 8px; }
+      .workspace { padding: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">G</div>
+        <div class="brand-copy">
+          <p class="brand-name">Interview and<br>Test Gym</p>
+          <p class="brand-caption">A practice studio</p>
+        </div>
+      </div>
+      <p class="nav-label">Your routine</p>
+      <nav class="nav-list">
+        <button class="nav-button" data-view="home" aria-current="page"><span class="nav-index">01</span> Today</button>
+        <button class="nav-button" data-view="tests"><span class="nav-index">02</span> Online tests</button>
+        <button class="nav-button" data-view="interview"><span class="nav-index">03</span> Interview room</button>
+        <button class="nav-button" data-view="jobs"><span class="nav-index">04</span> Practise for a job</button>
+        <button class="nav-button" data-view="examples"><span class="nav-index">05</span> STAR examples</button>
+        <button class="nav-button" data-view="dates"><span class="nav-index">06</span> Interview dates</button>
+        <button class="nav-button" data-view="assessment"><span class="nav-index">07</span> Assessment centre</button>
+        <button class="nav-button" data-view="progress"><span class="nav-index">08</span> Progress</button>
+        <button class="nav-button" data-view="settings"><span class="nav-index">09</span> Privacy and data</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-lock"><span class="lock-dot" aria-hidden="true"></span><span><strong>LOCAL PRACTICE</strong>Answers stay in this Gym folder.</span></div>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <p class="topbar-kicker" id="topbarLabel">Daily practice / small, steady reps</p>
+        <div class="topbar-state">
+          <span id="localClock">Local only</span>
+          <button class="ai-state-button" id="aiTopButton" type="button"><span class="ai-dot" id="aiTopDot"></span><span id="aiTopText">Checking AI</span></button>
+        </div>
+      </header>
+      <main id="viewRoot" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+  <div id="printSheet"></div>
+
+  <script>
+    "use strict";
+
+    const root = document.getElementById("viewRoot");
+    const toastBox = document.getElementById("toast");
+    const modalRoot = document.getElementById("modalRoot");
+    const printSheet = document.getElementById("printSheet");
+    const AI_RUBRIC = [
+      ["structure", "Structure", "Clear beginning, middle and close"],
+      ["specifics", "Specifics", "Concrete actions and results"],
+      ["relevance", "Relevance", "Answers this role's question"],
+      ["length", "Length", "Right level of detail"],
+    ];
+    const VIEW_LABELS = {
+      home: "Daily practice / small, steady reps", tests: "Test floor / practice with purpose",
+      interview: "Interview room / answer out loud or in writing", jobs: "Job practice / use the advert as evidence",
+      examples: "Example bank / keep your evidence ready", dates: "Interview dates / prepare in good time",
+      assessment: "Assessment centre / practise the work", progress: "Progress / learn from each attempt",
+      settings: "Privacy / your data stays yours"
+    };
+    let currentView = "home";
+    let aiState = { ready: false, reason: "", model: "", used_today: 0, daily_limit: 0 };
+    let summaryState = null;
+    let selectedJob = null;
+    let currentKit = null;
+    let activeTest = null;
+    let pendingTestQuestion = null;
+    let testTimerHandle = null;
+    let interviewTimerHandle = null;
+    let interviewSession = null;
+    let interviewClip = null;
+    let recorder = null;
+    let recordingStream = null;
+    let assessmentStarted = 0;
+    let assessmentTimerHandle = null;
+    let assessmentRemaining = 0;
+    let jobsCache = [];
+    let examplesCache = [];
+    let sourcesCache = [];
+    let toastHandle = null;
+
+    function node(tag, className, textValue) {
+      const item = document.createElement(tag);
+      if (className) item.className = className;
+      if (textValue !== undefined && textValue !== null) item.textContent = String(textValue);
+      return item;
+    }
+    function clear(element) { while (element && element.firstChild) element.removeChild(element.firstChild); }
+    function append(parent, ...children) { children.forEach(child => child && parent.appendChild(child)); return parent; }
+    function setText(element, value) { if (element) element.textContent = value === null || value === undefined ? "" : String(value); }
+    function button(label, action, className = "btn", type = "button") {
+      const item = node("button", className, label);
+      item.type = type;
+      if (action) item.addEventListener("click", action);
+      return item;
+    }
+    function field(label, control, hint) {
+      const wrap = node("div", "field");
+      const labelNode = node("label", "", label);
+      if (control.id) labelNode.htmlFor = control.id;
+      append(wrap, labelNode, control);
+      if (hint) wrap.appendChild(node("span", "field-hint", hint));
+      return wrap;
+    }
+    function inputControl(id, type, value, placeholder) {
+      const item = node("input"); item.id = id; item.type = type;
+      if (value !== undefined) item.value = value;
+      if (placeholder) item.placeholder = placeholder;
+      return item;
+    }
+    function selectControl(id, options, selected) {
+      const item = node("select"); item.id = id;
+      options.forEach(option => {
+        const opt = node("option", "", option.label); opt.value = option.value;
+        if (option.value === selected) opt.selected = true;
+        item.appendChild(opt);
+      });
+      return item;
+    }
+    function textareaControl(id, placeholder, minHeight) {
+      const item = node("textarea"); item.id = id; item.placeholder = placeholder;
+      if (minHeight) item.style.minHeight = minHeight;
+      return item;
+    }
+    function showToast(message) {
+      setText(toastBox, message);
+      toastBox.classList.add("show");
+      clearTimeout(toastHandle);
+      toastHandle = setTimeout(() => toastBox.classList.remove("show"), 3500);
+    }
+    function escapeText(value) { return String(value === null || value === undefined ? "" : value); }
+    async function api(path, options = {}) {
+      const isPost = options.method === "POST";
+      const response = await fetch(path, {
+        method: options.method || "GET",
+        headers: isPost ? { "Content-Type": "application/json" } : {},
+        body: isPost ? JSON.stringify(options.body || {}) : undefined,
+        credentials: "same-origin",
+        cache: "no-store"
+      });
+      const type = response.headers.get("content-type") || "";
+      const data = type.includes("application/json") ? await response.json() : { error: "Unexpected local server response" };
+      if (!response.ok) {
+        const detail = data.detail ? " " + data.detail : "";
+        throw new Error((data.error || "Request failed") + detail);
+      }
+      return data;
+    }
+    function externalLink(url, label) {
+      if (!url) return null;
+      try {
+        const parsed = new URL(url, window.location.origin);
+        if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+        if (!parsed.hostname) return null;
+        const a = node("a", "text-button", label || "Open advert");
+        a.href = parsed.href; a.target = "_blank"; a.rel = "noopener noreferrer";
+        return a;
+      } catch (error) { return null; }
+    }
+    function pageStart(kicker, title, lead) {
+      const page = node("div", "page-enter");
+      const eyebrow = node("p", "eyebrow", kicker); page.appendChild(eyebrow);
+      const heading = node("h1", "page-title", title); page.appendChild(heading);
+      if (lead) page.appendChild(node("p", "page-lead", lead));
+      return page;
+    }
+    function sectionHead(title, description, action) {
+      const wrap = node("div", "section-head");
+      const left = node("div"); left.appendChild(node("h2", "", title));
+      if (description) left.appendChild(node("p", "", description));
+      append(wrap, left, action || null); return wrap;
+    }
+    function workspace(title, kicker) {
+      const wrap = node("section", "workspace");
+      const head = node("div", "workspace-head");
+      const left = node("div");
+      left.appendChild(node("div", "workspace-kicker", kicker || "Practice space"));
+      left.appendChild(node("h2", "", title));
+      append(head, left);
+      const body = node("div", "workspace-body");
+      append(wrap, head, body); return { wrap, head, body };
+    }
+    function divider() { return node("div", "rule"); }
+    function note(text, tone = "") { return node("div", "inline-note" + (tone ? " " + tone : ""), text); }
+    function safeDate(value) {
+      if (!value) return "Date not set";
+      const parsed = new Date(value + (value.length === 10 ? "T12:00:00" : ""));
+      if (Number.isNaN(parsed.getTime())) return String(value);
+      return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(parsed);
+    }
+    function formatDuration(seconds) {
+      const value = Math.max(0, Math.round(Number(seconds) || 0));
+      const minutes = Math.floor(value / 60); const remain = value % 60;
+      return minutes ? minutes + "m " + String(remain).padStart(2, "0") + "s" : remain + "s";
+    }
+    function queryString(values) {
+      const params = new URLSearchParams();
+      Object.entries(values).forEach(([key, value]) => { if (value !== null && value !== undefined && value !== "") params.set(key, value); });
+      return params.toString();
+    }
+    function changeView(name, options = {}) {
+      if (!VIEW_LABELS[name]) name = "home";
+      currentView = name;
+      document.querySelectorAll(".nav-button").forEach(item => {
+        if (item.dataset.view === name) item.setAttribute("aria-current", "page");
+        else item.removeAttribute("aria-current");
+      });
+      setText(document.getElementById("topbarLabel"), VIEW_LABELS[name]);
+      const viewFn = {
+        home: renderHome, tests: renderTests, interview: renderInterview,
+        jobs: renderJobs, examples: renderExamples, dates: renderDates,
+        assessment: renderAssessment, progress: renderProgress, settings: renderSettings
+      }[name];
+      if (viewFn) viewFn(options);
+      if (options.updateUrl !== false) {
+        const url = name === "home" ? "/" : "/?view=" + encodeURIComponent(name);
+        history.replaceState({ view: name }, "", url);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".nav-button").forEach(item => item.addEventListener("click", () => changeView(item.dataset.view)));
+    document.getElementById("aiTopButton").addEventListener("click", () => changeView("settings"));
+
+    async function loadAiStatus() {
+      try {
+        aiState = await api("/api/ai/status");
+      } catch (error) {
+        aiState = { ready: false, reason: error.message, model: "", used_today: 0, daily_limit: 0 };
+      }
+      const dot = document.getElementById("aiTopDot");
+      dot.className = "ai-dot " + (aiState.ready ? "ready" : "off");
+      setText(document.getElementById("aiTopText"), aiState.ready ? "AI ready, never automatic" : "AI off");
+      if (currentView === "settings") renderSettings();
+      if (currentView === "interview") renderInterviewAiStatus();
+    }
+    async function loadSummary() {
+      try { summaryState = await api("/api/summary"); }
+      catch (error) { summaryState = { cards: [] }; }
+    }
+    async function loadSources() {
+      try { sourcesCache = (await api("/api/data-sources")).sources || []; }
+      catch (error) { sourcesCache = []; }
+    }
+    function aiStatusText() {
+      const used = Number(aiState.used_today || 0); const limit = Number(aiState.daily_limit || 0);
+      return aiState.ready
+        ? "Ready status only; it does not prove the model is reachable. Model: " + (aiState.model || "not reported") + ". Shared requests today: " + used + (limit ? " of " + limit : "") + "."
+        : "Not available: " + (aiState.reason || "the shared helper is not set up") + ". Practice, marking and progress still work offline.";
+    }
+    function renderAiStatusBlock() {
+      const block = node("div", "status-line");
+      const dot = node("span", "ai-dot " + (aiState.ready ? "ready" : "off"));
+      append(block, dot, node("span", "", aiStatusText())); return block;
+    }
+
+    function renderHome() {
+      clear(root);
+      const page = node("div", "page-enter");
+      const hero = node("section", "home-hero");
+      const left = node("div", "home-hero-main");
+      left.appendChild(node("p", "eyebrow", "Your local practice studio"));
+      const brandTitle = node("h1", "home-brand-title");
+      brandTitle.append("Interview and Test "); brandTitle.appendChild(node("span", "", "Gym"));
+      left.appendChild(brandTitle);
+      left.appendChild(node("p", "home-copy", "Small, deliberate reps for the tests and interviews that follow an application. Practise the reasoning, keep your own examples close and arrive with a calmer plan."));
+      left.appendChild(button("Start today's five-minute drill", () => startDailyDrill(), "btn btn-lime"));
+      const right = node("div", "home-hero-side");
+      right.appendChild(node("p", "daily-number", "05"));
+      right.appendChild(node("p", "daily-label", "Minutes to get moving"));
+      right.appendChild(node("p", "daily-detail", "A mixed set. Mistakes return when they are due. Nothing sends itself to AI."));
+      append(hero, left, right); page.appendChild(hero);
+
+      const lower = node("div", "home-lower");
+      const leftColumn = node("section");
+      leftColumn.appendChild(sectionHead("Pick a useful rep", "Choose a short session that fits the day."));
+      const list = node("ol", "focus-list");
+      const focuses = [
+        ["01", "Online tests", "Tables, percentages, judgement and verbal evidence", "tests"],
+        ["02", "One interview answer", "Preparation, a timed response and a visible rubric", "interview"],
+        ["03", "Practise for a saved job", "Turn an advert line into a focused question", "jobs"],
+        ["04", "Assessment-centre exercise", "Group case, policy briefing or in-tray", "assessment"],
+      ];
+      focuses.forEach(([index, title, hint, view]) => {
+        const row = node("li"); row.tabIndex = 0; row.setAttribute("role", "button");
+        row.addEventListener("click", () => changeView(view));
+        row.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); changeView(view); } });
+        row.appendChild(node("span", "focus-index", index));
+        const copy = node("span"); copy.appendChild(node("p", "focus-name", title)); copy.appendChild(node("p", "focus-hint", hint));
+        append(row, copy, node("span", "focus-arrow", ">")); list.appendChild(row);
+      });
+      leftColumn.appendChild(list);
+      const aside = node("aside", "home-aside");
+      aside.appendChild(node("p", "eyebrow", "A calm start"));
+      aside.appendChild(node("h2", "", "Practise the process, not a script."));
+      aside.appendChild(node("p", "", "Use specific evidence. Explain how you reached a decision. If the passage does not say, do not fill the gap with a guess. Those habits travel across aptitude tests and interviews."));
+      const nextCard = (summaryState && summaryState.cards || []).find(item => item.title === "Next interview");
+      const next = node("div", "quiet-metric"); append(next, node("span", "", "Next interview"), node("strong", "", nextCard ? nextCard.value : "No date yet")); aside.appendChild(next);
+      const dueCard = (summaryState && summaryState.cards || []).find(item => item.title === "Five-minute drill");
+      const due = node("div", "quiet-metric"); append(due, node("span", "", "Spaced review"), node("strong", "", dueCard ? dueCard.value : "Ready")); aside.appendChild(due);
+      append(lower, leftColumn, aside); page.appendChild(lower);
+      root.appendChild(page);
+    }
+    function startDailyDrill() {
+      changeView("tests");
+      setTimeout(() => startTestRequest({ kind: "all", mode: "practice", count: 8, duration_seconds: 300, include_review: true }), 60);
+    }
+
+    function renderTests() {
+      clear(root);
+      activeTest = null;
+      clearInterval(testTimerHandle);
+      const page = pageStart("The test floor", "Build a better test instinct.", "Every numerical and logical item is generated and checked by code. The verbal and public-service judgement banks are original, written for this Gym and explained after you answer.");
+      const setup = node("section", "test-setup");
+      const kindSelect = selectControl("testKind", [
+        { value: "all", label: "Mixed set" }, { value: "numerical", label: "Numerical reasoning" },
+        { value: "verbal", label: "Verbal reasoning" }, { value: "judgement", label: "Situational judgement" },
+        { value: "logical", label: "Logical reasoning" }
+      ], "all");
+      const modeSelect = selectControl("testMode", [
+        { value: "practice", label: "Practice mode, explain as you go" },
+        { value: "exam", label: "Exam mode, review at the end" }
+      ], "practice");
+      const countSelect = selectControl("testCount", [
+        { value: "5", label: "5 questions" }, { value: "8", label: "8 questions" },
+        { value: "10", label: "10 questions" }, { value: "15", label: "15 questions" },
+        { value: "20", label: "20 questions" }
+      ], "10");
+      const timeSelect = selectControl("testLimit", [
+        { value: "0", label: "No hard limit" }, { value: "300", label: "5 minute limit" },
+        { value: "600", label: "10 minute limit" }, { value: "900", label: "15 minute limit" }
+      ], "0");
+      const launch = button("Start test", () => {
+        const mode = modeSelect.value;
+        const duration = mode === "exam" && timeSelect.value === "0"
+          ? Number(countSelect.value) * 60 : Number(timeSelect.value);
+        startTestRequest({ kind: kindSelect.value, mode, count: Number(countSelect.value), duration_seconds: duration, include_review: false });
+      }, "btn");
+      setup.append(field("Question set", kindSelect), field("Mode", modeSelect), field("Length", countSelect), field("Time limit", timeSelect), launch);
+      page.appendChild(setup);
+      const pace = node("p", "small muted", "Pace guide: aim for roughly 45-60 seconds per numerical item and keep verbal decisions evidence-led. Practice shows the reasoning; exam mode holds feedback until the end.");
+      page.appendChild(pace);
+      const workspaceWrap = node("section", "workspace hidden"); workspaceWrap.id = "testSession";
+      const head = node("div", "workspace-head");
+      const titleWrap = node("div"); titleWrap.append(node("div", "workspace-kicker", "Timed practice"), node("h2", "", "Question"));
+      const timerWrap = node("div", "test-clock");
+      timerWrap.append(node("span", "clock-ring", ""), node("span", "testTime", "--:--"));
+      append(head, titleWrap, timerWrap);
+      const body = node("div", "workspace-body"); body.id = "testQuestionBody";
+      append(workspaceWrap, head, body); page.appendChild(workspaceWrap);
+      const aiExtra = node("section", "ai-extra-box");
+      aiExtra.appendChild(node("p", "eyebrow", "Optional, clearly labelled AI extra"));
+      aiExtra.appendChild(node("p", "small muted", "Only ask for a verbal or judgement extra if you want one. If you include a selected advert, its text is sent to your shared local AI helper. One item may use up to 2 shared requests if the first reply needs repair. AI items may be wrong; report them and do not use them as factual advice."));
+      const aiAction = button("Request one AI verbal question (up to 2 requests)", () => requestExtraQuestion("verbal", aiExtra), "btn btn-light");
+      const aiJudgement = button("Request one AI judgement question (up to 2 requests)", () => requestExtraQuestion("judgement", aiExtra), "btn btn-light btn-small");
+      const aiNote = node("p", "small muted", aiStatusText());
+      append(aiExtra, aiAction, aiJudgement, aiNote);
+      if (!aiState.ready) { aiAction.disabled = true; aiJudgement.disabled = true; }
+      page.appendChild(aiExtra);
+      root.appendChild(page);
+      if (pendingTestQuestion) {
+        const pending = pendingTestQuestion; pendingTestQuestion = null;
+        setTimeout(() => startTestRequest(pending), 30);
+      }
+    }
+
+    async function startTestRequest(payload) {
+      try {
+        const result = await api("/api/test/start", { method: "POST", body: payload });
+        activeTest = { id: result.id, kind: result.kind, mode: result.mode, count: result.count,
+                       duration: result.duration_seconds, deadline: result.deadline,
+                       index: 0, selected: "", question: result.question };
+        const session = document.getElementById("testSession");
+        if (session) session.classList.remove("hidden");
+        if (!session) { pendingTestQuestion = payload; return; }
+        showTestQuestion(result.question, 0, result.count);
+        updateTestTimer(); clearInterval(testTimerHandle);
+        testTimerHandle = setInterval(updateTestTimer, 250);
+        session.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (error) { showToast(error.message); }
+    }
+
+    function drawQuestionVisual(parent, question) {
+      if (question.passage) parent.appendChild(node("div", "passage-box", question.passage));
+      if (question.visual && question.visual.type === "table") {
+        parent.appendChild(node("p", "visual-title", question.visual.title || "Given information"));
+        const table = node("table", "data-table");
+        const thead = node("thead"); const headRow = node("tr");
+        (question.visual.headers || []).forEach(label => headRow.appendChild(node("th", "", label)));
+        thead.appendChild(headRow);
+        const tbody = node("tbody");
+        (question.visual.rows || []).forEach(row => {
+          const tr = node("tr"); row.forEach(value => tr.appendChild(node("td", "", value)));
+          tbody.appendChild(tr);
+        });
+        append(table, thead, tbody); parent.appendChild(table);
+      }
+      if (question.chart && Array.isArray(question.chart.values)) {
+        const chart = node("div", "chart-view");
+        chart.appendChild(node("p", "visual-title", question.chart.title || "Chart"));
+        const bars = node("div", "chart-bars");
+        const maxValue = Math.max(1, ...question.chart.values.map(value => Number(value) || 0));
+        question.chart.values.forEach((value, index) => {
+          const column = node("div", "chart-column");
+          const bar = node("div", "chart-bar");
+          const height = Math.max(8, Math.round((Number(value) / maxValue) * 126));
+          bar.style.height = height + "px";
+          column.append(node("span", "chart-value", String(value)), bar);
+          bars.appendChild(column);
+        });
+        chart.appendChild(bars);
+        const labels = node("div", "chart-bars"); labels.style.height = "auto"; labels.style.borderBottom = "0"; labels.style.marginTop = "0";
+        (question.chart.labels || []).forEach(label => labels.appendChild(node("span", "chart-label", label)));
+        chart.appendChild(labels); parent.appendChild(chart);
+      }
+    }
+
+    function showTestQuestion(question, index, total) {
+      activeTest.question = question; activeTest.index = index; activeTest.selected = "";
+      const body = document.getElementById("testQuestionBody");
+      if (!body) return;
+      clear(body);
+      const top = node("div", "interaction-row");
+      top.append(node("span", "test-progress", String(index + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0")),
+                 node("span", "label-tag", String(question.kind || "practice").replace("judgement", "judgement").toUpperCase()));
+      body.appendChild(top);
+      drawQuestionVisual(body, question);
+      body.appendChild(node("h3", "question-prompt", question.prompt));
+      const answers = node("div", "answer-list"); answers.id = "testAnswers";
+      (question.options || []).forEach(option => {
+        const answer = node("button", "answer-option"); answer.type = "button";
+        answer.dataset.key = option.key;
+        answer.append(node("span", "answer-letter", option.key), node("span", "answer-text", option.text));
+        answer.addEventListener("click", () => {
+          activeTest.selected = option.key;
+          answers.querySelectorAll(".answer-option").forEach(item => item.classList.toggle("selected", item.dataset.key === option.key));
+        });
+        answers.appendChild(answer);
+      });
+      body.appendChild(answers);
+      const submit = button(activeTest.mode === "practice" ? "Check answer" : "Lock answer and continue", submitTestAnswer, "btn");
+      submit.id = "testSubmit";
+      const noteText = activeTest.mode === "practice" ? "Your explanation appears after you answer." : "Exam mode keeps the answer key and worked solution hidden until your review.";
+      append(body, submit, node("p", "small muted", noteText));
+    }
+
+    function renderTestFeedback(feedback, parent) {
+      const block = node("div", "feedback-block" + (feedback.correct ? "" : " wrong"));
+      block.appendChild(node("h3", "", feedback.correct ? "Good read." : "A useful correction."));
+      block.appendChild(node("p", "", feedback.correct ? "You chose the marked answer." : "Best answer: " + feedback.correct_key + (feedback.correct_text ? " - " + feedback.correct_text : "") + "."));
+      if (feedback.explanation) block.appendChild(node("p", "", feedback.explanation));
+      const reasons = feedback.option_explanations || {};
+      Object.keys(reasons).sort().forEach(key => {
+        const row = node("p", "option-reason");
+        row.append(node("strong", "", key + ": "), document.createTextNode(String(reasons[key])));
+        block.appendChild(row);
+      });
+      parent.appendChild(block);
+    }
+
+    async function submitTestAnswer() {
+      if (!activeTest || !activeTest.selected) { showToast("Choose an answer first."); return; }
+      const submit = document.getElementById("testSubmit"); if (submit) submit.disabled = true;
+      try {
+        const response = await api("/api/test/answer", { method: "POST", body: {
+          id: activeTest.id, question_id: activeTest.question.id, choice: activeTest.selected
+        }});
+        const body = document.getElementById("testQuestionBody");
+        if (response.finished) {
+          if (activeTest.mode === "practice" && response.feedback && body) renderTestFeedback(response.feedback, body);
+          showTestResult(response.result, body);
+          clearInterval(testTimerHandle); activeTest = null;
+          loadSummary();
+          return;
+        }
+        if (activeTest.mode === "practice") {
+          if (body) {
+            renderTestFeedback(response.feedback, body);
+            const next = button("Next question", () => showTestQuestion(response.next, response.index, response.total), "btn btn-lime");
+            body.appendChild(next);
+          }
+        } else {
+          showTestQuestion(response.next, response.index, response.total);
+        }
+        activeTest.question = response.next;
+      } catch (error) {
+        showToast(error.message);
+        if (submit) submit.disabled = false;
+      }
+    }
+
+    function showTestResult(result, parent) {
+      if (!parent) return;
+      clear(parent);
+      const top = node("div", "workspace-kicker", result.expired ? "Time ended" : "Session complete");
+      parent.appendChild(top);
+      const score = node("div", "result-score");
+      append(score, node("strong", "", result.score + "/" + result.total), node("span", "", result.accuracy + "% accuracy"));
+      parent.appendChild(score);
+      const target = result.kind === "numerical" ? 55 : 45;
+      const paceText = result.average_seconds > target
+        ? "Average " + formatDuration(result.average_seconds) + " per answered question. Try a quick scan for the key figure before calculating."
+        : "Average " + formatDuration(result.average_seconds) + " per answered question. Keep checking the evidence, not only the pace.";
+      parent.appendChild(node("p", "small muted", paceText + (result.expired ? " Unanswered items count as incorrect." : "")));
+      const review = node("div", "result-review"); review.appendChild(node("h3", "section-title", "Review the reasoning"));
+      (result.review || []).forEach((item, index) => {
+        const row = node("article", "result-item");
+        row.appendChild(node("h4", "", String(index + 1).padStart(2, "0") + ". " + (item.question.prompt || "Practice question")));
+        row.appendChild(node("p", "", item.user_answer ? "Your answer: " + item.user_answer : "Not answered"));
+        row.appendChild(node("p", "", item.correct ? "Correct." : "Best answer: " + item.correct_key + (item.correct_text ? " - " + item.correct_text : "") + "."));
+        row.appendChild(node("p", "", item.explanation || ""));
+        review.appendChild(row);
+      });
+      append(parent, review, button("Start another set", () => renderTests(), "btn btn-light"));
+    }
+
+    function updateTestTimer() {
+      if (!activeTest) return;
+      const timerNode = document.querySelector(".testTime");
+      if (!timerNode) return;
+      if (activeTest.deadline) {
+        const remaining = Math.max(0, Math.ceil(activeTest.deadline - Date.now() / 1000));
+        const mins = Math.floor(remaining / 60); const secs = remaining % 60;
+        setText(timerNode, String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0"));
+        const ring = document.querySelector(".clock-ring");
+        if (ring) ring.classList.toggle("urgent", remaining <= 15);
+        if (remaining <= 0 && !activeTest.finishing) {
+          activeTest.finishing = true;
+          finishActiveTest(true);
+        }
+      } else {
+        setText(timerNode, formatDuration((Date.now() / 1000) - (activeTest.startedClient || (activeTest.startedClient = Date.now() / 1000))));
+      }
+    }
+
+    async function finishActiveTest(expired = false) {
+      if (!activeTest) return;
+      try {
+        const response = await api("/api/test/finish", { method: "POST", body: { id: activeTest.id } });
+        showTestResult(response.result, document.getElementById("testQuestionBody"));
+        clearInterval(testTimerHandle); activeTest = null; loadSummary();
+        if (expired) showToast("Time is up. Your unanswered questions are included in the review.");
+      } catch (error) { showToast(error.message); }
+    }
+
+    async function requestExtraQuestion(kind, container) {
+      if (!aiState.ready) { showToast("AI is off. The built-in question banks still work."); return; }
+      const body = { kind };
+      if (selectedJob && selectedJob.source_key && selectedJob.job_id) {
+        body.site = selectedJob.source_key; body.job_id = selectedJob.job_id;
+      }
+      const wait = node("p", "small muted", "Requesting one AI-generated extra from your local helper. The advert is included only because you selected this button.");
+      container.appendChild(wait);
+      try {
+        const result = await api("/api/ai/extra", { method: "POST", body });
+        wait.remove(); renderAiExtraQuestion(result, container);
+        loadAiStatus();
+      } catch (error) { wait.remove(); container.appendChild(note(error.message, "warning-note")); loadAiStatus(); }
+    }
+
+    function renderAiExtraQuestion(extra, container) {
+      const area = node("div", "workspace");
+      area.appendChild(node("div", "ai-extra-label", extra.label || "AI-generated; check it critically"));
+      const question = extra.question;
+      drawQuestionVisual(area, question);
+      area.appendChild(node("h3", "question-prompt", question.prompt));
+      const answerList = node("div", "answer-list"); let selected = "";
+      (question.options || []).forEach(option => {
+        const item = node("button", "answer-option"); item.type = "button"; item.dataset.key = option.key;
+        item.append(node("span", "answer-letter", option.key), node("span", "answer-text", option.text));
+        item.addEventListener("click", () => { selected = option.key; answerList.querySelectorAll(".answer-option").forEach(button => button.classList.toggle("selected", button.dataset.key === selected)); });
+        answerList.appendChild(item);
+      });
+      const resultSlot = node("div");
+      const check = button("Check this AI question", async () => {
+        if (!selected) { showToast("Choose an answer first."); return; }
+        try {
+          const result = await api("/api/ai/extra/answer", { method: "POST", body: { id: extra.id, choice: selected } });
+          renderTestFeedback(result, resultSlot); check.disabled = true; loadSummary();
+        } catch (error) { showToast(error.message); }
+      }, "btn btn-light");
+      const report = button("This question is wrong", async () => {
+        try { await api("/api/ai/report", { method: "POST", body: { id: extra.id, reason: "User marked this AI-generated question as wrong" } }); report.disabled = true; showToast("Report saved in the Gym data folder."); }
+        catch (error) { showToast(error.message); }
+      }, "text-button");
+      append(area, answerList, check, report, resultSlot);
+      container.appendChild(area);
+    }
+
+    function renderJobs() {
+      clear(root);
+      const page = pageStart("Practise for one job", "Let the advert set the agenda.", "Choose a saved or tracked role, or search by title, employer and location. The rule-based kit points to exact advert lines and works without AI.");
+      const search = node("form", "job-search-bar"); search.id = "jobSearchForm";
+      const query = inputControl("jobQuery", "search", "", "Try: graduate finance, policy analyst...");
+      const scope = selectControl("jobScope", [
+        { value: "saved", label: "Saved jobs" }, { value: "tracked", label: "Tracked applications" },
+        { value: "all", label: "Search all sources" }
+      ], "saved");
+      const sources = [{ value: "", label: "All sources" }].concat(sourcesCache.map(item => ({ value: item.key, label: item.label + (item.status === "not found" ? " (not found)" : "") })));
+      const source = selectControl("jobSource", sources, "");
+      const searchButton = button("Find roles", null, "btn search-button", "submit");
+      append(search, field("Search jobs", query), field("Collection", scope), field("Source", source), searchButton);
+      search.addEventListener("submit", event => { event.preventDefault(); loadJobs(query.value, scope.value, source.value); });
+      page.appendChild(search);
+      const hint = node("p", "small muted", "All-source search reads titles, employers and locations only, not the large description or raw-record columns. For a wide source, narrow by source first."); page.appendChild(hint);
+      const list = node("div", "job-list"); list.id = "jobResults"; page.appendChild(list);
+      const detail = node("div"); detail.id = "jobDetail"; page.appendChild(detail);
+      root.appendChild(page);
+      loadJobs("", "saved", "");
+      if (selectedJob) setTimeout(() => renderJobDetail(selectedJob), 0);
+    }
+
+    async function loadJobs(query = "", scope = "saved", source = "") {
+      const results = document.getElementById("jobResults");
+      if (!results) return;
+      clear(results); results.appendChild(node("p", "empty-state", "Looking in the selected job list..."));
+      try {
+        const url = "/api/jobs?" + queryString({ q: query, scope, source });
+        const data = await api(url); jobsCache = data.jobs || [];
+        clear(results);
+        if (!jobsCache.length) {
+          const message = scope === "all" && query.length < 2
+            ? "Enter at least two characters to search source databases. Saved and tracked roles appear when you switch collections."
+            : "No matching roles found. A missing or locked source is skipped safely.";
+          results.appendChild(node("p", "empty-state", message));
+          return;
+        }
+        const count = node("p", "small muted", jobsCache.length + " role(s) found. Choose one to read the advert and build a rule-based kit."); results.appendChild(count);
+        jobsCache.forEach(job => {
+          const row = node("article", "job-row");
+          const open = node("button", "job-row-button"); open.type = "button";
+          open.append(node("h3", "job-title", job.title), node("p", "job-company", job.company),
+                      node("p", "job-meta", [job.location, job.source_label, job.salary].filter(Boolean).join(" · ")));
+          open.addEventListener("click", () => openJob(job.source_key, job.job_id));
+          const badges = node("div", "job-badges");
+          if (job.saved) badges.appendChild(node("span", "label-tag", "Saved"));
+          if (job.application_status) badges.appendChild(node("span", "label-tag", job.application_status));
+          if (job.closed) badges.appendChild(node("span", "label-tag closed", "May be closed"));
+          badges.appendChild(button("Open", () => openJob(job.source_key, job.job_id), "text-button"));
+          append(row, open, badges); results.appendChild(row);
+        });
+      } catch (error) {
+        clear(results); results.appendChild(note(error.message, "warning-note"));
+      }
+    }
+
+    async function openJob(site, jobId) {
+      try {
+        const data = await api("/api/job?" + queryString({ site, job_id: jobId }));
+        selectedJob = data.job;
+        if (currentView !== "jobs") changeView("jobs", { updateUrl: false });
+        renderJobDetail(selectedJob);
+      } catch (error) { showToast(error.message); }
+    }
+
+    function renderJobDetail(job) {
+      const detail = document.getElementById("jobDetail"); if (!detail) return;
+      clear(detail);
+      const section = node("section", "job-detail");
+      const heading = node("h2", "", job.title);
+      section.appendChild(heading);
+      section.appendChild(node("p", "job-company", job.company + " · " + job.location + " · " + job.source_label));
+      const chips = node("div", "interaction-row");
+      if (job.salary && job.salary !== "Salary not listed") chips.appendChild(node("span", "label-tag", job.salary));
+      if (job.closing_date) chips.appendChild(node("span", "label-tag", "Closes " + safeDate(job.closing_date)));
+      if (job.application_status) chips.appendChild(node("span", "label-tag", job.application_status));
+      if (job.closed) chips.appendChild(node("span", "label-tag closed", "May be closed: " + (job.closed_reason || "source status")));
+      const link = externalLink(job.job_url, "Open advert"); if (link) chips.appendChild(link);
+      const apply = externalLink(job.apply_url, "Open employer page"); if (apply) chips.appendChild(apply);
+      section.appendChild(chips);
+      section.appendChild(node("h3", "section-title", "Advert text"));
+      if (job.description) section.appendChild(node("pre", "job-description", job.description));
+      else section.appendChild(note("This source has no readable description for this advert. The role title and saved details can still seed a light practice set.", "warning-note"));
+      const actions = node("div", "interaction-row");
+      actions.append(button("Build rule-based practice kit", () => loadJobKit(job), "btn"));
+      actions.append(button("Print one-page crib sheet", () => printCrib(job, currentKit), "btn btn-light"));
+      section.appendChild(actions);
+      const kit = node("div"); kit.id = "jobKit"; section.appendChild(kit);
+      detail.appendChild(section);
+      if (currentKit && currentKit.job && currentKit.job.job_id === job.job_id && currentKit.job.source_key === job.source_key) renderJobKit(currentKit);
+    }
+
+    async function loadJobKit(job) {
+      const holder = document.getElementById("jobKit"); if (!holder) return;
+      clear(holder); holder.appendChild(node("p", "small muted", "Matching advert lines to question prompts. No AI request is made."));
+      try {
+        const data = await api("/api/job-kit?" + queryString({ site: job.source_key, job_id: job.job_id }));
+        currentKit = data; renderJobKit(data);
+      } catch (error) { clear(holder); holder.appendChild(note(error.message, "warning-note")); }
+    }
+
+    function renderJobKit(kit) {
+      const holder = document.getElementById("jobKit"); if (!holder) return;
+      clear(holder);
+      holder.appendChild(divider());
+      holder.appendChild(node("p", "eyebrow", "Rule-based kit / no AI"));
+      holder.appendChild(node("p", "small muted", kit.note || "Keyword rules matched these suggestions to the advert."));
+      const questions = node("div");
+      (kit.questions || []).forEach((item, index) => {
+        const row = node("article", "evidence-row");
+        row.appendChild(node("div", "evidence-label", String(index + 1).padStart(2, "0") + " / " + item.skill));
+        const copy = node("div", "evidence-content");
+        copy.appendChild(node("h4", "", item.question));
+        const quote = node("span", "evidence-quote");
+        quote.append(node("strong", "", item.evidence_label + ": "), document.createTextNode('"' + item.evidence_line + '"'));
+        copy.appendChild(quote); row.appendChild(copy); questions.appendChild(row);
+      });
+      holder.appendChild(questions);
+      holder.appendChild(sectionHead("A test mix for this role", "The evidence stays visible so the practice remains connected to the role."));
+      (kit.test_mix || []).forEach(item => {
+        const row = node("article", "evidence-row");
+        row.appendChild(node("div", "evidence-label", item.label));
+        const copy = node("div", "evidence-content"); copy.appendChild(node("p", "", item.reason));
+        copy.appendChild(node("span", "evidence-quote", "Advert context: " + item.evidence_line));
+        copy.appendChild(button("Start a 5-question " + item.label.toLowerCase() + " set", () => {
+          pendingTestQuestion = { kind: item.kind, mode: "practice", count: 5, duration_seconds: 300, include_review: true };
+          changeView("tests");
+        }, "btn btn-light btn-small"));
+        row.appendChild(copy); holder.appendChild(row);
+      });
+      holder.appendChild(note("AI extras are optional. If you ask for one from the test page, the selected advert is sent only after that button is pressed.", ""));
+    }
+
+    function printCrib(job, kit) {
+      const printable = kit && kit.job && kit.job.job_id === job.job_id ? kit : null;
+      clear(printSheet);
+      printSheet.appendChild(node("p", "print-eyebrow", "Interview and Test Gym / personal crib sheet"));
+      printSheet.appendChild(node("h1", "", job.title));
+      printSheet.appendChild(node("p", "", job.company + " · " + job.location));
+      printSheet.appendChild(node("p", "", "Use evidence, say what you did, explain the result and keep claims honest."));
+      printSheet.appendChild(node("div", "print-rule"));
+      printSheet.appendChild(node("h2", "", "Advert prompts"));
+      const qList = node("ol");
+      (printable ? printable.questions : []).slice(0, 4).forEach(item => {
+        const li = node("li");
+        li.append(node("strong", "", item.question), node("p", "", item.evidence_label + ": " + item.evidence_line));
+        qList.appendChild(li);
+      });
+      if (!qList.children.length) qList.appendChild(node("li", "", "Build the rule-based practice kit in the app to add advert-linked prompts."));
+      printSheet.appendChild(qList);
+      printSheet.appendChild(node("h2", "", "Examples to remember"));
+      const matched = matchExamplesForSkills((printable && printable.questions || []).map(item => item.skill));
+      if (matched.length) matched.slice(0, 3).forEach(item => printSheet.appendChild(node("p", "", item.title + " / " + item.skills.join(", "))));
+      else printSheet.appendChild(node("p", "", "Choose two honest STAR examples: one analytical, one collaborative."));
+      printSheet.appendChild(node("div", "print-rule"));
+      printSheet.appendChild(node("h2", "", "Last-minute notes"));
+      ["Situation and task: set the context briefly.", "Action: name your choices and your contribution.", "Result: give an outcome, measure or lesson.", "Ask one thoughtful question about the work."].forEach(text => printSheet.appendChild(node("p", "", text)));
+      window.print();
+    }
+
+    function matchExamplesForSkills(skills) {
+      const wanted = (skills || []).map(value => String(value).toLowerCase());
+      return examplesCache.map(item => ({
+        title: item.title,
+        skills: (item.skills || []).filter(skill => wanted.some(target => target.includes(skill.toLowerCase()) || skill.toLowerCase().includes(target)))
+      })).filter(item => item.skills.length);
+    }
+
+    function renderInterview() {
+      clear(root);
+      const page = pageStart("The interview room", "Practise the answer, not a script.", "Pick a question type, take a short preparation window and answer under a timer. Then self-mark against the same visible rubric every time. Your writing is saved only when you choose Save or Send to AI.");
+      const setup = node("div", "test-setup");
+      const category = selectControl("interviewCategory", [
+        { value: "motivation", label: "Motivation" }, { value: "competency", label: "Competency" },
+        { value: "strengths", label: "Strengths" }, { value: "finance", label: "Finance technical" },
+        { value: "policy", label: "Politics and policy" }, { value: "commercial", label: "Commercial awareness" },
+        { value: "all", label: "Mixed mock interview" }
+      ], "all");
+      const prep = selectControl("prepSeconds", [
+        { value: "15", label: "15 seconds prep" }, { value: "30", label: "30 seconds prep" },
+        { value: "60", label: "60 seconds prep" }
+      ], "30");
+      const answerTime = selectControl("answerSeconds", [
+        { value: "90", label: "90 seconds answer" }, { value: "120", label: "2 minutes answer" },
+        { value: "180", label: "3 minutes answer" }
+      ], "120");
+      setup.append(field("Question type", category), field("Prepare", prep), field("Answer", answerTime),
+                   button("Begin mock interview", () => beginInterview(category.value, Number(prep.value), Number(answerTime.value)), "btn"));
+      page.appendChild(setup);
+      const aiIntro = node("div", "inline-note");
+      aiIntro.append(node("strong", "", "AI feedback is a deliberate send. "), document.createTextNode("Your typed answer is sent only when you press the feedback button. It is checked against structure, specifics, relevance and length. No speech recognition is used."));
+      page.appendChild(aiIntro);
+      const stage = node("section", "workspace hidden"); stage.id = "interviewWorkspace";
+      const head = node("div", "workspace-head"); const titleWrap = node("div");
+      titleWrap.append(node("div", "workspace-kicker", "One question at a time"), node("h2", "", "Mock interview"));
+      const timer = node("div", "interview-timer"); timer.id = "interviewClock";
+      timer.append(node("strong", "", "--:--"), node("span", "", "preparation"));
+      append(head, titleWrap, timer);
+      const body = node("div", "workspace-body"); body.id = "interviewBody";
+      append(stage, head, body); page.appendChild(stage);
+      const audioBox = node("section", "workspace");
+      audioBox.appendChild(node("div", "workspace-kicker", "Optional local audio rehearsal"));
+      audioBox.appendChild(node("p", "small muted", "Recording uses your browser microphone only after you press Start recording. Audio is not uploaded or transcribed and is lost when this tab closes."));
+      const controls = node("div", "recording-row interaction-row");
+      controls.append(button("Start recording", startAudioRecording, "btn btn-light btn-small"));
+      controls.append(button("Stop recording", stopAudioRecording, "btn btn-light btn-small"));
+      const player = node("audio"); player.controls = true; player.className = "hidden"; player.id = "audioPlayback";
+      controls.appendChild(player); audioBox.appendChild(controls); page.appendChild(audioBox);
+      const suggestionBox = node("div"); suggestionBox.id = "interviewExampleSuggestions";
+      page.appendChild(suggestionBox);
+      const aiStateBox = node("p", "status-line", aiStatusText()); aiStateBox.id = "interviewAIState"; page.appendChild(aiStateBox);
+      root.appendChild(page);
+    }
+
+    async function beginInterview(category, prepSeconds, answerSeconds) {
+      try {
+        const result = await api("/api/interview/questions?" + queryString({ type: category }));
+        const questions = shuffleArray(result.questions || []).slice(0, category === "all" ? 5 : 4);
+        if (!questions.length) { showToast("No questions were returned for that type."); return; }
+        interviewSession = { category, questions, index: 0, prepSeconds, answerSeconds,
+          phase: "prep", remaining: prepSeconds, answer: "", started: Date.now(),
+          followup: null, selfScores: {} };
+        const workspace = document.getElementById("interviewWorkspace");
+        if (workspace) workspace.classList.remove("hidden");
+        renderInterviewQuestion();
+        startInterviewClock();
+        workspace.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (error) { showToast(error.message); }
+    }
+
+    function shuffleArray(items) {
+      const copy = items.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function currentInterviewQuestion() {
+      if (!interviewSession) return null;
+      return interviewSession.followup || interviewSession.questions[interviewSession.index];
+    }
+
+    function renderInterviewQuestion() {
+      if (!interviewSession) return;
+      const body = document.getElementById("interviewBody"); if (!body) return;
+      clear(body);
+      const question = currentInterviewQuestion();
+      body.appendChild(node("div", "workspace-kicker", (question.type || interviewSession.category) + " / " + (interviewSession.index + 1) + " of " + interviewSession.questions.length));
+      body.appendChild(node("h3", "interview-question", question.q));
+      const hint = node("p", "small", interviewSession.phase === "prep"
+        ? "Preparation: jot a simple route through your answer. You do not need a perfect script."
+        : "Answer in your own words. A useful outline is context, your action, result and learning.");
+      hint.style.color = "#cbd6cd"; body.appendChild(hint);
+      if (interviewSession.phase === "prep") {
+        body.appendChild(button("Start answer now", () => startAnswerPhase(), "btn btn-lime"));
+      }
+      const answer = textareaControl("interviewAnswer", "Type the answer you would give. Keep details accurate and specific.", "170px");
+      answer.value = interviewSession.answer || "";
+      answer.addEventListener("input", () => { interviewSession.answer = answer.value; });
+      body.appendChild(answer);
+      const buttonRow = node("div", "interaction-row");
+      buttonRow.append(button("Save typed answer", () => saveCurrentInterviewAnswer({}), "btn btn-light"));
+      buttonRow.append(button("Mark and save", () => saveSelfMark(), "btn btn-light"));
+      const aiButton = button("Send my answer to AI for feedback (up to 2 requests)", () => sendAnswerToAI(), "btn");
+      aiButton.id = "interviewAiFeedbackButton"; aiButton.disabled = !aiState.ready;
+      buttonRow.appendChild(aiButton);
+      const nextLabel = interviewSession.index + 1 < interviewSession.questions.length || interviewSession.followup
+        ? "Save answer and next question" : "Save answer and finish mock";
+      buttonRow.append(button(nextLabel, () => nextInterviewQuestion(), "btn btn-lime"));
+      body.appendChild(buttonRow);
+      const rubricHead = node("div", "section-head");
+      rubricHead.style.marginTop = "24px";
+      rubricHead.append(node("div", "", ""));
+      const rubricText = node("div"); rubricText.append(node("h3", "section-title", "Self-mark rubric"), node("p", "small muted", "Rate each dimension from 1 (not yet clear) to 5 (specific and convincing). No score is saved until you press Mark and save."));
+      rubricHead.replaceChild(rubricText, rubricHead.firstChild);
+      body.appendChild(rubricHead);
+      const rubric = node("div", "rubric-grid");
+      AI_RUBRIC.forEach(([key, label, hintText]) => {
+        const choices = [1, 2, 3, 4, 5].map(value => ({ value: String(value), label: value + " / 5" }));
+        const select = selectControl("self_" + key, choices, String(interviewSession.selfScores[key] || 3));
+        const wrapper = field(label, select, hintText); wrapper.className = "rubric-field"; rubric.appendChild(wrapper);
+      });
+      body.appendChild(rubric);
+      const feedback = node("div"); feedback.id = "interviewFeedback"; body.appendChild(feedback);
+      renderInterviewExampleSuggestions(question.skills || []);
+      updateInterviewClockDisplay();
+    }
+
+    function startInterviewClock() {
+      clearInterval(interviewTimerHandle);
+      interviewTimerHandle = setInterval(() => {
+        if (!interviewSession) { clearInterval(interviewTimerHandle); return; }
+        interviewSession.remaining -= 1;
+        if (interviewSession.remaining <= 0) {
+          if (interviewSession.phase === "prep") startAnswerPhase();
+          else {
+            interviewSession.remaining = 0;
+            interviewSession.phase = "ended";
+            clearInterval(interviewTimerHandle);
+            showToast("Answer time is up. You can still save or self-mark your typed answer.");
+            updateInterviewClockDisplay();
+          }
+        } else updateInterviewClockDisplay();
+      }, 1000);
+    }
+
+    function startAnswerPhase() {
+      if (!interviewSession) return;
+      interviewSession.phase = "answer";
+      interviewSession.remaining = interviewSession.answerSeconds;
+      interviewSession.started = Date.now();
+      renderInterviewQuestion();
+      startInterviewClock();
+      const answer = document.getElementById("interviewAnswer"); if (answer) answer.focus();
+    }
+
+    function updateInterviewClockDisplay() {
+      if (!interviewSession) return;
+      const clock = document.getElementById("interviewClock"); if (!clock) return;
+      const mins = Math.floor(Math.max(0, interviewSession.remaining) / 60);
+      const secs = Math.max(0, interviewSession.remaining) % 60;
+      setText(clock.querySelector("strong"), String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0"));
+      const phase = interviewSession.phase === "prep" ? "preparation" : interviewSession.phase === "ended" ? "answer time ended" : "answer time";
+      setText(clock.querySelector("span"), phase);
+    }
+
+    function collectSelfScores() {
+      const scores = {};
+      AI_RUBRIC.forEach(([key]) => { const select = document.getElementById("self_" + key); if (select) scores[key] = Number(select.value); });
+      return scores;
+    }
+
+    async function saveCurrentInterviewAnswer(extra = {}) {
+      if (!interviewSession) return false;
+      const question = currentInterviewQuestion();
+      const answer = document.getElementById("interviewAnswer")?.value || interviewSession.answer || "";
+      if (!answer.trim()) { showToast("Type an answer before saving it."); return false; }
+      interviewSession.answer = answer;
+      try {
+        await api("/api/interview/save", { method: "POST", body: {
+          question_id: question.id || "practice", question_type: interviewSession.category,
+          question: question.q, answer, scores: extra.scores || {},
+          job_site: selectedJob?.source_key || "", job_id: selectedJob?.job_id || ""
+        }});
+        showToast("Answer saved in the Gym data folder.");
+        return true;
+      } catch (error) { showToast(error.message); return false; }
+    }
+
+    async function saveSelfMark() {
+      const scores = collectSelfScores();
+      const ok = await saveCurrentInterviewAnswer({ scores });
+      if (ok) {
+        const feedback = document.getElementById("interviewFeedback"); clear(feedback);
+        feedback.appendChild(note("Self-mark saved. Choose one dimension to improve in your next answer.", "good-note"));
+      }
+    }
+
+    async function sendAnswerToAI() {
+      if (!interviewSession) return;
+      const question = currentInterviewQuestion();
+      const answer = document.getElementById("interviewAnswer")?.value || "";
+      if (answer.trim().length < 20) { showToast("Add at least 20 characters before asking for AI feedback."); return; }
+      const buttonNode = document.getElementById("interviewAiFeedbackButton"); if (buttonNode) buttonNode.disabled = true;
+      const feedback = document.getElementById("interviewFeedback"); clear(feedback);
+      feedback.appendChild(node("p", "small muted", "Sending this answer to your local AI helper because you pressed the button. It may use up to 2 shared requests."));
+      try {
+        const result = await api("/api/interview/feedback", { method: "POST", body: {
+          question_id: question.id || "practice", question_type: interviewSession.category,
+          question: question.q, answer, job_site: selectedJob?.source_key || "", job_id: selectedJob?.job_id || ""
+        }});
+        clear(feedback); renderAIFeedback(result.feedback, feedback);
+        loadAiStatus();
+      } catch (error) {
+        clear(feedback); feedback.appendChild(note(error.message, "warning-note")); loadAiStatus();
+      } finally {
+        if (buttonNode) buttonNode.disabled = !aiState.ready;
+      }
+    }
+
+    function renderAIFeedback(data, parent) {
+      parent.appendChild(node("p", "ai-extra-label", "AI feedback / check it against your own judgement"));
+      const scores = node("div", "feedback-scores");
+      AI_RUBRIC.forEach(([key, label]) => {
+        const score = node("div", "score-mark"); append(score, node("strong", "", data[key] + "/5"), node("span", "", label)); scores.appendChild(score);
+      });
+      parent.appendChild(scores);
+      parent.appendChild(node("p", "small", data.summary));
+      const sections = [["What is working", data.strengths], ["One improvement", data.improvements]];
+      sections.forEach(([title, values]) => {
+        if (!values || !values.length) return;
+        parent.appendChild(node("h4", "", title));
+        values.forEach(value => parent.appendChild(node("p", "small muted", value)));
+      });
+      const follow = node("div", "inline-note good-note");
+      follow.append(node("strong", "", "Follow-up: "), document.createTextNode(data.follow_up)); parent.appendChild(follow);
+      parent.appendChild(button("Try that follow-up", () => {
+        interviewSession.followup = { id: "follow-up", q: data.follow_up, skills: currentInterviewQuestion().skills || [] };
+        interviewSession.answer = ""; interviewSession.phase = "prep"; interviewSession.remaining = interviewSession.prepSeconds;
+        renderInterviewQuestion(); startInterviewClock();
+      }, "btn btn-light btn-small"));
+    }
+
+    async function nextInterviewQuestion() {
+      if (!interviewSession) return;
+      const answer = document.getElementById("interviewAnswer")?.value || "";
+      if (answer.trim()) {
+        const saved = await saveCurrentInterviewAnswer({});
+        if (!saved) return;
+      }
+      if (interviewSession.followup) interviewSession.followup = null;
+      interviewSession.index += 1;
+      if (interviewSession.index >= interviewSession.questions.length) {
+        clearInterval(interviewTimerHandle); interviewSession = null;
+        const body = document.getElementById("interviewBody"); clear(body);
+        body.appendChild(node("h3", "section-title", "Mock complete."));
+        body.appendChild(node("p", "small muted", "Your saved answers and self-marks are in your local Gym data. Choose another type or review your STAR examples."));
+        body.appendChild(button("Review examples", () => changeView("examples"), "btn btn-light"));
+        return;
+      }
+      interviewSession.answer = ""; interviewSession.selfScores = {};
+      interviewSession.phase = "prep"; interviewSession.remaining = interviewSession.prepSeconds;
+      renderInterviewQuestion(); startInterviewClock();
+    }
+
+    function renderInterviewExampleSuggestions(skills) {
+      const box = document.getElementById("interviewExampleSuggestions"); if (!box) return;
+      clear(box);
+      const matches = matchExamplesForSkills(skills || []);
+      const heading = node("div", "section-head");
+      const copy = node("div"); copy.append(node("h2", "", "Possible examples"), node("p", "", "Suggested by skill tags, not a substitute for choosing the honest best fit."));
+      heading.appendChild(copy); box.appendChild(heading);
+      if (!matches.length) box.appendChild(note("No tagged example matches this question yet. The Example Bank shows skills that still need an example.", ""));
+      else matches.slice(0, 4).forEach(item => {
+        const row = node("p", "small"); append(row, node("strong", "", item.title + " / "), document.createTextNode(item.skills.join(", "))); box.appendChild(row);
+      });
+    }
+
+    function renderInterviewAiStatus() {
+      const state = document.getElementById("interviewAIState"); if (state) setText(state, aiStatusText());
+      const buttonNode = document.getElementById("interviewAiFeedbackButton"); if (buttonNode) buttonNode.disabled = !aiState.ready;
+    }
+
+    async function startAudioRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+        showToast("This browser does not support local audio recording."); return;
+      }
+      try {
+        recordingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = []; recorder = new MediaRecorder(recordingStream);
+        recorder.addEventListener("dataavailable", event => { if (event.data && event.data.size) chunks.push(event.data); });
+        recorder.addEventListener("stop", () => {
+          if (interviewClip) URL.revokeObjectURL(interviewClip);
+          const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+          interviewClip = URL.createObjectURL(blob);
+          const player = document.getElementById("audioPlayback");
+          if (player) { player.src = interviewClip; player.classList.remove("hidden"); }
+          if (recordingStream) recordingStream.getTracks().forEach(track => track.stop());
+          recordingStream = null;
+          showToast("Audio stays in this browser tab and has not been uploaded.");
+        });
+        recorder.start(); showToast("Recording locally. Stop when you are ready to review.");
+      } catch (error) { showToast("Microphone permission was not granted or recording is unavailable."); }
+    }
+
+    function stopAudioRecording() {
+      if (recorder && recorder.state !== "inactive") recorder.stop();
+      else showToast("There is no active recording.");
+    }
+
+    async function renderExamples() {
+      clear(root);
+      const page = pageStart("Your example bank", "Keep the evidence close.", "Save your own STAR examples, tag them by skill and use suggestions as a prompt, not a script. Examples stay in the Gym's local data folder and are never sent automatically.");
+      const create = button("Add a STAR example", () => resetExampleForm(), "btn btn-lime");
+      page.appendChild(sectionHead("Your examples", "A short, specific example is easier to adapt under pressure.", create));
+      const formWrap = node("section", "workspace hidden"); formWrap.id = "exampleEditor";
+      formWrap.appendChild(node("div", "workspace-kicker", "Personal notes / saved only when you press save"));
+      const form = node("form"); form.id = "exampleForm";
+      const id = inputControl("exampleId", "hidden", "");
+      const title = inputControl("exampleTitle", "text", "", "For example: Reconciled a data mismatch");
+      const grid = node("div", "form-grid");
+      grid.append(field("Example title", title));
+      const skillField = node("div", "field wide");
+      skillField.appendChild(node("span", "field-label", "Skills / select all that fit"));
+      const skills = node("div", "coverage-grid"); skills.id = "exampleSkillChoices"; skillField.appendChild(skills); grid.appendChild(skillField);
+      const situation = textareaControl("exampleSituation", "What was happening? Keep only enough context to understand the challenge.", "90px");
+      const task = textareaControl("exampleTask", "What were you responsible for?", "90px");
+      const action = textareaControl("exampleAction", "What did you personally do, and why?", "120px");
+      const result = textareaControl("exampleResult", "What changed, what evidence shows it, or what did you learn?", "90px");
+      grid.append(field("Situation", situation), field("Task", task), field("Action", action), field("Result", result));
+      form.append(id, grid);
+      const actions = node("div", "interaction-row");
+      actions.append(button("Save example", null, "btn", "submit"));
+      actions.append(button("Cancel", () => { formWrap.classList.add("hidden"); form.reset(); }, "btn btn-light"));
+      form.appendChild(actions); formWrap.appendChild(form); page.appendChild(formWrap);
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const checked = Array.from(skills.querySelectorAll("input[type=checkbox]:checked")).map(item => item.value);
+        try {
+          await api("/api/examples/save", { method: "POST", body: {
+            id: id.value, title: title.value, skills: checked,
+            situation: situation.value, task: task.value, action: action.value, result: result.value
+          }});
+          formWrap.classList.add("hidden"); form.reset();
+          await refreshExamples(); renderExamples(); showToast("Example saved in the Gym data folder.");
+        } catch (error) { showToast(error.message); }
+      });
+      const coverage = node("section", "coverage-wrap"); coverage.id = "exampleCoverage"; page.appendChild(coverage);
+      const list = node("div", "example-list"); list.id = "exampleList"; page.appendChild(list);
+      root.appendChild(page);
+      await refreshExamples();
+      const skillsFromServer = window.exampleSkills || [];
+      skillsFromServer.forEach(skill => {
+        const label = node("label", "coverage-item");
+        const checkbox = inputControl("skill_" + skill.replace(/\W+/g, "_"), "checkbox", skill); checkbox.value = skill;
+        const name = node("span", "", skill); label.append(checkbox, name); skills.appendChild(label);
+      });
+      renderExampleRows();
+      renderExampleCoverage();
+    }
+
+    window.exampleSkills = [];
+    async function refreshExamples() {
+      try {
+        const data = await api("/api/examples"); examplesCache = data.examples || [];
+        window.exampleSkills = data.skills || [];
+      } catch (error) { examplesCache = []; }
+    }
+
+    function resetExampleForm() {
+      const formWrap = document.getElementById("exampleEditor");
+      const form = document.getElementById("exampleForm");
+      if (!formWrap || !form) return;
+      form.reset(); document.getElementById("exampleId").value = "";
+      formWrap.classList.remove("hidden"); formWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function editExample(example) {
+      resetExampleForm();
+      document.getElementById("exampleId").value = example.id;
+      document.getElementById("exampleTitle").value = example.title;
+      document.getElementById("exampleSituation").value = example.situation;
+      document.getElementById("exampleTask").value = example.task;
+      document.getElementById("exampleAction").value = example.action;
+      document.getElementById("exampleResult").value = example.result;
+      document.querySelectorAll("#exampleSkillChoices input[type=checkbox]").forEach(item => { item.checked = (example.skills || []).includes(item.value); });
+    }
+
+    function renderExampleRows() {
+      const list = document.getElementById("exampleList"); if (!list) return;
+      clear(list);
+      if (!examplesCache.length) {
+        list.appendChild(node("p", "empty-state", "Your example bank is empty. Start with one situation where you used evidence, helped a team or delivered something under a deadline."));
+        return;
+      }
+      examplesCache.forEach(example => {
+        const row = node("article", "example-row");
+        const copy = node("div"); copy.appendChild(node("h3", "", example.title));
+        const tags = node("div", "skill-list"); (example.skills || []).forEach(skill => tags.appendChild(node("span", "skill-label", skill))); copy.appendChild(tags);
+        const detail = node("details");
+        const summary = node("summary", "text-button", "Read STAR notes"); detail.appendChild(summary);
+        [["Situation", example.situation], ["Task", example.task], ["Action", example.action], ["Result", example.result]].forEach(([label, value]) => {
+          if (!value) return;
+          const part = node("p", "small"); append(part, node("strong", "", label + ": "), document.createTextNode(value)); detail.appendChild(part);
+        });
+        copy.appendChild(detail);
+        const actions = node("div", "interaction-row");
+        actions.append(button("Edit", () => editExample(example), "text-button"));
+        actions.append(button("Delete", async () => {
+          if (!window.confirm("Delete this STAR example from the Gym data folder?")) return;
+          try { await api("/api/examples/delete", { method: "POST", body: { id: example.id } }); await refreshExamples(); renderExamples(); showToast("Example deleted."); }
+          catch (error) { showToast(error.message); }
+        }, "text-button"));
+        append(row, copy, actions); list.appendChild(row);
+      });
+    }
+
+    function renderExampleCoverage() {
+      const coverage = document.getElementById("exampleCoverage"); if (!coverage) return;
+      clear(coverage);
+      coverage.appendChild(node("h2", "section-title", "Skills still to cover"));
+      coverage.appendChild(node("p", "small muted", "Tag an example for each skill you want to draw on. A gap is a reminder to find honest evidence, not to invent one."));
+      const list = node("div", "coverage-grid");
+      (window.exampleSkills || []).forEach(skill => {
+        const count = examplesCache.filter(example => (example.skills || []).some(value => value.toLowerCase() === skill.toLowerCase())).length;
+        const row = node("div", "coverage-item"); append(row, node("span", "", skill), node("span", count ? "covered" : "uncovered", count ? "Covered" : "No example")); list.appendChild(row);
+      });
+      coverage.appendChild(list);
+    }
+
+    async function renderDates() {
+      clear(root);
+      const page = pageStart("Interview calendar", "A date gives practice a shape.", "Dates you add live in this Gym folder. Applications already marked interview appear automatically from the read-only tracker; the tracker itself has no date field.");
+      const formBox = workspace("Add an interview date", "Personal schedule / local only");
+      const form = node("form"); form.id = "interviewDateForm";
+      const company = inputControl("dateCompany", "text", "", "Employer or organisation");
+      const role = inputControl("dateRole", "text", "", "Role title");
+      const dateInput = inputControl("dateDay", "date", ""); dateInput.min = new Date().toISOString().slice(0, 10);
+      const dateSite = inputControl("dateJobSite", "hidden", "");
+      const dateJobId = inputControl("dateJobId", "hidden", "");
+      const notes = textareaControl("dateNotes", "Optional notes, format or preparation context.", "80px");
+      const grid = node("div", "form-grid");
+      grid.append(field("Employer", company), field("Role", role), field("Interview date", dateInput), field("Notes", notes));
+      form.append(dateSite, dateJobId, grid);
+      form.appendChild(button("Save interview date", null, "btn", "submit"));
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        try {
+          await api("/api/interviews/add", { method: "POST", body: { company: company.value, role: role.value, date: dateInput.value, notes: notes.value, job_site: dateSite.value, job_id: dateJobId.value } });
+          form.reset(); await loadInterviewDates(); showToast("Interview date saved. Your countdown plan is ready.");
+        } catch (error) { showToast(error.message); }
+      });
+      formBox.body.appendChild(form); page.appendChild(formBox.wrap);
+      const listHead = sectionHead("Booked and tracked", "A tracker status is shown even when its interview date is not known.");
+      page.appendChild(listHead);
+      const list = node("div", "interview-list"); list.id = "interviewDateList"; page.appendChild(list);
+      root.appendChild(page);
+      await loadInterviewDates();
+    }
+
+    async function loadInterviewDates() {
+      const list = document.getElementById("interviewDateList"); if (!list) return;
+      clear(list); list.appendChild(node("p", "empty-state", "Loading dates and interview statuses..."));
+      try {
+        const data = await api("/api/interviews"); clear(list);
+        const interviews = data.interviews || [];
+        if (!interviews.length) { list.appendChild(node("p", "empty-state", "No interview dates yet. Add one above; applications marked interview will appear here automatically.")); return; }
+        interviews.forEach(item => {
+          const row = node("article", "interview-row");
+          const copy = node("div"); copy.append(node("h3", "", item.role), node("p", "", item.company + " / " + (item.source || "entered")));
+          if (item.date) {
+            const dateLine = node("p", "", "Interview: " + safeDate(item.date)); copy.appendChild(dateLine);
+            if (item.notes) copy.appendChild(node("p", "", item.notes));
+            if (item.plan && item.plan.length) {
+              const plan = node("ul", "plan-list");
+              item.plan.forEach(task => {
+                const li = node("li"); li.append(node("time", "", safeDate(task.date) + (task.days_until === 0 ? " / today" : " / " + task.days_until + " days away")), document.createTextNode(task.task)); plan.appendChild(li);
+              });
+              copy.appendChild(plan);
+            }
+          } else {
+            copy.appendChild(note("This application is marked interview, but no date is stored in the application tracker. Add the date here when it is confirmed.", "warning-note"));
+            copy.appendChild(button("Add date for this interview", () => {
+              document.getElementById("dateCompany").value = item.company;
+              document.getElementById("dateRole").value = item.role;
+              document.getElementById("dateJobSite").value = item.job_site || "";
+              document.getElementById("dateJobId").value = item.job_id || "";
+              document.getElementById("dateDay").focus();
+              document.querySelector("#interviewDateForm").scrollIntoView({ behavior: "smooth", block: "center" });
+            }, "text-button"));
+          }
+          if (item.source === "entered") {
+            const remove = button("Remove", async () => {
+              if (!window.confirm("Remove this interview date from the Gym data folder?")) return;
+              try { await api("/api/interviews/delete", { method: "POST", body: { id: item.id } }); await loadInterviewDates(); }
+              catch (error) { showToast(error.message); }
+            }, "text-button"); copy.appendChild(remove);
+          }
+          const days = item.date ? Math.max(0, Math.round((new Date(item.date + "T12:00:00") - new Date(new Date().toDateString())) / 86400000)) : null;
+          const count = node("div", "countdown");
+          if (days === null) count.append(node("strong", "", "--"), node("span", "", "date needed"));
+          else count.append(node("strong", "", days === 0 ? "Today" : String(days)), node("span", "", days === 0 ? "interview day" : "days to go"));
+          append(row, copy, count); list.appendChild(row);
+        });
+      } catch (error) { clear(list); list.appendChild(note(error.message, "warning-note")); }
+    }
+
+    async function renderAssessment() {
+      clear(root);
+      const page = pageStart("Assessment-centre practice", "Practise the work, not the format.", "Original scenarios for a group case, written policy briefing and in-tray prioritisation. Use the evidence on the page, make your assumptions visible and self-mark after the timer.");
+      let exercises = [];
+      try { exercises = (await api("/api/assessment")).exercises || []; } catch (error) { page.appendChild(note(error.message, "warning-note")); }
+      const select = selectControl("assessmentExercise", exercises.map(item => ({ value: item.id, label: item.kind + " / " + item.title })), exercises[0]?.id || "");
+      const selectWrap = field("Exercise", select);
+      page.appendChild(selectWrap);
+      const area = node("section", "workspace assessment-workspace"); area.id = "assessmentArea"; page.appendChild(area);
+      root.appendChild(page);
+      select.addEventListener("change", () => renderAssessmentExercise(exercises.find(item => item.id === select.value)));
+      renderAssessmentExercise(exercises[0]);
+    }
+
+    function renderAssessmentExercise(exercise) {
+      const area = document.getElementById("assessmentArea"); if (!area || !exercise) return;
+      clearInterval(assessmentTimerHandle); assessmentRemaining = exercise.minutes * 60; assessmentStarted = 0;
+      clear(area);
+      const head = node("div", "workspace-head");
+      const copy = node("div"); copy.append(node("div", "workspace-kicker", exercise.kind + " / " + exercise.minutes + " minutes"), node("h2", "", exercise.title));
+      const timer = node("div", "test-clock"); timer.append(node("span", "clock-ring"), node("span", "assessmentClock", formatDuration(assessmentRemaining)));
+      append(head, copy, timer); area.appendChild(head);
+      const body = node("div", "workspace-body");
+      body.appendChild(node("p", "exercise-brief", exercise.brief));
+      body.appendChild(node("p", "question-prompt", exercise.prompt));
+      const answer = textareaControl("assessmentAnswer", "Write a short, structured response. Use only information in the scenario.", "210px"); body.appendChild(answer);
+      const rubricTitle = node("h3", "section-title", "Self-mark before saving"); body.appendChild(rubricTitle);
+      body.appendChild(node("p", "small muted", "Rate each item from 1 (not yet clear) to 5 (strong evidence)."));
+      const rubric = node("div", "assessment-rubric"); rubric.id = "assessmentRubric";
+      exercise.rubric.forEach((criterion, index) => {
+        const select = selectControl("assessmentScore" + index, [1,2,3,4,5].map(value => ({ value: String(value), label: value + " / 5" })), "3");
+        const wrapper = field(criterion, select); wrapper.className = "rubric-field"; rubric.appendChild(wrapper);
+      });
+      body.appendChild(rubric);
+      const buttonRow = node("div", "interaction-row");
+      buttonRow.append(button("Start timer", () => startAssessmentTimer(exercise), "btn btn-light"));
+      buttonRow.append(button("Save practice response", () => saveAssessment(exercise), "btn"));
+      body.appendChild(buttonRow); area.appendChild(body);
+    }
+
+    function startAssessmentTimer(exercise) {
+      assessmentRemaining = exercise.minutes * 60; assessmentStarted = Date.now();
+      clearInterval(assessmentTimerHandle);
+      assessmentTimerHandle = setInterval(() => {
+        assessmentRemaining = Math.max(0, exercise.minutes * 60 - Math.floor((Date.now() - assessmentStarted) / 1000));
+        const clock = document.querySelector(".assessmentClock"); if (clock) setText(clock, formatDuration(assessmentRemaining));
+        const ring = document.querySelector("#assessmentArea .clock-ring"); if (ring) ring.classList.toggle("urgent", assessmentRemaining <= 30);
+        if (!assessmentRemaining) { clearInterval(assessmentTimerHandle); showToast("Assessment practice time is up. Save your response when ready."); }
+      }, 500);
+    }
+
+    async function saveAssessment(exercise) {
+      const answer = document.getElementById("assessmentAnswer")?.value || "";
+      const scores = {};
+      exercise.rubric.forEach((criterion, index) => { scores[criterion] = Number(document.getElementById("assessmentScore" + index).value); });
+      const seconds = assessmentStarted ? Math.max(0, (Date.now() - assessmentStarted) / 1000) : 0;
+      try {
+        await api("/api/assessment/save", { method: "POST", body: { exercise_id: exercise.id, answer, scores, seconds } });
+        showToast("Assessment response and self-mark saved locally."); clearInterval(assessmentTimerHandle);
+      } catch (error) { showToast(error.message); }
+    }
+
+    async function renderProgress() {
+      clear(root);
+      const page = pageStart("Progress and pace", "Know what to practise next.", "Scores are local history, not a prediction of an employer's assessment. Use the pattern to choose a useful next rep; return to missed questions with spaced review.");
+      const body = node("div"); body.id = "progressContent"; body.appendChild(node("p", "empty-state", "Loading your local practice history..."));
+      page.appendChild(body); root.appendChild(page);
+      try {
+        const [progress, review] = await Promise.all([api("/api/progress"), api("/api/review/due")]);
+        clear(body);
+        const next = node("section", "workspace");
+        next.appendChild(node("div", "workspace-kicker", "Next useful rep"));
+        next.appendChild(node("h2", "section-title", progress.next_step));
+        const actions = node("div", "interaction-row");
+        actions.append(button("Start five-minute mixed drill", () => startDailyDrill(), "btn btn-lime"));
+        if ((review.cards || []).length) actions.append(button("Review " + review.cards.length + " due item(s)", () => startTestRequest({ kind: "all", mode: "practice", count: 8, duration_seconds: 300, include_review: true }), "btn btn-light"));
+        next.appendChild(actions); body.appendChild(next);
+
+        body.appendChild(sectionHead("Accuracy and pace by type", "Average seconds are based on answered questions. Speed only helps when the reasoning stays sound."));
+        const bars = node("div", "progress-bars");
+        if (!(progress.by_type || []).length) bars.appendChild(node("p", "empty-state", "No attempts yet. The first drill creates a baseline."));
+        (progress.by_type || []).forEach(row => {
+          const item = node("div", "progress-row");
+          item.appendChild(node("span", "progress-name", row.kind));
+          const track = node("div", "progress-track"); const fill = node("div", "progress-fill"); fill.style.width = Math.max(0, Math.min(100, Number(row.accuracy))) + "%"; track.appendChild(fill);
+          append(item, track, node("span", "progress-pct", row.accuracy + "%"), node("span", "progress-seconds", formatDuration(row.avg_seconds) + " avg"));
+          bars.appendChild(item);
+        });
+        body.appendChild(bars);
+
+        body.appendChild(divider());
+        const weak = node("section"); weak.appendChild(sectionHead("Weak spots", "Look for repeat patterns, not one-off mistakes."));
+        if (!(progress.weak_spots || []).length) weak.appendChild(node("p", "empty-state", "A weak spot appears after at least two attempts at a skill. Keep practising and this section will become more useful."));
+        else (progress.weak_spots || []).forEach(row => {
+          const line = node("div", "progress-row"); append(line, node("span", "progress-name", row.skill), node("span", "small muted", row.attempts + " attempts"), node("span", "progress-pct", row.accuracy + "%"), node("span", "progress-seconds", formatDuration(row.avg_seconds) + " avg")); weak.appendChild(line);
+        });
+        body.appendChild(weak);
+
+        body.appendChild(divider());
+        body.appendChild(sectionHead("Mistakes due", "A correct review increases the interval. A missed answer comes back tomorrow."));
+        const dueList = node("div");
+        if (!(review.cards || []).length) dueList.appendChild(node("p", "empty-state", "Nothing is due right now. Missed questions are scheduled automatically after a completed test."));
+        else (review.cards || []).forEach(card => {
+          const row = node("article", "due-item");
+          row.append(node("h4", "", card.skill), node("p", "", card.kind + " / first missed " + safeDate(card.missed_at.slice(0, 10)) + " / due " + safeDate(card.due_at)));
+          row.appendChild(node("p", "small muted", card.question.prompt)); dueList.appendChild(row);
+        });
+        body.appendChild(dueList);
+
+        body.appendChild(divider());
+        body.appendChild(sectionHead("Recent sessions", "Your history is stored in data/gym.sqlite inside this folder."));
+        if (!(progress.sessions || []).length) body.appendChild(node("p", "empty-state", "No completed sessions yet."));
+        else {
+          const table = node("table", "history-table"); const thead = node("thead");
+          const hr = node("tr"); ["Session", "Mode", "Score", "Average pace", "Date"].forEach(title => hr.appendChild(node("th", "", title)));
+          thead.appendChild(hr); const tbody = node("tbody");
+          progress.sessions.forEach(session => {
+            const tr = node("tr");
+            [session.title || session.kind, session.mode, session.score + "/" + session.total, formatDuration(session.duration), safeDate(session.finished_at.slice(0,10))].forEach(text => tr.appendChild(node("td", "", text)));
+            tbody.appendChild(tr);
+          });
+          append(table, thead, tbody); body.appendChild(table);
+        }
+      } catch (error) { clear(body); body.appendChild(note(error.message, "warning-note")); }
+    }
+
+    async function renderSettings() {
+      clear(root);
+      const page = pageStart("Privacy and data", "Your practice belongs to you.", "The app binds to 127.0.0.1. Job databases are opened read-only. Your examples, dates, answers and progress live under gym/data/ until you export or delete them.");
+      const local = node("section", "privacy-block");
+      local.appendChild(node("h3", "", "Local first"));
+      local.appendChild(node("p", "", "No analytics, external fonts, CDN assets or remote speech recognition. Audio recording, if you start it, stays in the browser tab and is not uploaded."));
+      local.appendChild(node("p", "", "Text from adverts is displayed as text, not executable markup. Only http and https advert links are clickable. Write actions check both the Host and Origin headers."));
+      local.appendChild(node("p", "", "The app reads SCRIPTS/shortlist.sqlite and SCRIPTS/apply/desk.sqlite, plus configured job databases, using SQLite read-only connections. It never opens apply/apply.sqlite or applicant files."));
+      page.appendChild(local);
+
+      const ai = node("section", "privacy-block");
+      ai.appendChild(node("h3", "", "AI is optional and deliberate"));
+      ai.appendChild(renderAiStatusBlock());
+      ai.appendChild(node("p", "", "The shared helper's status is informational and sends nothing. Interview answers go to it only when you press the clearly labelled feedback button. Advert text goes only when you request an AI extra with the advert option. Numerical and logical answers are generated by code, never AI."));
+      ai.appendChild(node("p", "", "AI may be wrong. Generated extras are labelled, checked for basic shape and can be reported. A helper may use up to two shared requests when a JSON reply needs repair."));
+      page.appendChild(ai);
+
+      const sources = node("section", "privacy-block");
+      sources.appendChild(node("h3", "", "Job database connections"));
+      const table = node("table", "source-table"); const tbody = node("tbody");
+      sourcesCache.forEach(source => {
+        const row = node("tr"); row.append(node("td", "", source.label), node("td", "", source.status)); tbody.appendChild(row);
+      });
+      table.appendChild(tbody); sources.appendChild(table);
+      sources.appendChild(node("p", "small muted", "Missing databases are normal and are skipped. Source paths can be edited in server.py's fallback list; configured sources.py entries are loaded first."));
+      page.appendChild(sources);
+
+      const data = node("section", "privacy-block");
+      data.appendChild(node("h3", "", "Export or delete"));
+      data.appendChild(node("p", "", "Export includes your STAR examples, interview dates and notes, practice answers, scores, review cards, assessment responses and reported AI questions."));
+      const exportLink = node("a", "btn btn-light", "Export everything as JSON"); exportLink.href = "/api/export"; exportLink.download = "interview-test-gym-export.json"; data.appendChild(exportLink);
+      const deletion = node("form"); deletion.id = "deleteEverythingForm"; deletion.style.marginTop = "24px";
+      const phrase = inputControl("deletePhrase", "text", "", "Type DELETE EVERYTHING");
+      deletion.append(field("Permanent deletion / type the phrase to confirm", phrase));
+      deletion.appendChild(node("p", "small muted", "This clears only the Gym's personal tables and active sessions. It does not touch job databases or the shared AI helper database."));
+      deletion.appendChild(button("Delete everything in this Gym", null, "btn btn-danger", "submit"));
+      deletion.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (phrase.value !== "DELETE EVERYTHING") { showToast("Type DELETE EVERYTHING exactly to confirm."); return; }
+        try {
+          await api("/api/delete-all", { method: "POST", body: { confirmation: phrase.value } });
+          phrase.value = ""; showToast("Gym personal data deleted."); await loadSummary(); changeView("home");
+        } catch (error) { showToast(error.message); }
+      });
+      data.appendChild(deletion); page.appendChild(data);
+      page.appendChild(node("p", "micro muted", "Running on " + window.location.origin + " / Port " + (window.location.port || "80")));
+      root.appendChild(page);
+    }
+
+    async function initialize() {
+      setText(document.getElementById("localClock"), "Local only / " + (window.location.port || "80"));
+      await Promise.all([loadSummary(), loadAiStatus(), loadSources(), refreshExamples()]);
+      const params = new URLSearchParams(window.location.search);
+      const path = window.location.pathname;
+      const site = params.get("site"); const jobId = params.get("job_id");
+      if ((path === "/job" || (site && jobId)) && site && jobId) {
+        changeView("jobs", { updateUrl: false });
+        await openJob(site, jobId);
+        return;
+      }
+      const requested = params.get("view");
+      changeView(VIEW_LABELS[requested] ? requested : "home", { updateUrl: false });
+    }
+
+    window.addEventListener("beforeunload", () => {
+      clearInterval(testTimerHandle); clearInterval(interviewTimerHandle); clearInterval(assessmentTimerHandle);
+      if (recordingStream) recordingStream.getTracks().forEach(track => track.stop());
+      if (interviewClip) URL.revokeObjectURL(interviewClip);
+    });
+    initialize();
+  </script>
+</body>
+</html>
+
+
+
+

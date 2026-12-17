@@ -1,0 +1,3543 @@
+{
+ "__typename": "SearchAPIJobResult",
+ "result_count": 9517,
+ "seoSearchContent": null,
+ "metatags": [
+  {
+   "__typename": "Metatag",
+   "meta": "description",
+   "value": "9,517 Jobs - Job search on LG Jobs."
+  },
+  {
+   "__typename": "Metatag",
+   "meta": "page_title",
+   "value": "Jobs | LG Jobs"
+  },
+  {
+   "__typename": "Metatag",
+   "meta": "h1",
+   "value": "9,517 Jobs"
+  },
+  {
+   "__typename": "Metatag",
+   "meta": "saved_search",
+   "value": "Jobs"
+  }
+ ],
+ "faq": null,
+ "pages": [
+  {
+   "__typename": "Job",
+   "id": 121930,
+   "title": "L9 PRINCIPAL SOLICITOR",
+   "organization": "Broxtowe Borough Council",
+   "organizationProfile": {
+    "__typename": "OrganizationProfile",
+    "id": 76912,
+    "name": "Broxtowe Borough Council",
+    "url": {
+     "__typename": "Url",
+     "path": "/organization/broxtowe-borough-council"
+    },
+    "urlNoPrefix": "/organization/broxtowe-borough-council",
+    "logo": null,
+    "workflowState": {
+     "__typename": "WorkflowState",
+     "value": "published",
+     "label": "Published"
+    },
+    "isPremium": false
+   },
+   "url": {
+    "__typename": "Url",
+    "path": "/job/l9-principal-solicitor-121930"
+   },
+   "urlNoPrefix": "/job/l9-principal-solicitor-121930",
+   "linkUrl": null,
+   "logo": {
+    "__typename": "Image",
+    "url": "https://www.lgjobs.com/sites/default/files/styles/job_squared_logo_medium/public/company/logo/screenshot-2026-11-19-at-11.15.10.png.webp?itok=bNdFWWQp"
+   },
+   "expiration": "2026-12-04T23:59:31+00:00",
+   "duration": 21,
+   "published": "2026-11-13T14:58:31+00:00",
+   "formattedPublished": null,
+   "formattedExpiration": "Expiring in 5 days",
+   "workflowState": {
+    "__typename": "WorkflowState",
+    "value": "published",
+    "label": "Published"
+   },
+   "address": [
+    "Nottinghamshire"
+   ],
+   "occupationalField": [
+    {
+     "__typename": "Term",
+     "tid": 990,
+     "label": "Legal"
+    }
+   ],
+   "salaryRange": [],
+   "absoluteUrl": null,
+   "absoluteOrgUrl": null,
+   "salaryRangeFree": {
+    "__typename": "SalaryRangeFree",
+    "minSalary": "55125.000000",
+    "maxSalary": "59149.000000",
+    "currencyCode": "GBP",
+    "salaryUnit": "YEAR"
+   },
+   "isFeatured": true,
+   "isHighlight": false,
+   "isTopJob": true,
+   "applicationWorkflow": "external",
+   "jobUpgrades": [
+    "Top Job",
+    "Featured job"
+   ],
+   "bookmarked": false,
+   "sourcePortals": [],
+   "source": null,
+   "remoteOptions": [
+    {
+     "__typename": "Term",
+     "tid": 542,
+     "label": "Hybrid"
+    }
+   ],
+   "ats_vacancy_number": null,
+   "ats_account_number": null,
+   "location_full": "England, East Midlands, Nottinghamshire"
+  },
+  {
+   "__typename": "Job",
+   "id": 119159,
+   "title": "Senior Transport Planner",
+   "organization": "Camden Council",
+   "organizationProfile": {
+    "__typename": "OrganizationProfile",
+    "id": 152,
+    "name": "Camden Council",
+    "url": {
+     "__typename": "Url",
+     "path": "/organization/camden-council"
+    },
+    "urlNoPrefix": "/organization/camden-council",
+    "logo": {
+     "__typename": "Image",
+     "url": "https://www.lgjobs.com/sites/default/files/styles/job_squared_logo_medium/public/org_logos/camden_council_845_canden.png.webp?itok=f0FkVgPN",
+     "alt": ""
+    },
+    "workflowState": {
+     "__typename": "WorkflowState",
+     "value": "unpublished",
+     "label": "Unpublished"
+    },
+    "isPremium": false
+   },
+   "url": {
+    "__typename": "Url",
+    "path": "/job/senior-transport-planner-119159"
+   },
+   "urlNoPrefix": "/job/senior-transport-planner-119159",
+   "linkUrl": null,
+   "logo": {
+    "__typename": "Image",
+    "url": "https://www.lgjobs.com/sites/default/files/styles/job_squared_logo_medium/public/company/logo/Camden_Council_845_canden.PNG.webp?itok=ecvuaS_S"
+   },
+   "expiration": "2026-12-13T23:59:59+00:00",
+   "duration": 17,
+   "published": "2026-11-26T18:22:37+00:00",
+   "formattedPublished": null,
+   "formattedExpiration": "Expiring in less than 3 weeks",
+   "workflowState": {
+    "__typename": "WorkflowState",
+    "value": "published",
+    "label": "Published"
+   },
+   "address": [
+    "London Borough of Camden"
+   ],
+   "occupationalField": [
+    {
+     "__typename": "Term",
+     "tid": 55180,
+     "label": "Transport Manager"
+    },
+    {
+     "__typename": "Term",
+     "tid": 1008,
+     "label": "Transport"
+    }
+   ],
+   "salaryRange": [],
+   "absoluteUrl": null,
+   "absoluteOrgUrl": null,
+   "salaryRangeFree": {
+    "__typename": "SalaryRangeFree",
+    "minSalary": "47525.000000",
+    "maxSalary": "47525.000000",
+    "currencyCode": "GBP",
+    "salaryUnit": "YEAR"
+   },
+   "isFeatured": false,
+   "isHighlight": false,
+   "isTopJob": false,
+   "applicationWorkflow": "external",
+   "jobUpgrades": [
+    "Boosted job",
+    "Refresh job",
+    "Export job"
+   ],
+   "bookmarked": false,
+   "sourcePortals": [],
+   "source": 2,
+   "remoteOptions": [
+    {
+     "__typename": "Term",
+     "tid": 541,
+     "label": "On-Site"
+    }
+   ],
+   "ats_vacancy_number": "349807",
+   "ats_account_number": "845",
+   "location_full": "England, Greater London, London Borough of Camden"
+  },
+  {
+   "__typename": "Job",
+   "id": 129759,
+   "title": "Street Lighting Technician",
+   "organization": "London Borough of Barking & Dagenham",
+   "organizationProfile": {
+    "__typename": "OrganizationProfile",
+    "id": 149,
+    "name": "London Borough of Barking & Dagenham",
+    "url": {
+     "__typename": "Url",
+     "path": "/organization/london-borough-barking-dagenham"
+    },
+    "urlNoPrefix": "/organization/london-borough-barking-dagenham",
+    "logo": {
+     "__typename": "Image",
+     "url": "https://www.lgjobs.com/sites/default/files/styles/job_squared_logo_medium/public/org_logos/318_london_borough_o_318_download-4.png.webp?itok=1JYp689G",
+     "alt": ""
+    },
+    "workflowState": {
+     "__typename": "WorkflowState",
+     "value": "unpublished",
+     "label": "Unpublished"
+    },
+    "isPremium": false
+   },
+   "url": {
+    "__typename": "Url",
+    "path": "/job/street-lighting-technician-129759"
+   },
+   "urlNoPrefix": "/job/street-lighting-technician-129759",
+   "linkUrl": null,
+   "logo": null,
+   "expiration": "2026-12-29T23:59:01+00:00",
+   "duration": 34,
+   "published": "2026-11-25T16:08:01+00:00",
+   "formattedPublished": null,
+   "formattedExpiration": "Expiring in 1 month",
+   "workflowState": {
+    "__typename": "WorkflowState",
+    "value": "published",
+    "label": "Published"
+   },
+   "address": [
+    "Barking"
+   ],
+   "occupationalField": [
+    {
+     "__typename": "Term",
+     "tid": 983,
+     "label": "Health And Safety"
+    }
+   ],
+   "salaryRange": [],
+   "absoluteUrl": null,
+   "absoluteOrgUrl": null,
+   "salaryRangeFree": {
+    "__typename": "SalaryRangeFree",
+    "minSalary": "47262.000000",
+    "maxSalary": "47262.000000",
+    "currencyCode": "GBP",
+    "salaryUnit": "YEAR"
+   },
+   "isFeatured": true,
+   "isHighlight": true,
+   "isTopJob": false,
+   "applicationWorkflow": "external",
+   "jobUpgrades": [
+    "Boosted job",
+    "Featured job",
+    "Highlight job",
+    "Export job",
+    "Refresh job"
+   ],
+   "bookmarked": false,
+   "sourcePortals": [],
+   "source": null,
+   "remoteOptions": [
+    {
+     "__typename": "Term",
+     "tid": 542,
+     "label": "Hybrid"
+    }
+   ],
+   "ats_vacancy_number": null,
+   "ats_account_number": null,
+   "location_full": "England, Greater London, London Borough of Barking and Dagenham, Barking"
+  },
+  {
+   "__typename": "Job",
+   "id": 128314,
+   "title": "Asset & Compliance Technician",
+   "organization": "East Devon District Council",
+   "organizationProfile": null,
+   "url": {
+    "__typename": "Url",
+    "path": "/job/asset-compliance-technician-128314"
+   },
+   "urlNoPrefix": "/job/asset-compliance-technician-128314",
+   "linkUrl": null,
+   "logo": null,
+   "expiration": "2026-12-06T23:59:23+00:00",
+   "duration": 12,
+   "published": "2026-11-24T09:07:23+00:00",
+   "formattedPublished": null,
+   "formattedExpiration": "Expiring in less than 2 weeks",
+   "workflowState": {
+    "__typename": "WorkflowState",
+    "value": "published",
+    "label": "Published"
+   },
+   "address": [
+    "Honiton"
+   ],
+   "occupationalField": [
+    {
+     "__typename": "Term",
+     "tid": 1001,
+     "label": "Property Management"
+    }
+   ],
+   "salaryRange": [],
+   "absoluteUrl": null,
+   "absoluteOrgUrl": null,
+   "salaryRangeFree": {
+    "__typename": "SalaryRangeFree",
+    "minSalary": "32597.000000",
+    "maxSalary": "35412.000000",
+    "currencyCode": "GBP",
+    "salaryUnit": "YEAR"
+   },
+   "isFeatured": false,
+   "isHighlight": false,
+   "isTopJob": false,
+   "applicationWorkflow": "external",
+   "jobUpgrades": [
+    "Boosted job",
+    "Refresh job",
+    "Export job"
+   ],
+   "bookmarked": false,
+   "sourcePortals": [],
+   "source": null,
+   "remoteOptions": [
+    {
+     "__typename": "Term",
+     "tid": 542,
+     "label": "Hybrid"
+    }
+   ],
+   "ats_vacancy_number": null,
+   "ats_account_number": null,
+   "location_full": "England, South West, Devon, Honiton"
+  },
+  {
+   "__typename": "Job",
+   "id": 101715,
+   "title": "Senior Private Sector Housing Officer",
+   "organization": "Sevenoaks District Council",
+   "organizationProfile": {
+    "__typename": "OrganizationProfile",
+    "id": 148,
+    "name": "Sevenoaks District Council",
+    "url": {
+     "__typename": "Url",
+     "path": "/organization/sevenoaks-district-council"
+    },
+    "urlNoPrefix": "/organization/sevenoaks-district-council",
+    "logo": {
+     "__typename": "Image",
+     "url": "https://www.lgjobs.com/sites/default/files/styles/job_squared_logo_medium/public/org_logos/sevenoaks_district_council_25_logo-white.png.webp?itok=-Ci5wjQR",
+     "alt": ""
+    },
+    "workflowState": {
+     "__typename": "WorkflowState",
+     "value": "unpublished",
+     "label": "Unpublished"
+    },
+    "isPremium": false
+   },
+   "url": {
+    "__typename": "Url",
+    "path": "/job/senior-private-sector-housing-officer-101715"
+   },
+   "urlNoPrefix": "/job/senior-private-sector-housing-officer-101715",
+   "linkUrl": null,
+   "logo": null,
+   "expiration": "2026-12-06T23:59:00+00:00",
+   "duration": 58,
+   "published": "2026-10-09T08:12:01+01:00",
+   "formattedPublished": null,
+   "formattedExpiration": "Expiring in less than 2 weeks",
+   "workflowState": {
+    "__typename": "WorkflowState",
+    "value": "published",
+    "label": "Published"
+   },
+   "address": [
+    "Sevenoaks"
+   ],
+   "occupationalField": [
+    {
+     "__typename": "Term",
+     "tid": 55013,
+     "label": "Housing Officer"
+    },
+    {
+     "__typename": "Term",
+     "tid": 986,
+     "label": "Housing"
+    }
+   ],
+   "salaryRange": [],
+   "absoluteUrl": null,
+   "absoluteOrgUrl": null,
+   "salaryRangeFree": {
+    "__typename": "SalaryRangeFree",
+    "minSalary": "42876.000000",
+    "maxSalary": "46282.000000",
+    "currencyCode": "GBP",
+    "salaryUnit": "YEAR"
+   },
+   "isFeatured": false,
+   "isHighlight": false,
+   "isTopJob": false,
+   "applicationWorkflow": "external",
+   "jobUpgrades": [
+    "Boosted job"
+   ],
+   "bookmarked": false,
+   "sourcePortals": [],
+   "source": 1,
+   "remoteOptions": [
+    {
+     "__typename": "Term",
+     "tid": 542,
+     "label": "Hybrid"
+    }
+   ],
+   "ats_vacancy_number": null,
+   "ats_account_number": "25",
+   "location_full": "England, South East, Kent, Sevenoaks"
+  },
+  {
+   "__typename": "Job",
+   "id": 101316,
+   "title": "Head of Pensions Investments & Treasury",
+   "organization": "London Borough of Sutton",
+   "organizationProfile": {
+    "__typename": "OrganizationProfile",
+    "id": 314,
+    "name": "London Borough of Sutton",
+    "url": {
+     "__typename": "Url",
+     "path": "/organization/london-borough-sutton"
+    },
+    "urlNoPrefix": "/organization/london-borough-sutton",
+    "logo": {
+     "__typename": "Image",
+     "url": "https://www.lgjobs.com/sites/default/files/styles/job_squared_logo_medium/public/org_logos/london_borough_of_su_344_sutton.png.webp?itok=oOvLCf3K",
+     "alt": ""
+    },
+    "workflowState": {
+     "__typename": "WorkflowState",
+     "value": "unpublished",
+     "label": "Unpublished"
+    },
+    "isPremium": false
+   },
+   "url": {
+    "__typename": "Url",
+    "path": "/job/head-pensions-investments-treasury-101316"
+   },
+   "urlNoPrefix": "/job/head-pensions-investments-treasury-101316",
+   "linkUrl": null,
+   "logo": null,
+   "expiration": "2026-12-15T23:55:00+00:00",
+   "duration": 68,
+   "published": "2026-10-08T11:52:01+01:00",
+   "formattedPublished": null,
+   "formattedExpiration": "Expiring in less than 3 weeks",
+   "workflowState": {
+    "__typename": "WorkflowState",
+    "value": "published",
+    "label": "Published"
+   },
+   "address": [
+    "London Borough of Sutton"
+   ],
+   "occupationalField": [
+    {
+     "__typename": "Term",
+     "tid": 54982,
+     "label": "Local Government Finance"
+    },
+    {
+     "__typename": "Term",
+     "tid": 982,
+     "label": "Finance"
+    }
+   ],
+   "salaryRange": [],
+   "absoluteUrl": null,
+   "absoluteOrgUrl": null,
+   "salaryRangeFree": {
+    "__typename": "SalaryRangeFree",
+    "minSalary": "80112.000000",
+    "maxSalary": "100309.000000",
+    "currencyCode": "GBP",
+    "salaryUnit": "YEAR"
+   },
+   "isFeatured": false,
+   "isHighlight": false,
+   "isTopJob": false,
+   "applicationWorkflow": "external",
+   "jobUpgrades": [
+    "Boosted job"
+   ],
+   "bookmarked": false,
+   "sourcePortals": [],
+   "source": 1,
+   "remoteOptions": [
+    {
+     "__typename": "Term",
+     "tid": 542,
+     "label": "Hybrid"
+    }
+   ],
+   "ats_vacancy_number": null,
+   "ats_account_number": "344",
+   "location_full": "England, Greater London, London Borough of Sutton"
+  },
+  {
+   "__typename": "Job",
+   "id": 131723,
+   "title": "Independent Reviewing Officer",
+   "organization": "Medway Council",
+   "organizationProfile": {
+    "__typename": "OrganizationProfile",
+    "id": 147,
+    "name": "Medway Council",
+    "url": {
+     "__typename": "Url",
+     "path": "/organization/medway-council"
+    },
+    "urlNoPrefix": "/organization/medway-council",
+    "logo": {
+     "__typename": "Image",
+     "url": "https://www.lgjobs.com/sites/default/files/styles/job_squared_logo_medium/public/org_logos/medway_council_24_medway_1.jpg.webp?itok=r4fw1xOg",
+     "alt": ""
+    },
+    "workflowState": {
+     "__typename": "WorkflowState",
+     "value": "unpublished",
+     "label": "Unpublished"
+    },
+    "isPremium": false
+   },
+   "url": {
+    "__typename": "Url",
+    "path": "/job/independent-reviewing-officer-131723"
+   },
+   "urlNoPrefix": "/job/independent-reviewing-officer-131723",
+   "linkUrl": null,
+   "logo": null,
+   "expiration": "2026-12-13T23:55:00+00:00",
+   "duration": 15,
+   "published": "2026-11-28T07:42:01+00:00",
+   "formattedPublished": null,
+   "formattedExpiration": "Expiring in less than 3 weeks",
+   "workflowState": {
+    "__typename": "WorkflowState",
+    "value": "published",
+    "label": "Published"
+   },
+   "address": [
+    "Chatham"
+   ],
+   "occupationalField": [
+    {
+     "__typename": "Term",
+     "tid": 55132,
+     "label": "Independent Reviewing Officer"
+    },
+    {
+     "__typename": "Term",
+     "tid": 1004,
+     "label": "Social Work"
+    }
+   ],
+   "salaryRange": [],
+   "absoluteUrl": null,
+   "absoluteOrgUrl": null,
+   "salaryRangeFree": {
+    "__typename": "SalaryRangeFree",
+    "minSalary": "52921.000000",
+    "maxSalary": "57554.000000",
+    "currencyCode": "GBP",
+    "salaryUnit": "YEAR"
+   },
+   "isFeatured": false,
+   "isHighlight": false,
+   "isTopJob": false,
+   "applicationWorkflow": "external",
+   "jobUpgrades": [],
+   "bookmarked": false,
+   "sourcePortals": [],
+   "source": 1,
+   "remoteOptions": [
+    {
+     "__typename": "Term",
+     "tid": 542,
+     "label": "Hybrid"
+    }
+   ],
+   "ats_vacancy_number": null,
+   "ats_account_number": "24",
+   "location_full": "England, South East, Kent, Chatham"
+  },
+  {
+   "__typename": "Job",
+   "id": 131724,
+   "title": "Head of ICT Operations",
+   "organization": "Birmingham Children's Trust",
+   "organizationProfile": {
+    "__typename": "OrganizationProfile",
+    "id": 1353,
+    "name": "Birmingham Children's Trust",
+    "url": {
+     "__typename": "Url",
+     "path": "/organization/birmingham-childrens-trust"
+    },
+    "urlNoPrefix": "/organization/birmingham-childrens-trust",
+    "logo": {
+     "__typename": "Image",
+     "url": "https://www.lgjobs.com/sites/default/files/styles/job_squared_logo_medium/public/org_logos/birmingham_social_ca_8_brum_new.png.webp?itok=wrLSvKq6",
+     "alt": ""
+    },
+    "workflowState": {
+     "__typename": "WorkflowState",
+     "value": "unpublished",
+     "label": "Unpublished"
+    },
+    "isPremium": false
+   },
+   "url": {
+    "__typename": "Url",
+    "path": "/job/head-ict-operations-131724"
+   },
+   "urlNoPrefix": "/job/head-ict-operations-131724",
+   "linkUrl": null,
+   "logo": null,
+   "expiration": "2027-01-01T23:55:00+00:00",
+   "duration": 34,
+   "published": "2026-11-28T07:42:01+00:00",
+   "formattedPublished": null,
+   "formattedExpiration": "Expiring in 1 month",
+   "workflowState": {
+    "__typename": "WorkflowState",
+    "value": "published",
+    "label": "Published"
+   },
+   "address": [
+    "Birmingham"
+   ],
+   "occupationalField": [
+    {
+     "__typename": "Term",
+     "tid": 55074,
+     "label": "Information Governance"
+    },
+    {
+     "__typename": "Term",
+     "tid": 997,
+     "label": "Policy"
+    }
+   ],
+   "salaryRange": [],
+   "absoluteUrl": null,
+   "absoluteOrgUrl": null,
+   "salaryRangeFree": {
+    "__typename": "SalaryRangeFree",
+    "minSalary": "68826.000000",
+    "maxSalary": "88678.000000",
+    "currencyCode": "GBP",
+    "salaryUnit": "YEAR"
+   },
+   "isFeatured": false,
+   "isHighlight": false,
+   "isTopJob": false,
+   "applicationWorkflow": "external",
+   "jobUpgrades": [],
+   "bookmarked": false,
+   "sourcePortals": [],
+   "source": 1,
+   "remoteOptions": [
+    {
+     "__typename": "Term",
+     "tid": 542,
+     "label": "Hybrid"
+    }
+   ],
+   "ats_vacancy_number": null,
+   "ats_account_number": "8",
+   "location_full": "England, West Midlands, Birmingham"
+  },
+  {
+   "__typename": "Job",
+   "id": 131725,
+   "title": "Head of Digital Strategy and Architecture",
+   "organization": "Birmingham Children's Trust",
+   "organizationProfile": {
+    "__typename": "OrganizationProfile",
+    "id": 1353,
+    "name": "Birmingham Children's Trust",
+    "url": {
+     "__typename": "Url",
+     "path": "/organization/birmingham-childrens-trust"
+    },
+    "urlNoPrefix": "/organization/birmingham-childrens-trust",
+    "logo": {
+     "__typename": "Image",
+     "url": "https://www.lgjobs.com/sites/default/files/styles/job_squared_logo_medium/public/org_logos/birmingham_social_ca_8_brum_new.png.webp?itok=wrLSvKq6",
+     "alt": ""
+    },
+    "workflowState": {
+     "__typename": "WorkflowState",
+     "value": "unpublished",
+     "label": "Unpublished"
+    },
+    "isPremium": false
+   },
+   "url": {
+    "__typename": "Url",
+    "path": "/job/head-digital-strategy-and-architecture-131725"
+   },
+   "urlNoPrefix": "/job/head-digital-strategy-and-architecture-131725",
+   "linkUrl": null,
+   "logo": null,
+   "expiration": "2027-01-01T23:55:00+00:00",
+   "duration": 34,
+   "published": "2026-11-28T07:42:01+00:00",
+   "formattedPublished": null,
+   "formattedExpiration": "Expiring in 1 month",
+   "workflowState": {
+    "__typename": "WorkflowState",
+    "value": "published",
+    "label": "Published"
+   },
+   "address": [
+    "Birmingham"
+   ],
+   "occupationalField": [
+    {
+     "__typename": "Term",
+     "tid": 55131,
+     "label": "Head Of Service Children'S Services"
+    },
+    {
+     "__typename": "Term",
+     "tid": 1004,
+     "label": "Social Work"
+    }
+   ],
+   "salaryRange": [],
+   "absoluteUrl": null,
+   "absoluteOrgUrl": null,
+   "salaryRangeFree": {
+    "__typename": "SalaryRangeFree",
+    "minSalary": "68826.000000",
+    "maxSalary": "88678.000000",
+    "currencyCode": "GBP",
+    "salaryUnit": "YEAR"
+   },
+   "isFeatured": false,
+   "isHighlight": false,
+   "isTopJob": false,
+   "applicationWorkflow": "external",
+   "jobUpgrades": [],
+   "bookmarked": false,
+   "sourcePortals": [],
+   "source": 1,
+   "remoteOptions": [
+    {
+     "__typename": "Term",
+     "tid": 542,
+     "label": "Hybrid"
+    }
+   ],
+   "ats_vacancy_number": null,
+   "ats_account_number": "8",
+   "location_full": "England, West Midlands, Birmingham"
+  },
+  {
+   "__typename": "Job",
+   "id": 131727,
+   "title": "Employment Advisor",
+   "organization": "Rushmoor Borough Council",
+   "organizationProfile": {
+    "__typename": "OrganizationProfile",
+    "id": 1178,
+    "name": "Rushmoor Borough Council",
+    "url": {
+     "__typename": "Url",
+     "path": "/organization/rushmoor-borough-council"
+    },
+    "urlNoPrefix": "/organization/rushmoor-borough-council",
+    "logo": {
+     "__typename": "Image",
+     "url": "https://www.lgjobs.com/sites/default/files/styles/job_squared_logo_medium/public/org_logos/rushmoor_borough_cou_1578_rushmoor-borough-council.jpg.webp?itok=XL0BcXJk",
+     "alt": ""
+    },
+    "workflowState": {
+     "__typename": "WorkflowState",
+     "value": "unpublished",
+     "label": "Unpublished"
+    },
+    "isPremium": false
+   },
+   "url": {
+    "__typename": "Url",
+    "path": "/job/employment-advisor-131727"
+   },
+   "urlNoPrefix": "/job/employment-advisor-131727",
+   "linkUrl": null,
+   "logo": null,
+   "expiration": "2027-01-10T23:55:00+00:00",
+   "duration": 43,
+   "published": "2026-11-28T07:42:01+00:00",
+   "formattedPublished": null,
+   "formattedExpiration": "Expiring in 1 month",
+   "workflowState": {
+    "__typename": "WorkflowState",
+    "value": "published",
+    "label": "Published"
+   },
+   "address": [
+    "Farnborough"
+   ],
+   "occupationalField": [
+    {
+     "__typename": "Term",
+     "tid": 54918,
+     "label": "Careers Advisor"
+    },
+    {
+     "__typename": "Term",
+     "tid": 978,
+     "label": "Education"
+    }
+   ],
+   "salaryRange": [],
+   "absoluteUrl": null,
+   "absoluteOrgUrl": null,
+   "salaryRangeFree": {
+    "__typename": "SalaryRangeFree",
+    "minSalary": "28153.000000",
+    "maxSalary": "33673.000000",
+    "currencyCode": "GBP",
+    "salaryUnit": "YEAR"
+   },
+   "isFeatured": false,
+   "isHighlight": false,
+   "isTopJob": false,
+   "applicationWorkflow": "external",
+   "jobUpgrades": [],
+   "bookmarked": false,
+   "sourcePortals": [],
+   "source": 1,
+   "remoteOptions": [
+    {
+     "__typename": "Term",
+     "tid": 541,
+     "label": "On-Site"
+    }
+   ],
+   "ats_vacancy_number": null,
+   "ats_account_number": "1578",
+   "location_full": "England, South East, Hampshire, Farnborough"
+  }
+ ],
+ "backfill": null,
+ "facets": [
+  {
+   "__typename": "SearchAPIFacet",
+   "name": "field_remote_option",
+   "values": [
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "on-site"
+      }
+     ],
+     "label": "On-Site",
+     "filter": "541",
+     "totalCount": 7229,
+     "alias": "on-site"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "hybrid"
+      }
+     ],
+     "label": "Hybrid",
+     "filter": "542",
+     "totalCount": 2234,
+     "alias": "hybrid"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "remote"
+      }
+     ],
+     "label": "Remote",
+     "filter": "540",
+     "totalCount": 31,
+     "alias": "remote"
+    }
+   ]
+  },
+  {
+   "__typename": "SearchAPIFacet",
+   "name": "field_job_employment_type",
+   "values": [
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "full-time"
+      }
+     ],
+     "label": "Full time",
+     "filter": "161",
+     "totalCount": 5651,
+     "alias": "full-time"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "part-time"
+      }
+     ],
+     "label": "Part time",
+     "filter": "162",
+     "totalCount": 3219,
+     "alias": "part-time"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "flexible"
+      }
+     ],
+     "label": "Flexible",
+     "filter": "555",
+     "totalCount": 974,
+     "alias": "flexible"
+    }
+   ]
+  },
+  {
+   "__typename": "SearchAPIFacet",
+   "name": "job_industry",
+   "values": [
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "local-government"
+      }
+     ],
+     "label": "Local Government",
+     "filter": "1013",
+     "totalCount": 9464,
+     "alias": "local-government"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "primary-education"
+      }
+     ],
+     "label": "Primary Education",
+     "filter": "1016",
+     "totalCount": 26,
+     "alias": "primary-education"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "secondary-education"
+      }
+     ],
+     "label": "Secondary Education",
+     "filter": "1017",
+     "totalCount": 10,
+     "alias": "secondary-education"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "civil-service-central-government"
+      }
+     ],
+     "label": "Civil Service / Central Government",
+     "filter": "1014",
+     "totalCount": 6,
+     "alias": "civil-service-central-government"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "charity"
+      }
+     ],
+     "label": "Charity",
+     "filter": "1011",
+     "totalCount": 4,
+     "alias": "charity"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "social-housing"
+      }
+     ],
+     "label": "Social Housing",
+     "filter": "1015",
+     "totalCount": 3,
+     "alias": "social-housing"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "further-education"
+      }
+     ],
+     "label": "Further Education",
+     "filter": "1018",
+     "totalCount": 1,
+     "alias": "further-education"
+    }
+   ]
+  },
+  {
+   "__typename": "SearchAPIFacet",
+   "name": "field_job_occupational_field_parents_all",
+   "values": [
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "support-worker"
+        }
+       ],
+       "label": "Support Worker",
+       "filter": "55124",
+       "totalCount": 297,
+       "alias": "support-worker"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "care-assistant"
+        }
+       ],
+       "label": "Care Assistant",
+       "filter": "55103",
+       "totalCount": 171,
+       "alias": "care-assistant"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "residential-childcare-worker"
+        }
+       ],
+       "label": "Residential Childcare Worker",
+       "filter": "55117",
+       "totalCount": 116,
+       "alias": "residential-childcare-worker"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "care-support-worker"
+        }
+       ],
+       "label": "Care Support Worker",
+       "filter": "55104",
+       "totalCount": 103,
+       "alias": "care-support-worker"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "social-work-team-manager"
+        }
+       ],
+       "label": "Social Work Team Manager",
+       "filter": "55122",
+       "totalCount": 91,
+       "alias": "social-work-team-manager"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "community-care-officer"
+        }
+       ],
+       "label": "Community Care Officer",
+       "filter": "55107",
+       "totalCount": 67,
+       "alias": "community-care-officer"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "residential-support-worker"
+        }
+       ],
+       "label": "Residential Support Worker",
+       "filter": "55118",
+       "totalCount": 60,
+       "alias": "residential-support-worker"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "carer"
+        }
+       ],
+       "label": "Carer",
+       "filter": "55105",
+       "totalCount": 50,
+       "alias": "carer"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "social-care"
+      }
+     ],
+     "label": "Social Care",
+     "filter": "1003",
+     "totalCount": 1259,
+     "alias": "social-care"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "learning-support-assistant"
+        }
+       ],
+       "label": "Learning Support Assistant",
+       "filter": "54941",
+       "totalCount": 290,
+       "alias": "learning-support-assistant"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "educational-psychologist"
+        }
+       ],
+       "label": "Educational Psychologist",
+       "filter": "54929",
+       "totalCount": 59,
+       "alias": "educational-psychologist"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "head-send"
+        }
+       ],
+       "label": "Head Of Send",
+       "filter": "54935",
+       "totalCount": 51,
+       "alias": "head-send"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "primary-school-teacher"
+        }
+       ],
+       "label": "Primary School Teacher",
+       "filter": "54944",
+       "totalCount": 48,
+       "alias": "primary-school-teacher"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "higher-level-teaching-assistant"
+        }
+       ],
+       "label": "Higher Level Teaching Assistant",
+       "filter": "54936",
+       "totalCount": 46,
+       "alias": "higher-level-teaching-assistant"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "education"
+      }
+     ],
+     "label": "Education",
+     "filter": "978",
+     "totalCount": 914,
+     "alias": "education"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "social-worker"
+        }
+       ],
+       "label": "Social Worker",
+       "filter": "55138",
+       "totalCount": 419,
+       "alias": "social-worker"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "senior-social-worker"
+        }
+       ],
+       "label": "Senior Social Worker",
+       "filter": "55136",
+       "totalCount": 141,
+       "alias": "senior-social-worker"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "family-support-worker"
+        }
+       ],
+       "label": "Family Support Worker",
+       "filter": "55129",
+       "totalCount": 91,
+       "alias": "family-support-worker"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "head-service-childrens-services"
+        }
+       ],
+       "label": "Head Of Service Children'S Services",
+       "filter": "55131",
+       "totalCount": 48,
+       "alias": "head-service-childrens-services"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "social-work"
+      }
+     ],
+     "label": "Social Work",
+     "filter": "1004",
+     "totalCount": 864,
+     "alias": "social-work"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "teacher-assistant"
+        }
+       ],
+       "label": "Teacher Assistant",
+       "filter": "55156",
+       "totalCount": 295,
+       "alias": "teacher-assistant"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "teacher"
+        }
+       ],
+       "label": "Teacher",
+       "filter": "55155",
+       "totalCount": 140,
+       "alias": "teacher"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "ks2-teacher"
+        }
+       ],
+       "label": "KS2 Teacher",
+       "filter": "55147",
+       "totalCount": 85,
+       "alias": "ks2-teacher"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "send-teacher"
+        }
+       ],
+       "label": "Send Teacher",
+       "filter": "55152",
+       "totalCount": 62,
+       "alias": "send-teacher"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "teaching"
+      }
+     ],
+     "label": "Teaching",
+     "filter": "1006",
+     "totalCount": 826,
+     "alias": "teaching"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "childcare-worker"
+        }
+       ],
+       "label": "Childcare Worker",
+       "filter": "54884",
+       "totalCount": 263,
+       "alias": "childcare-worker"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "midday-supervisor"
+        }
+       ],
+       "label": "Midday Supervisor",
+       "filter": "54887",
+       "totalCount": 91,
+       "alias": "midday-supervisor"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "children-centre-manager"
+        }
+       ],
+       "label": "Children Centre Manager",
+       "filter": "54885",
+       "totalCount": 83,
+       "alias": "children-centre-manager"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "nursery-manager"
+        }
+       ],
+       "label": "Nursery Manager",
+       "filter": "54889",
+       "totalCount": 52,
+       "alias": "nursery-manager"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "midday-assistant"
+        }
+       ],
+       "label": "Midday Assistant",
+       "filter": "54886",
+       "totalCount": 45,
+       "alias": "midday-assistant"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "childcare"
+      }
+     ],
+     "label": "Childcare",
+     "filter": "972",
+     "totalCount": 577,
+     "alias": "childcare"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "school-kitchen-assistant"
+        }
+       ],
+       "label": "School Kitchen Assistant",
+       "filter": "54881",
+       "totalCount": 270,
+       "alias": "school-kitchen-assistant"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "school-kitchen-staff"
+        }
+       ],
+       "label": "School Kitchen Staff",
+       "filter": "54882",
+       "totalCount": 115,
+       "alias": "school-kitchen-staff"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "catering"
+      }
+     ],
+     "label": "Catering",
+     "filter": "971",
+     "totalCount": 443,
+     "alias": "catering"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "council-admin"
+        }
+       ],
+       "label": "Council Admin",
+       "filter": "54840",
+       "totalCount": 88,
+       "alias": "council-admin"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "school-administration-assistant"
+        }
+       ],
+       "label": "School Administration Assistant",
+       "filter": "54850",
+       "totalCount": 77,
+       "alias": "school-administration-assistant"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "business-support-officer"
+        }
+       ],
+       "label": "Business Support Officer",
+       "filter": "54837",
+       "totalCount": 63,
+       "alias": "business-support-officer"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "administrative-assistant"
+        }
+       ],
+       "label": "Administrative Assistant",
+       "filter": "54833",
+       "totalCount": 38,
+       "alias": "administrative-assistant"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "administration"
+      }
+     ],
+     "label": "Administration",
+     "filter": "965",
+     "totalCount": 423,
+     "alias": "administration"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "cleaner"
+        }
+       ],
+       "label": "Cleaner",
+       "filter": "54890",
+       "totalCount": 281,
+       "alias": "cleaner"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "school-cleaner"
+        }
+       ],
+       "label": "School Cleaner",
+       "filter": "54892",
+       "totalCount": 116,
+       "alias": "school-cleaner"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "cleaning"
+      }
+     ],
+     "label": "Cleaning",
+     "filter": "973",
+     "totalCount": 410,
+     "alias": "cleaning"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "housing-options-officer"
+        }
+       ],
+       "label": "Housing Options Officer",
+       "filter": "55014",
+       "totalCount": 125,
+       "alias": "housing-options-officer"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "housing-officer"
+        }
+       ],
+       "label": "Housing Officer",
+       "filter": "55013",
+       "totalCount": 99,
+       "alias": "housing-officer"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "housing-manager"
+        }
+       ],
+       "label": "Housing Manager",
+       "filter": "55012",
+       "totalCount": 54,
+       "alias": "housing-manager"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "housing"
+      }
+     ],
+     "label": "Housing",
+     "filter": "986",
+     "totalCount": 360,
+     "alias": "housing"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "school-crossing-patrol"
+        }
+       ],
+       "label": "School Crossing Patrol",
+       "filter": "55177",
+       "totalCount": 139,
+       "alias": "school-crossing-patrol"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "passenger-assistant"
+        }
+       ],
+       "label": "Passenger Assistant",
+       "filter": "55176",
+       "totalCount": 62,
+       "alias": "passenger-assistant"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "transport-manager"
+        }
+       ],
+       "label": "Transport Manager",
+       "filter": "55180",
+       "totalCount": 48,
+       "alias": "transport-manager"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "transport"
+      }
+     ],
+     "label": "Transport",
+     "filter": "1008",
+     "totalCount": 359,
+     "alias": "transport"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "community-engagement"
+        }
+       ],
+       "label": "Community Engagement",
+       "filter": "54897",
+       "totalCount": 66,
+       "alias": "community-engagement"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "council-worker"
+        }
+       ],
+       "label": "Council Worker",
+       "filter": "54900",
+       "totalCount": 48,
+       "alias": "council-worker"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "community-safety-officer"
+        }
+       ],
+       "label": "Community Safety Officer",
+       "filter": "54899",
+       "totalCount": 47,
+       "alias": "community-safety-officer"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "community"
+      }
+     ],
+     "label": "Community",
+     "filter": "975",
+     "totalCount": 250,
+     "alias": "community"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "local-government-finance"
+        }
+       ],
+       "label": "Local Government Finance",
+       "filter": "54982",
+       "totalCount": 54,
+       "alias": "local-government-finance"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "finance"
+      }
+     ],
+     "label": "Finance",
+     "filter": "982",
+     "totalCount": 212,
+     "alias": "finance"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "local-government-lawyer"
+        }
+       ],
+       "label": "Local Government Lawyer",
+       "filter": "55038",
+       "totalCount": 112,
+       "alias": "local-government-lawyer"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "legal"
+      }
+     ],
+     "label": "Legal",
+     "filter": "990",
+     "totalCount": 200,
+     "alias": "legal"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "youth-support-worker"
+        }
+       ],
+       "label": "Youth Support Worker",
+       "filter": "55185",
+       "totalCount": 83,
+       "alias": "youth-support-worker"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "youth-worker"
+        }
+       ],
+       "label": "Youth Worker",
+       "filter": "55186",
+       "totalCount": 71,
+       "alias": "youth-worker"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "youth-work"
+      }
+     ],
+     "label": "Youth Work",
+     "filter": "1010",
+     "totalCount": 185,
+     "alias": "youth-work"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "engineer"
+        }
+       ],
+       "label": "Engineer",
+       "filter": "54958",
+       "totalCount": 85,
+       "alias": "engineer"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "engineering"
+      }
+     ],
+     "label": "Engineering",
+     "filter": "979",
+     "totalCount": 149,
+     "alias": "engineering"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "occupational-therapist"
+        }
+       ],
+       "label": "Occupational Therapist",
+       "filter": "54998",
+       "totalCount": 60,
+       "alias": "occupational-therapist"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "healthcare"
+      }
+     ],
+     "label": "Healthcare",
+     "filter": "984",
+     "totalCount": 135,
+     "alias": "healthcare"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "project-manager"
+        }
+       ],
+       "label": "Project Manager",
+       "filter": "55091",
+       "totalCount": 46,
+       "alias": "project-manager"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "project-management"
+      }
+     ],
+     "label": "Project Management",
+     "filter": "1000",
+     "totalCount": 120,
+     "alias": "project-management"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "planning"
+      }
+     ],
+     "label": "Planning",
+     "filter": "996",
+     "totalCount": 119,
+     "alias": "planning"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "environmental-health-officer"
+        }
+       ],
+       "label": "Environmental Health Officer",
+       "filter": "54963",
+       "totalCount": 63,
+       "alias": "environmental-health-officer"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "environmental"
+      }
+     ],
+     "label": "Environmental",
+     "filter": "980",
+     "totalCount": 113,
+     "alias": "environmental"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "management"
+      }
+     ],
+     "label": "Management",
+     "filter": "993",
+     "totalCount": 107,
+     "alias": "management"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "caretaker"
+        }
+       ],
+       "label": "Caretaker",
+       "filter": "54875",
+       "totalCount": 53,
+       "alias": "caretaker"
+      },
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "school-caretaker"
+        }
+       ],
+       "label": "School Caretaker",
+       "filter": "54877",
+       "totalCount": 51,
+       "alias": "school-caretaker"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "caretaking"
+      }
+     ],
+     "label": "Caretaking",
+     "filter": "970",
+     "totalCount": 104,
+     "alias": "caretaking"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "waste-collector"
+        }
+       ],
+       "label": "Waste Collector",
+       "filter": "55183",
+       "totalCount": 70,
+       "alias": "waste-collector"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "waste-management"
+      }
+     ],
+     "label": "Waste Management",
+     "filter": "1009",
+     "totalCount": 102,
+     "alias": "waste-management"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "hr"
+      }
+     ],
+     "label": "HR",
+     "filter": "987",
+     "totalCount": 100,
+     "alias": "hr"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "health-and-safety"
+      }
+     ],
+     "label": "Health And Safety",
+     "filter": "983",
+     "totalCount": 98,
+     "alias": "health-and-safety"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "customer-service-manager"
+        }
+       ],
+       "label": "Customer Service Manager",
+       "filter": "54907",
+       "totalCount": 38,
+       "alias": "customer-service-manager"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "customer-service"
+      }
+     ],
+     "label": "Customer Service",
+     "filter": "976",
+     "totalCount": 92,
+     "alias": "customer-service"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "carpenter"
+        }
+       ],
+       "label": "Carpenter",
+       "filter": "55044",
+       "totalCount": 45,
+       "alias": "carpenter"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "maintenance"
+      }
+     ],
+     "label": "Maintenance",
+     "filter": "992",
+     "totalCount": 81,
+     "alias": "maintenance"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "benefits-and-revenues"
+      }
+     ],
+     "label": "Benefits And Revenues",
+     "filter": "967",
+     "totalCount": 74,
+     "alias": "benefits-and-revenues"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "gardener"
+        }
+       ],
+       "label": "Gardener",
+       "filter": "55005",
+       "totalCount": 38,
+       "alias": "gardener"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "horticulture"
+      }
+     ],
+     "label": "Horticulture",
+     "filter": "985",
+     "totalCount": 69,
+     "alias": "horticulture"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "facility-manager"
+        }
+       ],
+       "label": "Facility Manager",
+       "filter": "54968",
+       "totalCount": 41,
+       "alias": "facility-manager"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "facilities"
+      }
+     ],
+     "label": "Facilities",
+     "filter": "981",
+     "totalCount": 68,
+     "alias": "facilities"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "library-assistant"
+        }
+       ],
+       "label": "Library Assistant",
+       "filter": "55042",
+       "totalCount": 56,
+       "alias": "library-assistant"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "libraries"
+      }
+     ],
+     "label": "Libraries",
+     "filter": "991",
+     "totalCount": 68,
+     "alias": "libraries"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [
+      {
+       "__typename": "SearchAPIFacetValue",
+       "children": [],
+       "aliasTranslation": [
+        {
+         "__typename": "AliasTranslation",
+         "langcode": "en",
+         "alias": "building-control-manager"
+        }
+       ],
+       "label": "Building Control Manager",
+       "filter": "54868",
+       "totalCount": 56,
+       "alias": "building-control-manager"
+      }
+     ],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "building-control"
+      }
+     ],
+     "label": "Building Control",
+     "filter": "968",
+     "totalCount": 65,
+     "alias": "building-control"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "technician"
+      }
+     ],
+     "label": "Technician",
+     "filter": "1007",
+     "totalCount": 59,
+     "alias": "technician"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "it-support"
+      }
+     ],
+     "label": "IT Support",
+     "filter": "989",
+     "totalCount": 52,
+     "alias": "it-support"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "procurement"
+      }
+     ],
+     "label": "Procurement",
+     "filter": "999",
+     "totalCount": 52,
+     "alias": "procurement"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "apprenticeships"
+      }
+     ],
+     "label": "Apprenticeships",
+     "filter": "966",
+     "totalCount": 51,
+     "alias": "apprenticeships"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "parks"
+      }
+     ],
+     "label": "Parks",
+     "filter": "995",
+     "totalCount": 51,
+     "alias": "parks"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "policy"
+      }
+     ],
+     "label": "Policy",
+     "filter": "997",
+     "totalCount": 46,
+     "alias": "policy"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "business-intelligence"
+      }
+     ],
+     "label": "Business Intelligence",
+     "filter": "969",
+     "totalCount": 44,
+     "alias": "business-intelligence"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "surveyors"
+      }
+     ],
+     "label": "Surveyors",
+     "filter": "1005",
+     "totalCount": 42,
+     "alias": "surveyors"
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": [
+      {
+       "__typename": "AliasTranslation",
+       "langcode": "en",
+       "alias": "property-management"
+      }
+     ],
+     "label": "Property Management",
+     "filter": "1001",
+     "totalCount": 41,
+     "alias": "property-management"
+    }
+   ]
+  },
+  {
+   "__typename": "SearchAPIFacet",
+   "name": "job_organization_name",
+   "values": [
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Derbyshire County Council",
+     "filter": "Derbyshire County Council",
+     "totalCount": 238,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "East Riding of Yorkshire Council",
+     "filter": "East Riding of Yorkshire Council",
+     "totalCount": 206,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Lancashire County Council",
+     "filter": "Lancashire County Council",
+     "totalCount": 200,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Leeds City Council",
+     "filter": "Leeds City Council",
+     "totalCount": 187,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Dorset Council",
+     "filter": "Dorset Council",
+     "totalCount": 148,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "West Sussex County Council",
+     "filter": "West Sussex County Council",
+     "totalCount": 143,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "City of Edinburgh Council",
+     "filter": "City of Edinburgh Council",
+     "totalCount": 136,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "East Sussex County Council",
+     "filter": "East Sussex County Council",
+     "totalCount": 128,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Highland Council",
+     "filter": "Highland Council",
+     "totalCount": 125,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Wakefield Metropolitan District Council",
+     "filter": "Wakefield Metropolitan District Council",
+     "totalCount": 111,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Wiltshire Council",
+     "filter": "Wiltshire Council",
+     "totalCount": 110,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Hampshire County Council",
+     "filter": "Hampshire County Council",
+     "totalCount": 104,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Kirklees Council",
+     "filter": "Kirklees Council",
+     "totalCount": 98,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Aberdeenshire Council",
+     "filter": "Aberdeenshire Council",
+     "totalCount": 96,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "North Lanarkshire Council",
+     "filter": "North Lanarkshire Council",
+     "totalCount": 93,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Stoke-On-Trent City Council",
+     "filter": "Stoke-On-Trent City Council",
+     "totalCount": 93,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Carmarthenshire County Council",
+     "filter": "Carmarthenshire County Council",
+     "totalCount": 86,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Devon County Council",
+     "filter": "Devon County Council",
+     "totalCount": 85,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Rotherham Metropolitan Borough Council",
+     "filter": "Rotherham Metropolitan Borough Council",
+     "totalCount": 85,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Derby City Council",
+     "filter": "Derby City Council",
+     "totalCount": 84,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Sefton Metropolitan Borough Council",
+     "filter": "Sefton Metropolitan Borough Council",
+     "totalCount": 84,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Coventry City Council",
+     "filter": "Coventry City Council",
+     "totalCount": 83,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Essex County Council",
+     "filter": "Essex County Council",
+     "totalCount": 83,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Calderdale Council",
+     "filter": "Calderdale Council",
+     "totalCount": 78,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Newcastle City Council",
+     "filter": "Newcastle City Council",
+     "totalCount": 77,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Manchester City Council",
+     "filter": "Manchester City Council",
+     "totalCount": 76,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Reading Borough Council",
+     "filter": "Reading Borough Council",
+     "totalCount": 76,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "City of York Council",
+     "filter": "City of York Council",
+     "totalCount": 75,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Powys County Council",
+     "filter": "Powys County Council",
+     "totalCount": 75,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "City of Doncaster Council",
+     "filter": "City of Doncaster Council",
+     "totalCount": 71,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Durham County Council",
+     "filter": "Durham County Council",
+     "totalCount": 71,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Buckinghamshire Council",
+     "filter": "Buckinghamshire Council",
+     "totalCount": 70,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Barnsley Metropolitan Borough Council",
+     "filter": "Barnsley Metropolitan Borough Council",
+     "totalCount": 68,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Kent County Council",
+     "filter": "Kent County Council",
+     "totalCount": 68,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "East Lothian Council",
+     "filter": "East Lothian Council",
+     "totalCount": 67,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Nottinghamshire County Council",
+     "filter": "Nottinghamshire County Council",
+     "totalCount": 67,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Cardiff Council",
+     "filter": "Cardiff Council",
+     "totalCount": 66,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Orkney Islands Council",
+     "filter": "Orkney Islands Council",
+     "totalCount": 66,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Somerset Council",
+     "filter": "Somerset Council",
+     "totalCount": 65,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Bath and North East Somerset Council",
+     "filter": "Bath and North East Somerset Council",
+     "totalCount": 64,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Gwynedd Council",
+     "filter": "Gwynedd Council",
+     "totalCount": 64,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Bridgend County Borough Council",
+     "filter": "Bridgend County Borough Council",
+     "totalCount": 63,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Oxfordshire County Council",
+     "filter": "Oxfordshire County Council",
+     "totalCount": 63,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Scottish Borders Council",
+     "filter": "Scottish Borders Council",
+     "totalCount": 63,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Cumberland Council",
+     "filter": "Cumberland Council",
+     "totalCount": 62,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Brighton & Hove City Council",
+     "filter": "Brighton & Hove City Council",
+     "totalCount": 61,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Shropshire Council",
+     "filter": "Shropshire Council",
+     "totalCount": 61,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Bolton Metropolitan Borough Council",
+     "filter": "Bolton Metropolitan Borough Council",
+     "totalCount": 57,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Birmingham City Council",
+     "filter": "Birmingham City Council",
+     "totalCount": 55,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Warrington Borough Council",
+     "filter": "Warrington Borough Council",
+     "totalCount": 54,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Hertfordshire County Council",
+     "filter": "Hertfordshire County Council",
+     "totalCount": 53,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Aberdeen City Council",
+     "filter": "Aberdeen City Council",
+     "totalCount": 52,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Cambridgeshire County Council",
+     "filter": "Cambridgeshire County Council",
+     "totalCount": 52,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Dumfries and Galloway Council",
+     "filter": "Dumfries and Galloway Council",
+     "totalCount": 52,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Wirral Metropolitan Borough Council",
+     "filter": "Wirral Metropolitan Borough Council",
+     "totalCount": 51,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "West Northamptonshire Council",
+     "filter": "West Northamptonshire Council",
+     "totalCount": 50,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Dudley Metropolitan Borough Council",
+     "filter": "Dudley Metropolitan Borough Council",
+     "totalCount": 49,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Isle of Anglesey County Council",
+     "filter": "Isle of Anglesey County Council",
+     "totalCount": 49,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Norfolk County Council",
+     "filter": "Norfolk County Council",
+     "totalCount": 49,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Bradford Metropolitan District Council",
+     "filter": "Bradford Metropolitan District Council",
+     "totalCount": 48,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "East Dunbartonshire Council",
+     "filter": "East Dunbartonshire Council",
+     "totalCount": 48,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Bristol City Council",
+     "filter": "Bristol City Council",
+     "totalCount": 47,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "North Ayrshire Council",
+     "filter": "North Ayrshire Council",
+     "totalCount": 47,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Renfrewshire Council",
+     "filter": "Renfrewshire Council",
+     "totalCount": 47,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Worcestershire County Council",
+     "filter": "Worcestershire County Council",
+     "totalCount": 47,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Isle of Wight Council",
+     "filter": "Isle of Wight Council",
+     "totalCount": 46,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Newport City Council",
+     "filter": "Newport City Council",
+     "totalCount": 46,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Nottingham City Council",
+     "filter": "Nottingham City Council",
+     "totalCount": 46,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Moray Council",
+     "filter": "Moray Council",
+     "totalCount": 45,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Gateshead Council",
+     "filter": "Gateshead Council",
+     "totalCount": 44,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Gloucestershire County Council",
+     "filter": "Gloucestershire County Council",
+     "totalCount": 44,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "North Lincolnshire Council",
+     "filter": "North Lincolnshire Council",
+     "totalCount": 44,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Westmorland and Furness Council",
+     "filter": "Westmorland and Furness Council",
+     "totalCount": 44,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Wigan Council",
+     "filter": "Wigan Council",
+     "totalCount": 44,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Wrexham County Borough Council",
+     "filter": "Wrexham County Borough Council",
+     "totalCount": 44,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Dundee City Council",
+     "filter": "Dundee City Council",
+     "totalCount": 43,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Warwickshire County Council",
+     "filter": "Warwickshire County Council",
+     "totalCount": 43,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Leicestershire County Council",
+     "filter": "Leicestershire County Council",
+     "totalCount": 42,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "London Borough of Haringey",
+     "filter": "London Borough of Haringey",
+     "totalCount": 41,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Sheffield City Council",
+     "filter": "Sheffield City Council",
+     "totalCount": 41,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "North Northamptonshire Council",
+     "filter": "North Northamptonshire Council",
+     "totalCount": 40,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Southampton City Council",
+     "filter": "Southampton City Council",
+     "totalCount": 40,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Stirling Council",
+     "filter": "Stirling Council",
+     "totalCount": 40,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Cheshire East Council",
+     "filter": "Cheshire East Council",
+     "totalCount": 39,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Conwy County Borough Council",
+     "filter": "Conwy County Borough Council",
+     "totalCount": 39,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Salford City Council",
+     "filter": "Salford City Council",
+     "totalCount": 39,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Comhairle nan Eilean Siar",
+     "filter": "Comhairle nan Eilean Siar",
+     "totalCount": 38,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Milton Keynes City Council",
+     "filter": "Milton Keynes City Council",
+     "totalCount": 38,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Argyll & Bute Council",
+     "filter": "Argyll & Bute Council",
+     "totalCount": 37,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Blackburn with Darwen Borough Council",
+     "filter": "Blackburn with Darwen Borough Council",
+     "totalCount": 37,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Sandwell Metropolitan Borough Council",
+     "filter": "Sandwell Metropolitan Borough Council",
+     "totalCount": 37,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "South Ayrshire Council",
+     "filter": "South Ayrshire Council",
+     "totalCount": 37,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Falkirk Council",
+     "filter": "Falkirk Council",
+     "totalCount": 36,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Pembrokeshire County Council",
+     "filter": "Pembrokeshire County Council",
+     "totalCount": 36,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Denbighshire County Council",
+     "filter": "Denbighshire County Council",
+     "totalCount": 35,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Leicester City Council",
+     "filter": "Leicester City Council",
+     "totalCount": 35,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Angus Council",
+     "filter": "Angus Council",
+     "totalCount": 34,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "East Renfrewshire Council",
+     "filter": "East Renfrewshire Council",
+     "totalCount": 34,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "Perth and Kinross Council",
+     "filter": "Perth and Kinross Council",
+     "totalCount": 34,
+     "alias": null
+    },
+    {
+     "__typename": "SearchAPIFacetValue",
+     "children": [],
+     "aliasTranslation": null,
+     "label": "St Helens Metropolitan Council",
+     "filter": "St Helens Metropolitan Council",
+     "totalCount": 34,
+     "alias": null
+    }
+   ]
+  }
+ ],
+ "radius_search": false
+}

@@ -1,0 +1,1054 @@
+{
+ "ran": "2026-11-24T00:11:03",
+ "sites": {
+  "unihub": [
+   {
+    "id": "A1",
+    "group": "Data",
+    "check": "Every row has a unique job id",
+    "status": "PASS",
+    "result": "918 rows, 0 blank ids, 0 repeated ids"
+   },
+   {
+    "id": "A2",
+    "group": "Data",
+    "check": "Key fields are filled",
+    "status": "PASS",
+    "result": "all key fields meet their bar"
+   },
+   {
+    "id": "A3",
+    "group": "Data",
+    "check": "Dates are valid",
+    "status": "PASS",
+    "result": "0 unreadable dates, 0 closing before posting; open 560, closed 358, no closing date 0"
+   },
+   {
+    "id": "A4",
+    "group": "Data",
+    "check": "Job links look right",
+    "status": "PASS",
+    "result": "0 job links not on unihub.bath.ac.uk; apply link present on 99.1%"
+   },
+   {
+    "id": "A5",
+    "group": "Data",
+    "check": "No double-listed jobs",
+    "status": "PASS",
+    "result": "0 company+title+place+closing combinations appear more than once (0 extra rows)"
+   },
+   {
+    "id": "A6",
+    "group": "Data",
+    "check": "Open/closed tracking (first_seen, last_seen)",
+    "status": "WARN",
+    "result": "columns exist; first_seen filled on 24.1%, last_seen on 24.1%"
+   },
+   {
+    "id": "B1",
+    "group": "Coverage",
+    "check": "Stored jobs match the site's own count",
+    "status": "PASS",
+    "result": "stored open on 2026-11-23 586 vs site 581 = 100.9% (bar: within 3%); from last_scrape_from_finder.log, 23 Nov 21:09"
+   },
+   {
+    "id": "B2",
+    "group": "Coverage",
+    "check": "A real update has completed from the dashboard",
+    "status": "PASS",
+    "result": "'The job list was reloaded' found in last_scrape_from_finder.log, 23 Nov 21:09"
+   },
+   {
+    "id": "C1",
+    "group": "Finder",
+    "check": "Page loads: every file it uses is served and the JS parses",
+    "status": "PASS",
+    "result": "3 files, 0 missing, 0 JS errors"
+   },
+   {
+    "id": "C2",
+    "group": "Finder",
+    "check": "Shows every stored job",
+    "status": "PASS",
+    "result": "database 918 rows; finder says 918; list returned 918 distinct jobs"
+   },
+   {
+    "id": "C3",
+    "group": "Finder",
+    "check": "Facet counts match a recount from the jobs",
+    "status": "PASS",
+    "result": "3 sector/work-model values and 13 job types recounted: identical"
+   },
+   {
+    "id": "C4",
+    "group": "Finder",
+    "check": "Job pages show what is stored (25 random jobs)",
+    "status": "PASS",
+    "result": "25 of 25 match the database on title, company and description"
+   },
+   {
+    "id": "C5",
+    "group": "Finder",
+    "check": "Closed jobs are hidden by default",
+    "status": "PASS",
+    "result": "page shows 560 open; recount from the database 560"
+   },
+   {
+    "id": "D1",
+    "group": "Update",
+    "check": "Update button has no Windows-only commands",
+    "status": "PASS",
+    "result": "none found"
+   },
+   {
+    "id": "D2",
+    "group": "Update",
+    "check": "Update flow works end to end (simulated browser, on a copy)",
+    "status": "PASS",
+    "result": "15 of 15 steps pass"
+   },
+   {
+    "id": "E1",
+    "group": "Combined",
+    "check": "Registered in the combined app",
+    "status": "PASS",
+    "result": "has an entry in finder_all/server.py SITES"
+   },
+   {
+    "id": "E2",
+    "group": "Combined",
+    "check": "Tab count equals the site's own finder",
+    "status": "PASS",
+    "result": "tab 586; finder on port 8506 586"
+   },
+   {
+    "id": "F1",
+    "group": "Docs",
+    "check": "Has a section in CONNECTOR_SPECS.md",
+    "status": "PASS",
+    "result": "section found"
+   },
+   {
+    "id": "G1",
+    "group": "Finished",
+    "check": "Built from the template finder (same page, same code)",
+    "status": "PASS",
+    "result": "15 of 15 core page parts present; app.js 100% the same lines as finder_unihub's (bar 90%)"
+   },
+   {
+    "id": "G2",
+    "group": "Finished",
+    "check": "Has a double-click launcher in Site Dashboard",
+    "status": "PASS",
+    "result": "UniHub Dashboard.command and UniHub Dashboard.bat start finder_unihub on port 8506"
+   },
+   {
+    "id": "G3",
+    "group": "Finished",
+    "check": "Open jobs have their full description",
+    "status": "PASS",
+    "result": "median 2,783 characters over 560 open jobs; 2 under 300"
+   },
+   {
+    "id": "G4",
+    "group": "Finished",
+    "check": "Apply link is the real one (or the reason is recorded)",
+    "status": "PASS",
+    "result": "separate apply link on 99% of jobs"
+   },
+   {
+    "id": "H2",
+    "group": "Manual",
+    "check": "The finder page shows no errors in a real browser",
+    "status": "PASS",
+    "result": "checked by Claude (headless Chrome) on 2026-11-23 (manual): Page loaded in headless Chrome, a job opened, the Update panel opened: no script errors; no file failed to load; the only console error is the browser's own favicon request (404), which the rule allows."
+   },
+   {
+    "id": "H1",
+    "group": "Manual",
+    "check": "A sample of 10 job links opens the right job",
+    "status": "ALEX",
+    "result": "not recorded. Do: open 10 random jobs from the finder's 'Open' buttons; each must be the job you clicked"
+   }
+  ],
+  "bright": [
+   {
+    "id": "A1",
+    "group": "Data",
+    "check": "Every row has a unique job id",
+    "status": "PASS",
+    "result": "4,503 rows, 0 blank ids, 0 repeated ids"
+   },
+   {
+    "id": "A2",
+    "group": "Data",
+    "check": "Key fields are filled",
+    "status": "PASS",
+    "result": "all key fields meet their bar"
+   },
+   {
+    "id": "A3",
+    "group": "Data",
+    "check": "Dates are valid",
+    "status": "WARN",
+    "result": "0 unreadable dates, 294 closing before posting; open 3,489, closed 1,014, no closing date 2,537"
+   },
+   {
+    "id": "A4",
+    "group": "Data",
+    "check": "Job links look right",
+    "status": "PASS",
+    "result": "0 job links not on brightnetwork.co.uk; apply link present on 100.0%"
+   },
+   {
+    "id": "A5",
+    "group": "Data",
+    "check": "No double-listed jobs",
+    "status": "WARN",
+    "result": "16 company+title+place+closing combinations appear more than once (20 extra rows)"
+   },
+   {
+    "id": "A6",
+    "group": "Data",
+    "check": "Open/closed tracking (first_seen, last_seen)",
+    "status": "WARN",
+    "result": "columns exist; first_seen filled on 10.4%, last_seen on 22.2%"
+   },
+   {
+    "id": "B1",
+    "group": "Coverage",
+    "check": "Stored jobs match the site's own count",
+    "status": "ALEX",
+    "result": "no site total in the logs. Do: run a full update, or read the site's own total and record it in manual_checks.json (stored open now: 3,489)"
+   },
+   {
+    "id": "B2",
+    "group": "Coverage",
+    "check": "A real update has completed from the dashboard",
+    "status": "PASS",
+    "result": "'Summary: (?:list|details) done' found in last_scrape_from_finder.log, 23 Nov 22:47"
+   },
+   {
+    "id": "C1",
+    "group": "Finder",
+    "check": "Page loads: every file it uses is served and the JS parses",
+    "status": "PASS",
+    "result": "3 files, 0 missing, 0 JS errors"
+   },
+   {
+    "id": "C2",
+    "group": "Finder",
+    "check": "Shows every stored job",
+    "status": "PASS",
+    "result": "database 4,503 rows; finder says 4,503; list returned 4,503 distinct jobs"
+   },
+   {
+    "id": "C3",
+    "group": "Finder",
+    "check": "Facet counts match a recount from the jobs",
+    "status": "PASS",
+    "result": "41 sector/work-model values and 11 job types recounted: identical"
+   },
+   {
+    "id": "C4",
+    "group": "Finder",
+    "check": "Job pages show what is stored (25 random jobs)",
+    "status": "PASS",
+    "result": "25 of 25 match the database on title, company and description"
+   },
+   {
+    "id": "C5",
+    "group": "Finder",
+    "check": "Closed jobs are hidden by default",
+    "status": "PASS",
+    "result": "page shows 3,489 open; recount from the database 3,489"
+   },
+   {
+    "id": "D1",
+    "group": "Update",
+    "check": "Update button has no Windows-only commands",
+    "status": "PASS",
+    "result": "none found"
+   },
+   {
+    "id": "D2",
+    "group": "Update",
+    "check": "Update flow works end to end",
+    "status": "ALEX",
+    "result": "this update drives a real Chrome and the site's browser check, which no script can simulate. Do: press Update jobs, pass any check in the Chrome window, confirm it finishes"
+   },
+   {
+    "id": "E1",
+    "group": "Combined",
+    "check": "Registered in the combined app",
+    "status": "PASS",
+    "result": "has an entry in finder_all/server.py SITES"
+   },
+   {
+    "id": "E2",
+    "group": "Combined",
+    "check": "Tab count equals the site's own finder",
+    "status": "PASS",
+    "result": "tab 3,525; finder on port 8505 3,525"
+   },
+   {
+    "id": "F1",
+    "group": "Docs",
+    "check": "Has a section in CONNECTOR_SPECS.md",
+    "status": "PASS",
+    "result": "section found"
+   },
+   {
+    "id": "G1",
+    "group": "Finished",
+    "check": "Built from the template finder (same page, same code)",
+    "status": "PASS",
+    "result": "15 of 15 core page parts present; app.js 99% the same lines as finder_unihub's (bar 90%)"
+   },
+   {
+    "id": "G2",
+    "group": "Finished",
+    "check": "Has a double-click launcher in Site Dashboard",
+    "status": "PASS",
+    "result": "Bright Network Dashboard.command and Bright Network Dashboard.bat start finder on port 8505"
+   },
+   {
+    "id": "G3",
+    "group": "Finished",
+    "check": "Open jobs have their full description",
+    "status": "PASS",
+    "result": "median 4,205 characters over 3,487 open jobs; 13 under 300"
+   },
+   {
+    "id": "G4",
+    "group": "Finished",
+    "check": "Apply link is the real one (or the reason is recorded)",
+    "status": "WARN",
+    "result": "apply link = listing on 100% and no reason is recorded (decide: chase the employer link, or record why not)"
+   },
+   {
+    "id": "H1",
+    "group": "Manual",
+    "check": "A sample of 10 job links opens the right job",
+    "status": "PASS",
+    "result": "checked by Claude (script, in Bright Network's Chrome) on 2026-11-23 (manual): 10 of 10 random open jobs: the job link opened the same job and employer (tab title matched)."
+   },
+   {
+    "id": "H2",
+    "group": "Manual",
+    "check": "The finder page shows no errors in a real browser",
+    "status": "PASS",
+    "result": "checked by Claude (headless Chrome) on 2026-11-23 (manual): Page loaded in headless Chrome, a job opened, the Update panel opened: no script errors; no file failed to load; the only console error is the browser's own favicon request (404), which the rule allows."
+   }
+  ],
+  "prospects": [
+   {
+    "id": "A1",
+    "group": "Data",
+    "check": "Every row has a unique job id",
+    "status": "PASS",
+    "result": "778 rows, 0 blank ids, 0 repeated ids"
+   },
+   {
+    "id": "A2",
+    "group": "Data",
+    "check": "Key fields are filled",
+    "status": "PASS",
+    "result": "all key fields meet their bar"
+   },
+   {
+    "id": "A3",
+    "group": "Data",
+    "check": "Dates are valid",
+    "status": "PASS",
+    "result": "0 unreadable dates, 0 closing before posting; open 656, closed 122, no closing date 0"
+   },
+   {
+    "id": "A4",
+    "group": "Data",
+    "check": "Job links look right",
+    "status": "PASS",
+    "result": "0 job links not on prospects.ac.uk; apply link present on 100.0%"
+   },
+   {
+    "id": "A5",
+    "group": "Data",
+    "check": "No double-listed jobs",
+    "status": "WARN",
+    "result": "3 company+title+place+closing combinations appear more than once (3 extra rows)"
+   },
+   {
+    "id": "A6",
+    "group": "Data",
+    "check": "Open/closed tracking (first_seen, last_seen)",
+    "status": "WARN",
+    "result": "columns exist; first_seen filled on 3.5%, last_seen on 86.6%"
+   },
+   {
+    "id": "B1",
+    "group": "Coverage",
+    "check": "Stored jobs match the site's own count",
+    "status": "PASS",
+    "result": "stored open on 2026-11-23 674 vs site 674 = 100.0% (bar: within 3%); from last_full_run.json, 23 Nov 23:59"
+   },
+   {
+    "id": "B2",
+    "group": "Coverage",
+    "check": "A real update has completed from the dashboard",
+    "status": "PASS",
+    "result": "'Update finished: Finished\\.' found in last_scrape_from_finder.log, 23 Nov 22:12"
+   },
+   {
+    "id": "C1",
+    "group": "Finder",
+    "check": "Page loads: every file it uses is served and the JS parses",
+    "status": "PASS",
+    "result": "3 files, 0 missing, 0 JS errors"
+   },
+   {
+    "id": "C2",
+    "group": "Finder",
+    "check": "Shows every stored job",
+    "status": "PASS",
+    "result": "database 778 rows; finder says 778; list returned 778 distinct jobs"
+   },
+   {
+    "id": "C3",
+    "group": "Finder",
+    "check": "Facet counts match a recount from the jobs",
+    "status": "PASS",
+    "result": "26 sector/work-model values and 6 job types recounted: identical"
+   },
+   {
+    "id": "C4",
+    "group": "Finder",
+    "check": "Job pages show what is stored (25 random jobs)",
+    "status": "PASS",
+    "result": "25 of 25 match the database on title, company and description"
+   },
+   {
+    "id": "C5",
+    "group": "Finder",
+    "check": "Closed jobs are hidden by default",
+    "status": "PASS",
+    "result": "page shows 656 open; recount from the database 656"
+   },
+   {
+    "id": "D1",
+    "group": "Update",
+    "check": "Update button has no Windows-only commands",
+    "status": "PASS",
+    "result": "none found"
+   },
+   {
+    "id": "D2",
+    "group": "Update",
+    "check": "A real update ran end to end from the dashboard",
+    "status": "PASS",
+    "result": "last_scrape_from_finder.log (23 Nov 22:12): finished; 35 per-job lines; site count 674"
+   },
+   {
+    "id": "D3",
+    "group": "Update",
+    "check": "Stop button stops a running update (on a copy)",
+    "status": "PASS",
+    "result": "started: True; running after 6 s: True; after Stop: running=False, result 'Stopped.'"
+   },
+   {
+    "id": "E1",
+    "group": "Combined",
+    "check": "Registered in the combined app",
+    "status": "PASS",
+    "result": "has an entry in finder_all/server.py SITES"
+   },
+   {
+    "id": "E2",
+    "group": "Combined",
+    "check": "Tab count equals the site's own finder",
+    "status": "PASS",
+    "result": "tab 674; finder on port 8508 674"
+   },
+   {
+    "id": "F1",
+    "group": "Docs",
+    "check": "Has a section in CONNECTOR_SPECS.md",
+    "status": "PASS",
+    "result": "section found"
+   },
+   {
+    "id": "G1",
+    "group": "Finished",
+    "check": "Built from the template finder (same page, same code)",
+    "status": "PASS",
+    "result": "15 of 15 core page parts present; app.js 99% the same lines as finder_unihub's (bar 90%)"
+   },
+   {
+    "id": "G2",
+    "group": "Finished",
+    "check": "Has a double-click launcher in Site Dashboard",
+    "status": "PASS",
+    "result": "Prospects Dashboard.command and Prospects Dashboard.bat start finder_prospects on port 8508"
+   },
+   {
+    "id": "G3",
+    "group": "Finished",
+    "check": "Open jobs have their full description",
+    "status": "PASS",
+    "result": "median 2,872 characters over 656 open jobs; 0 under 300"
+   },
+   {
+    "id": "G4",
+    "group": "Finished",
+    "check": "Apply link is the real one (or the reason is recorded)",
+    "status": "PASS",
+    "result": "separate apply link on 100% of jobs"
+   },
+   {
+    "id": "H1",
+    "group": "Manual",
+    "check": "A sample of 10 job links opens the right job",
+    "status": "PASS",
+    "result": "checked by Claude (script, h1.py) on 2026-11-23 (manual): 10 of 10 random open jobs: the View link opened the same job (title on the page matched)."
+   },
+   {
+    "id": "H2",
+    "group": "Manual",
+    "check": "The finder page shows no errors in a real browser",
+    "status": "PASS",
+    "result": "checked by Claude (headless Chrome) on 2026-11-23 (manual): Each page loaded in headless Chrome, a job opened, the Update panel opened: no script errors; the only console error is the browser's own favicon request (404), which the rule allows."
+   }
+  ],
+  "targetjobs": [
+   {
+    "id": "A1",
+    "group": "Data",
+    "check": "Every row has a unique job id",
+    "status": "PASS",
+    "result": "4,815 rows, 0 blank ids, 0 repeated ids"
+   },
+   {
+    "id": "A2",
+    "group": "Data",
+    "check": "Key fields are filled",
+    "status": "PASS",
+    "result": "all key fields meet their bar"
+   },
+   {
+    "id": "A3",
+    "group": "Data",
+    "check": "Dates are valid",
+    "status": "PASS",
+    "result": "0 unreadable dates, 0 closing before posting; open 3,736, closed 1,079, no closing date 1,892"
+   },
+   {
+    "id": "A4",
+    "group": "Data",
+    "check": "Job links look right",
+    "status": "PASS",
+    "result": "0 job links not on targetjobs.co.uk; apply link present on 98.7%"
+   },
+   {
+    "id": "A5",
+    "group": "Data",
+    "check": "No double-listed jobs",
+    "status": "WARN",
+    "result": "287 company+title+place+closing combinations appear more than once (304 extra rows)"
+   },
+   {
+    "id": "A6",
+    "group": "Data",
+    "check": "Open/closed tracking (first_seen, last_seen)",
+    "status": "WARN",
+    "result": "columns exist; first_seen filled on 19.4%, last_seen on 78.2%"
+   },
+   {
+    "id": "B1",
+    "group": "Coverage",
+    "check": "Stored jobs match the site's own count",
+    "status": "PASS",
+    "result": "stored open on 2026-11-23 3,767 vs site 3,767 = 100.0% (bar: within 3%); from last_full_run.json, 23 Nov 23:59"
+   },
+   {
+    "id": "B2",
+    "group": "Coverage",
+    "check": "A real update has completed from the dashboard",
+    "status": "PASS",
+    "result": "'Update finished: Finished\\.' found in last_scrape_from_finder.log, 23 Nov 22:49"
+   },
+   {
+    "id": "C1",
+    "group": "Finder",
+    "check": "Page loads: every file it uses is served and the JS parses",
+    "status": "PASS",
+    "result": "3 files, 0 missing, 0 JS errors"
+   },
+   {
+    "id": "C2",
+    "group": "Finder",
+    "check": "Shows every stored job",
+    "status": "PASS",
+    "result": "database 4,815 rows; finder says 4,815; list returned 4,815 distinct jobs"
+   },
+   {
+    "id": "C3",
+    "group": "Finder",
+    "check": "Facet counts match a recount from the jobs",
+    "status": "PASS",
+    "result": "22 sector/work-model values and 11 job types recounted: identical"
+   },
+   {
+    "id": "C4",
+    "group": "Finder",
+    "check": "Job pages show what is stored (25 random jobs)",
+    "status": "PASS",
+    "result": "25 of 25 match the database on title, company and description"
+   },
+   {
+    "id": "C5",
+    "group": "Finder",
+    "check": "Closed jobs are hidden by default",
+    "status": "PASS",
+    "result": "page shows 3,736 open; recount from the database 3,736"
+   },
+   {
+    "id": "D1",
+    "group": "Update",
+    "check": "Update button has no Windows-only commands",
+    "status": "PASS",
+    "result": "none found"
+   },
+   {
+    "id": "D2",
+    "group": "Update",
+    "check": "A real update ran end to end from the dashboard",
+    "status": "PASS",
+    "result": "last_scrape_from_finder.log (23 Nov 22:49): finished; 3,767 per-job lines; site count 3767"
+   },
+   {
+    "id": "D3",
+    "group": "Manual",
+    "check": "Stop button stops a running update",
+    "status": "PASS",
+    "result": "checked by Claude (through the page's API) on 2026-11-23 (manual): Started a full update, pressed Stop after 2.5 s: the run ended, the panel result was 'Stopped.', open count and last_full_run.json unchanged."
+   },
+   {
+    "id": "E1",
+    "group": "Combined",
+    "check": "Registered in the combined app",
+    "status": "PASS",
+    "result": "has an entry in finder_all/server.py SITES"
+   },
+   {
+    "id": "E2",
+    "group": "Combined",
+    "check": "Tab count equals the site's own finder",
+    "status": "PASS",
+    "result": "tab 3,767; finder on port 8509 3,767"
+   },
+   {
+    "id": "F1",
+    "group": "Docs",
+    "check": "Has a section in CONNECTOR_SPECS.md",
+    "status": "PASS",
+    "result": "section found"
+   },
+   {
+    "id": "G1",
+    "group": "Finished",
+    "check": "Built from the template finder (same page, same code)",
+    "status": "PASS",
+    "result": "15 of 15 core page parts present; app.js 99% the same lines as finder_unihub's (bar 90%)"
+   },
+   {
+    "id": "G2",
+    "group": "Finished",
+    "check": "Has a double-click launcher in Site Dashboard",
+    "status": "PASS",
+    "result": "TARGETjobs Dashboard.command and TARGETjobs Dashboard.bat start finder_targetjobs on port 8509"
+   },
+   {
+    "id": "G3",
+    "group": "Finished",
+    "check": "Open jobs have their full description",
+    "status": "PASS",
+    "result": "median 4,216 characters over 3,736 open jobs; 7 under 300"
+   },
+   {
+    "id": "G4",
+    "group": "Finished",
+    "check": "Apply link is the real one (or the reason is recorded)",
+    "status": "PASS",
+    "result": "separate apply link on 99% of jobs"
+   },
+   {
+    "id": "H1",
+    "group": "Manual",
+    "check": "A sample of 10 job links opens the right job",
+    "status": "PASS",
+    "result": "checked by Claude (script, h1.py) on 2026-11-23 (manual): 10 of 10 random open jobs: the View link opened the same job (title on the page matched)."
+   },
+   {
+    "id": "H2",
+    "group": "Manual",
+    "check": "The finder page shows no errors in a real browser",
+    "status": "PASS",
+    "result": "checked by Claude (headless Chrome) on 2026-11-23 (manual): Each page loaded in headless Chrome, a job opened, the Update panel opened: no script errors; the only console error is the browser's own favicon request (404), which the rule allows."
+   }
+  ],
+  "milkround": [
+   {
+    "id": "A1",
+    "group": "Data",
+    "check": "Every row has a unique job id",
+    "status": "PASS",
+    "result": "5,758 rows, 0 blank ids, 0 repeated ids"
+   },
+   {
+    "id": "A2",
+    "group": "Data",
+    "check": "Key fields are filled",
+    "status": "PASS",
+    "result": "all key fields meet their bar"
+   },
+   {
+    "id": "A3",
+    "group": "Data",
+    "check": "Dates are valid",
+    "status": "PASS",
+    "result": "0 unreadable dates, 0 closing before posting; open 3,152, closed 2,606, no closing date 0"
+   },
+   {
+    "id": "A4",
+    "group": "Data",
+    "check": "Job links look right",
+    "status": "PASS",
+    "result": "0 job links not on milkround.com; apply link present on 100.0%"
+   },
+   {
+    "id": "A5",
+    "group": "Data",
+    "check": "No double-listed jobs",
+    "status": "WARN",
+    "result": "36 company+title+place+closing combinations appear more than once (41 extra rows)"
+   },
+   {
+    "id": "A6",
+    "group": "Data",
+    "check": "Open/closed tracking (first_seen, last_seen)",
+    "status": "WARN",
+    "result": "columns exist; first_seen filled on 1.7%, last_seen on 1.7%"
+   },
+   {
+    "id": "B1",
+    "group": "Coverage",
+    "check": "Stored jobs match the site's own count",
+    "status": "ALEX",
+    "result": "no site total in the logs. Do: run a full update, or read the site's own total and record it in manual_checks.json (stored open now: 3,152)"
+   },
+   {
+    "id": "B2",
+    "group": "Coverage",
+    "check": "A real update has completed from the dashboard",
+    "status": "PASS",
+    "result": "'Update finished: Finished\\.' found in last_scrape_from_finder.log, 24 Nov 00:09"
+   },
+   {
+    "id": "C1",
+    "group": "Finder",
+    "check": "Page loads: every file it uses is served and the JS parses",
+    "status": "PASS",
+    "result": "3 files, 0 missing, 0 JS errors"
+   },
+   {
+    "id": "C2",
+    "group": "Finder",
+    "check": "Shows every stored job",
+    "status": "PASS",
+    "result": "database 5,758 rows; finder says 5,758; list returned 5,758 distinct jobs"
+   },
+   {
+    "id": "C3",
+    "group": "Finder",
+    "check": "Facet counts match a recount from the jobs",
+    "status": "PASS",
+    "result": "38 sector/work-model values and 6 job types recounted: identical"
+   },
+   {
+    "id": "C4",
+    "group": "Finder",
+    "check": "Job pages show what is stored (25 random jobs)",
+    "status": "PASS",
+    "result": "25 of 25 match the database on title, company and description"
+   },
+   {
+    "id": "C5",
+    "group": "Finder",
+    "check": "Closed jobs are hidden by default",
+    "status": "PASS",
+    "result": "page shows 3,152 open; recount from the database 3,152"
+   },
+   {
+    "id": "D1",
+    "group": "Update",
+    "check": "Update button has no Windows-only commands",
+    "status": "PASS",
+    "result": "none found"
+   },
+   {
+    "id": "D2",
+    "group": "Update",
+    "check": "A real update ran end to end from the dashboard",
+    "status": "PASS",
+    "result": "last_scrape_from_finder.log (24 Nov 00:09): finished; 4,427 per-job lines; site count missing"
+   },
+   {
+    "id": "D3",
+    "group": "Manual",
+    "check": "Stop button stops a running update",
+    "status": "PASS",
+    "result": "checked by Claude (through the page's API) on 2026-11-23 (manual): Pressed Stop on the full run at 22:2x while it was retrying page 5: process ended, result 'Stopped.', the 99 jobs read were kept."
+   },
+   {
+    "id": "E1",
+    "group": "Combined",
+    "check": "Registered in the combined app",
+    "status": "PASS",
+    "result": "has an entry in finder_all/server.py SITES"
+   },
+   {
+    "id": "E2",
+    "group": "Combined",
+    "check": "Tab count equals the site's own finder",
+    "status": "PASS",
+    "result": "tab 3,152; finder on port 8510 3,152"
+   },
+   {
+    "id": "F1",
+    "group": "Docs",
+    "check": "Has a section in CONNECTOR_SPECS.md",
+    "status": "PASS",
+    "result": "section found"
+   },
+   {
+    "id": "G1",
+    "group": "Finished",
+    "check": "Built from the template finder (same page, same code)",
+    "status": "PASS",
+    "result": "15 of 15 core page parts present; app.js 99% the same lines as finder_unihub's (bar 90%)"
+   },
+   {
+    "id": "G2",
+    "group": "Finished",
+    "check": "Has a double-click launcher in Site Dashboard",
+    "status": "PASS",
+    "result": "Milkround Dashboard.command and Milkround Dashboard.bat start finder_milkround on port 8510"
+   },
+   {
+    "id": "G3",
+    "group": "Finished",
+    "check": "Open jobs have their full description",
+    "status": "PASS",
+    "result": "median 3,953 characters over 3,152 open jobs; 2 under 300"
+   },
+   {
+    "id": "G4",
+    "group": "Finished",
+    "check": "Apply link is the real one (or the reason is recorded)",
+    "status": "PASS",
+    "result": "apply link = listing on 100%, by design: Milkround jobs are applied for on Milkround itself (Easy apply / I'm interested; directApply in the page data, checked 23 Nov). The page has no employer link, so the job page is the apply page."
+   },
+   {
+    "id": "H1",
+    "group": "Manual",
+    "check": "A sample of 10 job links opens the right job",
+    "status": "PASS",
+    "result": "checked by Claude (script, h1.py) on 2026-11-23 (manual): 10 of 10 random open jobs: the link is the same job (page title matched); 2 of the 10 pages now answer 410 Gone (taken down since; the job-page run marks those as gone)."
+   },
+   {
+    "id": "H2",
+    "group": "Manual",
+    "check": "The finder page shows no errors in a real browser",
+    "status": "PASS",
+    "result": "checked by Claude (headless Chrome) on 2026-11-23 (manual): Each page loaded in headless Chrome, a job opened, the Update panel opened: no script errors; the only console error is the browser's own favicon request (404), which the rule allows."
+   }
+  ],
+  "efinancialcareers": [
+   {
+    "id": "A1",
+    "group": "Data",
+    "check": "Every row has a unique job id",
+    "status": "PASS",
+    "result": "70,160 rows, 0 blank ids, 0 repeated ids"
+   },
+   {
+    "id": "A2",
+    "group": "Data",
+    "check": "Key fields are filled",
+    "status": "PASS",
+    "result": "all key fields meet their bar"
+   },
+   {
+    "id": "A3",
+    "group": "Data",
+    "check": "Dates are valid",
+    "status": "PASS",
+    "result": "0 unreadable dates, 0 closing before posting; open 69,702, closed 458, no closing date 0"
+   },
+   {
+    "id": "A4",
+    "group": "Data",
+    "check": "Job links look right",
+    "status": "PASS",
+    "result": "0 job links not on efinancialcareers.co.uk; apply link present on 100.0%"
+   },
+   {
+    "id": "A5",
+    "group": "Data",
+    "check": "No double-listed jobs",
+    "status": "WARN",
+    "result": "2130 company+title+place+closing combinations appear more than once (3380 extra rows)"
+   },
+   {
+    "id": "A6",
+    "group": "Data",
+    "check": "Open/closed tracking (first_seen, last_seen)",
+    "status": "PASS",
+    "result": "columns exist; first_seen filled on 100.0%, last_seen on 100.0%"
+   },
+   {
+    "id": "B1",
+    "group": "Coverage",
+    "check": "Stored jobs match the site's own count",
+    "status": "ALEX",
+    "result": "no site total in the logs. Do: run a full update, or read the site's own total and record it in manual_checks.json (stored open now: 69,702)"
+   },
+   {
+    "id": "B2",
+    "group": "Coverage",
+    "check": "A real update has completed from the dashboard",
+    "status": "ALEX",
+    "result": "no completed run in the logs. Do: press Update jobs in the dashboard and let it finish"
+   },
+   {
+    "id": "C1",
+    "group": "Finder",
+    "check": "Page loads: every file it uses is served and the JS parses",
+    "status": "PASS",
+    "result": "4 files, 0 missing, 0 JS errors"
+   },
+   {
+    "id": "C2",
+    "group": "Finder",
+    "check": "Shows every stored job",
+    "status": "PASS",
+    "result": "database 70,160 rows; finder says 70,160; list returned 70,160 distinct jobs"
+   },
+   {
+    "id": "C3",
+    "group": "Finder",
+    "check": "Facet counts match a recount from the jobs",
+    "status": "PASS",
+    "result": "36 sector/work-model values and 11 job types recounted: identical"
+   },
+   {
+    "id": "C4",
+    "group": "Finder",
+    "check": "Job pages show what is stored (25 random jobs)",
+    "status": "PASS",
+    "result": "25 of 25 match the database on title, company and description"
+   },
+   {
+    "id": "C5",
+    "group": "Finder",
+    "check": "Closed jobs are hidden by default",
+    "status": "PASS",
+    "result": "page shows 69,702 open; recount from the database 69,702"
+   },
+   {
+    "id": "D1",
+    "group": "Update",
+    "check": "Update button has no Windows-only commands",
+    "status": "PASS",
+    "result": "none found"
+   },
+   {
+    "id": "D2",
+    "group": "Update",
+    "check": "A real update ran end to end from the dashboard",
+    "status": "ALEX",
+    "result": "no log yet. Do: press Update jobs and let it finish"
+   },
+   {
+    "id": "D3",
+    "group": "Update",
+    "check": "Stop button stops a running update",
+    "status": "ALEX",
+    "result": "this site's scraper always writes to the real database, so the script does not test Stop on it. Do: start an update, press Stop, the panel must say 'Stopped.'"
+   },
+   {
+    "id": "E1",
+    "group": "Combined",
+    "check": "Registered in the combined app",
+    "status": "PASS",
+    "result": "has an entry in finder_all/server.py SITES"
+   },
+   {
+    "id": "E2",
+    "group": "Combined",
+    "check": "Tab count equals the site's own finder",
+    "status": "SKIP",
+    "result": "the combined app (8507) or this site's finder is not running. Do: double-click run_finder_all.command"
+   },
+   {
+    "id": "F1",
+    "group": "Docs",
+    "check": "Has a section in CONNECTOR_SPECS.md",
+    "status": "PASS",
+    "result": "section found"
+   },
+   {
+    "id": "G1",
+    "group": "Finished",
+    "check": "Built from the template finder (same page, same code)",
+    "status": "PASS",
+    "result": "15 of 15 core page parts present; app.js 95% the same lines as finder_unihub's (bar 90%)"
+   },
+   {
+    "id": "G2",
+    "group": "Finished",
+    "check": "Has a double-click launcher in Site Dashboard",
+    "status": "PASS",
+    "result": "eFinancialCareers Dashboard.command and eFinancialCareers Dashboard.bat start finder_efinancialcareers on port 8511"
+   },
+   {
+    "id": "G3",
+    "group": "Finished",
+    "check": "Open jobs have their full description",
+    "status": "PASS",
+    "result": "median 4,551 characters over 69,702 open jobs; 45 under 300"
+   },
+   {
+    "id": "G4",
+    "group": "Finished",
+    "check": "Apply link is the real one (or the reason is recorded)",
+    "status": "PASS",
+    "result": "apply link = listing on 100%, by design: The search service gives no employer link (isExternalApplication is only a yes/no), so the eFinancialCareers job page, which has the Apply button, is the apply page (checked 24 Nov)."
+   },
+   {
+    "id": "H1",
+    "group": "Manual",
+    "check": "A sample of 10 job links opens the right job",
+    "status": "ALEX",
+    "result": "not recorded. Do: open 10 random jobs from the finder's 'Open' buttons; each must be the job you clicked"
+   },
+   {
+    "id": "H2",
+    "group": "Manual",
+    "check": "The finder page shows no errors in a real browser",
+    "status": "ALEX",
+    "result": "not recorded. Do: open the page with DevTools Console open; only a favicon 404 is acceptable"
+   }
+  ]
+ },
+ "ran_efinancialcareers": "2026-11-24T16:53:51"
+}

@@ -1,0 +1,273 @@
+[
+ {
+  "key": "ats:greenhouse:charlesriverassociates:8186465",
+  "cover_letter": "Dear CRA European Competition recruitment team,\n\nI am applying for the Analyst role in CRA's European Competition practice in London. I graduated from the University of Bath in July 2026 with a First Class BSc in Politics with Economics. The role combines economic argument, evidence from data and research, and clear writing for non-experts, which is the kind of work I have done so far.\n\nAt the French Institute of International Relations (IFRI) in Paris, I assessed 10 EU-UK law-enforcement and data-sharing initiatives for exposure to AI regulatory divergence and found 8 exposed. I wrote a 12-page comparative brief on the EU AI Act and the UK's pro-innovation framework, and built an Excel database of 40+ European Commission acts and UK DSIT consultations comparing how each defines high-risk AI. Your practice's work on antitrust and regulation in the tech sector is where I would most like to contribute.\n\nI also work with data in Python. My independent project collects 50,000+ Hansard speeches through the UK Parliament and TheyWorkForYou APIs and uses the Claude API to code their themes; across 2,600 Commons housing speeches, affordability rose from 31% to 58% of classified thematic references after 2021. For the Bath Journal of Social Sciences I modelled in Excel the cost of raising UK defence spending from 2.5% to 3% of GDP, estimating about £15bn a year against £9.9bn of Spring Statement headroom.\n\nAt Astaara Group I benchmarked data from 20+ maritime and logistics operators against IMO cyber-risk guidelines and built a sector threat matrix adopted by the advisory team. I speak English and French fluently.\n\n[ALEX: one or two sentences on why competition economics and CRA, and any Stata, R or econometrics experience beyond the Quantitative Methods module.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath; modules include Quantitative Methods and International Political Economy). Modelled the fiscal cost of raising UK defence spending from 2.5% to 3% of GDP in Excel, estimating about £15bn a year against £9.9bn of Spring Statement headroom. Builds Python tools that collect and analyse large text datasets through public APIs. A*A*A at A Level including Economics. Bilingual English and French.",
+  "cv_focus": [
+   "economics",
+   "competition policy and regulation",
+   "tech sector regulation",
+   "Python",
+   "data and research evidence",
+   "models",
+   "expert reports and white papers",
+   "explaining to non-experts",
+   "French"
+  ],
+  "answers": [],
+  "notes": "ELIGIBILITY: CRA wants graduates from Dec 2026 to Aug 2027; you graduated Jul 2026. Check before applying. Form asks if you are currently studying economics, whether you have training in competition economics/IO/econometrics, which languages you program in (Stata/R/Python...), and your earliest start date. Not on the CV: answer these yourself. UniHub has the same job (unihub:1612981)."
+ },
+ {
+  "key": "ats:greenhouse:squarepointcapital:3851879",
+  "cover_letter": "Dear Squarepoint recruitment team,\n\nI am applying for the Junior Discretionary Trader role in London. I graduated from the University of Bath in July 2026 with a First Class BSc in Politics with Economics. The role asks for fundamental and macro analysis, research and Python, which is where my experience lies.\n\nMuch of my work has been reading how policy and regulation move, then putting numbers on it. For the Bath Journal of Social Sciences I modelled in Excel the fiscal cost of raising UK defence spending from 2.5% to 3% of GDP, estimating about £15bn a year against the £9.9bn of headroom forecast at the March 2025 Spring Statement. At IFRI in Paris I assessed 10 EU-UK law-enforcement and data-sharing initiatives for exposure to AI regulatory divergence and found 8 exposed.\n\nI write Python to collect and analyse data. My current project pulls 50,000+ Hansard speeches through public APIs and uses the Claude API to code their themes across parties and MPs over time. At Astaara Group I benchmarked data from 20+ maritime and logistics operators against IMO cyber-risk guidelines and built a sector threat matrix that the advisory team adopted.\n\nBefore university I worked full-time for a year as a Senior Team Member at GAIL's Bakery, leading shifts for a 10-person team during peak hours and training 6 new starters, so I am used to working at pace with a team.\n\n[ALEX: why trading and why Squarepoint; which markets you follow; any trading or portfolio experience. The role asks for interest in trading, so this paragraph matters.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath; modules include Quantitative Methods and International Political Economy). Modelled the fiscal cost of raising UK defence spending from 2.5% to 3% of GDP in Excel, estimating about £15bn a year against £9.9bn of Spring Statement headroom. Builds Python tools that collect and analyse large text datasets through public APIs. A*A*A at A Level including Economics. Bilingual English and French.",
+  "cv_focus": [
+   "fundamental and macro analysis",
+   "research",
+   "Python",
+   "risk",
+   "economics degree",
+   "recent graduate",
+   "fast-paced team"
+  ],
+  "answers": [
+   {
+    "question": "Please only apply to the one job you feel best fits your skillset and experience. If our team feels you are better suited for another role, we will reach out about the alternate opportunity. \n\nIf there is another role you would like to highlight your interest in, please list below.",
+    "answer": "Junior Commodities Fundamental Analyst"
+   },
+   {
+    "question": "Are you under any Singapore government scholarship programme and are obliged to serve the bond? If your answer is yes, please provide further details. This question doesn’t affect your application or candidacy (For Singapore Applicants only)",
+    "answer": "Not applicable."
+   }
+  ],
+  "notes": "Squarepoint asks you to apply to ONE role only. This batch drafts three Squarepoint roles (this one, Junior Commodities Fundamental Analyst, Graduate Trading Applications Specialist): pick one. This one fits best on paper (recent graduates, economics accepted). The 'other role' answer is optional: delete it if you prefer. Motivation paragraph is a placeholder."
+ },
+ {
+  "key": "ats:greenhouse:squarepointcapital:5929246",
+  "cover_letter": "Dear Squarepoint recruitment team,\n\nI am applying for the Junior Commodities Fundamental Analyst role in London. I graduated from the University of Bath in July 2026 with a First Class BSc in Politics with Economics. The role asks for research, data modelling in Python and Excel, and the ability to write and organise information quickly. Those are the skills I have used most.\n\nFor the Bath Journal of Social Sciences I built an Excel model of the cost of raising UK defence spending from 2.5% to 3% of GDP, estimating about £15bn a year against £9.9bn of headroom at the March 2025 Spring Statement. At IFRI in Paris I built an Excel database of 40+ primary sources from the European Commission and UK DSIT, and assessed 10 EU-UK initiatives for exposure to AI regulatory divergence, finding 8 exposed. I then summarised the findings in a 12-page comparative brief.\n\nMy independent project is a Python pipeline that collects 50,000+ Hansard speeches through the UK Parliament and TheyWorkForYou APIs and codes their themes with the Claude API. [ALEX: if building it involved checking or cleaning data, say how; it would match the desk's data-quality work.] At Astaara Group I benchmarked data from 20+ maritime and logistics operators against IMO cyber-risk guidelines, and assessed threats such as GPS spoofing and supply-chain compromise.\n\n[ALEX: your interest in commodities markets and investing; the role says it wants this.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath; modules include Quantitative Methods and International Political Economy). Modelled the fiscal cost of raising UK defence spending from 2.5% to 3% of GDP in Excel, estimating about £15bn a year against £9.9bn of Spring Statement headroom. Builds Python tools that collect and analyse large text datasets through public APIs. A*A*A at A Level including Economics. Bilingual English and French.",
+  "cv_focus": [
+   "supply and demand models",
+   "Python",
+   "Excel",
+   "data quality",
+   "research and modelling",
+   "writing and synthesis",
+   "economics"
+  ],
+  "answers": [],
+  "notes": "Requires an ADVANCED degree (Maths/Stats/Econometrics/Applied Economics); you have a BSc. Squarepoint: apply to one role only (see Discretionary Trader note). Form asks target start date."
+ },
+ {
+  "key": "ats:greenhouse:squarepointcapital:6100081",
+  "cover_letter": "Dear Squarepoint recruitment team,\n\nI am applying for the Graduate Trading Applications Specialist role in London. I graduated from the University of Bath in July 2026 with a First Class BSc in Politics with Economics. My degree is not in computer science, but I build and run software in Python, and the role's focus on automation, communication and curiosity about markets matches how I work.\n\nMy independent project is a Python pipeline that collects 50,000+ Hansard speeches through the UK Parliament and TheyWorkForYou APIs and codes their themes with the Claude API. It runs from data collection to analysis; across 2,600 Commons housing speeches it showed affordability rising from 31% to 58% of classified thematic references after 2021. I also use API integration and automated data collection in Python and JavaScript.\n\nThe role sits between traders, quants and developers, so communication matters. At Astaara Group I assessed maritime cyber threats such as GPS spoofing, ransomware and supply-chain compromise, and built a sector threat matrix adopted by the advisory team. At IFRI in Paris I wrote a 12-page comparative brief on EU and UK AI regulation for a policy audience.\n\nI have also led shifts for a 10-person team at a high-volume GAIL's Bakery site and trained 6 new team members during peak hours.\n\n[ALEX: Linux, Bash and database experience if any (the role requires them); why Squarepoint.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath) with research roles at IFRI and Astaara Group. Builds evidence bases from primary sources: a 40+ source Excel database of EU and UK AI definitions, benchmarking of 20+ maritime operators against IMO guidelines, and a Python analysis of 50,000+ Hansard speeches. Writes concise briefs for specialist and non-specialist readers. Bilingual English and French.",
+  "cv_focus": [
+   "Python",
+   "automation",
+   "API integration",
+   "communication with traders and developers",
+   "production support",
+   "curiosity about markets"
+  ],
+  "answers": [
+   {
+    "question": "Why are you applying for this role at Squarepoint?",
+    "answer": "The role combines two things I have done and want to do more of: writing Python to automate work, and explaining technical problems clearly to different teams. My independent project collects 50,000+ Hansard speeches through public APIs and processes them automatically with the Claude API, and at Astaara Group I turned cyber-risk analysis into a threat matrix the advisory team adopted. [ALEX: what draws you to Squarepoint and to trading technology in particular.]"
+   },
+   {
+    "question": "Please only apply to the one job you feel best fits your skillset and experience. If our team feels you are better suited for another role, we will reach out about the alternate opportunity. \n\nIf there is another role you would like to highlight your interest in, please list below.",
+    "answer": ""
+   }
+  ],
+  "notes": "WEAK FIT: requires a CS/Maths/Engineering degree plus Linux, Bash and databases (not on the CV). Squarepoint one-role rule: probably skip this one in favour of the Discretionary Trader role. JavaScript is from CV version 1 only: confirm. 'Other role' answer left blank on purpose."
+ },
+ {
+  "key": "ats:greenhouse:capstoneinvestmentadvisors:8828058002",
+  "cover_letter": "Dear Capstone recruitment team,\n\nI am applying for the Summer 2027 Investment Internship in London. I hold a First Class BSc in Politics with Economics from the University of Bath. The internship asks for analytical thinking, Python for data analysis, and clear communication of technical ideas to different audiences, and those are the parts of my experience I would bring to an investment pod.\n\nFor the Bath Journal of Social Sciences I modelled in Excel the fiscal cost of raising UK defence spending from 2.5% to 3% of GDP. My estimate of about £15bn a year exceeded the £9.9bn of headroom forecast at the March 2025 Spring Statement, which is the kind of macro question that matters for a sovereign rates book.\n\nI use Python and the Claude API in an independent project that collects 50,000+ Hansard speeches through public APIs and codes their themes over time. Your note that curiosity about technology and AI is essential at Capstone is one reason I am applying: using AI to speed up research is already how I work.\n\nAt IFRI in Paris I assessed 10 EU-UK initiatives for exposure to AI regulatory divergence and wrote a 12-page comparative brief. At Astaara Group I benchmarked data from 20+ maritime and logistics operators against IMO cyber-risk guidelines and built a threat matrix the advisory team adopted. I speak English and French fluently.\n\n[ALEX: your interest in financial markets and which pod (e.g. Sovereign Rates Relative Value) appeals and why.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath; modules include Quantitative Methods and International Political Economy). Modelled the fiscal cost of raising UK defence spending from 2.5% to 3% of GDP in Excel, estimating about £15bn a year against £9.9bn of Spring Statement headroom. Builds Python tools that collect and analyse large text datasets through public APIs. A*A*A at A Level including Economics. Bilingual English and French.",
+  "cv_focus": [
+   "economics",
+   "Python for data analysis",
+   "AI and technology",
+   "macro and rates",
+   "communicating technical ideas",
+   "research"
+  ],
+  "answers": [
+   {
+    "question": "What’s one way AI has improved efficiency in your\nwork?​",
+    "answer": "In my independent project on UK parliamentary debates, I use the Claude API to code the themes of speeches automatically. Coding 2,600 Commons housing speeches by hand would have taken [ALEX: rough estimate]; with the API I coded them and could see that affordability rose from 31% to 58% of classified thematic references after 2021. The same pipeline now handles 50,000+ Hansard speeches, so I can ask new questions of the whole record rather than a sample. [ALEX: one sentence on how you check the model's coding is right.]"
+   },
+   {
+    "question": "What motivated you to apply for this internship, and\nwhat do you hope to gain from the experience?",
+    "answer": "I want to test my research and data skills on live market questions. My work so far has been on policy and fiscal questions, such as modelling the cost of a 3%-of-GDP UK defence target against Spring Statement headroom, and I would like to learn how that kind of analysis feeds into an investment decision. From the internship I hope to gain [ALEX: what you want to learn, and why investment management rather than policy]."
+   }
+  ],
+  "notes": "ELIGIBILITY: requires CURRENT enrolment in a bachelor's or master's; you graduated Jul 2026. Only apply if you are now enrolled. Form also asks GPA, graduation semester, coding languages, and 5 days in office. The sovereign-rates link in paragraph 2 is my framing, not a CV fact: keep or cut."
+ },
+ {
+  "key": "ats:greenhouse:capstoneinvestmentadvisors:8888123002",
+  "cover_letter": "Dear Capstone recruitment team,\n\nI am applying for the Summer 2027 Risk Internship in London. I hold a First Class BSc in Politics with Economics from the University of Bath. The Risk team identifies, quantifies and reports risk, and much of my work experience has been doing that outside finance.\n\nAt Astaara Group, as a Marine Cyber Risk Advisory Intern, I assessed emerging threats including GPS spoofing, ransomware and supply-chain compromise, and built a sector threat matrix adopted by the advisory team. I benchmarked data from 20+ maritime and logistics operators against IMO cyber-risk guidelines for the firm's risk-scoring framework, and turned technical findings into briefings for non-technical clients.\n\nAt IFRI in Paris I assessed 10 EU-UK law-enforcement and data-sharing initiatives for exposure to AI regulatory divergence. Eight were exposed, with biometric and passenger-data exchange most affected. I also built an Excel database of 40+ primary sources comparing how EU and UK texts define high-risk AI.\n\nI program in Python. My independent project collects 50,000+ Hansard speeches through public APIs and uses the Claude API to code their themes over time. For the Bath Journal of Social Sciences I built an Excel model of the cost of a 3%-of-GDP UK defence target against Spring Statement headroom.\n\n[ALEX: machine learning experience (the role says it is required); why market risk at a derivatives firm.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath) focused on security and risk. Marine Cyber Risk Advisory Intern at Astaara Group, assessing threats such as GPS spoofing, ransomware and supply-chain compromise and building a sector threat matrix adopted by the advisory team. At IFRI, assessed how AI regulatory divergence affects EU–UK security cooperation. Studied Transatlantic Security. Bilingual English and French.",
+  "cv_focus": [
+   "risk identification and reporting",
+   "risk-scoring framework",
+   "Python",
+   "data analysis",
+   "explaining technical concepts to non-technical colleagues",
+   "AI"
+  ],
+  "answers": [
+   {
+    "question": "What’s one way AI has improved efficiency in your\nwork?​",
+    "answer": "In my independent project on UK parliamentary debates, I use the Claude API to code the themes of speeches automatically. Coding 2,600 Commons housing speeches by hand would have taken [ALEX: rough estimate]; with the API I coded them and could see that affordability rose from 31% to 58% of classified thematic references after 2021. The same pipeline now handles 50,000+ Hansard speeches, so I can ask new questions of the whole record rather than a sample. [ALEX: one sentence on how you check the model's coding is right.]"
+   },
+   {
+    "question": "What motivated you to apply for this internship, and\nwhat do you hope to gain from the experience?",
+    "answer": "My experience so far has been in risk outside finance: building a maritime cyber threat matrix at Astaara Group and assessing AI regulatory exposure across EU-UK initiatives at IFRI. I want to learn how risk is measured and managed in markets, where it is quantified daily. From the internship I hope to gain [ALEX: what you want to learn; why Capstone]."
+   }
+  ],
+  "notes": "ELIGIBILITY: requires CURRENT enrolment and degree in Maths/Financial Engineering/CS or related, and says machine learning familiarity is REQUIRED (not on CV). Weak fit unless both apply. The 'client-ready briefings' point is from CV version 2 only: confirm."
+ },
+ {
+  "key": "ats:greenhouse:staged:6213029004",
+  "cover_letter": "Dear KKR recruitment team,\n\nI am applying for the 2027 Off Cycle Private Equity Internship with KKR Global Impact in London. I graduated from the University of Bath in July 2026 with a First Class BSc in Politics with Economics. Global Impact invests where financial performance and social outcomes are linked, and my research has centred on how policy and regulation shape outcomes in security and technology.\n\nThe internship involves thematic and industry research, analysis and drafting papers. At IFRI in Paris I assessed 10 EU-UK law-enforcement and data-sharing initiatives for exposure to AI regulatory divergence, finding 8 exposed, and wrote a 12-page comparative brief on the EU AI Act and the UK's framework. At Astaara Group I benchmarked data from 20+ maritime and logistics operators against IMO cyber-risk guidelines and built a sector threat matrix adopted by the advisory team.\n\nFor financial analysis, I modelled in Excel the fiscal cost of raising UK defence spending from 2.5% to 3% of GDP for the Bath Journal of Social Sciences, estimating about £15bn a year against £9.9bn of Spring Statement headroom. I also use Python to collect and analyse large datasets, including 50,000+ Hansard speeches coded with the Claude API.\n\nI speak English and French fluently and have led a 10-person team on shifts at a high-volume GAIL's Bakery site.\n\n[ALEX: why private equity and impact investing; which of Global Impact's themes interests you; any company valuation or modelling beyond the CV.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath) with research roles at IFRI and Astaara Group. Builds evidence bases from primary sources: a 40+ source Excel database of EU and UK AI definitions, benchmarking of 20+ maritime operators against IMO guidelines, and a Python analysis of 50,000+ Hansard speeches. Writes concise briefs for specialist and non-specialist readers. Bilingual English and French.",
+  "cv_focus": [
+   "thematic and industry research",
+   "analysis",
+   "drafting papers",
+   "financial modelling (Excel)",
+   "social and environmental challenges",
+   "teamwork",
+   "French"
+  ],
+  "answers": [
+   {
+    "question": "What business and/or team did you work on in that internship?",
+    "answer": "IFRI (French Institute of International Relations), Paris, Jul-Aug 2025, Research Assistant [ALEX: name of the IFRI centre or programme]. I worked on EU-UK AI governance and security cooperation: assessing 10 joint law-enforcement and data-sharing initiatives for exposure to AI regulatory divergence, writing a 12-page comparative brief on the EU AI Act and the UK framework, and building an Excel database of 40+ primary sources. Before that, in June 2025, I was a Marine Cyber Risk Advisory Intern on the advisory team at Astaara Group in London."
+   }
+  ],
+  "notes": "IMPORTANT: KKR's form asks you to confirm your materials were NOT generated or edited by AI. This draft was. Rewrite it in your own words or don't tick that box. Prior PE/IB/consulting experience 'strongly preferred' (you have none). Form also asks student organisations at Bath, Master's grade (put N/A), start date (min 3 months in 2027), languages. 'Most recent internship' text field: IFRI if you count it as an internship, else Astaara."
+ },
+ {
+  "key": "ats:greenhouse:privateequityinsights:5854949003",
+  "cover_letter": "Dear Private Equity Insights team,\n\nI am applying for the Management Graduate Programme intake for French speakers in London. I graduated from the University of Bath in July 2026 with a First Class BSc in Politics with Economics. I speak English and French fluently, studied A Level French, and worked in Paris at the French Institute of International Relations (IFRI) in summer 2025.\n\nThe programme covers relationship-building with senior people, content and marketing, and data analysis. At IFRI I assessed 10 EU-UK law-enforcement and data-sharing initiatives for exposure to AI regulatory divergence and wrote a 12-page comparative brief, working from 40+ primary sources that I organised in an Excel database. That taught me to extract the right data and explain what it means.\n\nAt Astaara Group I turned cyber-risk research into a sector threat matrix that the advisory team adopted, and benchmarked data from 20+ maritime and logistics operators. In my own time I built a Python tool that analyses 50,000+ Hansard speeches with the Claude API.\n\nYou ask for part-time work or extracurricular experience. Before university I worked full-time for a year as a Senior Team Member at GAIL's Bakery, leading shifts for a 10-person team during peak hours and training 6 new team members.\n\n[ALEX: why PEI and building businesses; any extracurriculars at Bath.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath) with research roles at IFRI and Astaara Group. Builds evidence bases from primary sources: a 40+ source Excel database of EU and UK AI definitions, benchmarking of 20+ maritime operators against IMO guidelines, and a Python analysis of 50,000+ Hansard speeches. Writes concise briefs for specialist and non-specialist readers. Bilingual English and French.",
+  "cv_focus": [
+   "French speaker",
+   "data analysis",
+   "relationship-building",
+   "work ethic",
+   "part-time work experience",
+   "attention to detail"
+  ],
+  "answers": [],
+  "notes": "Private Equity Insights / United Media posts many near-identical roles (this batch has 7): they look like one intake. Apply to one or two, not all. Office-based Mon-Fri near Victoria / Buckingham Gate. Form asks grade average (not on CV: you have First Class + dissertation 74) and whether you need a visa for the EU (unknown). This posting is a 4-month paid internship despite the 'Graduate Program' title; its 'Starting day January 2024' text is stale."
+ },
+ {
+  "key": "ats:greenhouse:privateequityinsights:5417308003",
+  "cover_letter": "Dear Private Equity Insights team,\n\nI am applying for the Graduate Associate - Content role in London. I graduated from the University of Bath in July 2026 with a First Class BSc in Politics with Economics. The role centres on researching trends that will shape the industry and turning them into conference programmes, and research and writing are the core of my experience.\n\nAt the French Institute of International Relations (IFRI) in Paris I researched EU-UK divergence on AI governance. I assessed 10 law-enforcement and data-sharing initiatives, found 8 exposed to regulatory misalignment, and wrote a 12-page comparative brief on the EU AI Act and the UK's framework. I built the evidence base myself: an Excel database of 40+ European Commission acts and UK DSIT consultations.\n\nI also publish. My article \"The 3% Trap\" in the Bath Journal of Social Sciences modelled the cost of raising UK defence spending to 3% of GDP, about £15bn a year against £9.9bn of Spring Statement headroom. My independent project uses Python and the Claude API to track themes across 50,000+ Hansard speeches, which is a quick way to spot how debates shift over time.\n\nThe role also means working with senior executives. At Astaara Group I translated technical cyber-risk findings into client-ready briefings for non-technical audiences. I speak English and French fluently, which may help with international speakers.\n\n[ALEX: why PEI and private equity content; whether travel to overseas conferences suits you.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath) with research roles at IFRI and Astaara Group. Builds evidence bases from primary sources: a 40+ source Excel database of EU and UK AI definitions, benchmarking of 20+ maritime operators against IMO guidelines, and a Python analysis of 50,000+ Hansard speeches. Writes concise briefs for specialist and non-specialist readers. Bilingual English and French.",
+  "cv_focus": [
+   "research on industry trends",
+   "content programmes",
+   "writing",
+   "senior stakeholder relationships",
+   "organisation",
+   "French"
+  ],
+  "answers": [],
+  "notes": "Private Equity Insights / United Media posts many near-identical roles (this batch has 7): they look like one intake. Apply to one or two, not all. Office-based Mon-Fri near Victoria / Buckingham Gate. Form asks grade average (not on CV: you have First Class + dissertation 74) and whether you need a visa for the EU (unknown). The 'client-ready briefings' point is from CV version 2 only: confirm."
+ },
+ {
+  "key": "ats:greenhouse:privateequityinsights:5478612003",
+  "cover_letter": "Dear Private Equity Insights team,\n\nI am applying for the Entry Level Content Writer role in London. I graduated from the University of Bath in July 2026 with a First Class BSc in Politics with Economics. Most of my work has been writing for a specific reader, from policy briefs to published articles, and I would like to apply that to your newsletter and LinkedIn channels.\n\nI wrote \"The 3% Trap: Fiscal Rules and the True Cost of UK Defence Expansion\" for the Bath Journal of Social Sciences, built on my own Excel model of the cost of a 3%-of-GDP defence target. At the French Institute of International Relations (IFRI) in Paris I wrote a 12-page comparative brief on the EU AI Act and the UK's framework. At Astaara Group I turned technical cyber-risk findings into briefings for non-technical clients.\n\nThe role also asks for analytics and testing new formats. I work with data in Python: my independent project collects 50,000+ Hansard speeches through public APIs and uses the Claude API to measure how themes change over time. I would like to apply the same approach to channel performance.\n\nI speak English and French fluently. Before university I led shifts for a 10-person team at a high-volume GAIL's Bakery site, so I am used to a fast pace.\n\n[ALEX: any social media, newsletter, design or website work you have done; the role covers graphic design, SEO and paid ads, which are not on your CV.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath) with research roles at IFRI and Astaara Group. Builds evidence bases from primary sources: a 40+ source Excel database of EU and UK AI definitions, benchmarking of 20+ maritime operators against IMO guidelines, and a Python analysis of 50,000+ Hansard speeches. Writes concise briefs for specialist and non-specialist readers. Bilingual English and French.",
+  "cv_focus": [
+   "copywriting",
+   "content",
+   "LinkedIn",
+   "analytics and KPIs",
+   "writing for different audiences"
+  ],
+  "answers": [],
+  "notes": "Private Equity Insights / United Media posts many near-identical roles (this batch has 7): they look like one intake. Apply to one or two, not all. Office-based Mon-Fri near Victoria / Buckingham Gate. Form asks grade average (not on CV: you have First Class + dissertation 74) and whether you need a visa for the EU (unknown). WEAK FIT: role is mostly marketing (email, social, graphic design, SEO, PPC); none of that is on the CV. Only apply if you have some of it."
+ },
+ {
+  "key": "ats:greenhouse:privateequityinsights:5924544003",
+  "cover_letter": "Dear Private Equity Insights team,\n\nI am applying for the Business Analyst Internship in London. I graduated from the University of Bath in July 2026 with a First Class BSc in Politics with Economics. The role asks you to analyse the underlying metrics of the business so that decisions are based on data, and that is the part of my experience I can contribute from day one.\n\nI collect and analyse data in Python. My independent project pulls 50,000+ Hansard speeches through the UK Parliament and TheyWorkForYou APIs and uses the Claude API to code their themes; across 2,600 Commons housing speeches it showed affordability rising from 31% to 58% of classified thematic references after 2021. In Excel, I modelled the cost of raising UK defence spending from 2.5% to 3% of GDP for an article in the Bath Journal of Social Sciences.\n\nAt Astaara Group I benchmarked data from 20+ maritime and logistics operators against IMO cyber-risk guidelines for the firm's risk-scoring framework, and built a threat matrix the advisory team adopted. At IFRI in Paris I built an Excel database of 40+ primary sources and assessed 10 EU-UK initiatives, finding 8 exposed to regulatory divergence.\n\nYou ask whether candidates fought for the best grades. I graduated with First Class Honours and a dissertation mark of 74/100. Before university I worked full-time for a year at GAIL's Bakery, leading shifts for a 10-person team. I speak English and French fluently.\n\n[ALEX: why PEI; which internship session you would choose.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath; modules include Quantitative Methods and International Political Economy). Modelled the fiscal cost of raising UK defence spending from 2.5% to 3% of GDP in Excel, estimating about £15bn a year against £9.9bn of Spring Statement headroom. Builds Python tools that collect and analyse large text datasets through public APIs. A*A*A at A Level including Economics. Bilingual English and French.",
+  "cv_focus": [
+   "business metrics",
+   "data-driven decisions",
+   "Python",
+   "Excel",
+   "grades",
+   "commercial strategy"
+  ],
+  "answers": [],
+  "notes": "Private Equity Insights / United Media posts many near-identical roles (this batch has 7): they look like one intake. Apply to one or two, not all. Office-based Mon-Fri near Victoria / Buckingham Gate. Form asks grade average (not on CV: you have First Class + dissertation 74) and whether you need a visa for the EU (unknown). "
+ },
+ {
+  "key": "ats:greenhouse:privateequityinsights:5924732003",
+  "cover_letter": "Dear Private Equity Insights team,\n\nI am applying for the Global Consulting Internship in London. I graduated from the University of Bath in July 2026 with a First Class BSc in Politics with Economics. Consulting work means researching a problem quickly, finding the evidence and presenting it so a client can act, and my roles so far have followed that pattern.\n\nAt Astaara Group, as a Marine Cyber Risk Advisory Intern, I assessed threats including GPS spoofing, ransomware and supply-chain compromise and built a sector threat matrix adopted by the advisory team. I benchmarked data from 20+ maritime and logistics operators against IMO cyber-risk guidelines and turned the findings into client-ready briefings for non-technical audiences.\n\nAt the French Institute of International Relations (IFRI) in Paris I assessed 10 EU-UK law-enforcement and data-sharing initiatives for exposure to AI regulatory divergence, found 8 exposed, and wrote a 12-page comparative brief. I built the evidence base myself in Excel from 40+ primary sources.\n\nI also bring data skills: an independent Python project analysing 50,000+ Hansard speeches with the Claude API, and an Excel model of the cost of a 3%-of-GDP UK defence target published in the Bath Journal of Social Sciences.\n\nI speak English and French fluently and have led a 10-person team on shifts at GAIL's Bakery.\n\n[ALEX: why consulting and PEI; which internship session you would choose.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath) with research roles at IFRI and Astaara Group. Builds evidence bases from primary sources: a 40+ source Excel database of EU and UK AI definitions, benchmarking of 20+ maritime operators against IMO guidelines, and a Python analysis of 50,000+ Hansard speeches. Writes concise briefs for specialist and non-specialist readers. Bilingual English and French.",
+  "cv_focus": [
+   "consulting",
+   "research",
+   "client-ready briefings",
+   "analysis",
+   "problem-solving",
+   "French"
+  ],
+  "answers": [],
+  "notes": "Private Equity Insights / United Media posts many near-identical roles (this batch has 7): they look like one intake. Apply to one or two, not all. Office-based Mon-Fri near Victoria / Buckingham Gate. Form asks grade average (not on CV: you have First Class + dissertation 74) and whether you need a visa for the EU (unknown). The 'client-ready briefings' point is from CV version 2 only: confirm."
+ },
+ {
+  "key": "ats:greenhouse:privateequityinsights:5482521003",
+  "cover_letter": "Dear Private Equity Insights team,\n\nI am applying for the Graduate Associate Programme in London. I graduated from the University of Bath in July 2026 with a First Class BSc in Politics with Economics. The programme offers ownership of a business area, with research, organisation, outreach and project management at its centre. I have done each of these in my roles so far.\n\nResearch: at the French Institute of International Relations (IFRI) in Paris I assessed 10 EU-UK law-enforcement and data-sharing initiatives for exposure to AI regulatory divergence, found 8 exposed, and wrote a 12-page comparative brief on the EU AI Act and the UK's framework.\n\nOrganisation and analysis: I built an Excel database of 40+ primary sources at IFRI, and an independent Python tool that collects and analyses 50,000+ Hansard speeches with the Claude API. At Astaara Group I benchmarked data from 20+ maritime and logistics operators and built a sector threat matrix the advisory team adopted.\n\nManaging people and pace: before university I worked full-time for a year as a Senior Team Member at GAIL's Bakery, leading shifts for a 10-person team during peak hours and training 6 new team members.\n\nI also wrote and published \"The 3% Trap\", an article on UK defence spending and fiscal rules, in the Bath Journal of Social Sciences. I speak English and French fluently.\n\n[ALEX: why PEI; which business area you would want to own; whether overseas conference travel suits you.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath) with research roles at IFRI and Astaara Group. Builds evidence bases from primary sources: a 40+ source Excel database of EU and UK AI definitions, benchmarking of 20+ maritime operators against IMO guidelines, and a Python analysis of 50,000+ Hansard speeches. Writes concise briefs for specialist and non-specialist readers. Bilingual English and French.",
+  "cv_focus": [
+   "ownership",
+   "research",
+   "organisation",
+   "outreach",
+   "project management",
+   "team leadership",
+   "French"
+  ],
+  "answers": [],
+  "notes": "Private Equity Insights / United Media posts many near-identical roles (this batch has 7): they look like one intake. Apply to one or two, not all. Office-based Mon-Fri near Victoria / Buckingham Gate. Form asks grade average (not on CV: you have First Class + dissertation 74) and whether you need a visa for the EU (unknown). "
+ },
+ {
+  "key": "ats:greenhouse:privateequityinsights:5857753003",
+  "cover_letter": "Dear Private Equity Insights team,\n\nI am applying for the Entrepreneur in Residence Internship for French speakers in London. I graduated from the University of Bath in July 2026 with a First Class BSc in Politics with Economics. I speak English and French fluently, took French at A Level, and worked in Paris at the French Institute of International Relations (IFRI) in summer 2025.\n\nThe internship is about building and scaling businesses. [ALEX: if you have founded or run anything, say so here.] I have built work that others adopted. At Astaara Group I built a sector threat matrix for maritime cyber risk that the advisory team adopted. At IFRI I built an Excel database of 40+ primary sources and used it to assess 10 EU-UK initiatives, finding 8 exposed to AI regulatory divergence. In my own time I built a Python tool that collects 50,000+ Hansard speeches through public APIs and codes them with the Claude API.\n\nI also know the operational side of a busy business. Before university I worked full-time for a year as a Senior Team Member at GAIL's Bakery, leading shifts for a 10-person team during peak hours and training 6 new team members.\n\nI would bring analysis, writing and a willingness to take on whatever the venture needs. I graduated with First Class Honours and a dissertation mark of 74/100.\n\n[ALEX: why entrepreneurship and PEI; any venture, society or side project you have started.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath) with research roles at IFRI and Astaara Group. Builds evidence bases from primary sources: a 40+ source Excel database of EU and UK AI definitions, benchmarking of 20+ maritime operators against IMO guidelines, and a Python analysis of 50,000+ Hansard speeches. Writes concise briefs for specialist and non-specialist readers. Bilingual English and French.",
+  "cv_focus": [
+   "French speaker",
+   "building and scaling ventures",
+   "analysis",
+   "operations",
+   "ownership"
+  ],
+  "answers": [],
+  "notes": "Private Equity Insights / United Media posts many near-identical roles (this batch has 7): they look like one intake. Apply to one or two, not all. Office-based Mon-Fri near Victoria / Buckingham Gate. Form asks grade average (not on CV: you have First Class + dissertation 74) and whether you need a visa for the EU (unknown). Near-duplicate of the Management Graduate Programme (French speaker): pick one of the two."
+ },
+ {
+  "key": "targetjobs:5bf9b805-b1a6-4e5a-88ad-bee66c0bf930",
+  "cover_letter": "Dear Hasbro recruitment team,\n\nI am applying for the 2027 Summer Internships in Finance in London. I studied Politics with Economics at the University of Bath and graduated with First Class Honours in July 2026. You ask for analytical thinking, accuracy, comfort with spreadsheets and the ability to explain findings to different audiences. Those match my experience.\n\nFor the Bath Journal of Social Sciences I built an Excel model of the cost of raising UK defence spending from 2.5% to 3% of GDP, estimating about £15bn a year against £9.9bn of headroom at the March 2025 Spring Statement.\n\nYou mention researching business questions and regulatory topics and summarising recommendations. At the French Institute of International Relations (IFRI) in Paris I did exactly that on AI regulation: I assessed 10 EU-UK initiatives, found 8 exposed to regulatory divergence, and wrote a 12-page comparative brief. I built the evidence base in an Excel database of 40+ primary sources.\n\nI also use Python to collect and analyse data, including 50,000+ Hansard speeches coded with the Claude API, and at Astaara Group I benchmarked data from 20+ maritime and logistics operators for a risk-scoring framework.\n\n[ALEX: why Hasbro and why finance; which area (FP&A, treasury, commercial finance...) appeals.]\n\nYours sincerely,\nHugo Taylor",
+  "cv_summary": "First Class Politics with Economics graduate (University of Bath; modules include Quantitative Methods and International Political Economy). Modelled the fiscal cost of raising UK defence spending from 2.5% to 3% of GDP in Excel, estimating about £15bn a year against £9.9bn of Spring Statement headroom. Builds Python tools that collect and analyse large text datasets through public APIs. A*A*A at A Level including Economics. Bilingual English and French.",
+  "cv_focus": [
+   "financial analysis",
+   "spreadsheets",
+   "research on regulatory topics",
+   "explaining findings",
+   "accuracy",
+   "economics"
+  ],
+  "answers": [],
+  "notes": "ELIGIBILITY: requires CURRENT enrolment in a degree for the whole internship; the form asks this directly. You graduated Jul 2026, so skip unless you are now enrolled. Same job on Indeed (indeed:d0847ddc68a07cb5). Applies via Greenhouse (hasbro). 'Did exactly that' is a strong phrase: soften if you prefer."
+ }
+]

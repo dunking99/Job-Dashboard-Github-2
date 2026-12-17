@@ -1,0 +1,105 @@
+{
+  "data": {
+    "jobPosting": {
+      "applicationForm": {
+        "sections": [
+          {
+            "fieldEntries": [
+              {
+                "field": {
+                  "id": "c4be93ef-0994-4b90-90ff-718df1339311",
+                  "path": "_systemfield_name",
+                  "humanReadablePath": "Name",
+                  "title": "Full Name",
+                  "isNullable": false,
+                  "isPrivate": false,
+                  "isDeactivated": false,
+                  "isMany": false,
+                  "metadata": {},
+                  "type": "String",
+                  "__autoSerializationID": "StringField"
+                }
+              },
+              {
+                "field": {
+                  "id": "aef7cdb4-a55c-4123-a2de-97e95c20f5f4",
+                  "path": "_systemfield_email",
+                  "humanReadablePath": "Email",
+                  "title": "Email",
+                  "isNullable": false,
+                  "isPrivate": false,
+                  "isDeactivated": false,
+                  "isMany": false,
+                  "metadata": {},
+                  "type": "Email",
+                  "__autoSerializationID": "EmailField"
+                }
+              },
+              {
+                "field": {
+                  "id": "76b2c72d-b973-465f-a170-1100c4dd6ead",
+                  "path": "f17a4f82-6a43-498f-a20a-311a9efbe7f3",
+                  "humanReadablePath": "",
+                  "title": "LinkedIn URL",
+                  "isNullable": false,
+                  "isPrivate": false,
+                  "isDeactivated": false,
+                  "isMany": false,
+                  "metadata": {},
+                  "type": "Url",
+                  "__autoSerializationID": "UrlField"
+                }
+              },
+              {
+                "field": {
+                  "id": "fcdff65c-3035-4f53-87fe-32719a7d26aa",
+                  "path": "_systemfield_resume",
+                  "humanReadablePath": "Resume",
+                  "title": "Resume",
+                  "isNullable": false,
+                  "isPrivate": false,
+                  "isDeactivated": false,
+                  "isMany": false,
+                  "metadata": {},
+                  "type": "File",
+                  "__autoSerializationID": "FileField"
+                }
+              },
+              {
+                "field": {
+                  "id": "f56827d9-81f5-4dd7-a2c4-98e25b5c0351",
+                  "path": "c23f3d03-d76c-4787-b5f0-f70f26e5c163",
+                  "humanReadablePath": "",
+                  "title": "Phone number",
+                  "isNullable": false,
+                  "isPrivate": false,
+                  "isDeactivated": false,
+                  "isMany": false,
+                  "metadata": {},
+                  "type": "Phone",
+                  "__autoSerializationID": "PhoneField"
+                }
+              },
+              {
+                "field": {
+                  "id": "b83f5a8d-d980-409c-a5bd-96c8070377aa",
+                  "path": "0a541624-3360-47f5-9549-e4c4ac5eb19d",
+                  "humanReadablePath": "",
+                  "title": "Are you currently based in the EU or UK and eligible to work here?",
+                  "isNullable": false,
+                  "isPrivate": false,
+                  "isDeactivated": false,
+                  "isMany": false,
+                  "metadata": {},
+                  "type": "Boolean",
+                  "__autoSerializationID": "BooleanField"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "surveyForms": []
+    }
+  }
+}

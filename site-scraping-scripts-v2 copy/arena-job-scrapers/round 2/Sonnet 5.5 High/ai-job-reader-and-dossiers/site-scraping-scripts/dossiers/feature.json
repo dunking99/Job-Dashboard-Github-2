@@ -1,0 +1,2 @@
+{"key": "dossiers", "label": "Employer Dossiers", "port": 8630, "start": "server.py", "order": 50,
+"company_action": {"label": "Employer dossier", "path": "/company"}}

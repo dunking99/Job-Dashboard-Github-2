@@ -1,0 +1,8 @@
+
+===== 17:12:50 | ping | agy/gemini-3.5-flash-lite | ok =====
+--- system
+
+--- prompt
+Reply with the single word OK.
+--- reply
+OK

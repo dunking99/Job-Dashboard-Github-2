@@ -1,0 +1,97 @@
+Australia: Fastest server, Adelaide, Brisbane, Melbourne, Perth, Sydney
+
+Austria: Fastest server, Vienna
+
+Belgium: Fastest server, Brussels
+
+Brazil: Fastest server, Sao Paulo
+
+Canada: Fastest server, Calgary, Montreal, Toronto, Vancouver
+
+Czech Republic: Fastest server, Prague
+
+Denmark: Fastest server, Copenhagen
+
+Finland: Fastest server, Helsinki
+
+France: Fastest server, Bordeaux, Marseille, Paris, Strasbourg
+
+Germany: Fastest server, Berlin, Frankfurt, Hamburg
+
+Ireland: Fastest server, Dublin
+
+Italy: Fastest server, Milan, Palermo, Rome
+
+Japan: Fastest server, Osaka, Tokyo
+
+Netherlands: Fastest server, Amsterdam
+
+New Zealand: Fastest server, Auckland
+
+Norway: Fastest server, Oslo
+
+Poland: Fastest server, Warsaw
+
+Spain: Fastest server, Barcelona, Madrid
+
+Sweden: Fastest server, Stockholm
+
+Switzerland: Fastest server, Zurich
+
+United Kingdom: Fastest server, Edinburgh, Glasgow, London, Manchester
+
+United States: Fastest server, Albuquerque, Anchorage, Ashburn, Atlanta, Baltimore, Billings, Boise, Boston, Buffalo, Burlington, Charleston, Charlotte, Cheyenne, Chicago, Columbus, Dallas, Denver, Des Moines, Detroit, Fargo, Honolulu, Houston, Huntington, Indianapolis, Jackson, Kansas City, Las Vegas, Lewiston, Little Rock, Los Angeles, Louisville, McAllen, Miami, Milwaukee, Minneapolis, Montgomery, Nashua, Nashville, New Haven, New Orleans, New York, Oklahoma City, Omaha, Phoenix, Pittsburgh, Portland, Providence, Saint Louis, Salt Lake City, San Francisco, Seattle, Sioux Falls, Trenton, Wichita, Wilmington
+
+
+
+
+
+
+
+
+
+With Numbers:
+
+Australia: Fastest server, Adelaide (18), Brisbane (52), Melbourne (46), Perth (30), Sydney (91)
+
+Austria: Fastest server, Vienna (54)
+
+Belgium: Fastest server, Brussels (71)
+
+Brazil: Fastest server, Sao Paulo (42)
+
+Canada: Fastest server, Calgary (23), Montreal (122), Toronto (191), Vancouver (77)
+
+Czech Republic: Fastest server, Prague (37)
+
+Denmark: Fastest server, Copenhagen (69)
+
+Finland: Fastest server, Helsinki (23)
+
+France: Fastest server, Bordeaux (12), Marseille (62), Paris (173), Strasbourg (7)
+
+Germany: Fastest server, Berlin (40), Frankfurt (225), Hamburg (44)
+
+Ireland: Fastest server, Dublin (72)
+
+Italy: Fastest server, Milan (108), Palermo (7), Rome (51)
+
+Japan: Fastest server, Osaka (36), Tokyo (170)
+
+Netherlands: Fastest server, Amsterdam (199)
+
+New Zealand: Fastest server, Auckland (31)
+
+Norway: Fastest server, Oslo (92)
+
+Poland: Fastest server, Warsaw (61)
+
+Spain: Fastest server, Barcelona (44), Madrid (82)
+
+Sweden: Fastest server, Stockholm (173)
+
+Switzerland: Fastest server, Zurich (150)
+
+United Kingdom: Fastest server, Edinburgh (49), Glasgow (29), London (632), Manchester (111)
+
+United States: Fastest server, Albuquerque (10), Anchorage (3), Ashburn (65), Atlanta (98), Baltimore (15), Billings (3), Boise (3), Boston (59), Buffalo (72), Burlington (3), Charleston (5), Charlotte (62), Cheyenne (2), Chicago (199), Columbus (8), Dallas (157), Denver (129), Des Moines (3), Detroit (10), Fargo (2), Honolulu (4), Houston (35), Huntington (3), Indianapolis (5), Jackson (2), Kansas City (35), Las Vegas (14), Lewiston (4), Little Rock (3), Los Angeles (245), Louisville (4), McAllen (14), Miami (167), Milwaukee (6), Minneapolis (7), Montgomery (4), Nashua (4), Nashville (16), New Haven (6), New Orleans (4), New York (489), Oklahoma City (4), Omaha (16), Phoenix (69), Pittsburgh (18), Portland (8), Providence (7), Saint Louis (26), Salt Lake City (19), San Francisco (114), Seattle (204), Sioux Falls (2), Trenton (10), Wichita (3), Wilmington (5)

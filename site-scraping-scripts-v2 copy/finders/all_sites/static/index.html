@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Finder</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<style>
+:root{--jd-h:64px}
+.jd{height:var(--jd-h);box-sizing:border-box;display:flex;align-items:center;gap:28px;padding:0 20px 0 18px;background:#2b2199;color:#fff;font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:10;width:100%}
+.jd a{color:#fff;text-decoration:none}
+.jd .b{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.jd .k{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:26px;height:26px}
+.jd .k i{display:block;border-radius:4px}
+.jd .k i:nth-child(1){background:#ff5f8f}.jd .k i:nth-child(2){background:#ffc23c}.jd .k i:nth-child(3){background:#34d6c5;grid-column:span 2}
+.jd .n{font-size:17px;font-weight:700}
+.jd .ts{display:flex;align-items:center;gap:4px;flex:1;overflow-x:auto}
+.jd .t{color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;white-space:nowrap;font-weight:600}
+.jd a.t:hover{background:rgba(255,255,255,.1)}
+.jd .t.on{background:#3d33c4}
+.jd .a{display:flex;align-items:center;gap:10px;color:#e4e1ff;font-weight:500;white-space:nowrap}
+.jd .a select{font:600 14px system-ui,sans-serif;color:#1d1a4d;background:#fff;border:1px solid #cfcaf7;border-radius:999px;padding:8px 34px 8px 14px}
+</style>
+<div class="jd"><div class="b"><span class="k"><i></i><i></i><i></i></span><a class="n" href="http://127.0.0.1:7600/">Job Dashboard</a></div><div class="ts"><a class="t" href="http://127.0.0.1:7600/">Home</a><a class="t on" href="http://127.0.0.1:7600/open/jobs">Jobs</a><a class="t" href="http://127.0.0.1:7600/open/jobs-in">Jobs In</a><a class="t" href="http://127.0.0.1:7600/open/graduate-radar">Graduate Radar</a><span class="t">Application Tracker</span><span class="t">CV Lab</span><a class="t" href="http://127.0.0.1:7600/open/interview">Interview</a><a class="t" href="http://127.0.0.1:7600/open/companies">Companies</a><span class="t">Control Panel</span></div><label class="a">AI account <select aria-label="AI account"><option>#2 xavart-AGY</option></select></label></div>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-name">Job Finder</span>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Sites"></nav>
+  <div class="bar-note" id="note"></div>
+</header>
+<main class="stage" id="stage"></main>
+<script src="app.js"></script>
+</body>
+</html>

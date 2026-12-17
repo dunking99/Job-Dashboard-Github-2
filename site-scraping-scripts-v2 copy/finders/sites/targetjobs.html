@@ -1,0 +1,29 @@
+<!--slot title-->
+<title>Job Finder - TARGETjobs</title>
+<!--slot brand-->
+    <span id="siteLine" hidden></span>
+    <button class="icon-btn rail-close" id="railClose" aria-label="Close filters"><svg><use href="#i-x"/></svg></button>
+<!--slot types_heading-->
+      <h2>Type of job</h2>
+<!--slot sectors_heading-->
+      <h2>Sector <button class="linkish" id="clearSectors" hidden>clear</button></h2>
+<!--slot update_title-->
+      <h2 id="scrapeTitle">Update TARGETjobs jobs</h2>
+<!--slot update_choices-->
+      <p class="hint">TARGETjobs sends up to 1,000 jobs per request with their full description, so an update reads everything again and takes under a minute. New jobs are added; stored ones are refreshed.</p>
+
+      <fieldset>
+        <legend>Type of job <button class="linkish" id="typesAll" type="button">all</button> <button class="linkish" id="typesNone" type="button">none</button></legend>
+        <div class="checks" id="scrapeTypes"></div>
+        <p class="hint">Nothing ticked = every type.</p>
+<!--slot update_row-->
+          <label>Search term <input type="text" data-opt="keyword" placeholder="optional"></label>
+<!--slot update_delay-->
+          <label>Pause between requests <input type="number" data-opt="delay" value="1.2" min="1.2" max="30" step="0.1"> s</label>
+<!--slot update_note-->
+        <p class="hint">With no type, search term or limit this is a <b>full update</b>: stored jobs the site no longer lists are then hidden as closed.</p>
+<!--slot update_footer-->
+      <p class="hint">TARGETjobs needs no login and no browser: the update runs in the background on this computer.</p>
+<!--slot filter_labels-->
+  { key: "types", label: "Type of job", set: () => state.types, limit: 60, noun: "types" },
+  { key: "sectors", label: "Sector", set: () => state.sectors, limit: 60, noun: "sectors" },

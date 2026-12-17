@@ -1,0 +1,269 @@
+
+===== 23:14:01 | form_page_ai | agy/gemini-3.5-flash-lite | from saved copy (no request sent) =====
+--- system
+You fill in the remaining boxes on one page of a job application form, for the applicant. The applicant fact sheet is plain text in sections. Use only facts on it. You may draw an obvious conclusion from them (for example, a mobile number means the phone type is Mobile). If the sheet does not give the answer, reply null. Never invent a fact and never guess. If a box has choices, reply with exactly one of them, copied exactly as written. Reply as {"answers": [{"id": "<id>", "answer": "<choice, text, or null>"}]}, with one entry per id.
+Reply with one JSON value only, with no other text.
+--- prompt
+APPLICANT FACT SHEET
+
+PERSONAL
+Name: Alex Taylor
+Preferred name: No
+Date of birth: 03/12/2004
+Email: alex.taylor04@gmail.com
+Phone: 07492 851750 (mobile; also +44 7492 851750)
+Address: 59 Crescent Lane, London, Greater London, SW4 9PT, United Kingdom
+LinkedIn: https://www.linkedin.com/in/alextaylor
+Pronouns: He/Him
+Nationality: United Kingdom, France
+Languages: English (native); French (native)
+
+EDUCATION
+University: University of Bath, Bachelor's Degree, Bachelor of Science / BSc, Politics with Economics, First Class Honours, graduated 2026 / July 2026 / 07/2026
+A-levels: Economics A*; French A*; History A
+Secondary school: Lycée Français Charles de Gaulle (independent, fee-paying, no bursary)
+First in family at university: No
+
+EMPLOYMENT HISTORY
+Previous employers: Gail's Bakery; Astaara (no others)
+
+RIGHT TO WORK
+United Kingdom: right to work, no sponsorship needed
+European Union: right to work, no sponsorship needed
+United States: no right to work, sponsorship needed
+Authorised to work in: United Kingdom, EU / European Union, France
+
+AVAILABILITY AND TERMS
+Available from: As soon as possible
+Notice period: None
+Hours: Full-time
+Office days: Yes
+Relocation: N/A, No
+Travel for work: Yes
+Salary expectation: Open to discussion
+Non-compete: No
+Conflicts of interest: No
+Driving licence: Yes
+Criminal record: No
+
+CONTACT AND CONSENT
+Preferred contact: Email
+SMS updates: No
+Talent pool: Yes
+Recording and AI consent: Yes
+
+BACKGROUND
+Household main earner occupation: Senior, middle or junior managers or administrators
+Free school meals: No
+Caring responsibilities: No
+Parental status: No children
+Marital status: Single
+
+EQUALITY AND DIVERSITY
+Gender: Male
+Gender identity matches sex at birth (cisgender): Yes
+Transgender: No
+Pronouns: He/Him
+Ethnicity: White - British
+Hispanic or Latino: No
+Religion: No religion (atheist)
+Sexual orientation: Heterosexual / Straight
+LGBT: No
+Has a disability: No
+Neurodivergent: No
+Needs reasonable adjustments: No
+Veteran: No
+Diversity groups: None of the above
+Northern Ireland community background: Neither
+
+BOXES TO ANSWER
+
+id: candidateIsPreviousWorker
+Question: Do you now or have you previously worked for CrowdStrike, Inc. or any of its subsidiaries?
+Type: choose one (required)
+Choices: Yes | No
+
+id: preferredCheck
+Question: I have a preferred name
+Type: tick box (optional)
+
+id: phoneType
+Question: Phone Device Type
+Type: dropdown (required)
+Choices: Landline | Mobile
+
+id: extension
+Question: Phone Extension
+Type: short text (optional)
+--- reply
+{"answers": [{"id": "candidateIsPreviousWorker", "answer": "No"}, {"id": "preferredCheck", "answer": null}, {"id": "phoneType", "answer": "Mobile"}, {"id": "extension", "answer": null}]}
+
+===== 23:15:38 | form_page_ai | agy/gemini-3.5-flash-lite | ok =====
+--- system
+You fill in the remaining boxes on one page of a job application form, for the applicant. The applicant fact sheet is plain text in sections. Use only facts on it. You may draw an obvious conclusion from them (for example, a mobile number means the phone type is Mobile). If the sheet does not give the answer, reply null. Never invent a fact and never guess. If a box has choices, reply with exactly one of them, copied exactly as written. Reply as {"answers": [{"id": "<id>", "answer": "<choice, text, or null>"}]}, with one entry per id.
+Reply with one JSON value only, with no other text.
+--- prompt
+APPLICANT FACT SHEET
+
+PERSONAL
+Name: Alex Taylor
+Preferred name: No
+Date of birth: 03/12/2004
+Email: alex.taylor04@gmail.com
+Phone: 07492 851750 (mobile; also +44 7492 851750)
+Address: 59 Crescent Lane, London, Greater London, SW4 9PT, United Kingdom
+LinkedIn: https://www.linkedin.com/in/alextaylor
+Pronouns: He/Him
+Nationality: United Kingdom, France
+Languages: English (native); French (native)
+
+EDUCATION
+University: University of Bath, Bachelor's Degree, Bachelor of Science / BSc, Politics with Economics, First Class Honours, graduated 2026 / July 2026 / 07/2026
+A-levels: Economics A*; French A*; History A
+Secondary school: Lycée Français Charles de Gaulle (independent, fee-paying, no bursary)
+First in family at university: No
+
+EMPLOYMENT HISTORY
+Previous employers: Gail's Bakery; Astaara (no others)
+
+RIGHT TO WORK
+United Kingdom: right to work, no sponsorship needed
+European Union: right to work, no sponsorship needed
+United States: no right to work, sponsorship needed
+Authorised to work in: United Kingdom, EU / European Union, France
+
+AVAILABILITY AND TERMS
+Available from: As soon as possible
+Notice period: None
+Hours: Full-time
+Office days: Yes
+Relocation: N/A, No
+Travel for work: Yes
+Salary expectation: Open to discussion
+Non-compete: No
+Conflicts of interest: No
+Driving licence: Yes
+Criminal record: No
+
+CONTACT AND CONSENT
+Preferred contact: Email
+SMS updates: No
+Talent pool: Yes
+Recording and AI consent: Yes
+
+BACKGROUND
+Household main earner occupation: Senior, middle or junior managers or administrators
+Free school meals: No
+Caring responsibilities: No
+Parental status: No children
+Marital status: Single
+
+EQUALITY AND DIVERSITY
+Gender: Male
+Gender identity matches sex at birth (cisgender): Yes
+Transgender: No
+Pronouns: He/Him
+Ethnicity: White - British
+Hispanic or Latino: No
+Religion: No religion (atheist)
+Sexual orientation: Heterosexual / Straight
+LGBT: No
+Has a disability: No
+Neurodivergent: No
+Needs reasonable adjustments: No
+Veteran: No
+Diversity groups: None of the above
+Northern Ireland community background: Neither
+
+BOXES TO ANSWER
+
+id: workExperience-10--endDate-dateSectionMonth-input
+Question: Month
+Type: short text (required)
+
+id: workExperience-10--endDate-dateSectionYear-input
+Question: Year
+Type: short text (required)
+
+id: degree
+Question: Degree
+Type: dropdown (required)
+Choices: Graduate Diploma | Associate of Arts (AA) | Associate of Science (AS) | Bachelor of Arts (BA) | Bachelor of Engineering (BE) | Bachelor of Science (BS) | Doctor of Education (EdD) | Juris Doctorate (JD) | Master of Arts (MA) | Master of Business Administration (MBA) | Master of Engineering (MEng) | Master of Science (MS) | Postgraduate Doctoral Degree (PhD) | Bachelors of Business Administration (BBA)
+
+id: degree
+Question: Degree
+Type: dropdown (required)
+Choices: Graduate Diploma | Associate of Arts (AA) | Associate of Science (AS) | Bachelor of Arts (BA) | Bachelor of Engineering (BE) | Bachelor of Science (BS) | Doctor of Education (EdD) | Juris Doctorate (JD) | Master of Arts (MA) | Master of Business Administration (MBA) | Master of Engineering (MEng) | Master of Science (MS) | Postgraduate Doctoral Degree (PhD) | Bachelors of Business Administration (BBA)
+
+id: education-62--firstYearAttended-dateSectionYear-input
+Question: Year
+Type: short text (optional)
+
+id: education-62--lastYearAttended-dateSectionYear-input
+Question: Year
+Type: short text (optional)
+
+id: native
+Question: Language 1
+Type: tick any (optional)
+Choices: I am fluent in this language. | I am fluent in this language.
+
+id: 485d2ed4bd500136fad011e6a8196996
+Question: Comprehension
+Type: dropdown (required)
+Choices: Advanced | Beginner | Classroom Study | Fluent | Intermediate
+
+id: 485d2ed4bd50019463e011e6a8196a96
+Question: Overall
+Type: dropdown (required)
+Choices: Advanced | Beginner | Classroom Study | Fluent | Intermediate
+
+id: 485d2ed4bd50012f73ee11e6a8196b96
+Question: Reading
+Type: dropdown (required)
+Choices: Advanced | Beginner | Classroom Study | Fluent | Intermediate
+
+id: 485d2ed4bd50014ca35611e6a8196896
+Question: Speaking
+Type: dropdown (required)
+Choices: Advanced | Beginner | Classroom Study | Fluent | Intermediate
+
+id: 485d2ed4bd5001844dfe11e6a8196c96
+Question: Writing
+Type: dropdown (required)
+Choices: Advanced | Beginner | Classroom Study | Fluent | Intermediate
+
+id: 485d2ed4bd500136fad011e6a8196996
+Question: Comprehension
+Type: dropdown (required)
+Choices: Advanced | Beginner | Classroom Study | Fluent | Intermediate
+
+id: 485d2ed4bd50019463e011e6a8196a96
+Question: Overall
+Type: dropdown (required)
+Choices: Advanced | Beginner | Classroom Study | Fluent | Intermediate
+
+id: 485d2ed4bd50012f73ee11e6a8196b96
+Question: Reading
+Type: dropdown (required)
+Choices: Advanced | Beginner | Classroom Study | Fluent | Intermediate
+
+id: 485d2ed4bd50014ca35611e6a8196896
+Question: Speaking
+Type: dropdown (required)
+Choices: Advanced | Beginner | Classroom Study | Fluent | Intermediate
+
+id: 485d2ed4bd5001844dfe11e6a8196c96
+Question: Writing
+Type: dropdown (required)
+Choices: Advanced | Beginner | Classroom Study | Fluent | Intermediate
+
+id: facebookAccount
+Question: Facebook
+Type: short text (optional)
+
+id: twitterAccount
+Question: Twitter
+Type: short text (optional)
+--- reply
+{"answers": [{"id": "workExperience-10--endDate-dateSectionMonth-input", "answer": null}, {"id": "workExperience-10--endDate-dateSectionYear-input", "answer": null}, {"id": "degree", "answer": "Bachelor of Science (BS)"}, {"id": "education-62--firstYearAttended-dateSectionYear-input", "answer": null}, {"id": "education-62--lastYearAttended-dateSectionYear-input", "answer": "2026"}, {"id": "native", "answer": null}, {"id": "485d2ed4bd500136fad011e6a8196996", "answer": null}, {"id": "485d2ed4bd50019463e011e6a8196a96", "answer": null}, {"id": "485d2ed4bd50012f73ee11e6a8196b96", "answer": null}, {"id": "485d2ed4bd50014ca35611e6a8196896", "answer": null}, {"id": "485d2ed4bd5001844dfe11e6a8196c96", "answer": null}, {"id": "facebookAccount", "answer": null}, {"id": "twitterAccount", "answer": null}]}

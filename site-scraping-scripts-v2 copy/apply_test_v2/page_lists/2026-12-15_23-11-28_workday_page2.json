@@ -1,0 +1,37 @@
+{
+  "taken_at": "2026-12-15 23:11:28",
+  "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-GB/crowdstrikecareers/job/United-Kingdom---London/Software-Engineer-II--Data-Platform--Hybrid--London-_R30930/apply/autofillWithResume",
+  "page_number": 2,
+  "headings": [
+    "Software Engineer II, Data Platform (Hybrid, London)",
+    "My Information",
+    "Errors Found"
+  ],
+  "settled": true,
+  "seconds_to_read": 0,
+  "boxes": [
+    {
+      "n": 1,
+      "question": "I have a preferred name",
+      "kind": "tick box",
+      "required": false,
+      "now": "",
+      "field": "preferredCheck",
+      "seconds": 0.0
+    },
+    {
+      "n": 2,
+      "question": "Phone Extension",
+      "kind": "short text",
+      "required": false,
+      "now": "",
+      "field": "extension",
+      "seconds": 0.0
+    }
+  ],
+  "changed_by_reading": [],
+  "already_filled": [
+    "How Did You Hear About Us?",
+    "Country Phone Code"
+  ]
+}

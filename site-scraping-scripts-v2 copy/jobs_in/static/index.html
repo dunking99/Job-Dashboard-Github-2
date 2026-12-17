@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs In</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#sites-heading">Skip to the list of sites</a>
+
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">
+      <rect x="2" y="2" width="36" height="36" rx="11" fill="#2f6f5a"/>
+      <path d="M20 7v14m0 0-6-6m6 6 6-6" fill="none" stroke="#fff7e6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 22h6.5l1.5 3.5h6l1.5-3.5H31v8a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z" fill="#f2b45a"/>
+    </svg>
+    <div>
+      <h1>Jobs In</h1>
+      <p class="tag">Every job site on one screen: see it, update it, trust it.</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <label class="par">Run up to
+      <select id="parallel" aria-label="How many sites may update at the same time">
+        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+      </select> at once</label>
+    <a class="back" href="http://127.0.0.1:7600/">&larr; Mission Control</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="glance" aria-labelledby="glance-heading">
+    <h2 id="glance-heading" class="sr-only">At a glance</h2>
+    <p id="headline" class="headline">Looking at your sites&hellip;</p>
+    <div class="actions" role="group" aria-label="Update and pause">
+      <button type="button" class="btn primary" id="btn-due" disabled>Update what is due</button>
+      <button type="button" class="btn" id="btn-ticked" disabled>Update ticked sites</button>
+      <button type="button" class="btn" id="btn-pause">Pause everything</button>
+      <button type="button" class="btn quiet" id="btn-check">Check all sites</button>
+    </div>
+    <div id="notice" class="notice" hidden></div>
+  </section>
+
+  <section class="sites" aria-labelledby="sites-heading">
+    <div class="sites-head">
+      <h2 id="sites-heading">Sites</h2>
+      <p class="muted" id="freshness"></p>
+    </div>
+    <div class="table-wrap">
+      <table id="site-table">
+        <caption class="sr-only">Every job site with its job counts, when it was last updated, what it is doing now and what you can do.</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="c-tick"><input type="checkbox" id="tick-all" aria-label="Tick every site that can be updated"></th>
+            <th scope="col" class="c-site">Site and what to know</th>
+            <th scope="col" class="c-jobs">Jobs<span class="sub"> open / stored</span></th>
+            <th scope="col" class="c-upd">Updated<span class="sub"> and last full run</span></th>
+            <th scope="col" class="c-new">Newest job</th>
+            <th scope="col" class="c-state">Now</th>
+            <th scope="col" class="c-act"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows-attention"></tbody>
+        <tbody id="rows-fine"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sites only" aria-labelledby="only-heading">
+    <details id="check-only">
+      <summary><h2 id="only-heading">Check only <span id="only-count"></span></h2>
+        <span class="muted">Sources with no finder yet. They can be checked here but not updated here.</span></summary>
+      <div class="table-wrap"><table id="only-table">
+        <caption class="sr-only">Sources that can be checked but not updated from this page.</caption>
+        <thead><tr><th scope="col" class="c-site">Source</th><th scope="col" class="c-jobs">Jobs stored</th><th scope="col" class="c-upd">File written</th><th scope="col" class="c-new">Newest job</th><th scope="col">What to know</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody id="rows-only"></tbody>
+      </table></div>
+    </details>
+  </section>
+</main>
+
+<aside id="drawer" class="drawer" role="dialog" aria-modal="false" aria-labelledby="drawer-title" tabindex="-1" hidden>
+  <div class="drawer-head">
+    <div><h2 id="drawer-title">Site</h2><div id="drawer-state"></div></div>
+    <button type="button" class="btn quiet" id="drawer-close" aria-label="Close the details">Close <kbd>Esc</kbd></button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<dialog id="plan" aria-labelledby="plan-title"></dialog>
+<dialog id="report" aria-labelledby="report-title"></dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2857 @@
+{
+ "/graduate-employer-company/enterprise-mobility/": {
+  "company": "Enterprise Mobility",
+  "file": "enterprise-mobility.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/enterprise-mobility/logos/EM_Primary_green-blue_TM_RGB_8suKhRs.png"
+ },
+ "/graduate-employer-company/arup/": {
+  "company": "Arup",
+  "file": "arup.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/arup/logos/Arup_Logo_Red_RGB_Centred.png"
+ },
+ "/graduate-employer-company/deloitte/": {
+  "company": "Deloitte",
+  "file": "deloitte.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/DeloitteNewLogo_qF604Z9.png"
+ },
+ "/graduate-employer-company/atkins/": {
+  "company": "AtkinsRéalis",
+  "file": "atkins.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/atkins/logos/AtkinsRealis_primary_lock-up_dark_grey_RGB.png"
+ },
+ "/graduate-employer-company/rsm/": {
+  "company": "RSM",
+  "file": "rsm.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/RSM-Standard-Logo-HR.jpg"
+ },
+ "/graduate-employer-company/ey/": {
+  "company": "EY",
+  "file": "ey.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ey/logos/EY_Logo_Beam_STFWC_Stacked_RGB_OffBlack_Yellow_EN_1.jpg"
+ },
+ "/graduate-employer-company/jacobs/": {
+  "company": "Jacobs",
+  "file": "jacobs.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/jacobs/logos/Jacobs-Logo-1.png"
+ },
+ "/graduate-employer-company/bae-systems/": {
+  "company": "BAE Systems",
+  "file": "bae-systems.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bae-systems/logos/BAES_logo.png"
+ },
+ "/graduate-employer-company/leonardo/": {
+  "company": "Leonardo",
+  "file": "leonardo.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/leonardo/logos/Leonardo_Logo_Colour_SOLID_LQ.jpg"
+ },
+ "/graduate-employer-company/lloyds-banking-group/": {
+  "company": "Lloyds Banking Group",
+  "file": "lloyds-banking-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/lloyds-banking-group/logos/LBG_Primary_Logo_Positive_RGB.png"
+ },
+ "/graduate-employer-company/kier-group/": {
+  "company": "Kier Group",
+  "file": "kier-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/kier-logo.png"
+ },
+ "/graduate-employer-company/saffery/": {
+  "company": "Saffery",
+  "file": "saffery.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/saffery-champness/logos/4139-4704-5705_Saffery_Logo_White_Background_1.png"
+ },
+ "/graduate-employer-company/mbda/": {
+  "company": "MBDA",
+  "file": "mbda.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/mbda.jpg"
+ },
+ "/graduate-employer-company/grant-thornton-uk-llp/": {
+  "company": "Grant Thornton UK",
+  "file": "grant-thornton-uk-llp.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/GrantThornonlogo-nostrapline-rgb-high.jpg"
+ },
+ "/graduate-employer-company/mazars/": {
+  "company": "Forvis Mazars",
+  "file": "mazars.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/mazars/logos/ForvisMazars-Logo-Colour-CMYK.jpg"
+ },
+ "/graduate-employer-company/babcock/": {
+  "company": "Babcock International Group",
+  "file": "babcock.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/babcock/logos/babcock_logo_stands_sponsorships_joint_venture_white-400x400.jpg"
+ },
+ "/graduate-employer-company/graham/": {
+  "company": "Graham",
+  "file": "graham.gif",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Graham-Master-Logo-CMYK-for-web.gif"
+ },
+ "/graduate-employer-company/menzies-llp/": {
+  "company": "Menzies LLP",
+  "file": "menzies-llp.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/menzies-llp/logos/c567b776-ca22-4881-9cd0-364bff378d9e.png"
+ },
+ "/graduate-employer-company/bny-mellon/": {
+  "company": "BNY",
+  "file": "bny-mellon.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bny-mellon/logos/BNY_Logo.png"
+ },
+ "/graduate-employer-company/smith-williamson/": {
+  "company": "S&W",
+  "file": "smith-williamson.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/smith-williamson/logos/SW_Dark_Purple_Grad_Logo_RGB_UM0mD7V.png"
+ },
+ "/graduate-employer-company/amazon/": {
+  "company": "Amazon",
+  "file": "amazon.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/amazon/logos/Amazon_Logo_Squid_Ink_Smile_Orange.png"
+ },
+ "/graduate-employer-company/arcadis/": {
+  "company": "Arcadis",
+  "file": "arcadis.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Logo_zof7ApA.png"
+ },
+ "/graduate-employer-company/mott-macdonald/": {
+  "company": "Mott MacDonald",
+  "file": "mott-macdonald.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/mottmats-logo.png"
+ },
+ "/graduate-employer-company/skanska/": {
+  "company": "Skanska",
+  "file": "skanska.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/skanska/logos/skanska_logotype_1024x1024_Blue_RGB.jpg"
+ },
+ "/graduate-employer-company/siemens/": {
+  "company": "Siemens",
+  "file": "siemens.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/siemens-logo.jpg"
+ },
+ "/graduate-employer-company/graphcore/": {
+  "company": "Graphcore",
+  "file": "graphcore.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/graphcore/logos/Graphcore-New-Logo.png"
+ },
+ "/graduate-employer-company/oconnor-utilities/": {
+  "company": "O'Connor Utilities",
+  "file": "oconnor-utilities.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/oconnor-utilities/logos/OCU.jpeg"
+ },
+ "/graduate-employer-company/tesco/": {
+  "company": "Tesco",
+  "file": "tesco.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/tesco/logos/573538_200x200.jpg"
+ },
+ "/graduate-employer-company/goldman-sachs/": {
+  "company": "Goldman Sachs",
+  "file": "goldman-sachs.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/goldman-sachs/logos/GS_Logo_2025.png"
+ },
+ "/graduate-employer-company/barclays/": {
+  "company": "Barclays",
+  "file": "barclays.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/barclays/logos/Barclays-logo_kLuTu66.png"
+ },
+ "/graduate-employer-company/bdo/": {
+  "company": "BDO",
+  "file": "bdo.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bdo/logos/BDO_Logo_300x300.png"
+ },
+ "/graduate-employer-company/laing-orourke/": {
+  "company": "Laing O'Rourke",
+  "file": "laing-orourke.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/logo_jHUn45I.png"
+ },
+ "/graduate-employer-company/hp/": {
+  "company": "HP",
+  "file": "hp.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/hp-logo-480x48011.jpg"
+ },
+ "/graduate-employer-company/kpmg/": {
+  "company": "KPMG",
+  "file": "kpmg.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/kpmg/logos/92e696a1-6188-4258-be29-d4cd3b2f2982.png"
+ },
+ "/graduate-employer-company/wsp/": {
+  "company": "WSP",
+  "file": "wsp.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/wsp/logos/Logo_300x300-02.png"
+ },
+ "/graduate-employer-company/aviva/": {
+  "company": "Aviva",
+  "file": "aviva.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/aviva/logos/Screenshot_2024-10-03_at_17.21.02.png"
+ },
+ "/graduate-employer-company/pg/": {
+  "company": "P&G",
+  "file": "pg.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/import/50907-pg.jpg"
+ },
+ "/graduate-employer-company/alphasights/": {
+  "company": "AlphaSights",
+  "file": "alphasights.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Color_RGB_Evolved-Logo.jpg"
+ },
+ "/graduate-employer-company/aon/": {
+  "company": "Aon",
+  "file": "aon.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/aon_logo_signature_red_rgb.jpg"
+ },
+ "/graduate-employer-company/nestle/": {
+  "company": "Nestlé",
+  "file": "nestle.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/nestle/logos/Nestle-Academy-Logo-RGB-OAK.jpg"
+ },
+ "/graduate-employer-company/civil-service-faststream/": {
+  "company": "Civil Service Fast Stream",
+  "file": "civil-service-faststream.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/civil-service-faststream/logos/CS_Fast_Stream_Logo_Oct24_RGB.png"
+ },
+ "/graduate-employer-company/citi/": {
+  "company": "Citi",
+  "file": "citi.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/citi/logos/Citi-R_Blue-RedArc_RGB.png"
+ },
+ "/graduate-employer-company/network-rail/": {
+  "company": "Network Rail",
+  "file": "network-rail.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/NETWORK_RAIL_LOGO.jpg"
+ },
+ "/graduate-employer-company/schlumberger/": {
+  "company": "SLB",
+  "file": "schlumberger.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/schlumberger/logos/SLB_Logo_2022.svg.png"
+ },
+ "/graduate-employer-company/mwh-treatment/": {
+  "company": "MWH Treatment",
+  "file": "mwh-treatment.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/mwh-treatment/logos/MWH_treatment.png"
+ },
+ "/graduate-employer-company/cgi/": {
+  "company": "CGI",
+  "file": "cgi.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/CGILogo_Official1.jpg"
+ },
+ "/graduate-employer-company/lidl/": {
+  "company": "Lidl GB",
+  "file": "lidl.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/lidl/logos/6410be21-7dde-4ef3-a9e7-32a6da281217.png"
+ },
+ "/graduate-employer-company/sky/": {
+  "company": "Sky",
+  "file": "sky.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/sky/logos/Sky_Spectrum_Logo_RGB_2025.jpg"
+ },
+ "/graduate-employer-company/capgemini-invent/": {
+  "company": "Capgemini",
+  "file": "capgemini-invent.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/capgemini-invent/logos/Capgemini_Primary-logo_Capgemini-Blue.png"
+ },
+ "/graduate-employer-company/nationwide-building-society/": {
+  "company": "Nationwide Building Society",
+  "file": "nationwide-building-society.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/nationwide-building-society/logos/Standard_Logo_Final_2.jpg"
+ },
+ "/graduate-employer-company/dentons/": {
+  "company": "Dentons",
+  "file": "dentons.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Dentons_Logo_Purple_RGB_3001.png"
+ },
+ "/graduate-employer-company/gartner/": {
+  "company": "Gartner",
+  "file": "gartner.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/gartner/logos/1e4faab8-50c1-4a8b-9c1b-30bf16edc939.png"
+ },
+ "/graduate-employer-company/hewlett-packard-enterprise/": {
+  "company": "Hewlett Packard Enterprise",
+  "file": "hewlett-packard-enterprise.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/hewlett-packard-enterprise/logos/hewlettp.jpeg"
+ },
+ "/graduate-employer-company/morgan-stanley/": {
+  "company": "Morgan Stanley",
+  "file": "morgan-stanley.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/morgan-stanley/logos/MS_Standard_Logo_2022_Black.jpg"
+ },
+ "/graduate-employer-company/wates/": {
+  "company": "Wates",
+  "file": "wates.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/wates/logos/056d387c-2ecb-4283-b524-bafd5edf86fb.png"
+ },
+ "/graduate-employer-company/burns-mcdonnell/": {
+  "company": "Burns & McDonnell",
+  "file": "burns-mcdonnell.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/burns-mcdonnell/logos/burns-and-mcdonnell-logo-vector.png"
+ },
+ "/graduate-employer-company/tilbury-douglas/": {
+  "company": "Tilbury Douglas",
+  "file": "tilbury-douglas.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/tilbury-douglas/logos/td-logo.png"
+ },
+ "/graduate-employer-company/coty/": {
+  "company": "Coty",
+  "file": "coty.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Coty_Inc_logo_2016.png"
+ },
+ "/graduate-employer-company/honeywell/": {
+  "company": "Honeywell",
+  "file": "honeywell.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Honeywell-Logo.png"
+ },
+ "/graduate-employer-company/national-gas/": {
+  "company": "National Gas",
+  "file": "national-gas.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/national-gas/logos/NGT-Logo.jpeg"
+ },
+ "/graduate-employer-company/citadel-securities/": {
+  "company": "Citadel Securities",
+  "file": "citadel-securities.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/citadel-securities/logos/CitSec_2023_Social-Profile-Pic_v1_1.jpg"
+ },
+ "/graduate-employer-company/tarmac/": {
+  "company": "Tarmac",
+  "file": "tarmac.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Tarmac_logo_500.png"
+ },
+ "/graduate-employer-company/sweco/": {
+  "company": "Sweco",
+  "file": "sweco.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/sweco/logos/sweco_owler_20201015_193947_original.png"
+ },
+ "/graduate-employer-company/royal-navy/": {
+  "company": "Royal Navy",
+  "file": "royal-navy.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Logo_of_the_Royal_Navy.svg.png"
+ },
+ "/graduate-employer-company/isio/": {
+  "company": "Isio",
+  "file": "isio.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/isio/logos/isio-logo_xQzqKql.png"
+ },
+ "/graduate-employer-company/fidelity-international/": {
+  "company": "Fidelity International",
+  "file": "fidelity-international.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/fidelity-international/logos/Fidelity_Logo.PNG"
+ },
+ "/graduate-employer-company/willmott-dixon/": {
+  "company": "Willmott Dixon",
+  "file": "willmott-dixon.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/OIP_5.jfif"
+ },
+ "/graduate-employer-company/fluor-corporation/": {
+  "company": "Fluor Corporation",
+  "file": "fluor-corporation.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/fluor-corporation/logos/FLR-full.jpg"
+ },
+ "/graduate-employer-company/vertex/": {
+  "company": "Vertex",
+  "file": "vertex.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/vertex/logos/Vertex_Logo_SOP_R_CMYK.jpg"
+ },
+ "/graduate-employer-company/edf-energy/": {
+  "company": "EDF",
+  "file": "edf-energy.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/edf-energy/logos/EDF_header_logo_1.jpg"
+ },
+ "/graduate-employer-company/siemens-healthineers/": {
+  "company": "Siemens Healthineers",
+  "file": "siemens-healthineers.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/siemens-healthineers/logos/download_18.png"
+ },
+ "/graduate-employer-company/kennedys/": {
+  "company": "Kennedys",
+  "file": "kennedys.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/kennedys-social-media.jpg"
+ },
+ "/graduate-employer-company/rentokil-initial/": {
+  "company": "Rentokil Initial",
+  "file": "rentokil-initial.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/rentokil-initial/logos/RI_WithoutStrap_CYMK.png"
+ },
+ "/graduate-employer-company/muller/": {
+  "company": "Müller",
+  "file": "muller.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Mueller-logo.svg.png"
+ },
+ "/graduate-employer-company/financial-conduct-authority/": {
+  "company": "Financial Conduct Authority",
+  "file": "financial-conduct-authority.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/financial-conduct-authority/logos/cecf6b85-9a86-43b6-84df-818a5d9b1faf.png"
+ },
+ "/graduate-employer-company/transport-for-london/": {
+  "company": "Transport for London",
+  "file": "transport-for-london.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/TfL_logo.png"
+ },
+ "/graduate-employer-company/arriva/": {
+  "company": "Arriva",
+  "file": "arriva.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/arriva/logos/arriva.png"
+ },
+ "/graduate-employer-company/buro-happold/": {
+  "company": "Buro Happold",
+  "file": "buro-happold.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/buro-happold/logos/Buro_Happold_logo.jpg"
+ },
+ "/graduate-employer-company/g-research/": {
+  "company": "G-Research",
+  "file": "g-research.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/g-research/logos/G-Research_logo.png"
+ },
+ "/graduate-employer-company/mercedes-amg-high-performance-powertrains/": {
+  "company": "Mercedes AMG High Performance Powertrains",
+  "file": "mercedes-amg-high-performance-powertrains.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Mercedes_AMG_HPP_logo.png"
+ },
+ "/graduate-employer-company/the-british-army/": {
+  "company": "The British Army",
+  "file": "the-british-army.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/400x400-Bright_Network_Logo.jpg"
+ },
+ "/graduate-employer-company/third-bridge/": {
+  "company": "Third Bridge",
+  "file": "third-bridge.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/third-bridge/logos/TB_profile_500x500.jpg"
+ },
+ "/graduate-employer-company/cushman/": {
+  "company": "Cushman & Wakefield",
+  "file": "cushman.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/cushman/logos/Cushman__Wakefield_logo.svg.png"
+ },
+ "/graduate-employer-company/citadel/": {
+  "company": "Citadel",
+  "file": "citadel.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/citadel/logos/Citadel_2023_Social-Profile-Pic_v1.jpg"
+ },
+ "/graduate-employer-company/porsche/": {
+  "company": "Porsche",
+  "file": "porsche.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/porsche/logos/images_5.jpeg"
+ },
+ "/graduate-employer-company/estee-lauder/": {
+  "company": "Estee Lauder Companies",
+  "file": "estee-lauder.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/estee-lauder/logos/Est%C3%A9e_Lauder_Companies_Logo.svg.png"
+ },
+ "/graduate-employer-company/the-focusrite-group/": {
+  "company": "The Focusrite Group",
+  "file": "the-focusrite-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/the-focusrite-group/logos/Focusrite_logo.png"
+ },
+ "/graduate-employer-company/johnson-johnson/": {
+  "company": "Johnson & Johnson",
+  "file": "johnson-johnson.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/johnson-johnson/logos/JNJ_Logo_Stacked_Red_RGB.jpg"
+ },
+ "/graduate-employer-company/deutsche-bank/": {
+  "company": "Deutsche Bank",
+  "file": "deutsche-bank.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/deutsche-bank/logos/DB-Logo-sRGB_XxBuvr6.png"
+ },
+ "/graduate-employer-company/crowe/": {
+  "company": "Crowe",
+  "file": "crowe.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/crowe/logos/Crowe_Logo_.jpg"
+ },
+ "/graduate-employer-company/medpace-inc/": {
+  "company": "Medpace",
+  "file": "medpace-inc.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/medpace-inc/logos/Medpace_Partner-logo_web.png"
+ },
+ "/graduate-employer-company/osborne-clarke/": {
+  "company": "Osborne Clarke",
+  "file": "osborne-clarke.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/OC_SHORT_FORM_LOGO_GENERIC_RGB.png"
+ },
+ "/graduate-employer-company/esurv-chartered-surveyors/": {
+  "company": "e.surv Chartered Surveyors",
+  "file": "esurv-chartered-surveyors.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/esurv-chartered-surveyors/logos/ESURV_LOGO_-_MIDNIGHT_BLUE_-_TRANSPARENT_BACKGROUND.png"
+ },
+ "/graduate-employer-company/natwest-group/": {
+  "company": "NatWest Group",
+  "file": "natwest-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/natwest-group/logos/3c57d117-5e5e-4f0b-99f0-f6b3e12e19d9.png"
+ },
+ "/graduate-employer-company/church-dwight-uk-limited/": {
+  "company": "Church & Dwight UK Limited",
+  "file": "church-dwight-uk-limited.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/church-dwight-uk-limited/logos/chrchdwit.jpeg"
+ },
+ "/graduate-employer-company/cooper-parry/": {
+  "company": "Cooper Parry",
+  "file": "cooper-parry.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/cooper-parry/logos/purple-logo.png"
+ },
+ "/graduate-employer-company/dac-beachcroft/": {
+  "company": "DAC Beachcroft",
+  "file": "dac-beachcroft.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/dac-beachcroft/logos/dacb-logo-print.png"
+ },
+ "/graduate-employer-company/pernod-ricard/": {
+  "company": "Pernod Ricard",
+  "file": "pernod-ricard.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/pernod-ricard/logos/Pernod_Ricard_UK.jpg"
+ },
+ "/graduate-employer-company/bank-of-england/": {
+  "company": "Bank of England",
+  "file": "bank-of-england.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bank-of-england/logos/BOE_Logo_12273F-01.png"
+ },
+ "/graduate-employer-company/budweiser-brewing-group-uki/": {
+  "company": "Budweiser Brewing Group UK&I",
+  "file": "budweiser-brewing-group-uki.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/budweiser-brewing-group-uki/logos/BBG_Logo_Gold_White_Black_Back.png"
+ },
+ "/graduate-employer-company/analog-devices/": {
+  "company": "Analog Devices",
+  "file": "analog-devices.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/analog-devices/logos/ADI_Logo_AWP.png"
+ },
+ "/graduate-employer-company/ea/": {
+  "company": "EA",
+  "file": "ea.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/EA_logo_Electronic_Arts.png"
+ },
+ "/graduate-employer-company/standard-chartered-bank/": {
+  "company": "Standard Chartered",
+  "file": "standard-chartered-bank.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/sc_lock-up_english_grey_rgb-15950x8378_07TOKKH.png"
+ },
+ "/graduate-employer-company/herbert-smith-freehills-kramer/": {
+  "company": "Herbert Smith Freehills Kramer",
+  "file": "herbert-smith-freehills-kramer.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/herbert-smith-freehills/logos/f5888bf6-7294-4c5b-b9ff-ed43e7216a2e.png"
+ },
+ "/graduate-employer-company/pwc/": {
+  "company": "PwC",
+  "file": "pwc.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/pwc/logos/7a4a26c5-fdd0-452c-b1dc-7b005e68f6be.jpg"
+ },
+ "/graduate-employer-company/murphy/": {
+  "company": "Murphy",
+  "file": "murphy.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/murphylogo.png"
+ },
+ "/graduate-employer-company/computacenter/": {
+  "company": "Computacenter",
+  "file": "computacenter.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/1200px-Computacenter_logo.svg.png"
+ },
+ "/graduate-employer-company/metropolitan-police/": {
+  "company": "Metropolitan Police",
+  "file": "metropolitan-police.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/metropolitan-police/logos/hflmamluybwm8riehigp.jpg"
+ },
+ "/graduate-employer-company/honda/": {
+  "company": "Honda",
+  "file": "honda.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/honda/logos/Honda-logo.png"
+ },
+ "/graduate-employer-company/addleshaw-goddard/": {
+  "company": "Addleshaw Goddard",
+  "file": "addleshaw-goddard.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/import/52058-addleshaw_goddard.png"
+ },
+ "/graduate-employer-company/tp-icap/": {
+  "company": "TP ICAP",
+  "file": "tp-icap.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/tp-icap/logos/TP_ICAP_Logo_Colour_150x150px.png"
+ },
+ "/graduate-employer-company/rothesay/": {
+  "company": "Rothesay",
+  "file": "rothesay.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Rothesay_black.png"
+ },
+ "/graduate-employer-company/american-express/": {
+  "company": "American Express",
+  "file": "american-express.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/american-express/logos/Blue_Box_Logo.png"
+ },
+ "/graduate-employer-company/white-case-llp/": {
+  "company": "White & Case LLP",
+  "file": "white-case-llp.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/white-case-llp/logos/WC_new_logo_blue_i5dFQaP.png"
+ },
+ "/graduate-employer-company/fti-consulting/": {
+  "company": "FTI Consulting",
+  "file": "fti-consulting.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/fti-consulting/logos/FTI_Logo.png"
+ },
+ "/graduate-employer-company/lift-schools/": {
+  "company": "Lift Schools",
+  "file": "lift-schools.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/lift-schools/logos/Copy_of_Lift_Schools_Logo_RGB_Green.jpg"
+ },
+ "/graduate-employer-company/gateley/": {
+  "company": "Gateley",
+  "file": "gateley.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Gateley-logo.png"
+ },
+ "/graduate-employer-company/cowi/": {
+  "company": "COWI",
+  "file": "cowi.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/COWI_a-s_logo.png"
+ },
+ "/graduate-employer-company/slaughter-and-may/": {
+  "company": "Slaughter and May",
+  "file": "slaughter-and-may.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/slaughter-and-may/logos/SM_Logo_RGB.png"
+ },
+ "/graduate-employer-company/clyde-co-llp/": {
+  "company": "Clyde & Co LLP",
+  "file": "clyde-co-llp.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/clyde-co-llp/logos/clydeco_logo_hi-res_billboard_grey.jpg"
+ },
+ "/graduate-employer-company/national-energy-system-operator/": {
+  "company": "National Energy System Operator",
+  "file": "national-energy-system-operator.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/national-energy-system-operator/logos/NATG_Brand_020_LogoMain.png"
+ },
+ "/graduate-employer-company/hollis-global/": {
+  "company": "Hollis Global",
+  "file": "hollis-global.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/hollis-global/logos/hollislogo.png"
+ },
+ "/graduate-employer-company/awe/": {
+  "company": "AWE",
+  "file": "awe.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/awe/logos/UNC_AWE_Green_Logo_O_4.JPG"
+ },
+ "/graduate-employer-company/heidelberg-materials/": {
+  "company": "Heidelberg Materials",
+  "file": "heidelberg-materials.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/heidelberg-materials/logos/HeidelbergMaterials_Bild_1_HM_Logo_CMYK.jpeg"
+ },
+ "/graduate-employer-company/ncr-atleos/": {
+  "company": "NCR Atleos",
+  "file": "ncr-atleos.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ncr-atleos/logos/ncr_atleos_lg_rgb_pos.jpg"
+ },
+ "/graduate-employer-company/jensen-hughes/": {
+  "company": "Jensen Hughes",
+  "file": "jensen-hughes.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/jensen-hughes/logos/jensenhughes.jpeg"
+ },
+ "/graduate-employer-company/jurys-inn-leonardo-hotels/": {
+  "company": "Jurys Inn & Leonardo Hotels",
+  "file": "jurys-inn-leonardo-hotels.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/image_1.png"
+ },
+ "/graduate-employer-company/the-lubrizol-corporation/": {
+  "company": "The Lubrizol Corporation",
+  "file": "the-lubrizol-corporation.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/the-lubrizol-corporation/logos/Lubrizol-Logo.jpg"
+ },
+ "/graduate-employer-company/tetra-tech/": {
+  "company": "Tetra Tech",
+  "file": "tetra-tech.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/tetra-tech/logos/Tt-Logo-Vertical-Blue-810x511.jpg"
+ },
+ "/graduate-employer-company/fortrea/": {
+  "company": "Fortrea",
+  "file": "fortrea.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/fortrea/logos/fortrea_logo.jpeg"
+ },
+ "/graduate-employer-company/schroders/": {
+  "company": "Schroders",
+  "file": "schroders.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/schroders-logo-prussian-blue-rgb_2.jpg"
+ },
+ "/graduate-employer-company/mufg/": {
+  "company": "MUFG",
+  "file": "mufg.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/MUFG_420376_200x200_Logo.jpeg"
+ },
+ "/graduate-employer-company/gowling-wlg/": {
+  "company": "Gowling WLG",
+  "file": "gowling-wlg.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/GWLG_RGB_1eRahT2.png"
+ },
+ "/graduate-employer-company/fieldfisher/": {
+  "company": "Fieldfisher",
+  "file": "fieldfisher.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/fieldfisher/logos/fieldfisher_TXyUUMQ.png"
+ },
+ "/graduate-employer-company/icas/": {
+  "company": "ICAS",
+  "file": "icas.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/icas/logos/ICAS_Logo.png"
+ },
+ "/graduate-employer-company/asda/": {
+  "company": "Asda",
+  "file": "asda.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/asda/logos/blue-logo.png"
+ },
+ "/graduate-employer-company/worley/": {
+  "company": "Worley",
+  "file": "worley.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/worley/logos/Worley-logo.jpg"
+ },
+ "/graduate-employer-company/keoghs/": {
+  "company": "Keoghs",
+  "file": "keoghs.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/keoghs/logos/keoghs.jpeg"
+ },
+ "/graduate-employer-company/london-stock-exchange-group/": {
+  "company": "LSEG (London Stock Exchange Group)",
+  "file": "london-stock-exchange-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/london-stock-exchange-group/logos/8e120bf0-d4f8-4928-99ab-6399da8fd9a6.png"
+ },
+ "/graduate-employer-company/reiss/": {
+  "company": "Reiss",
+  "file": "reiss.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/download_frshS49.jpeg"
+ },
+ "/graduate-employer-company/publicis-groupe/": {
+  "company": "Publicis Groupe",
+  "file": "publicis-groupe.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Publicis_Groupe_logo.png"
+ },
+ "/graduate-employer-company/vinci-construction/": {
+  "company": "Vinci",
+  "file": "vinci-construction.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/download_1.jfif"
+ },
+ "/graduate-employer-company/hitachi-rail/": {
+  "company": "Hitachi",
+  "file": "hitachi-rail.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/imcquifnvhugol3baqi8.jpg"
+ },
+ "/graduate-employer-company/tencent/": {
+  "company": "Tencent",
+  "file": "tencent.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/tencent/logos/03_Tencent_English_logo.png"
+ },
+ "/graduate-employer-company/marshall-wace/": {
+  "company": "Marshall Wace",
+  "file": "marshall-wace.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/marshall-wace/logos/MW_Logo_JPEG.jpg"
+ },
+ "/graduate-employer-company/marsh-mclennan-companies/": {
+  "company": "Marsh",
+  "file": "marsh-mclennan-companies.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/marsh-mclennan-companies/logos/marsh-logo-rgb-midnight11.ai.jpg"
+ },
+ "/graduate-employer-company/alvarez-marsal/": {
+  "company": "Alvarez & Marsal",
+  "file": "alvarez-marsal.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/alvarez-marsal/logos/Screenshot_2025-05-01_at_09.09.50.png"
+ },
+ "/graduate-employer-company/pharmaron/": {
+  "company": "Pharmaron",
+  "file": "pharmaron.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/pharmaron/logos/Pharmaron_Logo.jpeg"
+ },
+ "/graduate-employer-company/hfw/": {
+  "company": "HFW",
+  "file": "hfw.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/hfw/logos/Bright-Network-HFW-Logo_002.png"
+ },
+ "/graduate-employer-company/pell-frischmann/": {
+  "company": "Pell Frischmann",
+  "file": "pell-frischmann.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/download_VMmdgiZ.png"
+ },
+ "/graduate-employer-company/cambridge-consultants/": {
+  "company": "Cambridge Consultants",
+  "file": "cambridge-consultants.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/cambridge-consultants/logos/CC-CGi_Logo_RGB.jpeg"
+ },
+ "/graduate-employer-company/ea-change/": {
+  "company": "EA Change",
+  "file": "ea-change.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/eaclient.png"
+ },
+ "/graduate-employer-company/goodwin/": {
+  "company": "Goodwin",
+  "file": "goodwin.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Goodwin_Lockup_1.jpg"
+ },
+ "/graduate-employer-company/edwards/": {
+  "company": "Edwards",
+  "file": "edwards.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/edwards-vacuum-vector-logo.png"
+ },
+ "/graduate-employer-company/m-group-services/": {
+  "company": "M Group Services",
+  "file": "m-group-services.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/m-group-services/logos/1743590744_m-group-logo.png"
+ },
+ "/graduate-employer-company/cirrus-logic/": {
+  "company": "Cirrus Logic",
+  "file": "cirrus-logic.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/cirrus-logic/logos/cirrus-Logic-Inc-01.png"
+ },
+ "/graduate-employer-company/blackrock/": {
+  "company": "BlackRock",
+  "file": "blackrock.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/BLK_eng_black_rgb.png"
+ },
+ "/graduate-employer-company/hsbc/": {
+  "company": "HSBC",
+  "file": "hsbc.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/HSBC.jpg"
+ },
+ "/graduate-employer-company/crux-product-design/": {
+  "company": "Crux Product Design",
+  "file": "crux-product-design.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/crux-product-design/logos/crux.jpeg"
+ },
+ "/graduate-employer-company/morrisons/": {
+  "company": "Morrisons",
+  "file": "morrisons.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/morrisons/logos/morrisons.png"
+ },
+ "/graduate-employer-company/met-office/": {
+  "company": "Met Office",
+  "file": "met-office.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/met-office/logos/Met_Office.svg.png"
+ },
+ "/graduate-employer-company/netapp/": {
+  "company": "NetApp",
+  "file": "netapp.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/netapp/logos/netapp.jpeg"
+ },
+ "/graduate-employer-company/university-of-cambridge/": {
+  "company": "University of Cambridge",
+  "file": "university-of-cambridge.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/university-of-cambridge/logos/University_of_Cambridge-Logo.wine.png"
+ },
+ "/graduate-employer-company/crowdstrike/": {
+  "company": "CrowdStrike",
+  "file": "crowdstrike.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/CS_Logos_2020_InlineRed.png"
+ },
+ "/graduate-employer-company/browne-jacobson-llp/": {
+  "company": "Browne Jacobson LLP",
+  "file": "browne-jacobson-llp.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/browne-jacobson-llp/logos/logo-accent.png"
+ },
+ "/graduate-employer-company/esa/": {
+  "company": "European Space Agency",
+  "file": "esa.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/esa/logos/ESA_logo_2020_Deep-scaled.jpg"
+ },
+ "/graduate-employer-company/visa/": {
+  "company": "Visa",
+  "file": "visa.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/visa/logos/Visa-logo.png"
+ },
+ "/graduate-employer-company/foot-anstey/": {
+  "company": "Foot Anstey",
+  "file": "foot-anstey.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/foot-anstey/logos/Foot-Anstey_Logo_RGB12.jpg"
+ },
+ "/graduate-employer-company/pimco/": {
+  "company": "PIMCO",
+  "file": "pimco.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/pimco/logos/PIMCO_logo.jpg"
+ },
+ "/graduate-employer-company/heathrow/": {
+  "company": "Heathrow Airport",
+  "file": "heathrow.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/RMP-Profile-Logo-200x200px.png"
+ },
+ "/graduate-employer-company/dwf/": {
+  "company": "DWF",
+  "file": "dwf.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/dwf/logos/DWF_LLP_Logo.svg.png"
+ },
+ "/graduate-employer-company/capsticks-solicitors-llp/": {
+  "company": "Capsticks Solicitors LLP",
+  "file": "capsticks-solicitors-llp.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/capsticks-solicitors-llp/logos/Capsticks_logo_RGB.png"
+ },
+ "/graduate-employer-company/hill-dickinson/": {
+  "company": "Hill Dickinson",
+  "file": "hill-dickinson.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/hill-dickinson/logos/New_HD_Logo_AW_RGB_Peagreen-01_gErU9gx.jpg"
+ },
+ "/graduate-employer-company/atlas-copco/": {
+  "company": "Atlas Copco",
+  "file": "atlas-copco.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/atlas-copco/logos/atlas.jpeg"
+ },
+ "/graduate-employer-company/danaher-corporation/": {
+  "company": "Danaher Corporation",
+  "file": "danaher-corporation.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/1603974544Danaher.png"
+ },
+ "/graduate-employer-company/cgg/": {
+  "company": "Viridien",
+  "file": "cgg.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/cgg/logos/viridien_brand-launch-2024.png"
+ },
+ "/graduate-employer-company/aw-services-ltd/": {
+  "company": "Anglian Water",
+  "file": "aw-services-ltd.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/aw-services-ltd/logos/Anglian_Water_logo.jpeg"
+ },
+ "/graduate-employer-company/clifford-chance/": {
+  "company": "Clifford Chance",
+  "file": "clifford-chance.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/clifford-chance/logos/19cd7da2-cd71-4ae8-966d-45b0efc45c0b.png"
+ },
+ "/graduate-employer-company/watson-farley-williams/": {
+  "company": "Watson Farley & Williams",
+  "file": "watson-farley-williams.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/watson-farley-williams/logos/WFW_EC_Logo.png"
+ },
+ "/graduate-employer-company/linklaters/": {
+  "company": "Linklaters",
+  "file": "linklaters.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Screen_Shot_2018-10-25_at_11.16.54.png"
+ },
+ "/graduate-employer-company/clarion-housing-association-limited/": {
+  "company": "Clarion Housing Group",
+  "file": "clarion-housing-association-limited.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/clarion-housing-association-limited/logos/Clarion_Housing_Group.svg.png"
+ },
+ "/graduate-employer-company/tony-gee-and-partners-llp/": {
+  "company": "Tony Gee",
+  "file": "tony-gee-and-partners-llp.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/tony-gee-and-partners-llp/logos/iI9PSrV8_400x400.jpeg"
+ },
+ "/graduate-employer-company/essar-oil/": {
+  "company": "EET",
+  "file": "essar-oil.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/essar-oil/logos/eet_fuels-logo_crop.jpg"
+ },
+ "/graduate-employer-company/acteon/": {
+  "company": "Acteon",
+  "file": "acteon.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/download_1_wc2cOGu.png"
+ },
+ "/graduate-employer-company/bouygues-uk/": {
+  "company": "Bouygues UK",
+  "file": "bouygues-uk.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bouygues-uk/logos/1551805767123.jpeg"
+ },
+ "/graduate-employer-company/bmt-group/": {
+  "company": "BMT Group",
+  "file": "bmt-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bmt-group/logos/bmt.png"
+ },
+ "/graduate-employer-company/blackstone/": {
+  "company": "Blackstone",
+  "file": "blackstone.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/import/44914-blackstone-logo.png"
+ },
+ "/graduate-employer-company/liberty-global/": {
+  "company": "Liberty Global",
+  "file": "liberty-global.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Large_Logo_200x200.png"
+ },
+ "/graduate-employer-company/quick-release_/": {
+  "company": "Quick Release_",
+  "file": "quick-release_.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/logo_white_bg_square.fd0032199094.png"
+ },
+ "/graduate-employer-company/plexus/": {
+  "company": "Plexus",
+  "file": "plexus.webp",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/plexus/logos/plexus-logo-512px-1-1.webp"
+ },
+ "/graduate-employer-company/tjx-europe-tk-maxx-homesense/": {
+  "company": "TJX Europe (TK Maxx & Homesense)",
+  "file": "tjx-europe-tk-maxx-homesense.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/tjx-europe-tk-maxx-homesense/logos/Screenshot_2022-11-07_at_09.08.37_P4Ey3Il.png"
+ },
+ "/graduate-employer-company/rwe/": {
+  "company": "RWE Supply & Trading",
+  "file": "rwe.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/RWE_RMA_Logo_200x200px_1.png"
+ },
+ "/graduate-employer-company/hyster-yale-uk-limited/": {
+  "company": "Hyster-Yale UK Limited",
+  "file": "hyster-yale-uk-limited.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/hyster-yale-uk-limited/logos/images_1.png"
+ },
+ "/graduate-employer-company/dla-piper/": {
+  "company": "DLA Piper",
+  "file": "dla-piper.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/dla-piper/logos/DLA_logo_-_Dark_Blue.png"
+ },
+ "/graduate-employer-company/lewis-silkin-llp/": {
+  "company": "Lewis Silkin LLP",
+  "file": "lewis-silkin-llp.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/lewis-silkin-llp/logos/download_2.png"
+ },
+ "/graduate-employer-company/triumph-motorcycles/": {
+  "company": "Triumph Motorcycles",
+  "file": "triumph-motorcycles.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/triumph-motorcycles/logos/Logo_Triumph.svg.png"
+ },
+ "/graduate-employer-company/marriott-international/": {
+  "company": "Marriott International",
+  "file": "marriott-international.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Marriott-International-Logo.png"
+ },
+ "/graduate-employer-company/ocado/": {
+  "company": "Ocado Group",
+  "file": "ocado.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ocado/logos/thumbnail_image.png"
+ },
+ "/graduate-employer-company/ralph-lauren/": {
+  "company": "Ralph Lauren",
+  "file": "ralph-lauren.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Ralph-Lauren-Logo.png"
+ },
+ "/graduate-employer-company/arch-capital-group/": {
+  "company": "Arch Capital Group",
+  "file": "arch-capital-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/arch-capital-group/logos/Arch_Capital_Group_logo.svg.png"
+ },
+ "/graduate-employer-company/rpc/": {
+  "company": "RPC Legal",
+  "file": "rpc.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/import/16929-RPC_Logo.jpg"
+ },
+ "/graduate-employer-company/siemens-energy/": {
+  "company": "Siemens Energy",
+  "file": "siemens-energy.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/siemens-energy/logos/download_5.png"
+ },
+ "/graduate-employer-company/scotiabank/": {
+  "company": "Scotiabank",
+  "file": "scotiabank.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/scotia.png"
+ },
+ "/graduate-employer-company/ibm/": {
+  "company": "IBM",
+  "file": "ibm.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/IBM_logo_300x143px_.png"
+ },
+ "/graduate-employer-company/ebrd/": {
+  "company": "European Bank for Reconstruction and Development",
+  "file": "ebrd.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ebrd/logos/ebrd.png"
+ },
+ "/graduate-employer-company/aston-martin-f1-team/": {
+  "company": "Aston Martin F1 Team",
+  "file": "aston-martin-f1-team.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/aston-martin-f1-team/logos/Scuderia_273.gif.png"
+ },
+ "/graduate-employer-company/mars/": {
+  "company": "Mars",
+  "file": "mars.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Mars_Tagline_lockup_ENG_RGB_Blue_1.png"
+ },
+ "/graduate-employer-company/carlsberg-britvic/": {
+  "company": "Carlsberg Britvic",
+  "file": "carlsberg-britvic.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/carlsberg-britvic/logos/CB_Linear_Green_CMYK.png"
+ },
+ "/graduate-employer-company/bryan-cave-leighton-paisner/": {
+  "company": "BCLP",
+  "file": "bryan-cave-leighton-paisner.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bryan-cave-leighton-paisner/logos/bclp_logo_grey_bkgd1_jeGgGya.jpg"
+ },
+ "/graduate-employer-company/baker-mckenzie/": {
+  "company": "Baker McKenzie",
+  "file": "baker-mckenzie.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Baker_McKenzie_Logo.jpg"
+ },
+ "/graduate-employer-company/hogan-lovells-cadwalader/": {
+  "company": "Hogan Lovells Cadwalader",
+  "file": "hogan-lovells-cadwalader.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/hogan-lovells/logos/61f484e1-c574-44b0-bb37-5ccd4bd023c5.png"
+ },
+ "/graduate-employer-company/alpha-fmc/": {
+  "company": "Alpha FMC",
+  "file": "alpha-fmc.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/alpha-fmc/logos/Alpha_FMC_Colour.png"
+ },
+ "/graduate-employer-company/dhl/": {
+  "company": "DHL Supply Chain",
+  "file": "dhl.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/dhl/logos/MicrosoftTeams-image_35.png"
+ },
+ "/graduate-employer-company/st-james-place-wealth-management/": {
+  "company": "St. James's Place",
+  "file": "st-james-place-wealth-management.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/st-james-place-wealth-management/logos/SJP_logo.jpg"
+ },
+ "/graduate-employer-company/stephensons-solicitors-llp/": {
+  "company": "Stephensons Solicitors LLP",
+  "file": "stephensons-solicitors-llp.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/stephensons-solicitors-llp/logos/stephensonslogo.png"
+ },
+ "/graduate-employer-company/kla-corporation/": {
+  "company": "KLA Corporation",
+  "file": "kla-corporation.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/kla-corporation/logos/logo.png"
+ },
+ "/graduate-employer-company/inverto/": {
+  "company": "Inverto | a BCG company",
+  "file": "inverto.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/inverto/logos/Inverto_Primary_rgb.jpg"
+ },
+ "/graduate-employer-company/arnold-porter1/": {
+  "company": "Arnold & Porter",
+  "file": "arnold-porter1.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/arnold-porter1/logos/2eba9099-2b3f-418a-bebef67ffd907acb.jpg"
+ },
+ "/graduate-employer-company/bird-bird/": {
+  "company": "Bird & Bird",
+  "file": "bird-bird.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bird-bird/logos/LOGO_FULL.jpg"
+ },
+ "/graduate-employer-company/airbus/": {
+  "company": "Airbus",
+  "file": "airbus.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Airbus-Logo11.jpg"
+ },
+ "/graduate-employer-company/mishcon-de-reya/": {
+  "company": "Mishcon de Reya",
+  "file": "mishcon-de-reya.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/OG_logo_square22.jpg"
+ },
+ "/graduate-employer-company/norton-rose-fulbright/": {
+  "company": "Norton Rose Fulbright",
+  "file": "norton-rose-fulbright.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/import/49888-norton-rose-fulbright-logo.jpg"
+ },
+ "/graduate-employer-company/alfred-h-knight-group/": {
+  "company": "Alfred H Knight Group",
+  "file": "alfred-h-knight-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/alfred-h-knight-group/logos/alhknight.png"
+ },
+ "/graduate-employer-company/jcb/": {
+  "company": "JCB",
+  "file": "jcb.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/JCB-Logo.jpg"
+ },
+ "/graduate-employer-company/british-american-tobacco/": {
+  "company": "British American Tobacco",
+  "file": "british-american-tobacco.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/british-american-tobacco/logos/1663741961097.jpg"
+ },
+ "/graduate-employer-company/laser-quantum-uk/": {
+  "company": "Novanta",
+  "file": "laser-quantum-uk.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/laser-quantum-uk/logos/novanta_logo_rgb.jpg"
+ },
+ "/graduate-employer-company/kbr/": {
+  "company": "KBR",
+  "file": "kbr.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/kbrlogo.png"
+ },
+ "/graduate-employer-company/ge-vernova/": {
+  "company": "GE Vernova",
+  "file": "ge-vernova.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ge-vernova/logos/GE-VRNV_Standard_RGB-Evrgrn.png"
+ },
+ "/graduate-employer-company/rodgers-leask/": {
+  "company": "Rodgers Leask",
+  "file": "rodgers-leask.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/rodgers-leask/logos/Rodgers-Leask-tb.jpg"
+ },
+ "/graduate-employer-company/smbc/": {
+  "company": "SMBC Group",
+  "file": "smbc.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/smbc/logos/SMBC_Group_RGB_logo.jpg"
+ },
+ "/graduate-employer-company/reddie-grose/": {
+  "company": "Reddie & Grose",
+  "file": "reddie-grose.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/unnamed_zSFbNw3.jpg"
+ },
+ "/graduate-employer-company/ark-teacher-training/": {
+  "company": "Ark Teacher Training",
+  "file": "ark-teacher-training.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/arkTT_logo_rgb.png"
+ },
+ "/graduate-employer-company/guidepoint/": {
+  "company": "Guidepoint",
+  "file": "guidepoint.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Guidepoint_Vert_RGB.jpg"
+ },
+ "/graduate-employer-company/reply/": {
+  "company": "Reply",
+  "file": "reply.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/reply/logos/Reply_-_LOGO_RGB.png"
+ },
+ "/graduate-employer-company/canonical/": {
+  "company": "Canonical",
+  "file": "canonical.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/canonical/logos/e161a4ed-d045-46bf-b4d6-1288d10cd1c5.png"
+ },
+ "/graduate-employer-company/hr-wallingford/": {
+  "company": "HR Wallingford",
+  "file": "hr-wallingford.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/HR-Wallingford.jpg"
+ },
+ "/graduate-employer-company/covington-covington/": {
+  "company": "Covington & Burling LLP",
+  "file": "covington-covington.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/covington-covington/logos/covington_Logo_-_Blue.jpg"
+ },
+ "/graduate-employer-company/mi5-mi6-gchq/": {
+  "company": "MI5, MI6 & GCHQ",
+  "file": "mi5-mi6-gchq.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/mi5-mi6-gchq/logos/6a51c311-af98-4726-bc8a-0f9d58e1a659.jpg"
+ },
+ "/graduate-employer-company/aegon/": {
+  "company": "Aegon",
+  "file": "aegon.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/aegon/logos/aegon-logo-new2.png"
+ },
+ "/graduate-employer-company/christies/": {
+  "company": "Christie's",
+  "file": "christies.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/christies-vector-logo.png"
+ },
+ "/graduate-employer-company/icaew/": {
+  "company": "ICAEW",
+  "file": "icaew.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/icaew/logos/ICAEW_main_logo_BLK_RGB_2800x1703_300dpi.png"
+ },
+ "/graduate-employer-company/travers-smith-llp/": {
+  "company": "Travers Smith LLP",
+  "file": "travers-smith-llp.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Black_text_logo_with_whitesapce_-_Turquoise_polo.png"
+ },
+ "/graduate-employer-company/legal-general/": {
+  "company": "L&G",
+  "file": "legal-general.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/legal-general/logos/Social_media_prof_pic_Youtube_Twitter_LinkedIn.jpg"
+ },
+ "/graduate-employer-company/latham-watkins/": {
+  "company": "Latham & Watkins",
+  "file": "latham-watkins.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/RED_non-LLP_logo.jpg"
+ },
+ "/graduate-employer-company/tpp/": {
+  "company": "TPP",
+  "file": "tpp.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/TPP_Logo_2lnWIhl.jpg"
+ },
+ "/graduate-employer-company/raytheon-technologies/": {
+  "company": "Raytheon Technologies",
+  "file": "raytheon-technologies.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Raytheon_Technologies_logo_7_April_2020.5e8c8c6057eb6.png"
+ },
+ "/graduate-employer-company/ardian/": {
+  "company": "Ardian",
+  "file": "ardian.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ardian/logos/ardian.jpeg"
+ },
+ "/graduate-employer-company/octopus-energy/": {
+  "company": "Octopus Energy",
+  "file": "octopus-energy.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/octopus-energy/logos/OE_Logo_Centered_Dark_with_Constantine.jpeg"
+ },
+ "/graduate-employer-company/srlv/": {
+  "company": "SRLV",
+  "file": "srlv.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/srlv/logos/SRLV_Green_Icon_Black_Text_Logo_1.png"
+ },
+ "/graduate-employer-company/occ-strategy-consultants/": {
+  "company": "OC&C Strategy Consultants",
+  "file": "occ-strategy-consultants.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/occ-strategy-consultants-spotlight-2018-10-25-092705063.jpg"
+ },
+ "/graduate-employer-company/national-audit-office/": {
+  "company": "National Audit Office",
+  "file": "national-audit-office.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/national-audit-office/logos/411680177-NAO-logo-black-standard.png"
+ },
+ "/graduate-employer-company/irwin-mitchell/": {
+  "company": "Irwin Mitchell",
+  "file": "irwin-mitchell.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/irwin-mitchell/logos/IM_logo_Dark_blue_300.jpg"
+ },
+ "/graduate-employer-company/trowers-hamlins/": {
+  "company": "Trowers & Hamlins",
+  "file": "trowers-hamlins.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Logo_170px.jpg"
+ },
+ "/graduate-employer-company/farrans/": {
+  "company": "Farrans",
+  "file": "farrans.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/FARRANS-LOGO.png"
+ },
+ "/graduate-employer-company/adelphi/": {
+  "company": "Adelphi",
+  "file": "adelphi.webp",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/adelphi/logos/Adelphi-new-logo-green.webp"
+ },
+ "/graduate-employer-company/johnson-matthey/": {
+  "company": "Johnson Matthey",
+  "file": "johnson-matthey.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/johnson-matthey/logos/download.png"
+ },
+ "/graduate-employer-company/department-education/": {
+  "company": "Get Into Teaching",
+  "file": "department-education.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/department-education/logos/Teaching_logo.png"
+ },
+ "/graduate-employer-company/nottingham-trent-university/": {
+  "company": "Nottingham Trent University",
+  "file": "nottingham-trent-university.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/nottingham-trent-university/logos/Nottingham_Trent_University_shield.svg.png"
+ },
+ "/graduate-employer-company/birmingham-city-university/": {
+  "company": "Birmingham City University",
+  "file": "birmingham-city-university.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/birmingham-city-university/logos/images.png"
+ },
+ "/graduate-employer-company/mayer-brown/": {
+  "company": "Mayer Brown",
+  "file": "mayer-brown.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/mayer-brown/logos/mayerbrown_black.jpg"
+ },
+ "/graduate-employer-company/ashurst/": {
+  "company": "Ashurst Perkins Coie",
+  "file": "ashurst.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ashurst/logos/APC_Logo_Liberty_Green_RGB.png"
+ },
+ "/graduate-employer-company/jones-day/": {
+  "company": "Jones Day",
+  "file": "jones-day.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/OFW_JD_Logo_2021.jpg"
+ },
+ "/graduate-employer-company/bbc/": {
+  "company": "BBC",
+  "file": "bbc.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bbc/logos/BBC-Logo.png"
+ },
+ "/graduate-employer-company/nissan/": {
+  "company": "Nissan",
+  "file": "nissan.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/nissan-brand-logo-1200x938-1594842850.jpg"
+ },
+ "/graduate-employer-company/matalan/": {
+  "company": "Matalan",
+  "file": "matalan.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Matalan-logo.png"
+ },
+ "/graduate-employer-company/sysco-gb/": {
+  "company": "Sysco",
+  "file": "sysco-gb.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/sysco-gb/logos/Sysco-Logo.wine.png"
+ },
+ "/graduate-employer-company/william-grant-and-sons/": {
+  "company": "William Grant & Sons",
+  "file": "william-grant-and-sons.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/william-grant-and-sons/logos/images.png"
+ },
+ "/graduate-employer-company/kepak/": {
+  "company": "Kepak",
+  "file": "kepak.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/kepak/logos/KepakGroup.png"
+ },
+ "/graduate-employer-company/inpost/": {
+  "company": "InPost",
+  "file": "inpost.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/inpost/logos/images_6.jpeg"
+ },
+ "/graduate-employer-company/motorola-solutions/": {
+  "company": "Motorola Solutions",
+  "file": "motorola-solutions.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/motorola-solutions/logos/motorolasolutions.jpeg"
+ },
+ "/graduate-employer-company/ferrovial/": {
+  "company": "Ferrovial",
+  "file": "ferrovial.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/1280px-Ferrovial_Logo.svg.png"
+ },
+ "/graduate-employer-company/pick-everard/": {
+  "company": "Pick Everard",
+  "file": "pick-everard.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/pick-everard/logos/PickEverard-FORGENERALUSE.png"
+ },
+ "/graduate-employer-company/veolia/": {
+  "company": "Veolia",
+  "file": "veolia.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/5b392acc3fa3da80fd849160.png"
+ },
+ "/graduate-employer-company/wilde-consulting-engineers/": {
+  "company": "Wilde Consulting Engineers",
+  "file": "wilde-consulting-engineers.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/wilde-consulting-engineers/logos/1599639187704.jpeg"
+ },
+ "/graduate-employer-company/rider-levett-bucknall/": {
+  "company": "Rider Levett Bucknall",
+  "file": "rider-levett-bucknall.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/rider-levett-bucknall/logos/RLB_Icon-and-name-logo_RGB.jpg.optimal.jpg"
+ },
+ "/graduate-employer-company/mcdermott/": {
+  "company": "McDermott",
+  "file": "mcdermott.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/mcdermott/logos/mcdermott_logo_color.png"
+ },
+ "/graduate-employer-company/mitie/": {
+  "company": "Mitie",
+  "file": "mitie.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/mitie-logo.png"
+ },
+ "/graduate-employer-company/waterman-group/": {
+  "company": "Waterman Group",
+  "file": "waterman-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/waterman-group/logos/download.png"
+ },
+ "/graduate-employer-company/essity/": {
+  "company": "Essity",
+  "file": "essity.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/98a51dc95d64996c_org.jpg"
+ },
+ "/graduate-employer-company/microchip-technology/": {
+  "company": "Microchip Technology",
+  "file": "microchip-technology.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/microchip-technology/logos/1200px-Microchip-Logo.svg.png"
+ },
+ "/graduate-employer-company/gleeds/": {
+  "company": "Gleeds",
+  "file": "gleeds.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/gleeds/logos/Gleeds-Logo.png"
+ },
+ "/graduate-employer-company/clancy-consulting/": {
+  "company": "Clancy Consulting",
+  "file": "clancy-consulting.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/clancy-consulting/logos/clancycons.png"
+ },
+ "/graduate-employer-company/calnex-solutions/": {
+  "company": "Calnex Solutions",
+  "file": "calnex-solutions.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/calnex-solutions/logos/calnex.jpeg"
+ },
+ "/graduate-employer-company/national-nuclear-laboratory/": {
+  "company": "National Nuclear Laboratory",
+  "file": "national-nuclear-laboratory.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/national-nuclear-laboratory/logos/images_1.png"
+ },
+ "/graduate-employer-company/semtech/": {
+  "company": "Semtech",
+  "file": "semtech.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/semtech/logos/semtech.jpeg"
+ },
+ "/graduate-employer-company/engie/": {
+  "company": "ENGIE",
+  "file": "engie.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/engie/logos/Logo-engie.svg.png"
+ },
+ "/graduate-employer-company/northumbrian-water/": {
+  "company": "Northumbrian Water Group",
+  "file": "northumbrian-water.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/northumbrian-water/logos/northumbr.png"
+ },
+ "/graduate-employer-company/teledyne-uk-limited/": {
+  "company": "Teledyne Technologies",
+  "file": "teledyne-uk-limited.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/teledyne-uk-limited/logos/images.png"
+ },
+ "/graduate-employer-company/Impact/": {
+  "company": "Impact: The Local Government Graduate Programme",
+  "file": "impact.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/Impact/logos/LGA_Impact_Top_Left.jpg"
+ },
+ "/graduate-employer-company/beazley-group/": {
+  "company": "Beazley",
+  "file": "beazley-group.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/beazley-group/logos/New_Beazley_logo.jpg"
+ },
+ "/graduate-employer-company/acca/": {
+  "company": "ACCA",
+  "file": "acca.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/acca/logos/1b705d9c-89a6-4ba1-a7f9-352b02af5a9e.png"
+ },
+ "/graduate-employer-company/gravita/": {
+  "company": "Gravita",
+  "file": "gravita.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/gravita/logos/gravita.jpeg"
+ },
+ "/graduate-employer-company/pkf-international/": {
+  "company": "PKF Littlejohn",
+  "file": "pkf-international.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/pkf-international/logos/logo_cmyk_30cm_exclusion_zone_transparent_bg.png"
+ },
+ "/graduate-employer-company/ssc-financial-services-limited/": {
+  "company": "SS&C",
+  "file": "ssc-financial-services-limited.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ssc-financial-services-limited/logos/SSC_Technologies_logo.svg.png"
+ },
+ "/graduate-employer-company/rakuten-advertising/": {
+  "company": "Rakuten Advertising",
+  "file": "rakuten-advertising.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/rakuten-advertising/logos/rakutenad.jpeg"
+ },
+ "/graduate-employer-company/british-library/": {
+  "company": "The British Library",
+  "file": "british-library.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/British-Library.png"
+ },
+ "/graduate-employer-company/eurofins/": {
+  "company": "Eurofins",
+  "file": "eurofins.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/eurofins/logos/EUROFINS.jpeg"
+ },
+ "/graduate-employer-company/virtual-company/": {
+  "company": "Azenta",
+  "file": "virtual-company.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/virtual-company/logos/azenta.png"
+ },
+ "/graduate-employer-company/dore-partnership/": {
+  "company": "Dore Partnership",
+  "file": "dore-partnership.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/DP-Logo_Hi_Res_002.png"
+ },
+ "/graduate-employer-company/relx/": {
+  "company": "RELX",
+  "file": "relx.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/relx/logos/RELX_Real.png"
+ },
+ "/graduate-employer-company/ekimetrics/": {
+  "company": "Ekimetrics",
+  "file": "ekimetrics.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ekimetrics/logos/1ee5e229-0056-4ab3-b5df-0772c7cd3c0d-1539613140944.png"
+ },
+ "/graduate-employer-company/national-physical-laboratory-ltd/": {
+  "company": "National Physical Laboratory Ltd",
+  "file": "national-physical-laboratory-ltd.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/national-physical-laboratory-ltd/logos/NPL.jpeg"
+ },
+ "/graduate-employer-company/ghd-group/": {
+  "company": "GHD Group",
+  "file": "ghd-group.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ghd-group/logos/Black-logo-ghd.jpg"
+ },
+ "/graduate-employer-company/fisher-german/": {
+  "company": "Fisher German",
+  "file": "fisher-german.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/fisher-german/logos/fishergerman.jpeg"
+ },
+ "/graduate-employer-company/nxp-semiconductors/": {
+  "company": "NXP Semiconductors",
+  "file": "nxp-semiconductors.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/NXP-Logo.jpeg"
+ },
+ "/graduate-employer-company/358-icf-sh-e-uk/": {
+  "company": "ICF",
+  "file": "358-icf-sh-e-uk.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/358-icf-sh-e-uk/logos/icf.jpeg"
+ },
+ "/graduate-employer-company/ceox/": {
+  "company": "Ceox",
+  "file": "ceox.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ceox/logos/RGB_Ceox_Red.png"
+ },
+ "/graduate-employer-company/fis-global/": {
+  "company": "FIS Global",
+  "file": "fis-global.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/fis_logo_130x58_ZlChgDl.png"
+ },
+ "/graduate-employer-company/sopra-steria/": {
+  "company": "Sopra Steria",
+  "file": "sopra-steria.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/download_8BMcwQu.png"
+ },
+ "/graduate-employer-company/hudson-river-trading/": {
+  "company": "Hudson River Trading",
+  "file": "hudson-river-trading.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/HRT.png"
+ },
+ "/graduate-employer-company/lockheed-martin-uk/": {
+  "company": "Lockheed Martin UK",
+  "file": "lockheed-martin-uk.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/LM-logo-700.jpg"
+ },
+ "/graduate-employer-company/de-shaw-co/": {
+  "company": "DE Shaw & Co.",
+  "file": "de-shaw-co.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/de_shaw11.jpg"
+ },
+ "/graduate-employer-company/sulzer/": {
+  "company": "Sulzer",
+  "file": "sulzer.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/sulzer/logos/Sulzer_AG_logo.svg.png"
+ },
+ "/graduate-employer-company/fizzy-mag/": {
+  "company": "Fizzy Mag",
+  "file": "fizzy-mag.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/fizzy-mag/logos/idTAeTrlKH_1756201496770.png"
+ },
+ "/graduate-employer-company/boeing/": {
+  "company": "Boeing",
+  "file": "boeing.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/boeing_logo.png"
+ },
+ "/graduate-employer-company/binance/": {
+  "company": "Binance",
+  "file": "binance.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/binance/logos/binance.jpeg"
+ },
+ "/graduate-employer-company/celonis/": {
+  "company": "Celonis",
+  "file": "celonis.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/celonis/logos/Celonis_Logo.png"
+ },
+ "/graduate-employer-company/eaton/": {
+  "company": "Eaton",
+  "file": "eaton.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/eaton/logos/Eaton_Corporation_Logo.svg.png"
+ },
+ "/graduate-employer-company/swiss-re/": {
+  "company": "Swiss Re",
+  "file": "swiss-re.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Swiss-Re-Logo.jpg"
+ },
+ "/graduate-employer-company/texas-instruments/": {
+  "company": "Texas Instruments",
+  "file": "texas-instruments.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/texas-instruments/logos/txsintrsu.jpeg"
+ },
+ "/graduate-employer-company/w-l-gore-associates/": {
+  "company": "W. L. Gore & Associates",
+  "file": "w-l-gore-associates.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/wlgore.png"
+ },
+ "/graduate-employer-company/wells-fargo/": {
+  "company": "Wells Fargo",
+  "file": "wells-fargo.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Wells_Fargo_Logo_2020.png"
+ },
+ "/graduate-employer-company/societe-generale/": {
+  "company": "Societe Generale",
+  "file": "societe-generale.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Soc_Gen_logo.png"
+ },
+ "/graduate-employer-company/imperial-business-school/": {
+  "company": "Imperial Business School",
+  "file": "imperial-business-school.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/imperial-college-business-school/logos/Screenshot_2025-05-01_at_08.50.31.png"
+ },
+ "/graduate-employer-company/mathworks/": {
+  "company": "MathWorks",
+  "file": "mathworks.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/mathworks/logos/mathworks.jpeg"
+ },
+ "/graduate-employer-company/withers/": {
+  "company": "Withers",
+  "file": "withers.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/withers-logo-png-transparent-525x367.png"
+ },
+ "/graduate-employer-company/expedia-group/": {
+  "company": "Expedia Group",
+  "file": "expedia-group.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/expedia-group/logos/Expedia_logo.jpg"
+ },
+ "/graduate-employer-company/hanson-wade/": {
+  "company": "Hanson Wade Group",
+  "file": "hanson-wade.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/hansonwade_logo_RGB-300x136.jpg"
+ },
+ "/graduate-employer-company/weightmans/": {
+  "company": "Weightmans",
+  "file": "weightmans.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/logo2x.png"
+ },
+ "/graduate-employer-company/bbva/": {
+  "company": "BBVA",
+  "file": "bbva.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bbva/logos/BBVA-Logo.png"
+ },
+ "/graduate-employer-company/thomson-reuters/": {
+  "company": "Thomson Reuters",
+  "file": "thomson-reuters.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/ThomsonReuters.jpg"
+ },
+ "/graduate-employer-company/fitch-group/": {
+  "company": "Fitch Group",
+  "file": "fitch-group.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/fitch-group/logos/fitchgroup.jpeg"
+ },
+ "/graduate-employer-company/havas-uk/": {
+  "company": "Havas UK",
+  "file": "havas-uk.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/havas-uk/logos/havas.jpeg"
+ },
+ "/graduate-employer-company/the-university-of-manchester/": {
+  "company": "The University of Manchester",
+  "file": "the-university-of-manchester.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/the-university-of-manchester/logos/Manchester_logo.png"
+ },
+ "/graduate-employer-company/bright-network/": {
+  "company": "Bright Network",
+  "file": "bright-network.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/import/397-BrightNetwork_CMYK.jpg"
+ },
+ "/graduate-employer-company/informa/": {
+  "company": "Informa",
+  "file": "informa.webp",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/informa/logos/logo_informa.webp"
+ },
+ "/graduate-employer-company/compass-group/": {
+  "company": "Compass Group UK & Ireland Ltd",
+  "file": "compass-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/compass-group/logos/f4eb8bb8-a443-46ab-b6c5-cf18a4ceef17.png"
+ },
+ "/graduate-employer-company/diploma-plc/": {
+  "company": "Diploma PLC",
+  "file": "diploma-plc.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/diploma-plc/logos/0f24a920-88e3-4ffe-ad42-9d64963e2c19.png"
+ },
+ "/graduate-employer-company/houlihan-lokey/": {
+  "company": "Houlihan Lokey",
+  "file": "houlihan-lokey.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/houlihan-lokey/logos/Houlihan-Lokey-Square-Logo.png"
+ },
+ "/graduate-employer-company/natixis-london-branch/": {
+  "company": "Natixis",
+  "file": "natixis-london-branch.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/natixis-london-branch/logos/natixis.jpeg"
+ },
+ "/graduate-employer-company/castleton-commodities-international/": {
+  "company": "Castleton Commodities International",
+  "file": "castleton-commodities-international.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/castleton-commodities-international/logos/1662658762691.png"
+ },
+ "/graduate-employer-company/freeths/": {
+  "company": "Freeths",
+  "file": "freeths.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/freeths/logos/download_1.png"
+ },
+ "/graduate-employer-company/baker-hughes/": {
+  "company": "Baker Hughes",
+  "file": "baker-hughes.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/v-1605495973744-header_logo.png"
+ },
+ "/graduate-employer-company/cfc-underwriting/": {
+  "company": "CFC",
+  "file": "cfc-underwriting.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/cfc-underwriting/logos/CFC-logo.png"
+ },
+ "/graduate-employer-company/sony-music/": {
+  "company": "Sony Music",
+  "file": "sony-music.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/1200px-Sony-Music-Logo.svg.png"
+ },
+ "/graduate-employer-company/ebay/": {
+  "company": "eBay",
+  "file": "ebay.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/import/51555-ebay.png"
+ },
+ "/graduate-employer-company/balfour-beatty-vinci/": {
+  "company": "Balfour Beatty Vinci",
+  "file": "balfour-beatty-vinci.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/balfour-beatty-vinci/logos/Cg4O3lWWIAAjehN.jpeg"
+ },
+ "/graduate-employer-company/scor/": {
+  "company": "SCOR",
+  "file": "scor.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/scor/logos/scor.png"
+ },
+ "/graduate-employer-company/berkeley-research-group/": {
+  "company": "Berkeley Research Group",
+  "file": "berkeley-research-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/berkeley-research-group/logos/5D73F9DF-C626-40E0-905A66F6A610ED90_Wauto_H300.png"
+ },
+ "/graduate-employer-company/teneo/": {
+  "company": "Teneo",
+  "file": "teneo.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/teneo/logos/teneo.jpeg"
+ },
+ "/graduate-employer-company/helix-law/": {
+  "company": "Helix Law",
+  "file": "helix-law.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/helix-law/logos/c9611e7e433bf3e3d48eac1837c9af25.png"
+ },
+ "/graduate-employer-company/cms-cameron-mckenna/": {
+  "company": "CMS",
+  "file": "cms-cameron-mckenna.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/New_CMS_logo_colour.jpg"
+ },
+ "/graduate-employer-company/das/": {
+  "company": "ARAG",
+  "file": "das.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/das/logos/arag-logo-vector.png"
+ },
+ "/graduate-employer-company/d-young-co/": {
+  "company": "D Young & Co",
+  "file": "d-young-co.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/d-young-co/logos/d_young_co_logo-cmyk.png"
+ },
+ "/graduate-employer-company/ampa-group/": {
+  "company": "Ampa Group",
+  "file": "ampa-group.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ampa-group/logos/Ampa-1000px-TM-protection-LOGOS-01.jpg"
+ },
+ "/graduate-employer-company/xpo-logistics/": {
+  "company": "XPO Logistics",
+  "file": "xpo-logistics.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/xpo-logistics/logos/XPO_LOGO_1.jpg"
+ },
+ "/graduate-employer-company/real-chemistry/": {
+  "company": "Real Chemistry",
+  "file": "real-chemistry.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/real-chemistry/logos/Logo_Horizontal_RealChemistry_Black-01.png"
+ },
+ "/graduate-employer-company/aka-uk/": {
+  "company": "AKA UK",
+  "file": "aka-uk.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/aka-uk/logos/akauk.jpeg"
+ },
+ "/graduate-employer-company/amd/": {
+  "company": "AMD",
+  "file": "amd.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/amd/logos/amd-logos-gratis-logos-500085.png"
+ },
+ "/graduate-employer-company/greyspark-partners/": {
+  "company": "GreySpark Partners",
+  "file": "greyspark-partners.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/greyspark-partners/logos/greyspark.png"
+ },
+ "/graduate-employer-company/frontier-developments/": {
+  "company": "Frontier Developments",
+  "file": "frontier-developments.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/frontier-developments/logos/frontier.jpeg"
+ },
+ "/graduate-employer-company/future-plc/": {
+  "company": "Future plc",
+  "file": "future-plc.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/future-plc/logos/Future_plc_logo_with_tagline.svg.png"
+ },
+ "/graduate-employer-company/thermo-fisher-scientific/": {
+  "company": "Thermo Fisher Scientific",
+  "file": "thermo-fisher-scientific.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/v-1618231575843-header_logo.png"
+ },
+ "/graduate-employer-company/rsk-group/": {
+  "company": "RSK Group",
+  "file": "rsk-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/rsk-group/logos/download_8.png"
+ },
+ "/graduate-employer-company/pathways-to-planning/": {
+  "company": "Pathways to Planning",
+  "file": "pathways-to-planning.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/pathways-to-planning/logos/LGA_PTP_PRIMARY_LOCKUP_WATER.jpg"
+ },
+ "/graduate-employer-company/the-frontline-organisation/": {
+  "company": "Frontline",
+  "file": "the-frontline-organisation.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Frontline_Logo_Blue_RGB.png"
+ },
+ "/graduate-employer-company/softcat/": {
+  "company": "Softcat Plc",
+  "file": "softcat.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/softcat/logos/Softcat_logo_360x180.jpg"
+ },
+ "/graduate-employer-company/sigma-labs/": {
+  "company": "Sigma Labs",
+  "file": "sigma-labs.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/sigma-labs/logos/Sigma_Labs_hollow.png"
+ },
+ "/graduate-employer-company/hmgcc/": {
+  "company": "HMGCC",
+  "file": "hmgcc.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/hmgcc/logos/HMGCC_logo_120x120.jpg"
+ },
+ "/graduate-employer-company/newton-europe/": {
+  "company": "Newton",
+  "file": "newton-europe.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/newton-europe/logos/Logo_Slate_Grey.png"
+ },
+ "/graduate-employer-company/halo/": {
+  "company": "Halo",
+  "file": "halo.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/halo-service-solutions/logos/Halo.png"
+ },
+ "/graduate-employer-company/mettler-toledo/": {
+  "company": "Mettler Toledo",
+  "file": "mettler-toledo.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/mettler.jpeg"
+ },
+ "/graduate-employer-company/bristows-llp/": {
+  "company": "Bristows LLP",
+  "file": "bristows-llp.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/download_2_lvw3Sx1.png"
+ },
+ "/graduate-employer-company/morrison-foerster/": {
+  "company": "Morrison Foerster",
+  "file": "morrison-foerster.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/morrison-foerster/logos/07_10_Logo-Square.jpg"
+ },
+ "/graduate-employer-company/allen-overy/": {
+  "company": "A&O Shearman",
+  "file": "allen-overy.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/allen-overy/logos/AO_Shearman_logo.jpg"
+ },
+ "/graduate-employer-company/dechert/": {
+  "company": "Dechert",
+  "file": "dechert.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/dechert/logos/dechert_logo_pos_rgb.png"
+ },
+ "/graduate-employer-company/amberjack/": {
+  "company": "Amberjack",
+  "file": "amberjack.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/amberjack/logos/Amberjack-Long-Logo-PurpleGradient_2.png"
+ },
+ "/graduate-employer-company/british-red-cross/": {
+  "company": "British Red Cross",
+  "file": "british-red-cross.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/BRC.jpg"
+ },
+ "/graduate-employer-company/bookmark/": {
+  "company": "Bookmark",
+  "file": "bookmark.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Bookmark_Bright_network.png"
+ },
+ "/graduate-employer-company/british-heart-foundation/": {
+  "company": "British Heart Foundation",
+  "file": "british-heart-foundation.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/bhf.png"
+ },
+ "/graduate-employer-company/macmillan/": {
+  "company": "Macmillan",
+  "file": "macmillan.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Macmillan-logo.png"
+ },
+ "/graduate-employer-company/alzheimers-research-uk/": {
+  "company": "Alzheimer's Research UK",
+  "file": "alzheimers-research-uk.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/logo-aruk_make-breakthroughs-possible_horizontal_transparent.png"
+ },
+ "/graduate-employer-company/barnardos/": {
+  "company": "Barnardo's",
+  "file": "barnardos.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/barnardos.jpg"
+ },
+ "/graduate-employer-company/reachout/": {
+  "company": "ReachOut",
+  "file": "reachout.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/reachout_logo11.jpg"
+ },
+ "/graduate-employer-company/city-year-uk/": {
+  "company": "City Year UK",
+  "file": "city-year-uk.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/City_Year_logo.jpg"
+ },
+ "/graduate-employer-company/macfarlanes/": {
+  "company": "Macfarlanes",
+  "file": "macfarlanes.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/macfarlanes/logos/Macfarlanes_Logo_RGB_Granite4.png"
+ },
+ "/graduate-employer-company/prysmian-group/": {
+  "company": "Prysmian Group",
+  "file": "prysmian-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/prysmian-group/logos/1200px-Prysmian_logo.svg.png"
+ },
+ "/graduate-employer-company/new-look/": {
+  "company": "New Look",
+  "file": "new-look.gif",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/import/44753-new_look_logo.gif"
+ },
+ "/graduate-employer-company/bosch/": {
+  "company": "Bosch",
+  "file": "bosch.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bosch/logos/Bosch-logo.svg.png"
+ },
+ "/graduate-employer-company/uniqlo/": {
+  "company": "Uniqlo",
+  "file": "uniqlo.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/download_Cuz8hbp.png"
+ },
+ "/graduate-employer-company/colgate-palmolive/": {
+  "company": "Colgate-Palmolive",
+  "file": "colgate-palmolive.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Colgate-Palmolive-Logo.png"
+ },
+ "/graduate-employer-company/gilead-sciences/": {
+  "company": "Gilead Sciences",
+  "file": "gilead-sciences.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/303_main.jpg"
+ },
+ "/graduate-employer-company/hain-daniels-group/": {
+  "company": "Hain Daniels Group",
+  "file": "hain-daniels-group.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/hain-daniels-group/logos/hainda.jpeg"
+ },
+ "/graduate-employer-company/sc-johnson/": {
+  "company": "SC Johnson",
+  "file": "sc-johnson.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/sc-johnson/logos/scjohn.png"
+ },
+ "/graduate-employer-company/bdp/": {
+  "company": "BDP",
+  "file": "bdp.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/bdp-logo.png"
+ },
+ "/graduate-employer-company/capita/": {
+  "company": "Capita",
+  "file": "capita.webp",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/capita/logos/capita-secondary-logo-72-dpi.webp"
+ },
+ "/graduate-employer-company/north-yorkshire-council/": {
+  "company": "North Yorkshire Council",
+  "file": "north-yorkshire-council.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/north-yorkshire-council/logos/maxresdefault.jpeg"
+ },
+ "/graduate-employer-company/barratt-developments/": {
+  "company": "Barratt Developments",
+  "file": "barratt-developments.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/1200px-Barratt_Developments_logo.svg.png"
+ },
+ "/graduate-employer-company/nexperia/": {
+  "company": "Nexperia",
+  "file": "nexperia.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/nexperia/logos/nexperia.jpeg"
+ },
+ "/graduate-employer-company/wood/": {
+  "company": "Wood",
+  "file": "wood.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/WOOD-LOGO-BlueGrey-Copy.png"
+ },
+ "/graduate-employer-company/ge-healthcare/": {
+  "company": "GE Healthcare",
+  "file": "ge-healthcare.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ge-healthcare/logos/GE_HealthCare_logo_2023.png"
+ },
+ "/graduate-employer-company/lichfields/": {
+  "company": "Lichfields",
+  "file": "lichfields.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/lichfields/logos/lichfields.png"
+ },
+ "/graduate-employer-company/keysight-technologies/": {
+  "company": "Keysight Technologies",
+  "file": "keysight-technologies.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/keysight-technologies/logos/keysight.png"
+ },
+ "/graduate-employer-company/knight-frank/": {
+  "company": "Knight Frank",
+  "file": "knight-frank.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/1200px-Knight_Frank_Logo.svg.png"
+ },
+ "/graduate-employer-company/hdr/": {
+  "company": "HDR",
+  "file": "hdr.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/hdr_logo.jfif"
+ },
+ "/graduate-employer-company/hlm-architects/": {
+  "company": "HLM Architects",
+  "file": "hlm-architects.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/hlm-400x225.png"
+ },
+ "/graduate-employer-company/altus-group/": {
+  "company": "Altus Group",
+  "file": "altus-group.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/altus-group/logos/altusgroup.jpeg"
+ },
+ "/graduate-employer-company/hoare-lea/": {
+  "company": "Hoare Lea",
+  "file": "hoare-lea.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/hoare-lea/logos/Hoare_Lea_logo_4x.png"
+ },
+ "/graduate-employer-company/options/": {
+  "company": "Options",
+  "file": "options.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/options/logos/1SA7W7Eg_400x400.jpeg"
+ },
+ "/graduate-employer-company/grimshaw/": {
+  "company": "Grimshaw",
+  "file": "grimshaw.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/grimshaw/logos/grimshaw.jpeg"
+ },
+ "/graduate-employer-company/bwb-consulting/": {
+  "company": "BWB Consulting",
+  "file": "bwb-consulting.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/bwb-logo.png"
+ },
+ "/graduate-employer-company/textron/": {
+  "company": "Textron",
+  "file": "textron.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/1280px-Textron.svg.png"
+ },
+ "/graduate-employer-company/ineos-group/": {
+  "company": "INEOS",
+  "file": "ineos-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ineos-group/logos/INEOS_Group_CMYK_copy.png"
+ },
+ "/graduate-employer-company/uk-power-networks/": {
+  "company": "UK Power Networks",
+  "file": "uk-power-networks.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/uk-power-networks/logos/Screenshot_2023-06-16_at_7.28.57_am.png"
+ },
+ "/graduate-employer-company/moog-inc/": {
+  "company": "Moog Inc.",
+  "file": "moog-inc.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/moog-inc/logos/moog.jpeg"
+ },
+ "/graduate-employer-company/southern-water/": {
+  "company": "Southern Water",
+  "file": "southern-water.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/southern-water/logos/southernwater.png"
+ },
+ "/graduate-employer-company/l3harris-technologies/": {
+  "company": "L3Harris Technologies",
+  "file": "l3harris-technologies.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/l3harris-technologies/logos/L3Harris_Tagged_Logo.800_0_1.png"
+ },
+ "/graduate-employer-company/technip-energies/": {
+  "company": "Technip Energies",
+  "file": "technip-energies.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/technip-energies/logos/technipenergies.jpeg"
+ },
+ "/graduate-employer-company/tgw-logistics/": {
+  "company": "TGW Logistics",
+  "file": "tgw-logistics.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/tgw-logistics/logos/images.jpeg"
+ },
+ "/graduate-employer-company/fugro/": {
+  "company": "Fugro",
+  "file": "fugro.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/fugro/logos/fugro-logo.jpg"
+ },
+ "/graduate-employer-company/bridges-electrical-engineers/": {
+  "company": "Bridges Electrical Engineers",
+  "file": "bridges-electrical-engineers.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bridges-electrical-engineers/logos/Bridges_Plain-Blue1.png"
+ },
+ "/graduate-employer-company/domino-printing-sciences/": {
+  "company": "Domino Printing Sciences",
+  "file": "domino-printing-sciences.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/domino-printing-sciences/logos/domprsci.png"
+ },
+ "/graduate-employer-company/blake-morgan/": {
+  "company": "Blake Morgan",
+  "file": "blake-morgan.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/bm_logo.png"
+ },
+ "/graduate-employer-company/sony/": {
+  "company": "Sony",
+  "file": "sony.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Sony-Logo-19611962.png"
+ },
+ "/graduate-employer-company/oxford-instruments-plc/": {
+  "company": "Oxford Instruments",
+  "file": "oxford-instruments-plc.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/oxford-instruments-plc/logos/oxinstru.jpeg"
+ },
+ "/graduate-employer-company/egis-group/": {
+  "company": "Egis Group",
+  "file": "egis-group.gif",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/egis-group/logos/Logo-egis.gif"
+ },
+ "/graduate-employer-company/lumentum/": {
+  "company": "Lumentum",
+  "file": "lumentum.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/lumentum/logos/download.png"
+ },
+ "/graduate-employer-company/renesas/": {
+  "company": "Renesas",
+  "file": "renesas.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/renesas/logos/renesas.jpeg"
+ },
+ "/graduate-employer-company/gillespies/": {
+  "company": "Gillespies",
+  "file": "gillespies.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/gillespies/logos/9QfB36FU_400x400.jpeg"
+ },
+ "/graduate-employer-company/ryanair/": {
+  "company": "Ryanair",
+  "file": "ryanair.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Ryanair-Logo.png"
+ },
+ "/graduate-employer-company/ul-solutions-external-career-site/": {
+  "company": "UL Solutions",
+  "file": "ul-solutions-external-career-site.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ul-solutions-external-career-site/logos/UL_Solutions_logo.svg.png"
+ },
+ "/graduate-employer-company/oxford-nanopore-technologies/": {
+  "company": "Oxford Nanopore Technologies",
+  "file": "oxford-nanopore-technologies.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/oxford-nanopore-technologies/logos/oxfordnnan.jpeg"
+ },
+ "/graduate-employer-company/chubb/": {
+  "company": "Chubb",
+  "file": "chubb.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/chubb/logos/chubb-nffok1j77jixgcuk1tyz7ejj6swzfbchyhb9xc10h8-nfitnavmriru5t47r5ncfjadio71vwyrdcf3lpj44s.png"
+ },
+ "/graduate-employer-company/armstrong-watson/": {
+  "company": "Armstrong Watson",
+  "file": "armstrong-watson.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/armstrong-watson/logos/Armstrong_Watson.png"
+ },
+ "/graduate-employer-company/equifax/": {
+  "company": "Equifax",
+  "file": "equifax.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/equifax/logos/equifax.jpeg"
+ },
+ "/graduate-employer-company/hazlewoods/": {
+  "company": "Hazlewoods",
+  "file": "hazlewoods.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/hazlewoods/logos/cd223125-9788-4931-a771-85f29e9b4be4.png"
+ },
+ "/graduate-employer-company/gp-bullhound/": {
+  "company": "GP Bullhound",
+  "file": "gp-bullhound.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/GP-Bullhound_logo300x24211.jpg"
+ },
+ "/graduate-employer-company/freeagent/": {
+  "company": "FreeAgent",
+  "file": "freeagent.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/freeagent/logos/freeagent-logo.png"
+ },
+ "/graduate-employer-company/fisher-investments-uk/": {
+  "company": "Fisher Investments UK",
+  "file": "fisher-investments-uk.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/fisher-investments-uk/logos/FisherInvest.jpeg"
+ },
+ "/graduate-employer-company/millennium-management/": {
+  "company": "Millennium Management",
+  "file": "millennium-management.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/94239_logo_0_8040110.jpg"
+ },
+ "/graduate-employer-company/baring-asset-management-ltd/": {
+  "company": "Baring Asset Management Ltd",
+  "file": "baring-asset-management-ltd.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/import/25402-barings.jpg"
+ },
+ "/graduate-employer-company/shoosmiths/": {
+  "company": "Shoosmiths",
+  "file": "shoosmiths.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/shoosmiths/logos/Logo_Thumbnail_600__300px.png"
+ },
+ "/graduate-employer-company/horwich-farrelly-solicitors/": {
+  "company": "Horwich Farrelly",
+  "file": "horwich-farrelly-solicitors.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/horwich-farrelly-solicitors/logos/horwich-farrelly.jpg"
+ },
+ "/graduate-employer-company/suez/": {
+  "company": "SUEZ",
+  "file": "suez.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/suez/logos/suez.jpeg"
+ },
+ "/graduate-employer-company/risktec-solutions/": {
+  "company": "Risktec Solutions",
+  "file": "risktec-solutions.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/risktec-solutions/logos/Brand_TUVR_Risktec_P300_RZ-500x131.png"
+ },
+ "/graduate-employer-company/hilti/": {
+  "company": "Hilti",
+  "file": "hilti.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/download_1_AemvPwE.png"
+ },
+ "/graduate-employer-company/keyence/": {
+  "company": "Keyence",
+  "file": "keyence.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Keyence.svg.png"
+ },
+ "/graduate-employer-company/delta-capital/": {
+  "company": "Delta Capita",
+  "file": "delta-capital.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/cropped-favicon.png"
+ },
+ "/graduate-employer-company/apex-group/": {
+  "company": "Apex Group",
+  "file": "apex-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/apex-group/logos/apex_1.png"
+ },
+ "/graduate-employer-company/black-sun-plc/": {
+  "company": "Black Sun Plc",
+  "file": "black-sun-plc.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/download_pWU1xue.png"
+ },
+ "/graduate-employer-company/mony-group/": {
+  "company": "MONY Group",
+  "file": "mony-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/mony-group/logos/original-b5f8da5c-c6c4-4cbf-83fb-3b038465af26.png"
+ },
+ "/graduate-employer-company/william-jackson-food-group/": {
+  "company": "William Jackson Food Group",
+  "file": "william-jackson-food-group.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/william-jackson-food-group/logos/mY7m4_T8.jpg"
+ },
+ "/graduate-employer-company/baxter/": {
+  "company": "Baxter",
+  "file": "baxter.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/1200px-Baxter.svg.png"
+ },
+ "/graduate-employer-company/synthomer/": {
+  "company": "Synthomer",
+  "file": "synthomer.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/synthomer/logos/Synthomer_logo.svg.png"
+ },
+ "/graduate-employer-company/philip-morris-international/": {
+  "company": "Philip Morris Limited",
+  "file": "philip-morris-international.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Screenshot_2020-09-23_at_14.12.29.png"
+ },
+ "/graduate-employer-company/jubel/": {
+  "company": "Jubel",
+  "file": "jubel.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/jubel/logos/jubel-logo.png"
+ },
+ "/graduate-employer-company/indigo-fx/": {
+  "company": "Indigo FX",
+  "file": "indigo-fx.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/indigo-fx/logos/images_1.png"
+ },
+ "/graduate-employer-company/medtronic/": {
+  "company": "Medtronic",
+  "file": "medtronic.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/medtronic/logos/medtro.png"
+ },
+ "/graduate-employer-company/board-intelligence/": {
+  "company": "Board Intelligence",
+  "file": "board-intelligence.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/board-intelligence-logo.jpeg"
+ },
+ "/graduate-employer-company/ipsos/": {
+  "company": "Ipsos",
+  "file": "ipsos.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ipsos/logos/ipsos.jpeg"
+ },
+ "/graduate-employer-company/transferwise/": {
+  "company": "Wise",
+  "file": "transferwise.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/transferwise/logos/Logo23.JPG"
+ },
+ "/graduate-employer-company/plc-renishaw-plc/": {
+  "company": "Renishaw",
+  "file": "plc-renishaw-plc.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/plc-renishaw-plc/logos/2560px-Renishaw_logo.svg.png"
+ },
+ "/graduate-employer-company/beauhurst/": {
+  "company": "Beauhurst",
+  "file": "beauhurst.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Beauhurst_Logo_RGB.png"
+ },
+ "/graduate-employer-company/agilent-technologies/": {
+  "company": "Agilent Technologies",
+  "file": "agilent-technologies.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/agilent-technologies/logos/agilent-technologies-inc.png"
+ },
+ "/graduate-employer-company/innovative-technology/": {
+  "company": "Innovative Technology",
+  "file": "innovative-technology.gif",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/innovative-technology/logos/animated_logo_itl_3.gif"
+ },
+ "/graduate-employer-company/hitachi-energy/": {
+  "company": "Hitachi Energy",
+  "file": "hitachi-energy.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/hitachi-energy/logos/hitachienergy.jpeg"
+ },
+ "/graduate-employer-company/mmr-research-worldwide-ltd/": {
+  "company": "MMR Research Worldwide LTD",
+  "file": "mmr-research-worldwide-ltd.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/mmr-research-worldwide-ltd/logos/mmrreseach.jpeg"
+ },
+ "/graduate-employer-company/bca/": {
+  "company": "BCA",
+  "file": "bca.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bca/logos/1280px-BCA_Marketplace_logo.svg.png"
+ },
+ "/graduate-employer-company/darktrace/": {
+  "company": "Darktrace",
+  "file": "darktrace.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/darktrace/logos/Darktrace_logo_Logo.jpg"
+ },
+ "/graduate-employer-company/huawei/": {
+  "company": "Huawei",
+  "file": "huawei.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/huaweilogo.jpg"
+ },
+ "/graduate-employer-company/marketcast/": {
+  "company": "MarketCast",
+  "file": "marketcast.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/MarketCast-Logo.jpeg"
+ },
+ "/graduate-employer-company/ion-group/": {
+  "company": "ION Group",
+  "file": "ion-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ion-group/logos/ION_Group.svg.png"
+ },
+ "/graduate-employer-company/appian/": {
+  "company": "Appian",
+  "file": "appian.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/appian/logos/Appian-2021-blue-transparent-field-1280x492.png"
+ },
+ "/graduate-employer-company/quantcast/": {
+  "company": "Quantcast",
+  "file": "quantcast.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/quantcast/logos/quantcast.png"
+ },
+ "/graduate-employer-company/teach-first/": {
+  "company": "Teach First",
+  "file": "teach-first.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/TF_Landscape_Blue_RGB.png"
+ },
+ "/graduate-employer-company/vodafone/": {
+  "company": "Vodafone",
+  "file": "vodafone.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/New_VF_Logo_Stack_Small_RGB_RED.jpg"
+ },
+ "/graduate-employer-company/lazard/": {
+  "company": "Lazard",
+  "file": "lazard.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Lazard_FjwmBde.png"
+ },
+ "/graduate-employer-company/chanel/": {
+  "company": "Chanel",
+  "file": "chanel.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/chanel/logos/chanel.jpeg"
+ },
+ "/graduate-employer-company/shell/": {
+  "company": "Shell",
+  "file": "shell.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Shell_jan2013_PECTEN_RGB_Eutv1Vn.png"
+ },
+ "/graduate-employer-company/royal-haskoningdhv/": {
+  "company": "Haskoning",
+  "file": "royal-haskoningdhv.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/royal-haskoningdhv/logos/royalhdhv.png"
+ },
+ "/graduate-employer-company/wessex-water/": {
+  "company": "Wessex Water",
+  "file": "wessex-water.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Image_from_iOS.jpg"
+ },
+ "/graduate-employer-company/akzonobel/": {
+  "company": "AkzoNobel",
+  "file": "akzonobel.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/akzonobel/logos/unnamed.jpeg"
+ },
+ "/graduate-employer-company/dassault-systemes/": {
+  "company": "Dassault Systèmes",
+  "file": "dassault-systemes.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/dassault-systemes/logos/download_7.png"
+ },
+ "/graduate-employer-company/coopercompanies/": {
+  "company": "CooperCompanies",
+  "file": "coopercompanies.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/coopercompanies/logos/CoopCo_Aqua.png"
+ },
+ "/graduate-employer-company/haysmacintyre/": {
+  "company": "HaysMac",
+  "file": "haysmacintyre.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/haysmacintyre/logos/HaysMac-696x253.jpg"
+ },
+ "/graduate-employer-company/dca/": {
+  "company": "DCA",
+  "file": "dca.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/dca/logos/dca.png"
+ },
+ "/graduate-employer-company/euroclear/": {
+  "company": "Euroclear",
+  "file": "euroclear.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Euroclear-logo-RED.jpg"
+ },
+ "/graduate-employer-company/sophos/": {
+  "company": "Sophos",
+  "file": "sophos.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Sophos-ATC-LogoSQ.png"
+ },
+ "/graduate-employer-company/glencore/": {
+  "company": "Glencore",
+  "file": "glencore.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/glencore/logos/Glencore-logo.jpeg"
+ },
+ "/graduate-employer-company/philips-66/": {
+  "company": "Phillips 66",
+  "file": "philips-66.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/1200px-Phillips_66_logo.svg.png"
+ },
+ "/graduate-employer-company/rawlinson-hunter-llp/": {
+  "company": "Rawlinson & Hunter LLP",
+  "file": "rawlinson-hunter-llp.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/rawlinson-hunter-llp/logos/4dbdf5_52807758fbc04bb3a862d6be152d9176mv2.jpg"
+ },
+ "/graduate-employer-company/ae-networks-uk/": {
+  "company": "Hearst Networks",
+  "file": "ae-networks-uk.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ae-networks-uk/logos/AE_Master_Logo_UK_BLACK7.jpg"
+ },
+ "/graduate-employer-company/pirelli/": {
+  "company": "Pirelli",
+  "file": "pirelli.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/pirelli/logos/pirelli-logo-3400x955-show.png"
+ },
+ "/graduate-employer-company/houses-parliament/": {
+  "company": "UK Parliament",
+  "file": "houses-parliament.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/UKP__Core__Secondary__Centred__Regular_Size__Dark_Purple__RGB.png"
+ },
+ "/graduate-employer-company/ups-united-kingdom/": {
+  "company": "United Parcel Service",
+  "file": "ups-united-kingdom.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ups-united-kingdom/logos/ups.jpeg"
+ },
+ "/graduate-employer-company/bp/": {
+  "company": "bp",
+  "file": "bp.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bp/logos/bp-logo_H2RTjab.png"
+ },
+ "/graduate-employer-company/low-carbon-contracts-company/": {
+  "company": "Low Carbon Contracts Company",
+  "file": "low-carbon-contracts-company.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/low-carbon-contracts-company/logos/LCCC_Logo_Green_Black_CMYK_3.jpg"
+ },
+ "/graduate-employer-company/erm/": {
+  "company": "ERM",
+  "file": "erm.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/erm/logos/ERM_consultancy_logo.jpg"
+ },
+ "/graduate-employer-company/eduopinions/": {
+  "company": "EDUopinions",
+  "file": "eduopinions.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/eduopinions/logos/EDUopinions_logo_horizontal_colored.png"
+ },
+ "/graduate-employer-company/mammoet/": {
+  "company": "Mammoet",
+  "file": "mammoet.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/mammoet/logos/mammoet-vector-logo.png"
+ },
+ "/graduate-employer-company/financial-times/": {
+  "company": "Financial Times",
+  "file": "financial-times.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/financial-times/logos/FT_LANDSCAPE_RGB_AW.original.jpg"
+ },
+ "/graduate-employer-company/adm/": {
+  "company": "ADM",
+  "file": "adm.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/adm/logos/adm.jpeg"
+ },
+ "/graduate-employer-company/zs/": {
+  "company": "ZS",
+  "file": "zs.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/zs/logos/zs.jpeg"
+ },
+ "/graduate-employer-company/pjt-partners/": {
+  "company": "PJT Partners",
+  "file": "pjt-partners.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/pjt-logo.png"
+ },
+ "/graduate-employer-company/bombardier/": {
+  "company": "Bombardier",
+  "file": "bombardier.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bombardier/logos/Bombardier_new_logo_Foto_C_Bombardier-900x506.png"
+ },
+ "/graduate-employer-company/tikehau-capital/": {
+  "company": "Tikehau Capital",
+  "file": "tikehau-capital.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/tikehau-capital/logos/tikehau.jpeg"
+ },
+ "/graduate-employer-company/levi-strauss-co/": {
+  "company": "Levi Strauss & Co.",
+  "file": "levi-strauss-co.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/levi-strauss-co/logos/Levis_logo.jpg"
+ },
+ "/graduate-employer-company/advanced-design-technology/": {
+  "company": "Advanced Design Technology",
+  "file": "advanced-design-technology.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/advanced-design-technology/logos/ADT-LOGO-2-lines.png"
+ },
+ "/graduate-employer-company/partners-group-ag/": {
+  "company": "Partners Group AG",
+  "file": "partners-group-ag.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/partners-group-ag/logos/partnergroup.png"
+ },
+ "/graduate-employer-company/rnli/": {
+  "company": "RNLI",
+  "file": "rnli.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/rnli/logos/LifeboatsBlue.png"
+ },
+ "/graduate-employer-company/nordic-capital/": {
+  "company": "Nordic Capital",
+  "file": "nordic-capital.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/nordic-capital/logos/Nordic_Capital_logo.svg.png"
+ },
+ "/graduate-employer-company/zynga/": {
+  "company": "Zynga",
+  "file": "zynga.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/zynga/logos/FBGLt0LXIAwg7lZ.jpg"
+ },
+ "/graduate-employer-company/cambridge-associates-llc/": {
+  "company": "Cambridge Associates",
+  "file": "cambridge-associates-llc.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/cambridge-associates-llc/logos/Cambridge_Associates_Logo.svg.png"
+ },
+ "/graduate-employer-company/criteo/": {
+  "company": "Criteo",
+  "file": "criteo.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/criteo/logos/criteo.png"
+ },
+ "/graduate-employer-company/altana-wealth-ltd/": {
+  "company": "Altana Wealth",
+  "file": "altana-wealth-ltd.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/altana-wealth-ltd/logos/altana.png"
+ },
+ "/graduate-employer-company/john-crane/": {
+  "company": "John Crane",
+  "file": "john-crane.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/john-crane/logos/John-Crane-logo.png"
+ },
+ "/graduate-employer-company/epic-games/": {
+  "company": "Epic Games",
+  "file": "epic-games.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/EpicGamesNode_xlarge_whitetext_blackback_epiclogo_504x512_1529964470588-503x512-ac795e81c54b27aaa2e196456dd307bfe4ca3ca4.jpg"
+ },
+ "/graduate-employer-company/optiver/": {
+  "company": "Optiver",
+  "file": "optiver.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/optiver/logos/idLy3F8_8q_logos.png"
+ },
+ "/graduate-employer-company/aldi/": {
+  "company": "Aldi",
+  "file": "aldi.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/AL_BLR_PO_MC_RGB.PNG"
+ },
+ "/graduate-employer-company/national-grid/": {
+  "company": "National Grid",
+  "file": "national-grid.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/national-grid/logos/Screenshot_2025-09-26_at_15.06.06.png"
+ },
+ "/graduate-employer-company/costain/": {
+  "company": "Costain",
+  "file": "costain.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Costain_Logo.jpg"
+ },
+ "/graduate-employer-company/cbre/": {
+  "company": "CBRE",
+  "file": "cbre.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/cbre.jpg"
+ },
+ "/graduate-employer-company/ubs/": {
+  "company": "UBS",
+  "file": "ubs.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ubs/logos/UBS_Logo_Sept_23_zys60dq.png"
+ },
+ "/graduate-employer-company/british-airways/": {
+  "company": "British Airways",
+  "file": "british-airways.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/british-airways/logos/British_Airways_Logo.png"
+ },
+ "/graduate-employer-company/city-business-school/": {
+  "company": "Bayes Business School, City St George’s, University of London",
+  "file": "city-business-school.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/city-business-school/logos/44aaed61-08b8-4549-bf0f-bc72958fdba7.png"
+ },
+ "/graduate-employer-company/danone/": {
+  "company": "Danone",
+  "file": "danone.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/danone/logos/Danone_logo_300_x_300.png"
+ },
+ "/graduate-employer-company/university-of-law/": {
+  "company": "The University of Law",
+  "file": "university-of-law.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/ULaw-square-logo_5fRVqi2.jpg"
+ },
+ "/graduate-employer-company/gmat/": {
+  "company": "GMAC",
+  "file": "gmat.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/gmat/logos/GMACLogo-FullColor.png"
+ },
+ "/graduate-employer-company/womble-bond-dickinson/": {
+  "company": "Womble Bond Dickinson",
+  "file": "womble-bond-dickinson.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/womble-bond-dickinson/logos/download.png"
+ },
+ "/graduate-employer-company/cima/": {
+  "company": "CIMA",
+  "file": "cima.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/CIMA_logo_RGB.JPG"
+ },
+ "/graduate-employer-company/reed-smith/": {
+  "company": "Reed Smith",
+  "file": "reed-smith.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/rs-dptp_2c_cmyk.jpg"
+ },
+ "/graduate-employer-company/pinsent-masons/": {
+  "company": "Pinsent Masons",
+  "file": "pinsent-masons.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/pinsent-masons/logos/Pinsent_Masons_Stacked_Colour_RGB_6221869.png"
+ },
+ "/graduate-employer-company/buzzacott/": {
+  "company": "Buzzacott",
+  "file": "buzzacott.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/buzzacott/logos/Buzzacott_Logo.jpg"
+ },
+ "/graduate-employer-company/harrison-clark-rickerbys-legal-llp/": {
+  "company": "Harrison Clark Rickerbys",
+  "file": "harrison-clark-rickerbys-legal-llp.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/harrison-clark-rickerbys-legal-llp/logos/profile.png"
+ },
+ "/graduate-employer-company/currys/": {
+  "company": "Currys",
+  "file": "currys.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/currys/logos/currys.png"
+ },
+ "/graduate-employer-company/jones-bros/": {
+  "company": "Jones Bros",
+  "file": "jones-bros.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/jones-bros/logos/jones-brothers-logo-rphsurfacing.png"
+ },
+ "/graduate-employer-company/abbott/": {
+  "company": "Abbott",
+  "file": "abbott.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Abbott-logo.jpg"
+ },
+ "/graduate-employer-company/merck-group/": {
+  "company": "Merck Group",
+  "file": "merck-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/merck-group/logos/Logo_Merck_KGaA_2015.svg.png"
+ },
+ "/graduate-employer-company/world-50-group/": {
+  "company": "World 50 Group",
+  "file": "world-50-group.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/world-50-group/logos/World_50_Group_Logo.jpg"
+ },
+ "/graduate-employer-company/virgin-media/": {
+  "company": "Virgin Media O2",
+  "file": "virgin-media.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/virgin-media/logos/VMO2-BN-Logo-500x500px.png"
+ },
+ "/graduate-employer-company/amentum/": {
+  "company": "Amentum",
+  "file": "amentum.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/amentum/logos/images.png"
+ },
+ "/graduate-employer-company/severn-trent-water/": {
+  "company": "Severn Trent Water",
+  "file": "severn-trent-water.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/severntrentwater.png"
+ },
+ "/graduate-employer-company/caterpillar/": {
+  "company": "Caterpillar",
+  "file": "caterpillar.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Caterpillar-Logo-1989-present.jpg"
+ },
+ "/graduate-employer-company/nuveen/": {
+  "company": "Nuveen",
+  "file": "nuveen.webp",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/nuveen/logos/Nuveen-logo-for-home-page.png.webp"
+ },
+ "/graduate-employer-company/axa/": {
+  "company": "AXA",
+  "file": "axa.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/import/47535-axa_logo.png"
+ },
+ "/graduate-employer-company/ofcom/": {
+  "company": "Ofcom",
+  "file": "ofcom.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Ofcom_Current_Logo.jpg"
+ },
+ "/graduate-employer-company/hastings-direct/": {
+  "company": "Hastings Direct",
+  "file": "hastings-direct.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/hastings-direct/logos/7cc8fb334f42-home-insurancehastings-direct.jpeg"
+ },
+ "/graduate-employer-company/avove/": {
+  "company": "Avove",
+  "file": "avove.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/avove/logos/2ce9c684-92d1-4784-aaf4-c26f5beb983f.png"
+ },
+ "/graduate-employer-company/bank-of-america/": {
+  "company": "Bank of America",
+  "file": "bank-of-america.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bank-of-america/logos/bofa_lo2_186_280-01.jpg"
+ },
+ "/graduate-employer-company/university-of-birmingham/": {
+  "company": "University of Birmingham",
+  "file": "university-of-birmingham.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/university-of-birmingham/logos/University-of-Birmingham-logo.png"
+ },
+ "/graduate-employer-company/adobe/": {
+  "company": "Adobe",
+  "file": "adobe.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Logo_1IeWw5L.png"
+ },
+ "/graduate-employer-company/skidmore-owings-merrill/": {
+  "company": "Skidmore, Owings & Merrill",
+  "file": "skidmore-owings-merrill.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/skidmore-owings-merrill/logos/images_3.png"
+ },
+ "/graduate-employer-company/allianz/": {
+  "company": "Allianz",
+  "file": "allianz.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/Allianz_logo.jpg"
+ },
+ "/graduate-employer-company/cooley/": {
+  "company": "Cooley",
+  "file": "cooley.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/cooley-logo-red-2015.jpg"
+ },
+ "/graduate-employer-company/tui/": {
+  "company": "Tui",
+  "file": "tui.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/download_4.png"
+ },
+ "/graduate-employer-company/moore-kingston-smith-llp/": {
+  "company": "Moore Kingston Smith",
+  "file": "moore-kingston-smith-llp.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/moore-kingston-smith-llp/logos/MKS_Logo_1.jpg"
+ },
+ "/graduate-employer-company/capital-one/": {
+  "company": "Capital One",
+  "file": "capital-one.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/capital-one/logos/aafd0842-0de1-458f-93fe-2f60ab5a7df5.png"
+ },
+ "/graduate-employer-company/lane-clark-peacock-llp/": {
+  "company": "LCP",
+  "file": "lane-clark-peacock-llp.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/lane-clark-peacock-llp/logos/LCP_Logo_200_x_200.jpg"
+ },
+ "/graduate-employer-company/roku/": {
+  "company": "Roku",
+  "file": "roku.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/roku/logos/roku.jpeg"
+ },
+ "/graduate-employer-company/man-group/": {
+  "company": "Man Group",
+  "file": "man-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/man-group/logos/Man_Group_logo_PNG.png"
+ },
+ "/graduate-employer-company/langham-hall/": {
+  "company": "Langham Hall",
+  "file": "langham-hall.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/langham-hall/logos/Langham_Hall_Logo.jpg"
+ },
+ "/graduate-employer-company/whitbread/": {
+  "company": "Whitbread",
+  "file": "whitbread.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/whitbread/logos/Premier_Inn_-_Logo_Master_2026_PI_Logo_lozange_2_1.png"
+ },
+ "/graduate-employer-company/red-bull/": {
+  "company": "Red Bull",
+  "file": "red-bull.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/unnamed_5DMTBEu.png"
+ },
+ "/graduate-employer-company/simmons-simmons/": {
+  "company": "Simmons & Simmons",
+  "file": "simmons-simmons.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/simmons-simmons.jpg"
+ },
+ "/graduate-employer-company/bain-company/": {
+  "company": "Bain & Company",
+  "file": "bain-company.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/bain-company/logos/Bain_logo.png"
+ },
+ "/graduate-employer-company/lvmh/": {
+  "company": "LVMH",
+  "file": "lvmh.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/lvmh/logos/LVMH-logo.png"
+ },
+ "/graduate-employer-company/british-horseracing-authority/": {
+  "company": "British Horseracing Authority",
+  "file": "british-horseracing-authority.jpg",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/logo.jpg"
+ },
+ "/graduate-employer-company/ge-aerospace/": {
+  "company": "GE Aerospace",
+  "file": "ge-aerospace.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/ge-aerospace/logos/GE_Aerospace_logo.svg.png"
+ },
+ "/graduate-employer-company/sse/": {
+  "company": "SSE",
+  "file": "sse.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/logos/SSE_Logo_RGB.png"
+ },
+ "/graduate-employer-company/harnham-group/": {
+  "company": "Rockborne",
+  "file": "harnham-group.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/harnham-group/logos/Rockborne_-_New_logo.png"
+ },
+ "/graduate-employer-company/google/": {
+  "company": "Google",
+  "file": "google.png",
+  "src": "https://d8qb5cxd9qhkd.cloudfront.net/employers/google/logos/Google-logo_bx2Q5Du.png"
+ }
+}

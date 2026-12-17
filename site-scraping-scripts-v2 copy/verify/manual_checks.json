@@ -1,0 +1,78 @@
+{
+ "prospects": {
+  "H1": {
+   "name": "A sample of 10 job links opens the right job",
+   "by": "Claude (script, h1.py)",
+   "date": "2026-11-23",
+   "note": "10 of 10 random open jobs: the View link opened the same job (title on the page matched)."
+  },
+  "H2": {
+   "name": "The finder page shows no errors in a real browser",
+   "by": "Claude (headless Chrome)",
+   "date": "2026-11-23",
+   "note": "Each page loaded in headless Chrome, a job opened, the Update panel opened: no script errors; the only console error is the browser's own favicon request (404), which the rule allows."
+  }
+ },
+ "targetjobs": {
+  "H1": {
+   "name": "A sample of 10 job links opens the right job",
+   "by": "Claude (script, h1.py)",
+   "date": "2026-11-23",
+   "note": "10 of 10 random open jobs: the View link opened the same job (title on the page matched)."
+  },
+  "H2": {
+   "name": "The finder page shows no errors in a real browser",
+   "by": "Claude (headless Chrome)",
+   "date": "2026-11-23",
+   "note": "Each page loaded in headless Chrome, a job opened, the Update panel opened: no script errors; the only console error is the browser's own favicon request (404), which the rule allows."
+  },
+  "D3": {
+   "name": "Stop button stops a running update",
+   "by": "Claude (through the page's API)",
+   "date": "2026-11-23",
+   "note": "Started a full update, pressed Stop after 2.5 s: the run ended, the panel result was 'Stopped.', open count and last_full_run.json unchanged."
+  }
+ },
+ "milkround": {
+  "H1": {
+   "name": "A sample of 10 job links opens the right job",
+   "by": "Claude (script, h1.py)",
+   "date": "2026-11-23",
+   "note": "10 of 10 random open jobs: the link is the same job (page title matched); 2 of the 10 pages now answer 410 Gone (taken down since; the job-page run marks those as gone)."
+  },
+  "H2": {
+   "name": "The finder page shows no errors in a real browser",
+   "by": "Claude (headless Chrome)",
+   "date": "2026-11-23",
+   "note": "Each page loaded in headless Chrome, a job opened, the Update panel opened: no script errors; the only console error is the browser's own favicon request (404), which the rule allows."
+  },
+  "D3": {
+   "name": "Stop button stops a running update",
+   "by": "Claude (through the page's API)",
+   "date": "2026-11-23",
+   "note": "Pressed Stop on the full run at 22:2x while it was retrying page 5: process ended, result 'Stopped.', the 99 jobs read were kept."
+  }
+ },
+ "bright": {
+  "H1": {
+   "name": "A sample of 10 job links opens the right job",
+   "by": "Claude (script, in Bright Network's Chrome)",
+   "date": "2026-11-23",
+   "note": "10 of 10 random open jobs: the job link opened the same job and employer (tab title matched)."
+  },
+  "H2": {
+   "name": "The finder page shows no errors in a real browser",
+   "by": "Claude (headless Chrome)",
+   "date": "2026-11-23",
+   "note": "Page loaded in headless Chrome, a job opened, the Update panel opened: no script errors; no file failed to load; the only console error is the browser's own favicon request (404), which the rule allows."
+  }
+ },
+ "unihub": {
+  "H2": {
+   "name": "The finder page shows no errors in a real browser",
+   "by": "Claude (headless Chrome)",
+   "date": "2026-11-23",
+   "note": "Page loaded in headless Chrome, a job opened, the Update panel opened: no script errors; no file failed to load; the only console error is the browser's own favicon request (404), which the rule allows."
+  }
+ }
+}

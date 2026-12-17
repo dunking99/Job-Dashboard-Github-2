@@ -1,0 +1,300 @@
+[
+  {
+    "fields": [
+      {
+        "id": "firstname",
+        "label": "First name",
+        "required": true,
+        "maxLength": 127,
+        "type": "text"
+      },
+      {
+        "id": "lastname",
+        "label": "Last name",
+        "required": true,
+        "maxLength": 127,
+        "type": "text"
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "required": true,
+        "maxLength": 255,
+        "type": "email"
+      },
+      {
+        "id": "phone",
+        "label": "Phone",
+        "required": true,
+        "helper": "The hiring team may use this number to contact you about this job.",
+        "maxLength": 255,
+        "type": "phone"
+      }
+    ],
+    "name": "Personal information"
+  },
+  {
+    "fields": [
+      {
+        "id": "resume",
+        "label": "Resume",
+        "required": true,
+        "maxFileSize": 12000000,
+        "supportedFileTypes": [
+          ".pdf",
+          ".doc",
+          ".docx",
+          ".odt",
+          ".rtf"
+        ],
+        "supportedMimeTypes": [
+          "application/pdf",
+          "application/msword",
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "application/vnd.oasis.opendocument.text",
+          "application/rtf"
+        ],
+        "type": "file"
+      }
+    ],
+    "name": "Profile"
+  },
+  {
+    "fields": [
+      {
+        "id": "cover_letter",
+        "label": "Cover letter",
+        "required": false,
+        "maxLength": 200000,
+        "type": "paragraph"
+      },
+      {
+        "id": "CA_19347",
+        "label": "As a regulated bank, we require our successful candidates to go through background checks (including but not limited to social media, employment references, fraud checks and criminal history). If we were to conduct these checks, is there anything you would like to flag for us to be aware of? If so, please provide details.",
+        "required": true,
+        "type": "paragraph"
+      },
+      {
+        "id": "CA_10643",
+        "label": "Will you now, or in the future, require sponsorship to work in the UK?",
+        "required": true,
+        "type": "boolean"
+      },
+      {
+        "id": "CA_23830",
+        "label": "Please confirm the current right to work document you hold, eg. British passport, settled status, ILR, Skilled Worker Visa (If visa, please confirm type and expiry):",
+        "required": true,
+        "maxLength": 127,
+        "type": "text"
+      },
+      {
+        "id": "CA_10644",
+        "label": "Have you been convicted of any criminal offences that are not yet spent under the Rehabilitation of Offenders Act?",
+        "required": true,
+        "type": "boolean"
+      },
+      {
+        "id": "CA_19346",
+        "label": "In the last 5 years, have you had any CCJs, IVAs, bankruptcies or debt management plans? If yes, please provide received & settled dates & amounts.",
+        "required": true,
+        "maxLength": 127,
+        "type": "text"
+      },
+      {
+        "id": "CA_21612",
+        "label": "Have you been dismissed from any employment in the past five years, other than for reasons of ill-health or redundancy?",
+        "required": true,
+        "options": [
+          {
+            "name": "217166",
+            "value": "Yes"
+          },
+          {
+            "name": "217167",
+            "value": "No"
+          }
+        ],
+        "singleOption": true,
+        "type": "multiple"
+      },
+      {
+        "id": "CA_10646",
+        "label": "Have you previously worked for Starling Group (either directly employed or as a contractor/temporary worker)?",
+        "required": true,
+        "type": "boolean"
+      },
+      {
+        "id": "CA_1750",
+        "label": "What are your salary expectations?",
+        "required": true,
+        "maxLength": 127,
+        "type": "text"
+      },
+      {
+        "id": "CA_10647",
+        "label": "Please can you confirm your current location?",
+        "required": true,
+        "type": "paragraph"
+      },
+      {
+        "id": "CA_23831",
+        "label": "What is your notice period?",
+        "required": true,
+        "maxLength": 127,
+        "type": "text"
+      },
+      {
+        "id": "CA_13028",
+        "label": "Do you need any reasonable adjustments for the recruitment process?",
+        "required": false,
+        "type": "paragraph"
+      },
+      {
+        "id": "CA_13029",
+        "label": "We want to make sure we're referring to you properly in your notes and interview communication so please tell us, what are your pronouns?",
+        "required": false,
+        "maxLength": 127,
+        "type": "text"
+      },
+      {
+        "id": "CA_23832",
+        "label": "Where did you hear about this role?",
+        "required": true,
+        "options": [
+          {
+            "name": "231353",
+            "value": "Starling Bank Careers Page"
+          },
+          {
+            "name": "231354",
+            "value": "LinkedIn"
+          },
+          {
+            "name": "231356",
+            "value": "Agency"
+          },
+          {
+            "name": "231357",
+            "value": "Otta"
+          },
+          {
+            "name": "231358",
+            "value": "Cord"
+          },
+          {
+            "name": "231359",
+            "value": "Facebook"
+          },
+          {
+            "name": "231360",
+            "value": "Indeed"
+          },
+          {
+            "name": "231361",
+            "value": "Google Jobs"
+          },
+          {
+            "name": "231362",
+            "value": "Women in Tech"
+          },
+          {
+            "name": "231363",
+            "value": "Diversity Jobs Group"
+          },
+          {
+            "name": "231364",
+            "value": "Working Mums/Dads/Wise"
+          },
+          {
+            "name": "231365",
+            "value": "Job Centre"
+          },
+          {
+            "name": "231366",
+            "value": "Careers Fair"
+          },
+          {
+            "name": "231367",
+            "value": "Job Alert"
+          },
+          {
+            "name": "231368",
+            "value": "Starling Marketing"
+          },
+          {
+            "name": "624525",
+            "value": "Diversifying"
+          },
+          {
+            "name": "231369",
+            "value": "Other"
+          }
+        ],
+        "singleOption": true,
+        "type": "dropdown"
+      },
+      {
+        "id": "CA_30788",
+        "label": "Close Personal Relationship Declaration: A close personal relationship includes, but is not limited to, a spouse/partner, family member, or housemate. Any such relationship must be disclosed during your application. Further details will be provided during onboarding or via the Talent Acquisition team upon request. Do you have a relationship to disclose?",
+        "required": true,
+        "options": [
+          {
+            "name": "284845",
+            "value": "No, I do not have a close personal relationship to disclose."
+          },
+          {
+            "name": "284846",
+            "value": "Yes, a spouse/partner, family member (including cousins & in-laws) or housemate."
+          }
+        ],
+        "singleOption": false,
+        "type": "multiple"
+      },
+      {
+        "id": "CA_30789",
+        "label": "If you have answered yes, please provide their full names:",
+        "required": false,
+        "type": "paragraph"
+      },
+      {
+        "id": "CA_46456",
+        "label": "Have you worked for KPMG LLP or A&M Alansari Auditing at any point within the past 2 years, as a partner or as part of the audit engagement team for the audit of any Starling Group company?",
+        "required": true,
+        "options": [
+          {
+            "name": "475878",
+            "value": "Yes"
+          },
+          {
+            "name": "475879",
+            "value": "No"
+          }
+        ],
+        "singleOption": true,
+        "type": "dropdown"
+      },
+      {
+        "id": "QA_12735505",
+        "label": "Please confirm you live in a commutable distance to the Southampton office?",
+        "required": true,
+        "type": "boolean"
+      }
+    ],
+    "name": "Details"
+  },
+  {
+    "fields": [
+      {
+        "id": "privacy_policy",
+        "omit": false,
+        "onlyTrueAllowed": true,
+        "required": true,
+        "submissionMeta": {
+          "policyId": 22569
+        },
+        "type": "boolean",
+        "url": "https://www.starlingbank.com/legal/job-applicant-privacy-notice/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,424 @@
+﻿jobs_it_unlocks,strong_jobs,type,question,options,word_limit,your_answer,company,job,deadline,required
+18,18,multichoice,"Which languages do you speak fluently?
+- Pick all languages that you can speak professionally",None of the below | Abkhaz | Afar | Afrikaans | Albanian | Amharic | Arabic | Armenian | Aymara | Azerbaijani | Belarusian | Bengali | Bulgarian | Burmese | Catalan | Chewa | Chibarwe | Chichewa | Comorian | Croatian | Czech | Danish | Dari | Dhivehi | Dutch | Dzongkha | English | Estonian | Fijian | Filipino | Finnish | French | Georgian | German | Greek | Guaraní | Haitian Creole | Hebrew | Hindi | Hiri Motu,,,(any company),,,yes
+17,11,multichoice,Privacy Notice,"I confirm that I have read, understood and agree to the Privacy Notice",,,(any company),,,yes
+11,8,choice,Please select the region you are currently located in,AMER | APAC | EMEA,,,(any company),,,yes
+11,8,multichoice,Please select your immigration status (Singapore and Hong Kong Applicants only),Singapore Citizen | Singapore Permanent Resident | Hong Kong Citizen | Hong Kong Permanent Resident | Foreigner | N/A,,,(any company),,,yes
+8,6,multichoice,Preferred Squarepoint Office Location,Aarhus | Bangalore | Boston | Dubai | Geneva | Hong Kong | Houston | Jersey | London | Los Angeles | Madrid | Montreal | New York | Paris | Shanghai | Singapore | Zug | Warsaw,,,(any company),,,yes
+6,4,choice,What is your GPA?,>4.0 | 4.0+ | 3.7+ | 3.5+ | 3.2+ | 3.0+ | <3.0,,,(any company),,,yes
+5,4,choice,Are you willing to work in office 5 days a week?,Yes | No,,,(any company),,,yes
+5,4,choice,If you are currently completing your master’s degree did you have a full time position between Undergraduate degree and your Masters?,Yes | No,,,(any company),,,yes
+5,4,choice,What semester are you on track to graduate?,Fall/Winter 2026 | Spring 2027 | Summer 2027 | Fall/Winter 2027 | Spring 2028 | Summer 2028 | Fall/Winter 2028 | Spring 2029 | Summer 2029 | Fall/Winter 2029 | Spring 2030 | Summer 2030,,,(any company),,,yes
+5,4,multichoice,What coding language(s) are you proficient in?,Python | Java | C++ | C# | Other | None,,,(any company),,,yes
+11,3,multichoice,Privacy Policy,Acknowledge & Confirm,,,(any company),,,yes
+9,3,text,Non-compete/Notice period comments,,,,(any company),,,yes
+9,3,multichoice,Review our Notice at Collection to learn how we will process your personal data.,Acknowledge/Confirm,,,(any company),,,yes
+7,3,choice,Do you have a current UK work permit?,Yes | No,,,(any company),,,yes
+6,3,multichoice,Language Fluency,Chinese (Mandarin) | Dutch/Flemish | English | French | German | Portuguese | Spanish | Swiss German,,,(any company),,,yes
+6,3,choice,CRA asks colleagues to work in their designated office 3-4 days per week on average. Are you available to come into the office 3-4 days per week?,"Yes | No | Possibly, I'd like to discuss",,,(any company),,,yes
+6,3,choice,United Kingdom Work Authorization,I am authorized to work in the UK in this role | I require a visa allowing me to work in the UK in this role | My status to work in the UK is unknown,,,(any company),,,yes
+6,3,choice,Internship Duration,3 months | 4 months | 5 months | 6 months | 12 months,,,(any company),,,yes
+6,3,choice,Will you be available for a full-time role immediately post-internship?,Yes | No | I am awaiting further information before making a decision,,,(any company),,,yes
+5,3,text,What is your current notice period?,,,,(any company),,,yes
+5,3,text,"Are you restricted by any non-compete agreement? If so, how long?",,,,(any company),,,yes
+5,3,choice,Bachelor's Degree Class (expected or achieved),4.0 | 3.9 | 3.8 | 3.7 | 3.6 | 3.5 | 3.4 | 3.3 | 3.2 | 3.1 | 3.0 | <3.0 | 1st First Class Honours | 2.1 Upper Second Class Honours | 2.2 Lower Second Class Honours | Distinction | Merit | Pass | Other,,,(any company),,,yes
+5,3,choice,Please select your current school from the list below:,Abraham Baldwin Agricultural College | Academy of Art University | Acadia University | Adams State University | Adelphi University | Adrian College | Adventist University of Health Sciences | Agnes Scott College | AIB College of Business | Alaska Pacific University | Albany College of Pharmacy and Health Sciences | Albany State University | Albertus Magnus College | Albion College | Albright College | Alderson Broaddus University | Alfred University | Alice Lloyd College | Allegheny College | Allen College | Allen University | Alliant International University | Alma College | Alvernia University | Alverno College | Amberton University | American Academy of Art | American Indian College of the Assemblies of God | American InterContinental University | American International College | American Jewish University | American Public University System | American University | American University in Bulgaria | American University in Cairo | American University of Beirut | American University of Paris | American University of Puerto Rico | Amherst College | Amridge University,,,(any company),,,yes
+5,3,multichoice,What degree are you currently pursuing?,Bachelor’s | Master’s | PhD | Postdoc,,,(any company),,,yes
+5,3,choice,Do you currently have any offers from other firms or deadlines we should be aware of?,Yes | No,,,(any company),,,yes
+4,3,choice,How many years of professional experience (not including internships) do you have?,0-1 | 1-2 | 2-3 | 3-5 | 5-7 | 7+,,,(any company),,,yes
+3,3,choice,Please select the number of internships you have completed.,0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10+,,,(any company),,,yes
+3,3,choice,Are you currently studying an undergraduate or postgraduate qualification in economics?,Yes | No,,,(any company),,,yes
+3,3,text,"Please indicate your Grade Point Average (GPA) or equivalent obtained. Also, indicate the highest possible GPA/ equivalent (i.e. the scale)",,,,(any company),,,yes
+5,2,choice,Recruitment Privacy Notice,Acknowledge,,,(any company),,,yes
+5,2,multichoice,Data Protection,I have read and acknowledge the GSA Privacy Notice.,,,(any company),,,yes
+4,2,choice,Which is your preferred location?,London | Paris,,,(any company),,,yes
+4,2,choice,Preferred Work Location,Paris | London | Zurich | Dubai | Aarhus | Geneva | Budapest | Amsterdam | Wroclaw | New York | Chicago,,,(any company),,,yes
+4,2,text,Which QRT campus event did you attend? Please enter N/A if not applicable.,,,,(any company),,,yes
+4,2,choice,Do you have formal training or experience in competition economics/IO theory/econometrics?,Yes | No,,,(any company),,,yes
+4,2,multichoice,Please indicate if you have programming experience with any of the following (please select all that apply),"STATA | Python | R | SQL | SAS | ArcGIS/ArcPy | Cloud computing (Databricks/Spark, Google Cloud, Azure, AWS – Amazon Web Services) | None",,,(any company),,,yes
+4,2,multichoice,What is your desired office?,Abu Dhabi | Hong Kong | London | New York City | Singapore | Other,,,(any company),,,yes
+3,2,text,What is your current location?,,,,(any company),,,yes
+3,2,multichoice,Preferred Squarepoint Office Location (please make sure the role is open to your preferred location),Aarhus | Bangalore | Boston | Dubai | Geneva | Hong Kong | Houston | Jersey | London | Los Angeles | Madrid | Montreal | New York | Paris | Shanghai | Singapore | Zug | Warsaw,,,(any company),,,yes
+3,2,choice,Which specific role in the job description are you most interested in?,Quantitative Developer | Software Engineer,,,(any company),,,yes
+2,2,text,When do you complete your PhD?,,,,(any company),,,yes
+2,2,choice,Please select the internship program that best aligns to your needs.,Summer Internship | Off-cycle Internship (4-6 months) | End of Study Internship,,,(any company),,,yes
+2,2,choice,What year do you plan on finishing your university studies?,2025 | 2026 | 2027 | 2028 | 2029 | Other,,,(any company),,,yes
+2,2,multichoice,"To help us assess your application, please select the programming languages you are comfortable working with (please select your most preferred first):",C++ | C | Rust | Python | KDB+/q | Java | Javascript | C# | SQL | Bash,,,(any company),,,yes
+2,2,choice,Are you currently enrolled in an accredited undergraduate or graduate degree program?,Yes | No,,,(any company),,,yes
+2,2,choice,Will you remain enrolled in your academic program for the full duration of the internship or co-op?,Yes | No,,,(any company),,,yes
+2,2,choice,Are you able to work at the designated office location and follow the required hybrid/in-office schedule?,Yes | No,,,(any company),,,yes
+2,2,choice,What is your preferred office location?,Central London - Capper Street | Uxbridge - Stockley Park | No preference,,,(any company),,,yes
+2,2,text,CGPA,,,,(any company),,,yes
+2,2,multichoice,Which of our office locations would you be open to working from? (Select all that apply.),Amsterdam | London | Singapore | USA,,,(any company),,,yes
+2,2,choice,Which programming language would you like to work with during your internship?,Python | C/C++ | C# | Javascript | Rust | Others | No preference,,,(any company),,,yes
+8,1,text,What is your notice period?,,,,(any company),,,yes
+7,1,text,What is your current salary?,,,,(any company),,,yes
+5,1,choice,Have you previously applied to work at Point72?,Yes | No,,,(any company),,,yes
+5,1,choice,Have you served in the military?,Yes | No,,,(any company),,,yes
+5,1,choice,Privacy,Yes | No,,,(any company),,,yes
+5,1,text,What is your salary expectation?,,,,(any company),,,yes
+4,1,choice,"Are you or have you been entrusted with a position or function in any government, international organization (such as the UN or World Bank), or state-controlled or state-owned bank, brokerage firm, or other enterprise?",Yes | No,,,(any company),,,yes
+4,1,choice,"Are you an immediate family member of someone holding such a position? An Immediate family member is a parent, sibling, spouse or domestic partner, child, or in-law.",Yes | No,,,(any company),,,yes
+4,1,choice,Have you been employed by Tower Research Capital before?,Yes | No,,,(any company),,,yes
+4,1,text,"Were you referred to this role by a current Tower Research Capital employee? If so, please provide their name.",,,,(any company),,,yes
+3,1,choice,Highest degree (achieved OR in progress),Associates | Bachelors | Masters | LLM | JD | MBA | MD | PhD | Other,,,(any company),,,yes
+3,1,multichoice,What is your preferred work location?,London | Paris | Hong Kong | Tokyo,,,(any company),,,yes
+2,1,choice,Please re-confirm the university you currently attend,University of Oxford | University of Cambridge | University of Warwick | Imperial College London | London School of Economics (LSE) | University of Edinburgh | Trinity College Dublin | Vrije University Amsterdam (VU) | University of Amsterdam (UvA) | Delft University of Technology | Erasmus University Rotterdam | Eindhoven University of Technology | Leiden University | Maastricht University | Tilburg University | University of Groningen | University of Twente | University Utrecht | The École Polytechnique Fédérale de Lausanne (EPFL) | ETH Zurich | Politecnico di Milano | The University of Warsaw | AGH University of Science and Technology | TU Munich | KU Leuven | Instituto Superior Tecnico Lisboa | Indian Institute of Technology Bombay (IITB) | Indian Institute of Technology Delhi (IITD) | Indian Institute of Technology Guwahati (IITG) | Indian Institute of Technology Kanpur (IITK) | Indian Institute of Technology Kharagpur (IITKGP) | Indian Institute of Technology Madras (IITM) | Indian Institute of Technology Roorkee (IITR) | Indian Institute of Technology Hyderabad (IITH) | Other,,,(any company),,,yes
+2,1,choice,Terms and Conditions,"Yes, I have read and agree to Optiver’s privacy policies, notices and disclaimers.",,,(any company),,,yes
+2,1,choice,"If you require any support or adjustments during the recruitment process for any reason including those related to a disability*, please indicate here:",Yes | No,,,(any company),,,yes
+2,1,choice,Candidate Confidentiality Agreement,Acknowledge,,,(any company),,,yes
+2,1,choice,"To help us assess your application, please select the programming language you are most comfortable working with:",C++ | Python | KDB+/q,,,(any company),,,yes
+2,1,choice,Which most closely describes your gender?,Woman | Man | Transgender Woman | Transgender Man | Non-Binary | Agender/I don’t identify with any gender | Gender not listed | Prefer not to state,,,(any company),,,yes
+2,1,choice,What is your ethnicity?,"Indian | Pakistani | Bangladeshi | Chinese | Any other Asian background | African | Caribbean | Any other Black, Black British, or Caribbean background | White and Black Caribbean | White and Black African | White and Asian | Any other Mixed or multiple ethnic background | English | Welsh | Scottish | Northern Irish | Irish | British | Roma | Any other white background | Arab | Prefer not to say | Other (not specified)",,,(any company),,,yes
+2,1,choice,First Preferred Location,Paris | London | Zurich | Dubai | Aarhus | Geneva | Budapest | Amsterdam | Wroclaw | New York | Chicago,,,(any company),,,yes
+2,1,multichoice,Which specific role or department listed in the job description are you most interested in?,Research | Trading,,,(any company),,,yes
+2,1,text,"If you heard about us from a friend or family member at HRT, please enter their full name below.",,,,(any company),,,yes
+2,1,choice,Which HRT office listed in the job posting are you applying to?,Austin | Boulder | Chicago | Dublin | Hong Kong | London | Mumbai | New York | Shanghai | Singapore,,,(any company),,,yes
+2,1,choice,Have you interviewed with HRT in the past?,Yes | No,,,(any company),,,yes
+2,1,choice,Have you previously worked for Hudson River Trading or its affiliates?,Yes | No,,,(any company),,,yes
+1,1,choice,"In the past 8 months, have you applied to and completed an assessment, or interviewed for a quants role (full-time, internship, or early career program) at any Optiver location?",Yes | No,,,(any company),,,yes
+1,1,choice,"Please re-confirm your expected university graduation time frame including any anticipated, but not yet commenced studies (even if you are still in the process of applying or awaiting confirmation). This should be the final month and year of your studies, not the month and year of your graduation ceremony.",Before September 2023 | October 2023 - October 2027 | November 2027 - October 2028 | November 2028 - October 2029,,,(any company),,,yes
+1,1,choice,Please confirm the region you are currently situated and studying in,UK | Europe | Middle East | India | Africa | North America | South America | East and South East Asia | Oceania,,,(any company),,,yes
+1,1,choice,What is your undergraduate academic performance rating?,90-100% | 9.0-10.0 GPA | First Class | 80-89% | 8.0-8.9 GPA | First Class | 70-79% | 7.0-7.9 GPA | First Class | 60-69% | 6.0-6.9 GPA | Upper Second Class | 50-59% | 5.0-5.9 GPA | Lower Second Class | 40-49% | 4.0-4.9 GPA | Third Class | 30-39% | 3.0-3.9 GPA | Fail | 20-29% | 2.0-2.9 GPA | Fail | 10-19% | 1.0-1.9 GPA | Fail | 0-9% | 0.0-0.9 GPA | Fail,,,(any company),,,yes
+1,1,choice,Do you have any other offers we should be aware of as we process your application?,Yes | No,,,(any company),,,yes
+1,1,choice,I acknowledge that by submitting my application I will be able to take the assessment within the given timeframe (7 calendar days).,Acknowledged,,,(any company),,,yes
+1,1,choice,"We will only consider you for one role/location at a time. Therefore, if you are interested in multiple roles, please submit an application for your first preference only.",I am NOT currently in process for an Optiver role | I am currently in process for another Optiver role,,,(any company),,,yes
+1,1,choice,Which office location are you interested in?,Amsterdam | London | Both,,,(any company),,,yes
+1,1,choice,"Please check & confirm all of the above information, including the spelling of personal details, is correct. We will not be able to reset accounts due to input errors.",I confirm the above information is correct,,,(any company),,,yes
+1,1,choice,Employment eligibility status,"Yes, will require firm sponsorship | No. already has permanent work authorization",,,(any company),,,yes
+1,1,text,Do you have any outstanding offers or deadlines?,,,,(any company),,,yes
+1,1,choice,Location Preference,Chicago | London,,,(any company),,,yes
+1,1,choice,What degree are you currently pursuing or have recently completed?,Bachelor's | Master's | PhD,,,(any company),,,yes
+1,1,multichoice,Please select all fields of study that closely align with your education background,Statistics | Machine Learning | Mathematics | Computer Science | Engineering | Physics | Other,,,(any company),,,yes
+1,1,choice,"For your most recent degree, what is/was your GPA (normalized to a 4.0 scale)?",NA  | < 3.0 | 3.0 -3.5 | 3.6-4.0,,,(any company),,,yes
+1,1,choice,What year are you expected to graduate?,2026 | 2027 | 2028 | 2029 or later,,,(any company),,,yes
+1,1,multichoice,Have you participated in any of the following mathematics competitions?,"IMO or EGMO | USAMO, USAJMO, or foreign National Olympiad | Putnam | USACO, IOI, or ICPC | I have not participated in any of these competitions",,,(any company),,,yes
+1,1,choice,"Have you completed any internships? If yes, were any of them at a hedge fund or a proprietary trading firm?","No, I have not completed any internships. | Yes, I have internship experience, but not within a hedge fund or proprietary trading firm. | Yes, I have internship experience within a hedge fund or proprietary trading firm.",,,(any company),,,yes
+1,1,text,What are your annualized total compensation expectations?,,,,(any company),,,yes
+1,1,choice,Please select the option below which most applies to you.,I am currently undertaking higher education (i.e. university) | I am currently in my final year of secondary school | I am a school leaver | I have graduated from higher education,,,(any company),,,yes
+1,1,choice,What is your nationality?,"Afghanistan | Albania | Algeria | Andorra | Angola | Antigua and Barbuda | Argentina | Armenia | Australia | Austria | Azerbaijan | The Bahamas | Bahrain | Bangladesh | Barbados | Belarus | Belgium | Belize | Benin | Bhutan | Bolivia | Bosnia and Herzegovina | Botswana | Brazil | Brunei | Bulgaria | Burkina Faso | Burundi | Cabo Verde | Cambodia | Cameroon | Canada | Central African Republic | Chad | Chile | China | Colombia | Comoros | Congo, Democratic Republic of the | Congo, Republic of the",,,(any company),,,yes
+1,1,choice,Which institution do you currently attend/have most recently attended?,"Abertay University | Aberystwyth University | Anglia Ruskin University | Aston University | Bangor University | Bath Spa University | Birkbeck, University of London | Birmingham City University | Birmingham Newman University | Bishop Grosseteste University | Bournemouth University | BPP University | Brunel University London | Buckinghamshire New University | Canterbury Christ Church University | Cardiff Metropolitan University | Cardiff University | City, University of London | Coventry University | Cranfield University | De Montfort University | Durham University | Edge Hill University | Edinburgh Napier University | European School of Economics | Falmouth University | Glasgow Caledonian University | Goldsmiths, University of London | Harper Adams University | Hartpury University and Hartpury College | Heriot-Watt University | Imperial College London | Keele University | King's College London | Kingston University | Lancaster University | Leeds Arts University | Leeds Beckett University | Leeds Conservatoire | Leeds Trinity University",,,(any company),,,yes
+1,1,choice,"What year will you be graduating or expecting to graduate? This includes any anticipated, but not yet commenced studies e.g. a Masters (even if you are still in the process of applying or awaiting confirmation).",2024 | 2025 | 2026 | 2027 | 2028 | 2029,,,(any company),,,yes
+1,1,choice,We are only able to consider your application for one role/location in each cycle. Please only submit an application for your first preference.,I am NOT currnetly in the process for another Maven role | I am currently in the process for another Maven role,,,(any company),,,yes
+1,1,multichoice,"Which career track/s interest you most? (please bear in mind that allocation to teams will be dependent on a number of factors, including your preference below)","Python Development: Applications, services, and data driven systems | C++ Development: Distributed, low latency, high performance systems | Front-End Development: Build modern React web applications | Quantitative Development: Analytics and investment research",,,(any company),,,yes
+1,1,choice,Are you currently an employee or have you been previously employed by KKR?,"Yes, Currently Employed | Yes, Previously Employed | No",,,(any company),,,yes
+1,1,choice,"Were you referred by a current or previous KKR employee, or by an external affiliate of KKR?","No | Yes, by current employee | Yes, by former employee | Yes, by an external affiliate of KKR",,,(any company),,,yes
+1,1,multichoice,"Do you currently have a non-compete, non-solicitation, or notice period agreement that may affect your employment with KKR? Select all that apply.","No | Yes, notice period | Yes, non-compete | Yes, non-solicit",,,(any company),,,yes
+1,1,choice,"I confirm that my application materials and interview responses reflect my own work and were not generated, edited, or supplemented by AI tools (e.g., ChatGPT, Gemini, Claude, etc.).",Yes | No,,,(any company),,,yes
+1,1,choice,"Are you currently, or have you ever been, employed by Deloitte in any capacity--for example, full-time, part-time, fixed-term, contractor/temporary, or intern/co-op/apprentice or the like?",Yes | No,,,(any company),,,yes
+1,1,text,"If yes, please provide your Deloitte employment details: job title, employment dates (MM/YYYY - MM/YYYY or MM/YYYY - Present, and office/location (city, country).",,,,(any company),,,yes
+1,1,choice,"Do you have any family members currently employed by KKR (inclusive of Global Atlantic Financial Company (“GA”)? For purposes of this question, a “family member” includes (a) anyone related to a KKR or GA employee by blood, adoption, foster care or marriage (including step-relationships); or (b) a spouse, fiancé(e), domestic partner, or any individual with whom the employee has a relationship that is substantially similar to a familial or marital relationship.",Yes | No,,,(any company),,,yes
+1,1,text,"If Yes, please provide the name of the current GA or KKR employee and identify the familial relationship.",,,,(any company),,,yes
+1,1,multichoice,Please indicate any languages in which you are fluent.,Arabic | Chinese (Mandarin) | Chinese (Cantonese) | English | French | German | Hindi | Italian | Japanese | Korean | Portuguese | Spanish | Swedish | Other,,,(any company),,,yes
+1,1,choice,Bachelor's Degree School Country,Austria | Belgium | Bulgaria | Croatia | Cyprus | Czech Republic | Denmark | Estonia | Finland | France | Germany | Greece | Hungary | Ireland | Italy | Latvia | Lithuania | Luxembourg | Malta | Netherlands | Poland | Portugal | Romania | Slovakia | Slovenia | Spain | Sweden | Iceland | Liechtenstein | Norway | Switzerland | United Kingdom | Albania | Andorra | Belarus | Bosnia and Herzegovina | Kosovo | Moldova | Monaco | Montenegro,,,(any company),,,yes
+1,1,text,Bachelor's Degree Final Grade,,,,(any company),,,yes
+1,1,choice,Master's Degree School Country,Austria | Belgium | Bulgaria | Croatia | Cyprus | Czech Republic | Denmark | Estonia | Finland | France | Germany | Greece | Hungary | Ireland | Italy | Latvia | Lithuania | Luxembourg | Malta | Netherlands | Poland | Portugal | Romania | Slovakia | Slovenia | Spain | Sweden | Iceland | Liechtenstein | Norway | Switzerland | United Kingdom | Albania | Andorra | Belarus | Bosnia and Herzegovina | Kosovo | Moldova | Monaco | Montenegro,,,(any company),,,yes
+1,1,text,Master's Degree Final Grade,,,,(any company),,,yes
+1,1,text,Where was your most recent internship?,,,,(any company),,,yes
+1,1,text,What student organization(s) were you involved with during your Bachelor's and Master's degree programs?,,,,(any company),,,yes
+1,1,choice,What is your overall college/university GPA?,First-Class Honours (UK) | Upper Second-Class Honours (UK) | Lower Second-Class Honours (UK) | Third-Class Honours (UK) | < 3.0 | 3.01 - 3.25 | 3.26 - 3.50 | 3.51 - 3.75 | 3.76 - 4.0 | 4.01 - 4.25 | 4.26 - 4.50 | 4.51 - 4.75 | 4.76 - 5.0 | I'm a first year and do not have a GPA,,,(any company),,,yes
+1,1,choice,Please select the corresponding GPA scale:,0.0 - 4.0 | 0.0 - 5.0 | UK Grading Scale,,,(any company),,,yes
+1,1,text,Please represent both completed and in-progress university degrees above. Please also write in your high school/secondary school below.,,,,(any company),,,yes
+1,1,choice,Where did you attend high school/secondary school?,North America | South America | Europe | Asia | Africa | Australia,,,(any company),,,yes
+1,1,choice,Please list your current or most recent employer.,Airbnb | Akuna Capital | Alphabet Inc. (Google) | Alphalab | Amazon | AMD | Anthropic | Apple | Asana | Belvedere Trading | BlackRock | Blackstone | Bloomberg | Bytedance | Capital One | Citadel (Hedge Fund) | Citadel Securities | D.E. Shaw | Databricks | DRW | Five Rings Capital | Flow Traders | G-Research | Graviton | Headlands | IBM Corporation | IMC Trading | Jane Street | Jump Trading | Meta Platforms Inc. | Microsoft Corporation | Millennium Management | Netflix Inc. | Notion | Nvidia Corporation | Old Mission Capital | OpenAI | Optiver | Palantir | PDT Partners,,,(any company),,,yes
+1,1,choice,"Please select your top preferred HRT office location. Return offers will be specific to the office that you complete the internship in, so please only apply if you have a genuine interest in that office as your future home location!",New York | London | Singapore,,,(any company),,,yes
+1,1,choice,Reminder that you can only apply for one role. The system will not allow you to apply for more than one. Please ensure that you are applying to the role you are most interested in.,I am aware that I can only apply to one position and I confirm that this is the role I am most interested in.,,,(any company),,,yes
+1,1,choice,Which is your preferred internship location?,London | Amsterdam,,,(any company),,,yes
+1,1,choice,Please confirm that your name is your legal name as per your identification documents (passport/ drivers licence). If you are selected for the test you need to provide ID to enter the testing centre & that must match the information we give to the provider,Yes | No,,,(any company),,,yes
+1,1,choice,What will be your highest academic qualification by September 2028?,Bachelor's | Master's | PhD/ Doctorate | None of the above,,,(any company),,,yes
+1,1,choice,In which year will you/ did you leave academia?,Before 2023 | 2023 | 2024 | 2025 | 2026 | 2027 | 2028 | 2029 | 2030 | 2031 | I'm not at University,,,(any company),,,yes
+1,1,choice,What grade did you (or do you expect to) achieve in your Bachelors (or equivalent) degree?,"1st Class, equivalent to US 3.7-4.0 GPA | Upper Second Class, equivalent to US 3.3-3.6 GPA | Lower Second Class, equivalent to US 2.7 -3.3 GPA | Third Class, equivalent to US 1.7-2.3 GPA",,,(any company),,,yes
+1,1,choice,What Masters degree qualification were you (or do you expect to be) awarded?,"Distinction, equivalent to US 3.7-4.0 GPA | Merit, equivalent to  US 3.0-3.7 GPA | Pass, equivalent to US 2.7-3 GPA",,,(any company),,,yes
+1,1,choice,Do you require any reasonable adjustments or accommodations to participate in the recruitment process?,Yes | No,,,(any company),,,yes
+1,1,text,"If you selected ""Other"" please add details here.",,,,(any company),,,yes
+1,1,text,"Please confirm (in English) your current City / State and Country in English, in the following format : London, England / New York, USA / Boston, USA / Paris, France / Zurich, Switzerland etc.",,,,(any company),,,yes
+1,1,text,Please provide your Post Code/ ZIP code.,,,,(any company),,,yes
+1,1,choice,"You must maintain the strict confidentiality of all information disclosed to you or made available to you during any stage of the recruitment process. This includes, but is not limited to, interview questions, test questions, assessments, presentations, and any other proprietary, confidential, or commercially sensitive information relating to Marshall Wace, its employees, business operations, or recruitment procedures (""Confidential Information"").
+
+You are strictly prohibited from, directly or indirectly, disclosing, discussing, reproducing, distributing, or otherwise sharing any Confidential Information, in whole or in part, with any person or entity outside of Marshall Wace, regardless of the medium or method. This prohibition applies to all individuals, including but not limited to friends, family members, colleagues, and members of the public, whether in person, online, or via any other communication channel.
+You are also prohibited from soliciting, sourcing, or seeking out information about the content of interview or test questions from any third party, or from sharing your own experiences or knowledge of the recruitment process with others.
+
+Any breach of these confidentiality obligations will result in the immediate termination of your candidacy for any position at Marshall Wace. In addition, Marshall Wace reserves the right to pursue any other remedies available at law or in equity, including but not limited to legal action for damages or injunctive relief.
+Your strict adherence to these confidentiality requirements is essential to protect the integrity and fairness of our recruitment process.
+
+By proceeding with your application, you confirm your understanding of, and agreement to, these confidentiality obligations, as well as your acceptance of our privacy policy, which can be found at: https://www.mwam.com/regulatory-disclosures/privacy-policy/
+
+Thank you for your cooperation and professionalism.",I agree,,,(any company),,,yes
+1,1,multichoice,Do you currently hold a student visa which will allow you to work in the country you are applying for?,Yes | No | N/A,,,(any company),,,yes
+1,1,choice,Is this internship a requirement of your university programme?,Yes | No,,,(any company),,,yes
+1,1,text,"If your last professional experience was an internship, did you receive a return offer? If you did, why have you decided to apply for our full-time opportunities?",,,,(any company),,,yes
+1,1,choice,Please indicate your preferred internship duration,3 months | 4 months | 5 months | 6 months | 6+ months,,,(any company),,,yes
+1,1,text,"Do you have any other expected or pending offers? Please provide details of
+any deadlines.",,,,(any company),,,yes
+1,1,text,Where are you currently physically located?,,,,(any company),,,yes
+1,1,text,What is your visa status for the country the role is based in?,,,,(any company),,,yes
+1,1,text,"If you have a non-compete in your current contract, what is the duration?",,,,(any company),,,yes
+1,1,text,What salary range and benefits package would you feel comfortable with for this role?,,,,(any company),,,yes
+1,1,choice,When do you expect to finish your academic studies?,2026 | 2027 | 2028 | 2029 | Other,,,(any company),,,yes
+1,1,choice,Which office are you applying to?,London | New York | Either,,,(any company),,,yes
+1,1,text,"What is your primary focus in your research/work? (e.g. Reinforcement Learning, NLP, LLM, Computer Vision, etc.)",,,,(any company),,,yes
+1,1,choice,Are you able to commute into our office?,Yes | No,,,(any company),,,yes
+1,1,multichoice,What is the highest level of education you have completed or are in the process of obtaining?,Bachelors | Masters | PhD | Other,,,(any company),,,yes
+1,1,text,"If you were referred by a Graham Capital Management employee, please enter their name. If not, write N/A.",,,,(any company),,,yes
+1,1,choice,Please review GCM's Privacy Notice for Job Applicants below and acknowledge/confirm.,Acknowledge/Confirm,,,(any company),,,yes
+9,0,text,City of Residence:,,,,(any company),,,yes
+9,0,text,"State, Province or Region of Residence:",,,,(any company),,,yes
+9,0,multichoice,Where are you licensed to practice law?,Not Admitted | Other | Asia - Hong Kong | Asia - India | Asia - Indonesia | Asia - Japan | Asia - Korea | Asia - Malaysia | Asia - Peoples Republic of China | Asia - Philippines | Asia - Singapore | Asia - Thailand | Asia - Vietnam | AUS - Australia | Canada - Alberta | Canada - British Columbia | Canada - Manitoba | Canada - New Brunswick | Canada - Newfoundland and Labrador | Canada - Northwest Territories | Canada - Nova Scotia | Canada - Nunavut | Canada - Ontario | Canada - Prince Edward Island | Canada - Quebec | Canada - Saskatchewan | Canada - Yukon | EU - Belgium | EU - Czech Republic | EU - Denmark | EU - Finland | EU - France | EU - Germany | EU - Greece | EU - Hungary | EU - Italy | EU - Luxembourg | EU - Netherlands | EU - Poland | EU - Registered EU Lawyer,,,(any company),,,yes
+9,0,choice,What was your most recent/current employment?,Law Firm | In-House | Law position at another alternative legal services provider /flexible talent partner | Solo Practice | Other,,,(any company),,,yes
+9,0,multichoice,Which Axiom value proposition excites you most and why would you like to join Axiom? Select as many as applicable,"Ability to develop in a new legal practice area or focus | Ability to gain new industry experience | Opportunity to diversify current experience | Working with a variety of high quality and prestige of clients | Work-life flexibility | Professional development and career progression | Large number of engagements opportunities | Global footprint of offices and engagements | Compensation model, reviewed annually | Benefits, including medical, dental, and vision | Access to Axiom's technology platform | Building a community and network of peers | Working for the leading brand in the flexible legal talent provider sector | Other",,,(any company),,,yes
+9,0,choice,Axiom describes client opportunities as engagements. They last an average of 10 months. How many engagements do you think you'll want to complete in your Axiom tenure?,"As many as possible, I want to stay for several years | I'll probably do about 3-4 engagements | I'm aiming to do about 2-3 engagements | I'm not sure how long I'm here, I'll do 1 engagement and then reassess | I know I'll only want to do 1 engagement and then move on",,,(any company),,,yes
+9,0,choice,"Have you worked on an Axiom engagement in the past, or been interviewed and admitted to Axiom's Waitlist?",Yes | No,,,(any company),,,yes
+9,0,choice,Have you applied to Axiom in the past?,Yes | No,,,(any company),,,yes
+6,0,choice,Do you have an up to date and current practicing law certificate?,Yes | No | Not Applicable | Other,,,(any company),,,yes
+6,0,multichoice,What motivated you to apply to Axiom?,Work-life balance | Flexibility | Variety of work | Top-quality clients | Compensation | Stepping stone to in-house career | Long term career option | Supplemental work to solo practice | Not sure yet,,,(any company),,,yes
+6,0,choice,Where do you see yourself in 2-3 years?,"Axiom, I think I'm going to love it | Working in-house, I think I'm only here for a short period | Working at a law firm, I think I'm only here for a short period | Working with another flexible talent provider, I am not loyal to one brand | Working as a solo practitioner | Other",,,(any company),,,yes
+5,0,choice,Capco Job Candidate Privacy Notice Acknowledgement,Acknowledge,,,(any company),,,yes
+5,0,text,Do you know anyone or are you related to anyone who works at Capco?,,,,(any company),,,yes
+5,0,text,In which city are you currently living?,,,,(any company),,,yes
+4,0,text,Address,,,,(any company),,,yes
+4,0,text,Current Company,,,,(any company),,,yes
+4,0,text,Current Title,,,,(any company),,,yes
+4,0,choice,"Are you bound to any restrictive covenants (i.e. non-competition, non-solicitation of employees or customers, or confidentiality and non-disclosures covenants, etc.) with a former employer or other entity or person?",Yes | No,,,(any company),,,yes
+4,0,choice,Have you ever been employed by William Blair?,Yes | No,,,(any company),,,yes
+4,0,choice,Are you related to a William Blair employee or client?,Employee | Client | Not Related,,,(any company),,,yes
+4,0,choice,"In the last six years, have you ever been a controlled function holder under the FCA Approved Person regime or a Certification Staff or Senior Manager (SMF) under the FCA Senior Managers & Certification Regime?",Yes | No,,,(any company),,,yes
+4,0,choice,"Have you ever maintained any licenses or registrations (e.g. Series 7, Series 63)? This excludes CPA/CFA. Please answer even if your licenses have expired/lapsed. William Blair cannot guarantee to hold licenses that are not necessary for your position.",Yes | No,,,(any company),,,yes
+4,0,text,What are your compensation expectations?,,,,(any company),,,yes
+4,0,choice,"During this application process I agree to use only my own words. I understand that plagiarism, the use of AI or other generated content will disqualify my application.",Yes | No,,,(any company),,,yes
+4,0,choice,How did you perform in mathematics at high school?,Cannot recall | Not a strength | Top 50% at school | Top 20% at school | Top 10% at school | Top 5% at school | Top student at school | Top 1% in the region | Top 0.1% in the region | Top 0.01% in the region,,,(any company),,,yes
+4,0,choice,How did you perform in your native language at high school?,Cannot recall | Not a strength | Top 50% at school | Top 20% at school | Top 10% at school | Top 5% at school | Top student at school | Top 1% in the region | Top 0.1% in the region | Top 0.01% in the region,,,(any company),,,yes
+4,0,choice,Please confirm that you have read and agree to Canonical's Recruitment Privacy Notice and Privacy Policy.,Acknowledge/Confirm,,,(any company),,,yes
+4,0,choice,In which country do you currently work?,"Afghanistan | Åland Islands | Albania | Algeria | American Samoa | Andorra | Angola | Anguilla | Antarctica | Antigua and Barbuda | Argentina | Armenia | Aruba | Australia | Austria | Azerbaijan | Bahamas | Bahrain | Bangladesh | Barbados | Belarus | Belgium | Belize | Benin | Bermuda | Bhutan | Bolivia (Plurinational State of) | Bonaire, Sint Eustatius and Saba | Bosnia and Herzegovina | Botswana | Bouvet Island | Brazil | British Indian Ocean Territory | Brunei Darussalam | Bulgaria | Burkina Faso | Burundi | Cambodia | Cameroon | Canada - Alberta",,,(any company),,,yes
+4,0,choice,Which gender do you identify as?,Female | Male | Not listed above | Prefer not to say,,,(any company),,,yes
+4,0,choice,Please indicate your race or ethnicity:,Asian | Black or African | Hispanic or Latino | White / European | Middle Eastern / North African | Indigenous / First Nations | Multiple Ethnic Groups | Other | Prefer not to say,,,(any company),,,yes
+4,0,choice,What country do you currently reside in?,Afghanistan | Albania | Algeria | Andorra | Angola | Antigua and Barbuda | Argentina | Armenia | Australia | Austria | Azerbaijan | Bahamas | Bahrain | Bangladesh | Barbados | Belarus | Belgium | Belize | Benin | Bhutan | Bolivia | Bosnia and Herzegovina | Botswana | Brazil | Brunei | Bulgaria | Burkina Faso | Burundi | Cambodia | Cameroon | Canada | Cape Verde | Central African Republic | Chad | Chile | China | Colombia | Comoros | Congo (Congo-Brazzaville) | Costa Rica,,,(any company),,,yes
+4,0,choice,Terms & Conditions,"Yes, I have read and agree to DV Trading's Privacy Policy.",,,(any company),,,yes
+4,0,choice,SMS Consent,Yes | No,,,(any company),,,yes
+4,0,text,Salary Expectations,,,,(any company),,,yes
+4,0,text,What year did or will you graduate from university or last formal school?,,,,(any company),,,yes
+4,0,choice,Will you be available in London to support the event on both November 25th and 26th?,Yes | No,,,(any company),,,yes
+4,0,choice,Highest Diploma/qualification achieved,Bachelor's Degree | BTech | Engineering Degree | High School | Master's Degree | MTech | PhD | Postdoc,,,(any company),,,yes
+4,0,choice,Base Salary Currency,AED | AFN | ALL | AMD | ANG | AOA | ARS | AUD | AWG | AZN | BAM | BBD | BDT | BGN | BHD | BIF | BMD | BND | BOB | BOV | BRL | BSD | BTN | BWP | BYN | BZD | CAD | CDF | CHE | CHF | CHW | CLF | CLP | CNY | COP | COU | CRC | CUP | CVE | CZK,,,(any company),,,yes
+4,0,text,Current Base Salary ***in numeric form***,,,,(any company),,,yes
+4,0,choice,Last Bonus Currency,AED | AFN | ALL | AMD | ANG | AOA | ARS | AUD | AWG | AZN | BAM | BBD | BDT | BGN | BHD | BIF | BMD | BND | BOB | BOV | BRL | BSD | BTN | BWP | BYN | BZD | CAD | CDF | CHE | CHF | CHW | CLF | CLP | CNY | COP | COU | CRC | CUP | CVE | CZK,,,(any company),,,yes
+4,0,text,Last Bonus ***numeric form***,,,,(any company),,,yes
+4,0,text,Other Salary Components,,,,(any company),,,yes
+4,0,text,Notice Period,,,,(any company),,,yes
+4,0,text,Non-Compete,,,,(any company),,,yes
+4,0,text,"Do you have any family members or close relatives currently employed at QRT? If yes, please provide their name(s) and relationship(s) to you.",,,,(any company),,,yes
+3,0,choice,Have you interviewed with Jane Street before?,Yes | No,,,(any company),,,yes
+3,0,choice,Are you currently a student?,Yes | No,,,(any company),,,yes
+3,0,text,What are your salary expectations?,,,,(any company),,,yes
+3,0,text,Who is your current employer?,,,,(any company),,,yes
+3,0,choice,How many years of professional experience do you have?,Less than 1 year | 1–2 years | 3–4 years | 5–7 years | 8–10 years | 10+ years,,,(any company),,,yes
+3,0,choice,Do you have experience working at a proprietary trading firm?,Yes | No,,,(any company),,,yes
+3,0,choice,Please confirm your highest level of education completed.,"Less than high school | High school diploma or equivalent (e.g., GED) | Associate's Degree | Bachelor's Degree | Master's Degree | Professional Degree (e.g., JD, MD) | Doctorate Degree (e.g., PhD, EdD)",,,(any company),,,yes
+3,0,choice,What year did you receive your undergraduate degree?,I've already graduated | August 2026 - December 2026 | January 2027 - July 2027 | August 2027 - December 2027 | January 2028 - July 2028 | August 2028 - December 2028 | After January 2029,,,(any company),,,yes
+3,0,choice,Candidate Personal Data Disclosure,I acknowledge that I have read and agree to the Candidate Personal Data Disclosure.,,,(any company),,,yes
+3,0,text,What is your desired salary?,,,,(any company),,,yes
+3,0,choice,Current Notice Period,< 1 Month | 1-2 Months | 2-3 Months | > 3 Months,,,(any company),,,yes
+3,0,multichoice,Please select the area of practice and specialty most closely aligned to your experience:,"Corporate & Commercial | Corporate & Commercial - Commercial Contracts | Corporate & Commercial - Corporate Governance & Secretary Services | Corporate & Commercial - General Counsel Services | Corporate & Commercial - Government Contracts | Corporate & Commercial - Legal Operations | Corporate & Commercial - Marketing & Advertising | Corporate & Commercial - Procurement & Outsourcing | Corporate & Commercial - Supply Chain & Transportation | Data Privacy & Cybersecurity | Data Privacy & Cybersecurity - Cybersecurity | Data Privacy & Cybersecurity - Data Privacy | Energy | Energy - Nuclear Energy | Energy - Oil & Gas | Energy - Renewable Energy | Energy - Utilities & Power | Finance & Capital Markets | Finance & Capital Markets - Asset-Based Financing & Leasing | Finance & Capital Markets - Bankruptcy & Reorganization | Finance & Capital Markets - Commercial Banking | Finance & Capital Markets - Consumer Banking | Finance & Capital Markets - Corporate Trusts, Lending & Borrowing | Finance & Capital Markets - Debt Capital Markets | Finance & Capital Markets - Derivatives | Finance & Capital Markets - Equity Capital Markets | Finance & Capital Markets - FinTech & Payments | Finance & Capital Markets - Investment & Wealth Management | Finance & Capital Markets - Investment Compliance & Market Access | Finance & Capital Markets - Real Estate Finance | Finance & Capital Markets - Securities & Prime Brokerage | Finance & Capital Markets - Structured & Project Finance | Healthcare & Life Sciences | Healthcare & Life Sciences - Life Sciences Supply Chain & Manufacturing | Healthcare & Life Sciences - Market Access & Reimbursement | Healthcare & Life Sciences - R&D & Clinical Trials | Intellectual Property | Intellectual Property - Copyrights | Intellectual Property - IP Licensing | Intellectual Property - IP Litigation",,,(any company),,,yes
+3,0,choice,Do you have an up to date and current license to practice law?,Yes | No | Not Applicable | Other,,,(any company),,,yes
+3,0,multichoice,What motivated you to apply for this role?,Work-life balance | Flexibility | Variety of work | Top-quality clients | Compensation | Stepping stone to in-house career | Long term career option | Supplemental work to solo practice | Not sure yet,,,(any company),,,yes
+3,0,choice,"We require all colleagues to meet in person 2-4 times a year, at internal company events lasting between 1-2 weeks. We try to pick new and interesting locations that will likely require international travel and entry requirement visas and vaccinations. Are you willing and able to commit to this?",Yes | No,,,(any company),,,yes
+2,0,choice,Are you a foreign national requiring a work pass to work in Singapore?,Yes | No,,,(any company),,,yes
+2,0,choice,Will you now or in the future require DRW to assist you with an application to the Ministry of Manpower for a work pass in respect of your prospective employment with DRW in Singapore?,Yes | No,,,(any company),,,yes
+2,0,choice,"By submitting your application and answering the questions in our application form you acknowledge and agree to the recruitment notice with the link above and consent to the collection, use and storage of your personal data by Maven in line with our privacy policy.",Acknowledge,,,(any company),,,yes
+2,0,multichoice,"In which country are you currently living?
+- Only select one",None of the below | Afghanistan | Albania | Algeria | Andorra | Angola | Antigua and Barbuda | Argentina | Armenia | Australia | Austria | Azerbaijan | Bahamas | Bahrain | Bangladesh | Barbados | Belarus | Belgium | Belize | Benin | Bhutan | Bolivia | Bosnia and Herzegovina | Botswana | Brazil | Brunei | Bulgaria | Burkina Faso | Burundi | Côte d'Ivoire | Cabo Verde | Cambodia | Cameroon | Canada | Central African Republic | Chad | Chile | China | Colombia | Comoros,,,(any company),,,yes
+2,0,text,What was your previous bonus?,,,,(any company),,,yes
+2,0,text,What is your current notice period and do you have any non-compete clauses?,,,,(any company),,,yes
+2,0,choice,Are you currently employed in Singapore under Employment Pass (EP) - (Singapore Applicants Only),Yes | No,,,(any company),,,yes
+2,0,text,"Please indicate your Grade Point Average (GPA) obtained. Also, indicate the highest possible GPA (i.e. the scale)",,,,(any company),,,yes
+2,0,choice,Please indicate years experience in related field (including internships),0-1 | 1-2 | 2-3 | 3-5 | 5-7 | 7+,,,(any company),,,yes
+2,0,choice,Confidentiality Acknowledgement,I Agree,,,(any company),,,yes
+2,0,choice,Privacy Statement,I Agree,,,(any company),,,yes
+2,0,text,What are your salary expectations for this role?,,,,(any company),,,yes
+2,0,choice,Reasonable Adjustments,Yes | No,,,(any company),,,yes
+2,0,text,"If you answered yes to the Reasonable Adjustments question, please provide additional details. If not, enter N/A.",,,,(any company),,,yes
+2,0,choice,"Do you have, or are you currently studying towards, a degree in Economics?",Yes | No,,,(any company),,,yes
+2,0,multichoice,Please select the practice and area of focus most closely aligned to your experience:,"Corporate & Commercial | Corporate & Commercial - Commercial Contracts | Corporate & Commercial - Corporate Governance & Secretary Services | Corporate & Commercial - General Counsel Services | Corporate & Commercial - Government Contracts | Corporate & Commercial - Legal Operations | Corporate & Commercial - Marketing & Advertising | Corporate & Commercial - Procurement & Outsourcing | Corporate & Commercial - Supply Chain & Transportation | Data Privacy & Cybersecurity | Data Privacy & Cybersecurity - Cybersecurity | Data Privacy & Cybersecurity - Data Privacy | Energy | Energy - Nuclear Energy | Energy - Oil & Gas | Energy - Renewable Energy | Energy - Utilities & Power | Finance & Capital Markets | Finance & Capital Markets - Asset-Based Financing & Leasing | Finance & Capital Markets - Bankruptcy & Reorganization | Finance & Capital Markets - Commercial Banking | Finance & Capital Markets - Consumer Banking | Finance & Capital Markets - Corporate Trusts, Lending & Borrowing | Finance & Capital Markets - Debt Capital Markets | Finance & Capital Markets - Derivatives | Finance & Capital Markets - Equity Capital Markets | Finance & Capital Markets - FinTech & Payments | Finance & Capital Markets - Investment & Wealth Management | Finance & Capital Markets - Investment Compliance & Market Access | Finance & Capital Markets - Real Estate Finance | Finance & Capital Markets - Securities & Prime Brokerage | Finance & Capital Markets - Structured & Project Finance | Healthcare & Life Sciences | Healthcare & Life Sciences - Life Sciences Supply Chain & Manufacturing | Healthcare & Life Sciences - Market Access & Reimbursement | Healthcare & Life Sciences - R&D & Clinical Trials | Intellectual Property | Intellectual Property - Copyrights | Intellectual Property - IP Licensing | Intellectual Property - IP Litigation",,,(any company),,,yes
+2,0,choice,Gross Annual Salary Expectations (£GBP),"£25,000 - £30,000 | £30,001 - £35,000 | £35,001 - £40,000 | £40,001 - £45,000 | £45,001 - £50,000 | £50,001 - £55,000 | £55,001 - £60,000 | £60,001 - £65,000 | £65,001 - £70,000 | £70,001 +",,,(any company),,,yes
+2,0,choice,Please can you confirm that you are aged 18 or above?,Yes I am aged 18 or above | No I am below the age of 18,,,(any company),,,yes
+2,0,choice,Have you been previously employed at Sony Music Entertainment?,"Yes, I am a former employee | Yes, I am a former intern | No",,,(any company),,,yes
+2,0,choice,I have read and understood the privacy and cookie policy and agree to the processing of my data and the use of cookies in accordance with it.,Yes,,,(any company),,,yes
+2,0,choice,"I certify that all information I have supplied on this form is correct to the best of my knowledge. I understand that omissions or deliberate misinformation will disqualify my application and if hired, would serve as grounds for dismissal.",Yes,,,(any company),,,yes
+2,0,text,What is the approximate date that you could start?,,,,(any company),,,yes
+2,0,text,What are your total compensation expectations?,,,,(any company),,,yes
+2,0,text,What is your cumulative undergraduate GPA?,,,,(any company),,,yes
+1,0,text,Undergraduate Qualification - Mark or Expected Mark,,,,(any company),,,yes
+1,0,multichoice,Programming Skills,Java | Python | VBA | SQL | R | C++ | C# | Other | None,,,(any company),,,yes
+1,0,text,Preferred first and last name,,,,(any company),,,yes
+1,0,choice,Do you have any family members or individuals with whom you have a close personal relationship currently employed by Octus?,Yes | No,,,(any company),,,yes
+1,0,text,"(If Yes) Please provide the full name(s) of the Octus employee(s) and your relationship to them (e.g., spouse, sibling, cousin, close friend).",,,,(any company),,,yes
+1,0,choice,Do you have any restrictive covenants that would prevent you from working at Octus?,Yes | No,,,(any company),,,yes
+1,0,choice,"Do you have 5+ years of professional experience as a credit analyst (e.g., corporate credit research, leveraged finance, distressed or restructuring analysis, or credit ratings)?",Yes | No,,,(any company),,,yes
+1,0,text,Job Market Paper/Dissertation Title,,,,(any company),,,yes
+1,0,choice,Please check this box if you are focusing your search on industry and consulting and would like to be considered early.,Yes | No,,,(any company),,,yes
+1,0,choice,Are you willing to commute to the London office?,Yes | No,,,(any company),,,yes
+1,0,choice,Are you willing to work in office 4 days a week?,Yes | No,,,(any company),,,yes
+1,0,choice,"In the past two years, have you or your spouse made any contributions to a U.K. political candidate (i.e., federal, state or local)?",Yes | No,,,(any company),,,yes
+1,0,text,"If yes, please explain.",,,,(any company),,,yes
+1,0,text,What are your salary expectations for this position?,,,,(any company),,,yes
+1,0,choice,"We are office first which requires our colleagues to be together in the office 5 days a week with flexibility around personal commitments, interests and obligations. This ensures we have the opportunity to communicate in person and really get to know each other, maximise collaboration and build our growing community. Are you comfortable with this approach?",Yes | No,,,(any company),,,yes
+1,0,choice,What school do you currently attend?,"California Institute of Technology (Cal Tech) | Carnegie Mellon University | Cornell University | Georgia Institute of Technology | Harvard University | Imperial College London | Massachusetts Institute of Technology (MIT) | Princeton University | Stanford University | University of California, Berkeley (UC Berkeley) | University of California, Los Angeles (UCLA) | University of Cambridge | University of Illinois Urbana-Champaign (UIUC) | University of Oxford | University of Pennsylvania (Penn) | University of Utah | Yale University | Other",,,(any company),,,yes
+1,0,multichoice,Which office are you applying for?,Abu Dhabi | Hong Kong | London | New York City | Singapore | Other,,,(any company),,,yes
+1,0,text,"What was your bachelor's university degree result, or expected result if you have not yet graduated? Please include the grading system to help us understand your result e.g. ‘85 out of 100’, ‘2:1 (Grading system: first class, 2:1, 2:2, third class)’ or ‘GPA score of 3.8/4.0 (predicted)’. We have hired outstanding individuals who did not attend or complete university. If this describes you, please continue with your application and enter ‘no degree’.",,,,(any company),,,yes
+1,0,choice,"We expect all colleagues to meet in person 2-4 times a year, at internal company events lasting between 1-2 weeks. We try to pick new and interesting locations that will likely require international travel and entry requirement visas and vaccinations. Are you willing and able to commit to this?",Yes | No,,,(any company),,,yes
+1,0,choice,"In the past ten years, looking only at the time since you graduated your first undergraduate degree, how many companies have you worked for?",0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10+,,,(any company),,,yes
+1,0,multichoice,Please indicate your nationality:,Afghan | Albanian | Algerian | American | Andorran | Angolan | Anguillan | Argentine | Armenian | Australian | Austrian | Azerbaijani | Bahamian | Bahraini | Bangladeshi | Barbadian | Belarusian | Belgian | Belizean | Beninese | Bermudian | Bhutanese | Bolivian | Botswanan | Brazilian | British | British Virgin Islander | Bruneian | Bulgarian | Burkinan | Burmese | Burundian | Cambodian | Cameroonian | Canadian | Cape Verdean | Cayman Islander | Central African | Chadian | Chilean,,,(any company),,,yes
+1,0,choice,Do you have experience working in financial services?,Yes | No,,,(any company),,,yes
+1,0,choice,"Do you have experience working at a Market Marker, hedge fund,  proprietary trading firm or prime broker?",Yes | No,,,(any company),,,yes
+1,0,multichoice,What location are you applying for?,"New York, NY | Stamford, CT | London, United Kingdom | Singapore",,,(any company),,,yes
+1,0,choice,"Are you connected to any current employees of Rothesay?  If yes, please  confirm how you are connected.",Work - Former Co-Worker | Work - Former Manager | Work - Former Direct Report | School/University | Friend | Family Member (please specify) | Other (please specify) | Not Applicable,,,(any company),,,yes
+1,0,text,Please confirm your current employer,,,,(any company),,,yes
+1,0,choice,Please select your current sector,Asset Manager | Central bank | Charity | CRE Lender/Investor | Financial services / other | Hedge fund PE / VC | Insurance/Reinsurance | Investment Bank | Investment Manager | Legal | Ratings Agency | Retail Bank | Technology | Career break | Other,,,(any company),,,yes
+1,0,choice,"Qualified accountant (ACA, ACCA or CIMA) or finalist with strong relevant experience?",Yes | No,,,(any company),,,yes
+1,0,choice,Do you have experience as an accountant for a lender?,Yes | No,,,(any company),,,yes
+1,0,multichoice,What degree are you pursuing?,Bachelors | Masters | PhD | Other,,,(any company),,,yes
+1,0,choice,Are you able to commute into our London office?,Yes | No,,,(any company),,,yes
+1,0,text,"If you were referred by a Graham Capital employee, please enter their name. If not, write N/A.",,,,(any company),,,yes
+1,0,choice,Please review Graham's Privacy Notice for Job Applicants below and acknowledge/confirm.,Acknowledge/Confirm,,,(any company),,,yes
+1,0,multichoice,In which department(s) are you interested in interning (select all that apply)?,Quantitative Strategies - Systematic Alpha Generation | Quantitative Strategies - Quant Trading & Operations | Discretionary Portfolio Management | Risk Management | Investor Services | Economic Research | Technology - Software Development | Technology - IT Support | Trading Services - Financial Reporting | Legal/Compliance,,,(any company),,,yes
+1,0,text,"Have you ever applied for Graham employment before? If yes, please list dates and position.",,,,(any company),,,yes
+1,0,text,"Are you related to anyone now working for Graham or anyone who has previously worked for Graham? If yes, list (name, relationship)",,,,(any company),,,yes
+1,0,text,"Do you have an immediate family member or domestic partner employed by Ernst & Young, that, to your knowledge, engages in business activities with Graham? If yes, briefly provide details (i.e., family member name, relationship, role).",,,,(any company),,,yes
+1,0,choice,Which location are you interested in working at?,Stourbridge  | Tonbridge,,,(any company),,,yes
+1,0,multichoice,Have you previously worked/do you currently work for Sotheby's?,I am a current Sotheby’s employee | I am currently in Sotheby's Associates Program | I am a current Sotheby's Institute of Art student | I am a former Sotheby's Institute of Art student | I am a former Sotheby’s employee | I am a former Sotheby's Intern | I have never been employed by Sotheby's,,,(any company),,,yes
+1,0,choice,This role requires working from our London office four days a week. Can you accommodate this hybrid schedule?,Yes | No,,,(any company),,,yes
+1,0,choice,Have you previously worked at Man?,Yes | No,,,(any company),,,yes
+1,0,choice,"Are you enrolled in a course at Imperial College London, requiring a 6-month internship for your degree?",Yes | No,,,(any company),,,yes
+1,0,choice,"Do you require any reasonable adjustments or accommodations to participate in the recruitment process? 
+(i.e extra time on tests, wheelchair access in office etc. Do not include VISA or relocation expectations)",Yes | No,,,(any company),,,yes
+1,0,choice,Have you applied to Marshall Wace before?,Yes - in a previous year | Yes- this year | No,,,(any company),,,yes
+1,0,choice,"I agree that by submitting my application I am agreeing to not disclose or discuss any interview or test details to those outside of Marshall Wace.
+
+I am also acknowledging my agreement of the Marshall Wace privacy policy which can be found here: https://www.mwam.com/regulatory-disclosures/privacy-policy/",I agree,,,(any company),,,yes
+1,0,choice,🇺🇸 Are you a US person?,Yes | No,,,(any company),,,yes
+1,0,choice,🔐 Keeping your data safe is really important to us. Please take a look at our Candidate Data Privacy Notice (linked below) and confirm that you have.,I've read it 👍,,,(any company),,,yes
+1,0,choice,Do you need a work Visa to work in the UK,Yes | No,,,(any company),,,yes
+1,0,text,Current City:,,,,(any company),,,yes
+1,0,choice,Current Country:,"Angola | Argentina | Australia | Austria | Azerbaijan | Belgium | Bosnia and Herzegovina | Brazil | Canada | Cayman Islands | China | Colombia | Croatia | Czech Republic | Denmark | Finland | France | Germany | Greece | Hong Kong | Hungary | Iceland | India | Indonesia | Ireland | Israel | Italy | Japan | Korea, Republic of | Liechtenstein | Luxembourg | Malaysia | Mexico | Montenegro | Netherlands | New Zealand | Nigeria | Norway | Philippines | Poland",,,(any company),,,yes
+1,0,text,"Current State, Province or Region.",,,,(any company),,,yes
+1,0,choice,"Please confirm that you hold a CA, CPA, ACCA, or other equivalent professional qualification.",Yes | No,,,(any company),,,yes
+1,0,choice,"Please confirm that you hold a CA, CPA, or equivalent professional qualification relevant to this role.",Yes | No,,,(any company),,,yes
+1,0,choice,"Please confirm that you have an ACCA, CA, CPA, ACA, or similar professional active qualification?",Yes | No,,,(any company),,,yes
+1,0,text,"This role is based in our Blackpool office, five days a week, and follows a shift rota between 8AM and 7PM set by the managers. Would this arrangement work for you?",,,,(any company),,,yes
+1,0,choice,Please confirm you are already living in London.,Yes | No,,,(any company),,,yes
+1,0,choice,Are you a 2025 undergraduate?,Yes | No,,,(any company),,,yes
+1,0,choice,"If you require any support or adjustments during the recruitment process for any reason including those related to a disability, please indicate yes here and we will be in contact. If you click Yes or No to this question you are opting in and consent to the collection of this information for the purposes of enabling Maven to facilitate any required support or adjustments.",Yes | No,,,(any company),,,yes
+1,0,choice,True or false: Beauhurst's Brixton House office is located in Nottingham.,True | False,,,(any company),,,yes
+1,0,text,Do you require any reasonable adjustments during this interview process?,,,,(any company),,,yes
+1,0,text,"We operate a hybrid working model at Beauhurst, and for this role, we ask that team members are in our Nottingham office three days a week. This helps us stay connected, collaborate more easily and foster the culture that we’re so proud of. 
+
+Are you able to commit to working from our Nottingham office at least three days each week?",,,,(any company),,,yes
+1,0,choice,Have you previously been employed by Convene or etc.venues?,Yes | No,,,(any company),,,yes
+1,0,choice,Are you currently located within a commutable distance to the City Of London area?,Yes | No,,,(any company),,,yes
+1,0,choice,Were you referred by a CHG employee?,Yes | No,,,(any company),,,yes
+1,0,choice,"If you do not currently live in the UK, are you open to moving to the UK?",Yes | No,,,(any company),,,yes
+1,0,text,What is your desired base annual salary? Please include the currency.,,,,(any company),,,yes
+1,0,choice,"This role is required to be onsite at our London office 3 days per week. Do not live within a commutable distance or if not, would you be willing to relocate for the role?",N/A - I currently reside in the State of NY | Yes - I am within a commutable distance and/or am willing to relocate | No - I am not within a commutable distance and am not willing to relocate,,,(any company),,,yes
+1,0,choice,Are you a current or previous employee of The Economist Group?,Yes | No,,,(any company),,,yes
+1,0,choice,Recruitment Privacy Policy Acknowledgement,Acknowledge,,,(any company),,,yes
+1,0,text,"Tell us about your FinCrime, not compliance, experience",,,,(any company),,,yes
+1,0,text,What are your salary expectations for your next role?,,,,(any company),,,yes
+1,0,choice,Keeping your data safe is really important to us *,I have read and accept Job Candidate Privacy Notice,,,(any company),,,yes
+1,0,choice,Are you in your 1st year of a 3-year degree or your 2nd year of a 4-year degree?,Yes | No,,,(any company),,,yes
+1,0,text,Which university do you currently attend?,,,,(any company),,,yes
+1,0,choice,What year will you be graduating or expecting to graduate?,2024 | 2025 | 2026 | 2027 | 2028 | 2029,,,(any company),,,yes
+1,0,choice,Maven is committed to creating a diverse and inclusive culture for our employees. It is crucial for us to understand the demographics of our candidate pool to measure our recruitment practices. There is no requirement for any candidate to answer our demographic questions (select 'Prefer not to say'). Maven is an equal opportunity employer and this data will be used for opportunity monitoring purposes.,Acknowledge,,,(any company),,,yes
+1,0,choice,Which gender do you identify with?,Man | Woman | Non-binary | Prefer not to say | Prefer to self describe,,,(any company),,,yes
+1,0,choice,What is your religion or belief?,No religion or belief/Atheist | Buddhist | Christian | Hindu | Jewish | Muslim | Sikh | Any other religion or belief | Prefer not to say,,,(any company),,,yes
+1,0,choice,What is your sexual orientation?,Bisexual | Gay/Lesbian | Heterosexual/straight | Other | Prefer not to say,,,(any company),,,yes
+1,0,choice,What is your ethnic group?,"Asian - Bangladeshi | Asian - Chinese | Asian - Indian | Asian - Pakistani | Asian - any other Asian background | Black - African | Black - African American | Black - Caribbean | Black - Any other Black background | Hispanic, Latino or Spanish origin | Mixed multiple ethnic groups - White & Asian | Mixed multiple ethnic groups - White & Black | Mixed multiple ethnic groups - Any other mixed/multiple ethnic background | White - United Kingdom/European | White - Romani | White - Any other White background | Other ethnic group - Arab | Other ethnic group - Any other ethnic group | Aboriginal or Torres Strait Islander | Prefer not to say",,,(any company),,,yes
+1,0,choice,What type of school did you mainly attend between the ages of 11 and 16?,"State run or funded school (selective on academic, faith or other grounds) | State run or funded school (non-selective) | Independent/ fee-paying school (bursary) | Independent/ fee-paying school (no bursary) | Other | Don’t know | Prefer not to say",,,(any company),,,yes
+1,0,choice,"If you went to university (college in the USA) or home country equivalent, were you the first of your family to do so?",Yes | No | Did not go to University | Prefer not to say,,,(any company),,,yes
+1,0,choice,"If you finished school after 1980, were you eligible for free school meals at any point during your school years?",Yes | No | Not applicable (finished school before 1980 or went to school outside of the United Kingdom) | I don’t know | Prefer not to say,,,(any company),,,yes
+1,0,choice,Have you previously been employed by Ripple?,Yes | No,,,(any company),,,yes
+1,0,text,Please confirm your salary expectations?,,,,(any company),,,yes
+1,0,text,Have you sold investment research or market intelligence to either a Private Markets or a Fortune 500 company?,,,,(any company),,,yes
+1,0,choice,Are you able to work from our London office 4 days per week?,Yes | No,,,(any company),,,yes
+1,0,text,"Describe any experience you have with teaching, coaching, mentoring, etc.",,,,(any company),,,yes
+1,0,text,How available are you to teach during business hours?,,,,(any company),,,yes
+1,0,text,In which country are you currently a legal resident and tax resident?,,,,(any company),,,yes
+1,0,choice,Do you have relevant internship experience at a proprietary trading firm?,Yes | No,,,(any company),,,yes
+1,0,choice,Are you open to working in-person in one of our offices 25% of the time?,Yes | No,,,(any company),,,yes
+1,0,choice,AI Policy for Application,Yes | No,,,(any company),,,yes
+1,0,choice,Are you open to relocation for this role?,Yes | No,,,(any company),,,yes
+1,0,choice,Have you ever interviewed at Anthropic before?,Yes | No,,,(any company),,,yes
+1,0,text,What are you salary expectations?,,,,(any company),,,yes
+1,0,choice,Current Base Salary?,"<£34,999 | £35,000–£39,999 | £40,000–£44,999 | £45,000–£49,999 | £50,000–£54,999 | £55,000–£59,999 | £60,000–£64,999 | £65,000–£69,999 | £70,000–£74,999 | £75,000–£79,999 | £80,000–£89,999 | £90,000–£99,999 | £100,000–£109,999 | £110,000–£119,999 | £120,000–£129,999 | £130,000–£149,999 | £150,000–£174,999 | £175,000–£199,999 | £200,000–£224,999 | £225,000–£249,999 | £250,000+ | Prefer not to disclose",,,(any company),,,yes
+1,0,choice,Prior Total Comp,"<£34,999 | £35,000–£39,999 | £40,000–£44,999 | £45,000–£49,999 | £50,000–£54,999 | £55,000–£59,999 | £60,000–£64,999 | £65,000–£69,999 | £70,000–£74,999 | £75,000–£79,999 | £80,000–£89,999 | £90,000–£99,999 | £100,000–£124,999 | £125,000–£149,999 | £150,000–£199,999 | £200,000–£249,999 | £250,000–£299,999 | £300,000–£349,999 | £350,000–£399,999 | £400,000–£499,999 | £500,000–£599,999 | £600,000–£699,999 | £700,000–£799,999 | £800,000–£899,999 | £900,000–£999,999 | £1,000,000–£1,249,999 | £1,250,000–£1,499,999 | £1,500,000–£1,999,999 | £2,000,000–£2,499,999 | £2,500,000+ | Prefer not to disclose",,,(any company),,,yes
+1,0,choice,Notice / Non-Compete?,Immediate | 1 month | 2 months | 3 months | 4 months | 5 months | 6 months | 7months | 8 months | 9 months | 10 months | 11 months | 12 months | 12 months plus,,,(any company),,,yes
+1,0,multichoice,Related industry experience?,Crypto | Prop Trading | Hedge Fund | Banking | Tech | Other Financial Services | Other | Education,,,(any company),,,yes
+1,0,choice,How much professional trading experience do you have?,No professional trading experience | Less than 1 year | 1–3 years | More than 3 years,,,(any company),,,yes
+1,0,choice,Which best describes your trading experience?,"Hands-on trading experience with direct exposure to risk and PnL | Quantitative research or strategy development, with limited live trading exposure | Execution or trading support, with limited direct risk ownership | No direct trading experience",,,(any company),,,yes
+1,0,choice,Which best describes your crypto or DeFi experience?,Professional crypto or DeFi trading experience | Personal crypto or DeFi trading experience | General interest or basic familiarity | No meaningful crypto or DeFi experience,,,(any company),,,yes
+1,0,choice,Which statement best describes your preferred location and working rights?,London - with existing working rights | Zug - with existing working rights | United States - with existing working rights | Visa sponsorship or relocation support required,,,(any company),,,yes
+1,0,choice,"By submitting your application, you confirm that you have read and understood GSR’s Privacy Notice for Candidates and consent to the processing of your personal data in accordance with GDPR and applicable data protection laws.",Confirmed,,,(any company),,,yes
+10,7,written,"Please only apply to the one job you feel best fits your skillset and experience. If our team feels you are better suited for another role, we will reach out about the alternate opportunity. 
+
+If there is another role you would like to highlight your interest in, please list below.",,,,Squarepoint Capital,Squarepoint Capital - Graduate Trading Applications Specialist ,_unknown_,no
+7,4,written,"Are you under any Singapore government scholarship programme and are obliged to serve the bond? If your answer is yes, please provide further details. This question doesn’t affect your application or candidacy (For Singapore Applicants only)",,,,Squarepoint Capital,Squarepoint Capital - Junior Discretionary Trader,_unknown_,no
+5,4,written,"What’s one way AI has improved efficiency in your
+work?​",,,,Capstone Investment Advisors,Capstone Investment Advisors - Summer 2027 - Investment Internship LDN,_unknown_,yes
+5,4,written,"What motivated you to apply for this internship, and
+what do you hope to gain from the experience?",,,,Capstone Investment Advisors,Capstone Investment Advisors - Summer 2027 - Investment Internship LDN,_unknown_,yes
+6,3,written,"What drives your interest in pursuing an internship in the financial industry, particularly within a hedge fund environment?",,,,Qube Research & Technologies,"Qube Research & Technologies - 2027 - Internship, Quantitative Research and Trading",_unknown_,yes
+6,3,written,What makes QRT an attractive choice for your internship?,,,,Qube Research & Technologies,"Qube Research & Technologies - 2027 - Internship, Quantitative Research and Trading",_unknown_,yes
+5,2,written,Legal First Name,,,,DRW,DRW - Quantitative Trading Analyst Intern,_unknown_,yes
+5,2,written,Legal Last Name,,,,DRW,DRW - Quantitative Trading Analyst Intern,_unknown_,yes
+3,2,written,Why are you applying for this role at Squarepoint?,,,,Squarepoint Capital,Squarepoint Capital - Graduate Trading Applications Specialist ,_unknown_,yes
+2,2,written,"Could you share which aspect of software engineering excites you the most, and why?",,,,Qube Research & Technologies,"Qube Research & Technologies - 2027 - Internship, Software Engineering and Quantitative Development",_unknown_,yes
+2,2,written,Do you have any other offers/final stage interviews or processes/deadline that we need to be aware of?,,,,Tower Research Capital,Tower Research Capital - Quantitative Trader/Researcher Graduate Programme 2027 ,_unknown_,yes
+4,1,written,Note to Hiring Manager,,,,Point72,Point72 - Quantitative Researcher - Intern,_unknown_,no
+3,1,written,"If you are currently employed, what is the length of your notice period or non-compete (weeks and months)?",,,,Squarepoint Capital,Squarepoint Capital - Junior Quant Researcher,_unknown_,yes
+3,1,written,Please provide a short summary of your relevant experience.,,,,iSAM ,iSAM  - Quantitative Research - PhD Graduate,_unknown_,yes
+2,1,written,Which QRT campus event did you attend? Please specify which university and the name of the event. Please enter N/A if not applicable.,,,,Qube Research & Technologies,"Qube Research & Technologies - 2027 - Internship, Quantitative Research and Trading",_unknown_,yes
+2,1,written,"Which quantitative techniques or modeling methodologies are you most interested in applying to financial markets, and why?",,,,Qube Research & Technologies,"Qube Research & Technologies - 2027 - Internship, Quantitative Research and Trading",_unknown_,yes
+1,1,written,"If you require any support or adjustments during the recruitment process for any reason including those related to a disability, please indicate yes here and we will be in contact. 
+
+If you click Yes or No to this question you are opting in and consent to the collection of this information for the purposes of enabling Maven to facilitate any required support or adjustments.",,,,Maven,Maven - Quantitative Trading Analyst,_unknown_,yes
+1,1,written,"If applicable, please share any relevant details, including any timelines you are working to.",,,,Optiver ,Optiver  - Graduate Quantitative Researcher (2027 Start),_unknown_,no
+1,1,written,Why does this track interest you?,,,,Squarepoint Capital,Squarepoint Capital - Graduate Quant Developer,_unknown_,yes
+1,1,written,Please specify any further office locations you would consider taking an internship at.,,,,Squarepoint Capital,Squarepoint Capital - Intern Quant Researcher,_unknown_,no
+1,1,written,"If your last professional experience was an internship, did you receive a return offer? If you did, why have you decided to apply for our full-time opportunities?",,,,Squarepoint Capital,Squarepoint Capital - Junior Quant Researcher,_unknown_,yes
+1,1,written,"If you are currently employed, what are the reasons you are leaving (or considering leaving) your current role and looking for new opportunities?",,,,Squarepoint Capital,Squarepoint Capital - Junior Quant Researcher,_unknown_,yes
+1,1,written,"Please provide a list of your publications, or the link to your Google Scholar profile.",,,,Squarepoint Capital,Squarepoint Capital - Junior Quant Researcher - ML Alpha Research,_unknown_,no
+1,1,written,What interested you in applying for this role and nLighten?,,,,nLighten HQ BV,nLighten HQ BV - Junior Payroll Administrator,_unknown_,yes
+1,1,written,What’s something you’re passionate about outside of work that you’d love to share with us?,,,,nLighten HQ BV,nLighten HQ BV - Junior Payroll Administrator,_unknown_,yes
+1,1,written,What business and/or team did you work on in that internship?,,,,staged,staged - 2027 Off Cycle Intern - Private Equity - Global Impact,_unknown_,yes
+5,0,written,"If you answered yes on the previous question, please provide details below.",,,,Capco,Capco - Business Analyst - Commercial and Specialty Insurance,_unknown_,no
+4,0,written,"Please share your rationale or evidence for the high school performance selections above. Make reference to  provincial, state or nation-wide scoring systems, rankings, or recognition awards, or to competitive or selective college entrance results such as SAT or ACT scores, JAMB, matriculation results, IB results etc. We recognise every system is different but we will ask you to justify your selections above.",,,,Canonical,Canonical - Accounts Payable Clerk,_unknown_,yes
+4,0,written,Legal First Name (if different from preferred name),,,,DRW,DRW - Quantitative Researcher Equities ,_unknown_,no
+4,0,written,Legal Last Name (if different from preferred name),,,,DRW,DRW - Quantitative Researcher Equities ,_unknown_,no
+4,0,written,Post Code,,,,Lookers,Lookers - Division Assistant Accountant,_unknown_,yes
+4,0,written,Licenses/Certifications,,,,williamblair,"williamblair - Investment Banking Associate, Healthcare",_unknown_,no
+3,0,written,"What was your bachelor's university degree result, or expected result if you have not yet graduated? Please include the grading system to help us understand your result e.g. ‘85 out of 100’, ‘2:1 (Grading system: first class, 2:1, 2:2, third class)’ or ‘GPA score of 3.8/4.0 (predicted)’. We have hired outstanding individuals who did not attend or complete university. If this describes you, please continue with your application and enter ‘no degree’.",,,,Canonical,Canonical - Group Financial Controller,_unknown_,yes
+3,0,written,Extra,,,,Jane Street,Jane Street - Financial Reporting Accountant ,_unknown_,no
+2,0,written,What is your strategy focus?,,,,Qube Research & Technologies,Qube Research & Technologies - Digital Assets - Quantitative Researcher,_unknown_,yes
+2,0,written,"Which locations are you open to, and do you have any preferences?",,,,Tower Research Capital,Tower Research Capital - Quantitative Trader / Researcher - EMEA,_unknown_,yes
+1,0,written,Why Anthropic?,,,,Anthropic,"Anthropic - Regional Research Economist, Economic Research",_unknown_,yes
+1,0,written,Additional Information,,,,Anthropic,"Anthropic - Regional Research Economist, Economic Research",_unknown_,no
+1,0,written,"In a couple of short sentences, tell us why you want to work for Beauhurst specifically.",,,,Beauhurst,Beauhurst - Graduate Client Experience Manager ,_unknown_,yes
+1,0,written,"In a couple of short sentences, tell us why you want to be a Client Experience Manager",,,,Beauhurst,Beauhurst - Graduate Client Experience Manager ,_unknown_,yes
+1,0,written,Describe how Client Experience Managers add value to Beauhurst,,,,Beauhurst,Beauhurst - Graduate Client Experience Manager ,_unknown_,yes
+1,0,written,"Share a short summary of why you think that you would be a great fit for graduate opportunities at Blenheim Chalcot, and what you would hope to learn whilst part of our graduate scheme.",,,,Blenheim Chalcot,Blenheim Chalcot - Graduate - Babyzone ,_unknown_,yes
+1,0,written,"If you used AI to support your summary, above, please share your prompt so that we can better understand your approach and structure.",,,,Blenheim Chalcot,Blenheim Chalcot - Graduate - Babyzone ,_unknown_,yes
+1,0,written,"Briefly describe your daily & weekly work habits that you find effective for managing a volume of tasks, as it would apply to this role.",,,,Canonical,Canonical - Accounts Payable Clerk,_unknown_,yes
+1,0,written,"Describe your experience of IFRS, especially in the context of a software business",,,,Canonical,Canonical - Group Financial Controller,_unknown_,yes
+1,0,written,Briefly describe your experience in performing in an internal audit function.,,,,Canonical,Canonical - Internal Auditor,_unknown_,yes
+1,0,written,"Describe your experience under IFRS, particularly in relation to a software business.",,,,Canonical,Canonical - Technical & Reporting Accountant,_unknown_,yes
+1,0,written,Describe your experience in reporting under IFRS in a public company,,,,Canonical,Canonical - Technical & Reporting Accountant,_unknown_,yes
+1,0,written,Why do you want to work for CoT?,,,,Capital on Tap,Capital on Tap - Financial Crime Compliance Specialist (Advisory),_unknown_,no
+1,0,written,Do you have any convictions or conditional cautions which are currently unspent under the Rehabilitation of Offenders Act 1974?,,,,Capital on Tap,Capital on Tap - Financial Crime Compliance Specialist (Advisory),_unknown_,yes
+1,0,written,"If you were referred by a CHG employee, please indicate the employee's name here and provide some context on how you know them.",,,,Convene,"Convene - AR Analyst, Credit Control Administrator ",_unknown_,yes
+1,0,written,Any Other Qualifications or Awards,,,,Maven,Maven - Trading Analyst - QPT (Quantitative Positional Trading),_unknown_,no
+1,0,written,"If you answered 'Yes' to the question above, please let us know the reason for the adjustment and what support you require.",,,,Maven,Maven - Women in Technology Spring Week 2027,_unknown_,no
+1,0,written,What is your notice period?,,,,Newsweek,Newsweek - AI Policy Reporter,_unknown_,yes
+1,0,written,"If you answered Yes to the previous question, please explain below:",,,,Octus,Octus - Credit Analyst,_unknown_,yes
+1,0,written,Please provide the name and team of your referrer. if you haven't been referred please select n/a,,,,Rothesay,Rothesay - Pricing Actuary,_unknown_,yes
+1,0,written,Do you have any post employment restrictions?,,,,Tower Research Capital,"Tower Research Capital - Quantitative Developer, C++ - Trading Teams EMEA",_unknown_,no
+1,0,written,Describe your most recent experiences with constructing private equity models.,,,,Training The Street,Training The Street - Private Equity Instructor,_unknown_,yes
+1,0,written,"Have you gained this experience within private credit, banking, specialist lending or a similar environment:?  If so please detail.",,,,Triple Point,Triple Point - Lending Financial Accountant New,_unknown_,yes
+1,0,written,What are your compensation expectations?,,,,iSAM ,"iSAM  - Quantitative Researcher, iSAM Vector",_unknown_,yes

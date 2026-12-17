@@ -1,0 +1,62 @@
+{
+  "taken_at": "2026-12-15 22:42:40",
+  "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-GB/crowdstrikecareers/job/United-Kingdom---London/Sr-Network-Engineer---Data-Center-and-Cloud--Hybrid--London-_R30001/apply/applyManually",
+  "page_number": 1,
+  "headings": [
+    "Sr. Network Engineer - Data Center and Cloud (Hybrid, London)",
+    "My Information"
+  ],
+  "settled": true,
+  "seconds_to_read": 2,
+  "boxes": [
+    {
+      "n": 1,
+      "question": "Do you now or have you previously worked for CrowdStrike, Inc. or any of its subsidiaries?",
+      "kind": "choose one",
+      "required": true,
+      "now": "",
+      "field": "candidateIsPreviousWorker",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "n": 2,
+      "question": "I have a preferred name",
+      "kind": "tick box",
+      "required": false,
+      "now": "",
+      "field": "preferredCheck",
+      "seconds": 0.0
+    },
+    {
+      "n": 3,
+      "question": "Phone Device Type",
+      "kind": "dropdown",
+      "required": true,
+      "now": "",
+      "field": "phoneType",
+      "choices": [
+        "Landline",
+        "Mobile"
+      ],
+      "seconds": 1.7
+    },
+    {
+      "n": 4,
+      "question": "Phone Extension",
+      "kind": "short text",
+      "required": false,
+      "now": "",
+      "field": "extension",
+      "seconds": 0.0
+    }
+  ],
+  "changed_by_reading": [],
+  "already_filled": [
+    "How Did You Hear About Us?",
+    "Country Phone Code"
+  ]
+}
